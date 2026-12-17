@@ -1,0 +1,53 @@
+format: jb-book
+root: intro
+parts:
+  - caption: Lecture Notes
+    chapters:
+      - file: ch01/00-overview
+        sections:
+          - file: ch01/01-gcd-lcm
+          - file: ch01/02-division-algorithm
+          - file: ch01/03-euclidean-algorithm
+          - file: ch01/04-linear-combinations
+          - file: ch01/05-congruences
+      - file: ch02/00-overview
+        sections:
+          - file: ch02/01-fundamental-theorem
+          - file: ch02/02-unique-factorization
+          - file: ch02/03-infinitude-of-primes
+      - file: ch03/00-overview
+        sections:
+          - file: ch03/01-sum-of-divisors
+          - file: ch03/02-multiplicative-functions
+          - file: ch03/03-perfect-numbers
+          - file: ch03/04-mersenne-fermat
+          - file: ch03/05-euler-phi
+          - file: ch03/06-mobius-inversion
+      - file: ch04/00-overview
+        sections:
+          - file: ch04/01-linear-recurrences
+          - file: ch04/02-chinese-remainder-theorem
+          - file: ch04/03-fermats-little-theorem
+          - file: ch04/04-eulers-theorem
+          - file: ch04/05-primality
+          - file: ch04/06-public-key-cryptosystems
+      - file: ch05/00-overview
+        sections:
+          - file: ch05/01-polynomial-congruences
+          - file: ch05/02-prime-power-moduli
+          - file: ch05/03-quadratic-residues
+          - file: ch05/04-quadratic-reciprocity
+      - file: ch06/00-overview
+        sections:
+          - file: ch06/01-rational-and-irrational-numbers
+          - file: ch06/02-finite-continued-fractions
+          - file: ch06/03-infinite-continued-fractions
+          - file: ch06/04-decimal-representation
+          - file: ch06/05-lagranges-theorem-and-primitive-roots
+      - file: ch07/00-overview
+        sections:
+          - file: ch07/01-pythagorean-triples
+          - file: ch07/02-sums-of-two-squares
+          - file: ch07/03-sums-of-four-squares
+          - file: ch07/04-sums-of-five-squares
+          - file: ch07/05-pells-equation

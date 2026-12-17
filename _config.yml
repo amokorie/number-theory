@@ -1,0 +1,29 @@
+title: "MTSC 317 Number Theory for Data Science"
+author: "Azubuike Okorie"
+copyright: "2026"
+only_build_toc_files: true
+execute:
+  execute_notebooks: "off"
+parse:
+  myst_enable_extensions:
+    - dollarmath
+    - amsmath
+    - colon_fence
+    - deflist
+    - html_image
+sphinx:
+  config:
+    html_show_copyright: true
+    mathjax3_config:
+      tex:
+        macros:
+          N: "\\mathbb{N}"
+          Z: "\\mathbb{Z}"
+          Q: "\\mathbb{Q}"
+          R: "\\mathbb{R}"
+repository:
+  url: https://github.com/amokorie/number-theory
+  branch: main
+html:
+  use_repository_button: true
+  use_issues_button: false
