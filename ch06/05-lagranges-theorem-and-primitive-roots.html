@@ -1,0 +1,1275 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>6.5 Lagrange’s Theorem and Primitive Roots &#8212; MTSC 317 Number Theory for Data Science</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "Q": "\\mathbb{Q}", "R": "\\mathbb{R}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch06/05-lagranges-theorem-and-primitive-roots';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Unit 7: Diophantine Equations" href="../ch07/00-overview.html" />
+    <link rel="prev" title="6.4 Decimal Representation" href="04-decimal-representation.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">MTSC 317 Number Theory for Data Science</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    MTSC 317 Number Theory for Data Science
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Lecture Notes</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch01/00-overview.html">Unit 1: Divisibility</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/01-gcd-lcm.html">1.1 GCD and LCM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/02-division-algorithm.html">1.2 The Division Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/03-euclidean-algorithm.html">1.3 Euclid’s Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/04-linear-combinations.html">1.4 Linear Combinations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/05-congruences.html">1.5 Congruences</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch02/00-overview.html">Unit 2: Prime Numbers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/01-fundamental-theorem.html">2.1 The Fundamental Theorem of Arithmetic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/02-unique-factorization.html">2.2 Unique Factorization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/03-infinitude-of-primes.html">2.3 The Infinitude of Primes</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch03/00-overview.html">Unit 3: Numerical Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/01-sum-of-divisors.html">3.1 The Sum of Divisors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/02-multiplicative-functions.html">3.2 Multiplicative Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/03-perfect-numbers.html">3.3 Perfect Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/04-mersenne-fermat.html">3.4 Mersenne and Fermat Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/05-euler-phi.html">3.5 Euler’s Phi Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/06-mobius-inversion.html">3.6 Möbius Inversion</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch04/00-overview.html">Unit 4: Congruence Classes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/01-linear-recurrences.html">4.1 Congruences and Solving Linear Recurrences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/02-chinese-remainder-theorem.html">4.2 The Chinese Remainder Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/03-fermats-little-theorem.html">4.3 Fermat’s Little Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/04-eulers-theorem.html">4.4 Euler’s Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/05-primality.html">4.5 Primality Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/06-public-key-cryptosystems.html">4.6 Public Key Cryptosystems</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch05/00-overview.html">Unit 5: Congruences of Higher Degree</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/01-polynomial-congruences.html">5.1 Polynomial Congruences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/02-prime-power-moduli.html">5.2 Prime Power Moduli</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/03-quadratic-residues.html">5.3 Quadratic Residues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/04-quadratic-reciprocity.html">5.4 Quadratic Reciprocity</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview.html">Unit 6: Theory over the Reals</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01-rational-and-irrational-numbers.html">6.1 Rational and Irrational Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-finite-continued-fractions.html">6.2 Finite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-infinite-continued-fractions.html">6.3 Infinite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-decimal-representation.html">6.4 Decimal Representation</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">6.5 Lagrange’s Theorem and Primitive Roots</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview.html">Unit 7: Diophantine Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/01-pythagorean-triples.html">7.1 Pythagorean Triples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/02-sums-of-two-squares.html">7.2 Sums of Two Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/03-sums-of-four-squares.html">7.3 Sums of Four Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/04-sums-of-five-squares.html">7.4 Sums of Five Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/05-pells-equation.html">7.5 Pell’s Equation</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/amokorie/number-theory" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/ch06/05-lagranges-theorem-and-primitive-roots.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>6.5 Lagrange’s Theorem and Primitive Roots</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#orders-of-elements">6.5.1 Orders of elements</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#primitive-roots-modulo-a-prime">6.5.2 Primitive roots modulo a prime</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#primitive-roots-modulo-p-k-and-2p-k">6.5.3 Primitive roots modulo <span class="math notranslate nohighlight">\(p^k\)</span> and <span class="math notranslate nohighlight">\(2p^k\)</span></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#which-moduli-have-primitive-roots">6.5.4 Which moduli have primitive roots?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#consequences-counting-solutions-of-x-k-equiv-1">6.5.5 Consequences: counting solutions of <span class="math notranslate nohighlight">\(x^k \equiv 1\)</span></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">6.5.6 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">6.5.7 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">6.5.8 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">6.5.9 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">6.5.10 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">6.5.11 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="lagrange-s-theorem-and-primitive-roots">
+<h1>6.5 Lagrange’s Theorem and Primitive Roots<a class="headerlink" href="#lagrange-s-theorem-and-primitive-roots" title="Link to this heading">#</a></h1>
+<p>In Lecture 4.4 we defined the <strong>order</strong> of <span class="math notranslate nohighlight">\(a\)</span> modulo <span class="math notranslate nohighlight">\(n\)</span> and called <span class="math notranslate nohighlight">\(a\)</span> a <strong>primitive root</strong> when its order is <span class="math notranslate nohighlight">\(\varphi(n)\)</span>, so that the powers <span class="math notranslate nohighlight">\(a, a^2, \dots, a^{\varphi(n)}\)</span> list every residue coprime to <span class="math notranslate nohighlight">\(n\)</span> exactly once. Two questions were left open: <em>do primitive roots exist</em>, and <em>how many are there</em>? This lecture answers both. For a prime modulus the answer is <strong>always yes, and there are exactly <span class="math notranslate nohighlight">\(\varphi(p-1)\)</span> of them</strong>; the proof combines Lagrange’s theorem on polynomial congruences (Lecture 5.1) with the counting identity <span class="math notranslate nohighlight">\(\sum_{d \mid n}\varphi(d) = n\)</span>. We then lift primitive roots to prime powers <span class="math notranslate nohighlight">\(p^k\)</span> and to <span class="math notranslate nohighlight">\(2p^k\)</span> with Hensel-style arguments from Lecture 5.2, and show that no other moduli (besides <span class="math notranslate nohighlight">\(1, 2, 4\)</span>) have primitive roots. The data application is the <strong>Diffie–Hellman key exchange</strong>: it needs a generator of a large cyclic group, the <strong>discrete logarithm</strong> in that group is the hard problem that protects the key, and a bad choice of generator shrinks the key space drastically.</p>
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>6.5.1 Orders of elements</p></li>
+<li><p>6.5.2 Primitive roots modulo a prime</p></li>
+<li><p>6.5.3 Primitive roots modulo <span class="math notranslate nohighlight">\(p^k\)</span> and <span class="math notranslate nohighlight">\(2p^k\)</span></p></li>
+<li><p>6.5.4 Which moduli have primitive roots?</p></li>
+<li><p>6.5.5 Consequences: counting solutions of <span class="math notranslate nohighlight">\(x^k \equiv 1\)</span></p></li>
+<li><p>6.5.6 Do it by hand</p></li>
+<li><p>6.5.7 Counterexamples and flawed proofs</p></li>
+<li><p>6.5.8 Now do it in Python</p></li>
+<li><p>6.5.9 Data science connection</p></li>
+<li><p>6.5.10 Exercises</p></li>
+<li><p>6.5.11 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-lecture admonition">
+<p class="admonition-title">Objectives for this lecture</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>that <span class="math notranslate nohighlight">\(\operatorname{ord}_n(a^k) = \operatorname{ord}_n(a)/\gcd(k, \operatorname{ord}_n(a))\)</span>;</p></li>
+<li><p>why, modulo a prime <span class="math notranslate nohighlight">\(p\)</span>, there are exactly <span class="math notranslate nohighlight">\(\varphi(d)\)</span> residues of order <span class="math notranslate nohighlight">\(d\)</span> for every <span class="math notranslate nohighlight">\(d \mid p - 1\)</span>, and therefore exactly <span class="math notranslate nohighlight">\(\varphi(p-1)\)</span> primitive roots;</p></li>
+<li><p>how a primitive root modulo <span class="math notranslate nohighlight">\(p\)</span> gives one modulo <span class="math notranslate nohighlight">\(p^2\)</span> (either <span class="math notranslate nohighlight">\(g\)</span> or <span class="math notranslate nohighlight">\(g + p\)</span>) and then modulo every <span class="math notranslate nohighlight">\(p^k\)</span> and <span class="math notranslate nohighlight">\(2p^k\)</span>;</p></li>
+<li><p>why <span class="math notranslate nohighlight">\(8\)</span>, <span class="math notranslate nohighlight">\(12\)</span>, <span class="math notranslate nohighlight">\(15\)</span> and every other modulus not of the form <span class="math notranslate nohighlight">\(1, 2, 4, p^k, 2p^k\)</span> has no primitive root;</p></li>
+<li><p>that a cyclic group of order <span class="math notranslate nohighlight">\(N\)</span> has exactly <span class="math notranslate nohighlight">\(\gcd(k, N)\)</span> solutions of <span class="math notranslate nohighlight">\(x^k = 1\)</span>.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>compute the order of an element and the number of elements of each order modulo a prime by hand and in Python;</p></li>
+<li><p>write two-column proofs of the counting theorem, the lifting theorem, and the non-existence theorem;</p></li>
+<li><p>find a primitive root modulo <span class="math notranslate nohighlight">\(p^k\)</span> from one modulo <span class="math notranslate nohighlight">\(p\)</span>;</p></li>
+<li><p>decide whether <span class="math notranslate nohighlight">\(n\)</span> has a primitive root and count them;</p></li>
+<li><p>generate a generator for Diffie–Hellman with a safe prime, and measure how the cost of a discrete-logarithm attack grows with the size of the prime.</p></li>
+</ul>
+</div>
+<section id="orders-of-elements">
+<h2>6.5.1 Orders of elements<a class="headerlink" href="#orders-of-elements" title="Link to this heading">#</a></h2>
+<p>Recall (Lecture 4.4): for <span class="math notranslate nohighlight">\(\gcd(a, n) = 1\)</span>, <span class="math notranslate nohighlight">\(\operatorname{ord}_n(a)\)</span> is the least <span class="math notranslate nohighlight">\(m \ge 1\)</span> with <span class="math notranslate nohighlight">\(a^m \equiv 1 \pmod n\)</span>, and <span class="math notranslate nohighlight">\(a^k \equiv 1\)</span> iff <span class="math notranslate nohighlight">\(\operatorname{ord}_n(a) \mid k\)</span>. In particular <span class="math notranslate nohighlight">\(\operatorname{ord}_n(a) \mid \varphi(n)\)</span> (Euler). This divisibility is a special case of <strong>Lagrange’s theorem</strong> from group theory (the order of an element divides the order of the group); for the multiplicative group of residues modulo <span class="math notranslate nohighlight">\(n\)</span> we proved it by hand with Euler’s theorem.</p>
+<div class="admonition-lemma-6-5-1-order-of-a-power admonition">
+<p class="admonition-title">Lemma 6.5.1 (Order of a power)</p>
+<p>If <span class="math notranslate nohighlight">\(\operatorname{ord}_n(a) = m\)</span> then <span class="math notranslate nohighlight">\(\operatorname{ord}_n(a^k) = \dfrac{m}{\gcd(k, m)}\)</span>. In particular <span class="math notranslate nohighlight">\(a^k\)</span> has the same order <span class="math notranslate nohighlight">\(m\)</span> as <span class="math notranslate nohighlight">\(a\)</span> iff <span class="math notranslate nohighlight">\(\gcd(k, m) = 1\)</span>.</p>
+</div>
+<p><em>Two-column proof.</em></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Let <span class="math notranslate nohighlight">\(g = \gcd(k, m)\)</span>, <span class="math notranslate nohighlight">\(k = gk'\)</span>, <span class="math notranslate nohighlight">\(m = gm'\)</span>, <span class="math notranslate nohighlight">\(\gcd(k', m') = 1\)</span></p></td>
+<td><p>Division by the gcd</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><span class="math notranslate nohighlight">\((a^k)^j \equiv 1\)</span> iff <span class="math notranslate nohighlight">\(m \mid kj\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\operatorname{ord}(a) = m\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>iff <span class="math notranslate nohighlight">\(gm' \mid gk'j\)</span> iff <span class="math notranslate nohighlight">\(m' \mid k'j\)</span></p></td>
+<td><p>Cancel <span class="math notranslate nohighlight">\(g\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>iff <span class="math notranslate nohighlight">\(m' \mid j\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\gcd(m', k') = 1\)</span> (Euclid’s Lemma)</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>So the least <span class="math notranslate nohighlight">\(j \ge 1\)</span> with <span class="math notranslate nohighlight">\((a^k)^j \equiv 1\)</span> is <span class="math notranslate nohighlight">\(j = m' = m/g\)</span></p></td>
+<td><p>Steps 2 to 4</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Example 6.5.1 (all orders modulo 7).</strong> <span class="math notranslate nohighlight">\(\varphi(7) = 6\)</span>. Orders: <span class="math notranslate nohighlight">\(1 \to 1\)</span>; <span class="math notranslate nohighlight">\(6 \to 2\)</span>; <span class="math notranslate nohighlight">\(2, 4 \to 3\)</span>; <span class="math notranslate nohighlight">\(3, 5 \to 6\)</span>. Count by order <span class="math notranslate nohighlight">\(d\)</span>: <span class="math notranslate nohighlight">\(d = 1, 2, 3, 6\)</span> give <span class="math notranslate nohighlight">\(1, 1, 2, 2\)</span> elements, which are exactly <span class="math notranslate nohighlight">\(\varphi(1), \varphi(2), \varphi(3), \varphi(6)\)</span>. The next theorem says this is no accident.</p>
+</section>
+<section id="primitive-roots-modulo-a-prime">
+<h2>6.5.2 Primitive roots modulo a prime<a class="headerlink" href="#primitive-roots-modulo-a-prime" title="Link to this heading">#</a></h2>
+<div class="admonition-theorem-6-5-2-counting-elements-by-order admonition">
+<p class="admonition-title">Theorem 6.5.2 (Counting elements by order)</p>
+<p>Let <span class="math notranslate nohighlight">\(p\)</span> be prime and <span class="math notranslate nohighlight">\(d \mid p - 1\)</span>. Then exactly <span class="math notranslate nohighlight">\(\varphi(d)\)</span> residues <span class="math notranslate nohighlight">\(a \in \{1, \dots, p - 1\}\)</span> have order <span class="math notranslate nohighlight">\(d\)</span> modulo <span class="math notranslate nohighlight">\(p\)</span>. In particular there are exactly <span class="math notranslate nohighlight">\(\varphi(p - 1)\)</span> primitive roots modulo <span class="math notranslate nohighlight">\(p\)</span>, and at least one exists.</p>
+</div>
+<p><em>Two-column proof.</em> Let <span class="math notranslate nohighlight">\(\psi(d)\)</span> be the number of residues of order <span class="math notranslate nohighlight">\(d\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Every <span class="math notranslate nohighlight">\(a \in \{1, \dots, p-1\}\)</span> has an order <span class="math notranslate nohighlight">\(d\)</span> dividing <span class="math notranslate nohighlight">\(p - 1\)</span>, so <span class="math notranslate nohighlight">\(\sum_{d \mid p-1}\psi(d) = p - 1\)</span></p></td>
+<td><p>Fermat’s Little Theorem, every element counted once</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><span class="math notranslate nohighlight">\(\sum_{d \mid p-1}\varphi(d) = p - 1\)</span></p></td>
+<td><p>The identity <span class="math notranslate nohighlight">\(\sum_{d \mid n}\varphi(d) = n\)</span> (Unit 3; Exercise 23 recalls the proof)</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><strong>Claim: <span class="math notranslate nohighlight">\(\psi(d) \le \varphi(d)\)</span>.</strong> If <span class="math notranslate nohighlight">\(\psi(d) = 0\)</span> this is clear</p></td>
+<td><p><span class="math notranslate nohighlight">\(\varphi(d) \ge 1\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>Suppose <span class="math notranslate nohighlight">\(a\)</span> has order <span class="math notranslate nohighlight">\(d\)</span>. The <span class="math notranslate nohighlight">\(d\)</span> numbers <span class="math notranslate nohighlight">\(a, a^2, \dots, a^d\)</span> are pairwise distinct modulo <span class="math notranslate nohighlight">\(p\)</span></p></td>
+<td><p>If <span class="math notranslate nohighlight">\(a^i \equiv a^j\)</span>, <span class="math notranslate nohighlight">\(1 \le i &lt; j \le d\)</span>, then <span class="math notranslate nohighlight">\(a^{j-i} \equiv 1\)</span> with <span class="math notranslate nohighlight">\(0 &lt; j - i &lt; d\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>Each of them satisfies <span class="math notranslate nohighlight">\(x^d \equiv 1 \pmod p\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\((a^i)^d = (a^d)^i \equiv 1\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>By Lagrange’s theorem (Theorem 5.1.2), <span class="math notranslate nohighlight">\(x^d \equiv 1\)</span> has at most <span class="math notranslate nohighlight">\(d\)</span> roots modulo <span class="math notranslate nohighlight">\(p\)</span>, so <span class="math notranslate nohighlight">\(a, \dots, a^d\)</span> are <strong>all</strong> of them</p></td>
+<td><p>Steps 4 and 5</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>Every element of order <span class="math notranslate nohighlight">\(d\)</span> is a root of <span class="math notranslate nohighlight">\(x^d \equiv 1\)</span>, hence is some <span class="math notranslate nohighlight">\(a^k\)</span>, <span class="math notranslate nohighlight">\(1 \le k \le d\)</span></p></td>
+<td><p>Step 6</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p>By Lemma 6.5.1, <span class="math notranslate nohighlight">\(a^k\)</span> has order <span class="math notranslate nohighlight">\(d\)</span> iff <span class="math notranslate nohighlight">\(\gcd(k, d) = 1\)</span>; there are <span class="math notranslate nohighlight">\(\varphi(d)\)</span> such <span class="math notranslate nohighlight">\(k\)</span></p></td>
+<td><p>Lemma 6.5.1</p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p>So <span class="math notranslate nohighlight">\(\psi(d) = \varphi(d)\)</span> whenever <span class="math notranslate nohighlight">\(\psi(d) &gt; 0\)</span>; in all cases <span class="math notranslate nohighlight">\(\psi(d) \le \varphi(d)\)</span></p></td>
+<td><p>Steps 3 to 8</p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p>If <span class="math notranslate nohighlight">\(\psi(d) &lt; \varphi(d)\)</span> for even one <span class="math notranslate nohighlight">\(d\)</span>, then <span class="math notranslate nohighlight">\(\sum\psi(d) &lt; \sum\varphi(d)\)</span>, contradicting Steps 1 and 2</p></td>
+<td><p>Steps 1, 2, 9</p></td>
+</tr>
+<tr class="row-even"><td><p>11</p></td>
+<td><p>Hence <span class="math notranslate nohighlight">\(\psi(d) = \varphi(d)\)</span> for every <span class="math notranslate nohighlight">\(d \mid p - 1\)</span>. For <span class="math notranslate nohighlight">\(d = p - 1\)</span>: <span class="math notranslate nohighlight">\(\psi(p - 1) = \varphi(p - 1) \ge 1\)</span></p></td>
+<td><p>Step 10</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Remarks.</strong> The proof is <em>non-constructive</em>: it proves that primitive roots exist without telling us how to find one. In practice we try <span class="math notranslate nohighlight">\(a = 2, 3, 5, \dots\)</span> and use the <strong>order test</strong> of Lecture 4.4: <span class="math notranslate nohighlight">\(a\)</span> is a primitive root modulo <span class="math notranslate nohighlight">\(p\)</span> iff <span class="math notranslate nohighlight">\(a^{(p-1)/q} \not\equiv 1 \pmod p\)</span> for every prime <span class="math notranslate nohighlight">\(q \mid p - 1\)</span>. The step “the <span class="math notranslate nohighlight">\(a^k\)</span> are all the roots” used Lagrange’s theorem in an essential way: for a composite modulus the equation <span class="math notranslate nohighlight">\(x^d \equiv 1\)</span> can have more than <span class="math notranslate nohighlight">\(d\)</span> roots, and the argument fails (as it must, since <span class="math notranslate nohighlight">\(8\)</span> has no primitive root, Theorem 6.5.5).</p>
+</section>
+<section id="primitive-roots-modulo-p-k-and-2p-k">
+<h2>6.5.3 Primitive roots modulo <span class="math notranslate nohighlight">\(p^k\)</span> and <span class="math notranslate nohighlight">\(2p^k\)</span><a class="headerlink" href="#primitive-roots-modulo-p-k-and-2p-k" title="Link to this heading">#</a></h2>
+<p>Throughout, <span class="math notranslate nohighlight">\(p\)</span> is an <strong>odd</strong> prime. We need a lemma on how <span class="math notranslate nohighlight">\(p\)</span>-th powers raise the exponent of <span class="math notranslate nohighlight">\(p\)</span> in <span class="math notranslate nohighlight">\(a - 1\)</span>.</p>
+<div class="admonition-lemma-6-5-3-raising-to-the-p-th-power admonition">
+<p class="admonition-title">Lemma 6.5.3 (Raising to the <span class="math notranslate nohighlight">\(p\)</span>-th power)</p>
+<p>Let <span class="math notranslate nohighlight">\(p\)</span> be an odd prime, <span class="math notranslate nohighlight">\(j \ge 1\)</span>, and <span class="math notranslate nohighlight">\(a = 1 + cp^j\)</span> with <span class="math notranslate nohighlight">\(p \nmid c\)</span>. Then <span class="math notranslate nohighlight">\(a^p = 1 + c'p^{j+1}\)</span> with <span class="math notranslate nohighlight">\(p \nmid c'\)</span>.</p>
+</div>
+<p><em>Two-column proof.</em></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><span class="math notranslate nohighlight">\(a^p = 1 + p(cp^j) + \binom p2(cp^j)^2 + \sum_{i \ge 3}\binom pi(cp^j)^i\)</span></p></td>
+<td><p>Binomial Theorem</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>The second term is <span class="math notranslate nohighlight">\(cp^{j+1}\)</span></p></td>
+<td><p>Simplify</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><span class="math notranslate nohighlight">\(p \mid \binom p2\)</span> (as <span class="math notranslate nohighlight">\(p\)</span> is odd), so the third term is divisible by <span class="math notranslate nohighlight">\(p^{2j+1}\)</span>, and <span class="math notranslate nohighlight">\(2j + 1 \ge j + 2\)</span> because <span class="math notranslate nohighlight">\(j \ge 1\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\binom p2 = p(p-1)/2\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>Each term with <span class="math notranslate nohighlight">\(i \ge 3\)</span> is divisible by <span class="math notranslate nohighlight">\(p^{3j}\)</span>, and <span class="math notranslate nohighlight">\(3j \ge j + 2\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(j \ge 1\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>So <span class="math notranslate nohighlight">\(a^p \equiv 1 + cp^{j+1} \pmod{p^{j+2}}\)</span>, i.e., <span class="math notranslate nohighlight">\(a^p = 1 + c'p^{j+1}\)</span> with <span class="math notranslate nohighlight">\(c' \equiv c \pmod p\)</span></p></td>
+<td><p>Steps 2 to 4</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>Hence <span class="math notranslate nohighlight">\(p \nmid c'\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(p \nmid c\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition-theorem-6-5-4-lifting-primitive-roots admonition">
+<p class="admonition-title">Theorem 6.5.4 (Lifting primitive roots)</p>
+<p>Let <span class="math notranslate nohighlight">\(p\)</span> be an odd prime and <span class="math notranslate nohighlight">\(g\)</span> a primitive root modulo <span class="math notranslate nohighlight">\(p\)</span>.
+(a) Either <span class="math notranslate nohighlight">\(g\)</span> or <span class="math notranslate nohighlight">\(g + p\)</span> is a primitive root modulo <span class="math notranslate nohighlight">\(p^2\)</span>.
+(b) Every primitive root modulo <span class="math notranslate nohighlight">\(p^2\)</span> is a primitive root modulo <span class="math notranslate nohighlight">\(p^k\)</span> for all <span class="math notranslate nohighlight">\(k \ge 1\)</span>.
+(c) If <span class="math notranslate nohighlight">\(g\)</span> is a primitive root modulo <span class="math notranslate nohighlight">\(p^k\)</span> and <span class="math notranslate nohighlight">\(g\)</span> is odd (replace <span class="math notranslate nohighlight">\(g\)</span> by <span class="math notranslate nohighlight">\(g + p^k\)</span> if needed), then <span class="math notranslate nohighlight">\(g\)</span> is a primitive root modulo <span class="math notranslate nohighlight">\(2p^k\)</span>.</p>
+</div>
+<p><em>Two-column proof of (a).</em></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><span class="math notranslate nohighlight">\(g\)</span> and <span class="math notranslate nohighlight">\(g + p\)</span> are both primitive roots modulo <span class="math notranslate nohighlight">\(p\)</span></p></td>
+<td><p>They are congruent to <span class="math notranslate nohighlight">\(g\)</span> modulo <span class="math notranslate nohighlight">\(p\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>Let <span class="math notranslate nohighlight">\(h\)</span> be either of them and <span class="math notranslate nohighlight">\(m = \operatorname{ord}_{p^2}(h)\)</span>. Then <span class="math notranslate nohighlight">\(h^m \equiv 1 \pmod p\)</span> so <span class="math notranslate nohighlight">\((p - 1) \mid m\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\operatorname{ord}_p(h) = p - 1\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><span class="math notranslate nohighlight">\(m \mid \varphi(p^2) = p(p - 1)\)</span>, so <span class="math notranslate nohighlight">\(m = p - 1\)</span> or <span class="math notranslate nohighlight">\(m = p(p - 1)\)</span></p></td>
+<td><p>Steps 2 and Euler’s theorem</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>If <span class="math notranslate nohighlight">\(g^{p-1} \equiv 1 \pmod{p^2}\)</span>, then <span class="math notranslate nohighlight">\((g + p)^{p-1} \equiv g^{p-1} + (p-1)g^{p-2}p \equiv 1 - pg^{p-2} \pmod{p^2}\)</span></p></td>
+<td><p>Binomial Theorem, terms with <span class="math notranslate nohighlight">\(p^2\)</span> vanish</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p><span class="math notranslate nohighlight">\(p \nmid g\)</span>, so <span class="math notranslate nohighlight">\(pg^{p-2} \not\equiv 0 \pmod{p^2}\)</span>, hence <span class="math notranslate nohighlight">\((g + p)^{p-1} \not\equiv 1 \pmod{p^2}\)</span></p></td>
+<td><p>Step 4</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>So for at least one of <span class="math notranslate nohighlight">\(h = g, g + p\)</span> we have <span class="math notranslate nohighlight">\(h^{p-1} \not\equiv 1 \pmod{p^2}\)</span>, so <span class="math notranslate nohighlight">\(m \ne p - 1\)</span>, so <span class="math notranslate nohighlight">\(m = p(p - 1) = \varphi(p^2)\)</span></p></td>
+<td><p>Steps 3 and 5</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Two-column proof of (b).</em> Let <span class="math notranslate nohighlight">\(g\)</span> be a primitive root modulo <span class="math notranslate nohighlight">\(p^2\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><span class="math notranslate nohighlight">\(g^{p-1} = 1 + cp\)</span> with <span class="math notranslate nohighlight">\(p \nmid c\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(g^{p-1} \equiv 1 \pmod p\)</span>, and <span class="math notranslate nohighlight">\(g^{p-1} \not\equiv 1 \pmod{p^2}\)</span> because <span class="math notranslate nohighlight">\(\operatorname{ord}_{p^2}(g) = p(p-1)\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>By Lemma 6.5.3 repeatedly, <span class="math notranslate nohighlight">\(g^{(p-1)p^{k-2}} = 1 + c_kp^{k-1}\)</span> with <span class="math notranslate nohighlight">\(p \nmid c_k\)</span>, for every <span class="math notranslate nohighlight">\(k \ge 2\)</span></p></td>
+<td><p>Induction on <span class="math notranslate nohighlight">\(k\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>In particular <span class="math notranslate nohighlight">\(g^{(p-1)p^{k-2}} \not\equiv 1 \pmod{p^k}\)</span></p></td>
+<td><p>Step 2</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>Let <span class="math notranslate nohighlight">\(m = \operatorname{ord}_{p^k}(g)\)</span>. Then <span class="math notranslate nohighlight">\((p - 1) \mid m\)</span> and <span class="math notranslate nohighlight">\(m \mid p^{k-1}(p - 1)\)</span>, so <span class="math notranslate nohighlight">\(m = (p-1)p^s\)</span> with <span class="math notranslate nohighlight">\(0 \le s \le k - 1\)</span></p></td>
+<td><p>Reduce modulo <span class="math notranslate nohighlight">\(p\)</span>; Euler’s theorem</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>If <span class="math notranslate nohighlight">\(s \le k - 2\)</span> then <span class="math notranslate nohighlight">\(m \mid (p-1)p^{k-2}\)</span> and <span class="math notranslate nohighlight">\(g^{(p-1)p^{k-2}} \equiv 1 \pmod{p^k}\)</span>, contradicting Step 3</p></td>
+<td><p>Steps 3 and 4</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>So <span class="math notranslate nohighlight">\(s = k - 1\)</span> and <span class="math notranslate nohighlight">\(m = p^{k-1}(p - 1) = \varphi(p^k)\)</span></p></td>
+<td><p>Steps 4 and 5</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Proof of (c).</em> <span class="math notranslate nohighlight">\(\varphi(2p^k) = \varphi(2)\varphi(p^k) = \varphi(p^k)\)</span>. If <span class="math notranslate nohighlight">\(g\)</span> is odd and a primitive root modulo <span class="math notranslate nohighlight">\(p^k\)</span>, then <span class="math notranslate nohighlight">\(g^m \equiv 1 \pmod{2p^k}\)</span> iff <span class="math notranslate nohighlight">\(g^m \equiv 1 \pmod{p^k}\)</span> (since <span class="math notranslate nohighlight">\(g^m\)</span> is odd, hence <span class="math notranslate nohighlight">\(\equiv 1 \pmod 2\)</span> automatically), iff <span class="math notranslate nohighlight">\(\varphi(p^k) \mid m\)</span>. So the order modulo <span class="math notranslate nohighlight">\(2p^k\)</span> is <span class="math notranslate nohighlight">\(\varphi(p^k) = \varphi(2p^k)\)</span>. <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
+</section>
+<section id="which-moduli-have-primitive-roots">
+<h2>6.5.4 Which moduli have primitive roots?<a class="headerlink" href="#which-moduli-have-primitive-roots" title="Link to this heading">#</a></h2>
+<div class="admonition-theorem-6-5-5-classification admonition">
+<p class="admonition-title">Theorem 6.5.5 (Classification)</p>
+<p>The integer <span class="math notranslate nohighlight">\(n \ge 1\)</span> has a primitive root if and only if <span class="math notranslate nohighlight">\(n = 1, 2, 4, p^k\)</span>, or <span class="math notranslate nohighlight">\(2p^k\)</span> with <span class="math notranslate nohighlight">\(p\)</span> an odd prime and <span class="math notranslate nohighlight">\(k \ge 1\)</span>.</p>
+</div>
+<p><em>Proof of sufficiency.</em> <span class="math notranslate nohighlight">\(n = 1, 2\)</span>: the residue <span class="math notranslate nohighlight">\(1\)</span> has order <span class="math notranslate nohighlight">\(1 = \varphi(n)\)</span>. <span class="math notranslate nohighlight">\(n = 4\)</span>: <span class="math notranslate nohighlight">\(3\)</span> has order <span class="math notranslate nohighlight">\(2 = \varphi(4)\)</span>. <span class="math notranslate nohighlight">\(n = p^k\)</span> and <span class="math notranslate nohighlight">\(2p^k\)</span>: Theorems 6.5.2 and 6.5.4. <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
+<p><em>Two-column proof of necessity.</em></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><strong>Case <span class="math notranslate nohighlight">\(n = 2^k\)</span>, <span class="math notranslate nohighlight">\(k \ge 3\)</span>.</strong> For odd <span class="math notranslate nohighlight">\(a\)</span>: <span class="math notranslate nohighlight">\(a^{2^{k-2}} \equiv 1 \pmod{2^k}\)</span></p></td>
+<td><p>By induction: <span class="math notranslate nohighlight">\(k = 3\)</span>: <span class="math notranslate nohighlight">\(a^2 \equiv 1 \pmod 8\)</span> for odd <span class="math notranslate nohighlight">\(a\)</span>; if <span class="math notranslate nohighlight">\(a^{2^{k-2}} = 1 + t2^k\)</span> then <span class="math notranslate nohighlight">\(a^{2^{k-1}} = 1 + t2^{k+1} + t^22^{2k} \equiv 1 \pmod{2^{k+1}}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>So every odd <span class="math notranslate nohighlight">\(a\)</span> has order at most <span class="math notranslate nohighlight">\(2^{k-2} &lt; 2^{k-1} = \varphi(2^k)\)</span>: no primitive root</p></td>
+<td><p>Step 1</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><strong>Case <span class="math notranslate nohighlight">\(n = ab\)</span> with <span class="math notranslate nohighlight">\(\gcd(a, b) = 1\)</span> and <span class="math notranslate nohighlight">\(a, b &gt; 2\)</span>.</strong> Then <span class="math notranslate nohighlight">\(\varphi(a)\)</span> and <span class="math notranslate nohighlight">\(\varphi(b)\)</span> are both even</p></td>
+<td><p><span class="math notranslate nohighlight">\(\varphi(m)\)</span> is even for <span class="math notranslate nohighlight">\(m &gt; 2\)</span> (Unit 3)</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>Let <span class="math notranslate nohighlight">\(L = \operatorname{lcm}(\varphi(a), \varphi(b)) = \dfrac{\varphi(a)\varphi(b)}{\gcd(\varphi(a), \varphi(b))} \le \dfrac{\varphi(a)\varphi(b)}{2}\)</span></p></td>
+<td><p>Step 3: the gcd is at least 2</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>For <span class="math notranslate nohighlight">\(\gcd(x, n) = 1\)</span>: <span class="math notranslate nohighlight">\(x^{\varphi(a)} \equiv 1 \pmod a\)</span> and <span class="math notranslate nohighlight">\(x^{\varphi(b)} \equiv 1 \pmod b\)</span>, so <span class="math notranslate nohighlight">\(x^L \equiv 1 \pmod a\)</span> and <span class="math notranslate nohighlight">\(\pmod b\)</span>, hence <span class="math notranslate nohighlight">\(\pmod n\)</span></p></td>
+<td><p>Euler’s theorem, CRT</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p><span class="math notranslate nohighlight">\(L \le \varphi(n)/2\)</span> because <span class="math notranslate nohighlight">\(\varphi(n) = \varphi(a)\varphi(b)\)</span>, so no element has order <span class="math notranslate nohighlight">\(\varphi(n)\)</span></p></td>
+<td><p>Steps 4 and 5</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>Every <span class="math notranslate nohighlight">\(n\)</span> outside <span class="math notranslate nohighlight">\(1, 2, 4, p^k, 2p^k\)</span> falls under Case 1 or Case 2: either <span class="math notranslate nohighlight">\(n = 2^k\)</span> with <span class="math notranslate nohighlight">\(k \ge 3\)</span>; or <span class="math notranslate nohighlight">\(n\)</span> has two different odd prime factors, so take <span class="math notranslate nohighlight">\(a = p^e\)</span> and <span class="math notranslate nohighlight">\(b = n/a\)</span>; or <span class="math notranslate nohighlight">\(n = 2^jp^e\)</span> with <span class="math notranslate nohighlight">\(j \ge 2\)</span>, so take <span class="math notranslate nohighlight">\(a = 2^j \ge 4\)</span> and <span class="math notranslate nohighlight">\(b = p^e\)</span></p></td>
+<td><p>Unique factorization</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="consequences-counting-solutions-of-x-k-equiv-1">
+<h2>6.5.5 Consequences: counting solutions of <span class="math notranslate nohighlight">\(x^k \equiv 1\)</span><a class="headerlink" href="#consequences-counting-solutions-of-x-k-equiv-1" title="Link to this heading">#</a></h2>
+<div class="admonition-theorem-6-5-6-roots-of-unity admonition">
+<p class="admonition-title">Theorem 6.5.6 (Roots of unity)</p>
+<p>Let <span class="math notranslate nohighlight">\(n\)</span> have a primitive root <span class="math notranslate nohighlight">\(g\)</span> (so <span class="math notranslate nohighlight">\(n = 1, 2, 4, p^k, 2p^k\)</span>) and let <span class="math notranslate nohighlight">\(N = \varphi(n)\)</span>. Then every unit modulo <span class="math notranslate nohighlight">\(n\)</span> is <span class="math notranslate nohighlight">\(g^i\)</span> for exactly one <span class="math notranslate nohighlight">\(i \in \{0, 1, \dots, N - 1\}\)</span> (the <strong>index</strong> of the unit), and the congruence <span class="math notranslate nohighlight">\(x^k \equiv 1 \pmod n\)</span> has exactly <span class="math notranslate nohighlight">\(\gcd(k, N)\)</span> solutions.</p>
+</div>
+<p><em>Proof.</em> The powers <span class="math notranslate nohighlight">\(g^0, \dots, g^{N-1}\)</span> are <span class="math notranslate nohighlight">\(N\)</span> distinct units (their number is <span class="math notranslate nohighlight">\(\varphi(n)\)</span>), so they are all of them. For <span class="math notranslate nohighlight">\(x = g^i\)</span>: <span class="math notranslate nohighlight">\(x^k \equiv 1\)</span> iff <span class="math notranslate nohighlight">\(g^{ik} \equiv 1\)</span> iff <span class="math notranslate nohighlight">\(N \mid ik\)</span> iff <span class="math notranslate nohighlight">\(\dfrac{N}{\gcd(k, N)} \Bigm| i\)</span>. The number of <span class="math notranslate nohighlight">\(i \in \{0, \dots, N - 1\}\)</span> with this property is <span class="math notranslate nohighlight">\(\gcd(k, N)\)</span>. <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
+<p><strong>Resolving earlier forward references.</strong> (a) <em>Number of solutions of <span class="math notranslate nohighlight">\(x^{p-1} \equiv 1 \pmod{p^2}\)</span>:</em> <span class="math notranslate nohighlight">\(N = \varphi(p^2) = p(p - 1)\)</span> and <span class="math notranslate nohighlight">\(\gcd(p - 1, p(p-1)) = p - 1\)</span>, so there are exactly <span class="math notranslate nohighlight">\(p - 1\)</span> solutions (not <span class="math notranslate nohighlight">\(p(p-1)\)</span>). This is the count that the forward references in Lecture 4.5 (Exercise 22) asked for. (b) <em>Orders of elements:</em> by Theorem 6.5.2 the number of elements of order <span class="math notranslate nohighlight">\(d\)</span> modulo <span class="math notranslate nohighlight">\(p\)</span> is <span class="math notranslate nohighlight">\(\varphi(d)\)</span> (Lecture 4.6, Exercise 10). (c) <em>Park–Miller:</em> <span class="math notranslate nohighlight">\(16807 = 7^5\)</span> passes the order test modulo <span class="math notranslate nohighlight">\(2^{31} - 1\)</span> (checked by computer for each prime factor of <span class="math notranslate nohighlight">\(2^{31} - 2\)</span>), so the multiplicative generator has the maximal period <span class="math notranslate nohighlight">\(2^{31} - 2\)</span>.</p>
+<p><strong>Index arithmetic (preview).</strong> If <span class="math notranslate nohighlight">\(g\)</span> is a primitive root modulo <span class="math notranslate nohighlight">\(n\)</span> and <span class="math notranslate nohighlight">\(a \equiv g^{i}\)</span>, write <span class="math notranslate nohighlight">\(\operatorname{ind}_g a = i \pmod{\varphi(n)}\)</span>. Then <span class="math notranslate nohighlight">\(\operatorname{ind}(ab) = \operatorname{ind} a + \operatorname{ind} b\)</span>: multiplication becomes addition, exactly like logarithms. Computing <span class="math notranslate nohighlight">\(\operatorname{ind}_g a\)</span> for large <span class="math notranslate nohighlight">\(p\)</span> is the <strong>discrete logarithm problem</strong>.</p>
+</section>
+<section id="do-it-by-hand">
+<h2>6.5.6 Do it by hand<a class="headerlink" href="#do-it-by-hand" title="Link to this heading">#</a></h2>
+<p><strong>Example 6.5.2 (primitive roots modulo 13).</strong> <span class="math notranslate nohighlight">\(\varphi(12) = 4\)</span> primitive roots. Test <span class="math notranslate nohighlight">\(2\)</span>: <span class="math notranslate nohighlight">\(2^{12/2} = 2^6 = 64 \equiv -1\)</span> and <span class="math notranslate nohighlight">\(2^{12/3} = 2^4 = 16 \equiv 3\)</span>; neither is 1, so <span class="math notranslate nohighlight">\(2\)</span> is a primitive root. All primitive roots: <span class="math notranslate nohighlight">\(2^k\)</span> with <span class="math notranslate nohighlight">\(\gcd(k, 12) = 1\)</span>: <span class="math notranslate nohighlight">\(k = 1, 5, 7, 11\)</span>: <span class="math notranslate nohighlight">\(2, 2^5 = 32 \equiv 6, 2^7 = 128 \equiv 11, 2^{11} = 2048 \equiv 7\)</span>. So <span class="math notranslate nohighlight">\(\{2, 6, 7, 11\}\)</span>.</p>
+<p><strong>Example 6.5.3 (elements of each order modulo 13).</strong> The orders are divisors of <span class="math notranslate nohighlight">\(12\)</span>: <span class="math notranslate nohighlight">\(d = 1, 2, 3, 4, 6, 12\)</span> with <span class="math notranslate nohighlight">\(\varphi(d) = 1, 1, 2, 2, 2, 4\)</span> elements, total <span class="math notranslate nohighlight">\(12\)</span>. For instance order 3: <span class="math notranslate nohighlight">\(2^{12/3 \cdot k}\)</span> with <span class="math notranslate nohighlight">\(\gcd(k, 3) = 1\)</span>: <span class="math notranslate nohighlight">\(2^4 = 3\)</span> and <span class="math notranslate nohighlight">\(2^8 = 9\)</span>.</p>
+<p><strong>Example 6.5.4 (lifting to <span class="math notranslate nohighlight">\(p^2\)</span> and <span class="math notranslate nohighlight">\(p^3\)</span>).</strong> <span class="math notranslate nohighlight">\(p = 5\)</span>, <span class="math notranslate nohighlight">\(g = 2\)</span> is a primitive root (<span class="math notranslate nohighlight">\(2, 4, 3, 1\)</span>). Check <span class="math notranslate nohighlight">\(2^4 = 16 \not\equiv 1 \pmod{25}\)</span>, so <span class="math notranslate nohighlight">\(2\)</span> is a primitive root modulo <span class="math notranslate nohighlight">\(25\)</span> (order <span class="math notranslate nohighlight">\(20\)</span>). Now <span class="math notranslate nohighlight">\(g = 7 \equiv 2 \pmod 5\)</span> is also a primitive root modulo 5, but <span class="math notranslate nohighlight">\(7^4 = 2401 = 96\cdot 25 + 1 \equiv 1 \pmod{25}\)</span>, so <span class="math notranslate nohighlight">\(7\)</span> is <strong>not</strong> a primitive root modulo 25, while <span class="math notranslate nohighlight">\(7 + 5 = 12\)</span> is: <span class="math notranslate nohighlight">\(12^4 = 20736 = 829\cdot 25 + 11 \not\equiv 1\)</span>. By Theorem 6.5.4(b), <span class="math notranslate nohighlight">\(2\)</span> is a primitive root modulo <span class="math notranslate nohighlight">\(125\)</span>, and since <span class="math notranslate nohighlight">\(2\)</span> is even, <span class="math notranslate nohighlight">\(2 + 125 = 127\)</span> is a primitive root modulo <span class="math notranslate nohighlight">\(250\)</span>.</p>
+<p><strong>Example 6.5.5 (counting roots of unity).</strong> <span class="math notranslate nohighlight">\(x^4 \equiv 1 \pmod{25}\)</span>: <span class="math notranslate nohighlight">\(N = 20\)</span>, <span class="math notranslate nohighlight">\(\gcd(4, 20) = 4\)</span> solutions: <span class="math notranslate nohighlight">\(1, 7, 18, 24\)</span> (<span class="math notranslate nohighlight">\(7^2 = 49 \equiv -1\)</span>, so <span class="math notranslate nohighlight">\(7^4 \equiv 1\)</span>; <span class="math notranslate nohighlight">\(18 \equiv -7\)</span>, <span class="math notranslate nohighlight">\(24 \equiv -1\)</span>). And <span class="math notranslate nohighlight">\(x^{p-1} \equiv 1 \pmod{p^2}\)</span> for <span class="math notranslate nohighlight">\(p = 5\)</span> has <span class="math notranslate nohighlight">\(p - 1 = 4\)</span> solutions.</p>
+<p><strong>Example 6.5.6 (a modulus with no primitive root).</strong> Modulo <span class="math notranslate nohighlight">\(8\)</span>: <span class="math notranslate nohighlight">\(1^2 = 3^2 = 5^2 = 7^2 \equiv 1\)</span>, so every unit has order <span class="math notranslate nohighlight">\(1\)</span> or <span class="math notranslate nohighlight">\(2\)</span> while <span class="math notranslate nohighlight">\(\varphi(8) = 4\)</span>. Modulo <span class="math notranslate nohighlight">\(15\)</span>: <span class="math notranslate nohighlight">\(\varphi(15) = 8\)</span> but <span class="math notranslate nohighlight">\(\operatorname{lcm}(\varphi(3), \varphi(5)) = \operatorname{lcm}(2, 4) = 4\)</span>, so every unit has order at most 4.</p>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Believing every modulus has a primitive root.</strong> Only <span class="math notranslate nohighlight">\(1, 2, 4, p^k, 2p^k\)</span> do; <span class="math notranslate nohighlight">\(8, 12, 15, 21, \dots\)</span> do not.</p>
+<p><strong>Believing a primitive root modulo <span class="math notranslate nohighlight">\(p\)</span> is automatically one modulo <span class="math notranslate nohighlight">\(p^2\)</span>.</strong> Not always: <span class="math notranslate nohighlight">\(7\)</span> modulo <span class="math notranslate nohighlight">\(5\)</span> versus <span class="math notranslate nohighlight">\(25\)</span>. Use <span class="math notranslate nohighlight">\(g\)</span> or <span class="math notranslate nohighlight">\(g + p\)</span>.</p>
+<p><strong>Confusing “the order of <span class="math notranslate nohighlight">\(a\)</span> is <span class="math notranslate nohighlight">\(d\)</span>” with “<span class="math notranslate nohighlight">\(a^d = a\)</span>”.</strong> Order <span class="math notranslate nohighlight">\(d\)</span> means <span class="math notranslate nohighlight">\(a^d \equiv 1\)</span> and no smaller positive power is.</p>
+<p><strong>Using the order test with the wrong exponents.</strong> Test <span class="math notranslate nohighlight">\(a^{\varphi(n)/q}\)</span> for each <em>prime</em> <span class="math notranslate nohighlight">\(q\)</span> dividing <span class="math notranslate nohighlight">\(\varphi(n)\)</span>, not for each divisor.</p>
+<p><strong>Forgetting that <span class="math notranslate nohighlight">\(a\)</span> must be coprime to <span class="math notranslate nohighlight">\(n\)</span>.</strong> Only units have orders.</p>
+</div>
+<p><strong>Quick Check 1.</strong> How many primitive roots does 11 have?</p>
+<p><strong>Quick Check 2.</strong> If <span class="math notranslate nohighlight">\(\operatorname{ord}_{17}(3) = 16\)</span>, what is <span class="math notranslate nohighlight">\(\operatorname{ord}_{17}(3^6)\)</span>?</p>
+<p><strong>Quick Check 3.</strong> Does 10 have a primitive root?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answers to Quick Checks</p>
+<p><strong>1.</strong> <span class="math notranslate nohighlight">\(\varphi(10) = 4\)</span> (they are <span class="math notranslate nohighlight">\(2, 6, 7, 8\)</span>).</p>
+<p><strong>2.</strong> <span class="math notranslate nohighlight">\(16/\gcd(6, 16) = 16/2 = 8\)</span>.</p>
+<p><strong>3.</strong> <span class="math notranslate nohighlight">\(10 = 2\cdot 5\)</span> is of the form <span class="math notranslate nohighlight">\(2p^k\)</span>, so yes: <span class="math notranslate nohighlight">\(\varphi(10) = 4\)</span> and <span class="math notranslate nohighlight">\(3\)</span> has order <span class="math notranslate nohighlight">\(4\)</span> modulo <span class="math notranslate nohighlight">\(10\)</span> (<span class="math notranslate nohighlight">\(3, 9, 7, 1\)</span>).</p>
+</div>
+</section>
+<section id="counterexamples-and-flawed-proofs">
+<h2>6.5.7 Counterexamples and flawed proofs<a class="headerlink" href="#counterexamples-and-flawed-proofs" title="Link to this heading">#</a></h2>
+<div class="admonition-where-is-the-error admonition">
+<p class="admonition-title">Where is the error?</p>
+<p>A student argues: <em>“<span class="math notranslate nohighlight">\(\operatorname{ord}_7(2) = 3\)</span>, so by Lemma 6.5.1 and Euler’s theorem the order of <span class="math notranslate nohighlight">\(2\)</span> modulo <span class="math notranslate nohighlight">\(49\)</span> is also <span class="math notranslate nohighlight">\(3\)</span>.”</em></p>
+<p><strong>What is wrong?</strong> The order modulo <span class="math notranslate nohighlight">\(49\)</span> is a multiple of the order modulo 7 (so <span class="math notranslate nohighlight">\(3 \mid \operatorname{ord}_{49}(2)\)</span>) and divides <span class="math notranslate nohighlight">\(\varphi(49) = 42\)</span>, but nothing forces equality. Here <span class="math notranslate nohighlight">\(2^3 = 8 \not\equiv 1 \pmod{49}\)</span>, so the order is bigger: <span class="math notranslate nohighlight">\(\operatorname{ord}_{49}(2) = 21\)</span>. Lifting the modulus can multiply the order by a power of <span class="math notranslate nohighlight">\(p\)</span>.</p>
+</div>
+<p><strong>Is it true?</strong> “If <span class="math notranslate nohighlight">\(g\)</span> is a primitive root modulo <span class="math notranslate nohighlight">\(p\)</span> then <span class="math notranslate nohighlight">\(g^{(p-1)/2} \equiv -1\)</span>.” True: <span class="math notranslate nohighlight">\(g^{(p-1)/2}\)</span> is a square root of 1 (since its square is <span class="math notranslate nohighlight">\(g^{p-1} \equiv 1\)</span>), hence <span class="math notranslate nohighlight">\(\pm 1\)</span> by Lagrange, and it is not <span class="math notranslate nohighlight">\(1\)</span> because the order is <span class="math notranslate nohighlight">\(p - 1\)</span>.</p>
+<p><strong>Is it true?</strong> “A primitive root modulo an odd prime is a quadratic residue.” False: by the previous statement and Euler’s criterion, <span class="math notranslate nohighlight">\(\left(\tfrac gp\right) = g^{(p-1)/2} = -1\)</span>, so every primitive root is a quadratic <strong>non</strong>-residue.</p>
+</section>
+<section id="now-do-it-in-python">
+<h2>6.5.8 Now do it in Python<a class="headerlink" href="#now-do-it-in-python" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">is_prime</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="ow">and</span> <span class="nb">all</span><span class="p">(</span><span class="n">n</span> <span class="o">%</span> <span class="n">q</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">n</span><span class="o">**</span><span class="mf">0.5</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">phi</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="n">r</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">q</span> <span class="o">=</span> <span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="mi">2</span>
+    <span class="k">while</span> <span class="n">q</span> <span class="o">*</span> <span class="n">q</span> <span class="o">&lt;=</span> <span class="n">m</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">m</span> <span class="o">%</span> <span class="n">q</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">while</span> <span class="n">m</span> <span class="o">%</span> <span class="n">q</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span> <span class="n">m</span> <span class="o">//=</span> <span class="n">q</span>
+            <span class="n">r</span> <span class="o">-=</span> <span class="n">r</span> <span class="o">//</span> <span class="n">q</span>
+        <span class="n">q</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">if</span> <span class="n">m</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span> <span class="n">r</span> <span class="o">-=</span> <span class="n">r</span> <span class="o">//</span> <span class="n">m</span>
+    <span class="k">return</span> <span class="n">r</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">mult_order</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+    <span class="n">k</span><span class="p">,</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">a</span> <span class="o">%</span> <span class="n">n</span>
+    <span class="k">while</span> <span class="n">x</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">x</span> <span class="o">*</span> <span class="n">a</span> <span class="o">%</span> <span class="n">n</span><span class="p">;</span> <span class="n">k</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">k</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">prime_factors</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="n">f</span><span class="p">,</span> <span class="n">q</span> <span class="o">=</span> <span class="p">[],</span> <span class="mi">2</span>
+    <span class="k">while</span> <span class="n">q</span> <span class="o">*</span> <span class="n">q</span> <span class="o">&lt;=</span> <span class="n">n</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="n">q</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">f</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">q</span><span class="p">)</span>
+            <span class="k">while</span> <span class="n">n</span> <span class="o">%</span> <span class="n">q</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span> <span class="n">n</span> <span class="o">//=</span> <span class="n">q</span>
+        <span class="n">q</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span> <span class="n">f</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">f</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">is_primitive_root</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">gcd</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span> <span class="k">return</span> <span class="kc">False</span>
+    <span class="n">N</span> <span class="o">=</span> <span class="n">phi</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">all</span><span class="p">(</span><span class="nb">pow</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">N</span> <span class="o">//</span> <span class="n">q</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">prime_factors</span><span class="p">(</span><span class="n">N</span><span class="p">))</span>
+
+<span class="c1"># Theorem 6.5.2: for primes p &lt; 500, the number of elements of order d equals phi(d) for every d | p-1</span>
+<span class="n">bad</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">checked</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="p">[</span><span class="n">q</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">500</span><span class="p">)</span> <span class="k">if</span> <span class="n">is_prime</span><span class="p">(</span><span class="n">q</span><span class="p">)]:</span>
+    <span class="n">counts</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">p</span><span class="p">):</span>
+        <span class="n">d</span> <span class="o">=</span> <span class="n">mult_order</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">p</span><span class="p">);</span> <span class="n">counts</span><span class="p">[</span><span class="n">d</span><span class="p">]</span> <span class="o">=</span> <span class="n">counts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="p">[</span><span class="n">d</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span> <span class="k">if</span> <span class="p">(</span><span class="n">p</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="n">d</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]:</span>
+        <span class="n">checked</span> <span class="o">+=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">bad</span> <span class="o">+=</span> <span class="n">counts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">!=</span> <span class="n">phi</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"(prime, divisor) pairs checked:"</span><span class="p">,</span> <span class="n">checked</span><span class="p">,</span> <span class="s2">"| mismatches with phi(d):"</span><span class="p">,</span> <span class="n">bad</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"orders mod 7:"</span><span class="p">,</span> <span class="p">{</span><span class="n">a</span><span class="p">:</span> <span class="n">mult_order</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">7</span><span class="p">)},</span> <span class="s2">"| primitive roots mod 13:"</span><span class="p">,</span> <span class="p">[</span><span class="n">g</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">13</span><span class="p">)</span> <span class="k">if</span> <span class="n">is_primitive_root</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="mi">13</span><span class="p">)])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"primitive roots mod 25 among 1..24:"</span><span class="p">,</span> <span class="p">[</span><span class="n">g</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">25</span><span class="p">)</span> <span class="k">if</span> <span class="n">is_primitive_root</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="mi">25</span><span class="p">)])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"7 mod 25: 7^4 mod 25 ="</span><span class="p">,</span> <span class="nb">pow</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">25</span><span class="p">),</span> <span class="s2">"| 12 is primitive mod 25:"</span><span class="p">,</span> <span class="n">is_primitive_root</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">25</span><span class="p">),</span> <span class="s2">"| ord_49(2) ="</span><span class="p">,</span> <span class="n">mult_order</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">49</span><span class="p">))</span>
+
+<span class="c1"># Number of primitive roots = phi(p-1), and the theorem 6.5.4 (a): g or g+p is a primitive root mod p^2; (b): then mod p^k</span>
+<span class="n">ps</span> <span class="o">=</span> <span class="p">[</span><span class="n">q</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span> <span class="k">if</span> <span class="n">is_prime</span><span class="p">(</span><span class="n">q</span><span class="p">)]</span>
+<span class="n">cnt_ok</span> <span class="o">=</span> <span class="nb">all</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">is_primitive_root</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">p</span><span class="p">))</span> <span class="o">==</span> <span class="n">phi</span><span class="p">(</span><span class="n">p</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">ps</span><span class="p">)</span>
+<span class="n">lift_a</span> <span class="o">=</span> <span class="nb">all</span><span class="p">(</span><span class="nb">any</span><span class="p">(</span><span class="n">is_primitive_root</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">p</span> <span class="o">*</span> <span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">h</span> <span class="ow">in</span> <span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">g</span> <span class="o">+</span> <span class="n">p</span><span class="p">))</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">ps</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span> <span class="k">if</span> <span class="n">is_primitive_root</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">p</span><span class="p">))</span>
+<span class="n">fail_g</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="ow">not</span> <span class="n">is_primitive_root</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">p</span> <span class="o">*</span> <span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">ps</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span> <span class="k">if</span> <span class="n">is_primitive_root</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">p</span><span class="p">))</span>
+<span class="n">lift_b</span> <span class="o">=</span> <span class="nb">all</span><span class="p">(</span><span class="n">is_primitive_root</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">p</span><span class="o">**</span><span class="n">k</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">13</span><span class="p">]</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">p</span> <span class="o">*</span> <span class="n">p</span><span class="p">)</span> <span class="k">if</span> <span class="n">is_primitive_root</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">p</span> <span class="o">*</span> <span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"primitive roots mod p counted = phi(p-1) for odd primes &lt; 200:"</span><span class="p">,</span> <span class="n">cnt_ok</span><span class="p">,</span> <span class="s2">"| (a) holds:"</span><span class="p">,</span> <span class="n">lift_a</span><span class="p">,</span> <span class="s2">"| primitive roots mod p that fail mod p^2:"</span><span class="p">,</span> <span class="n">fail_g</span><span class="p">,</span> <span class="s2">"| (b) holds (k=3,4):"</span><span class="p">,</span> <span class="n">lift_b</span><span class="p">)</span>
+
+<span class="c1"># Theorem 6.5.5: brute-force classification for n &lt;= 400</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">has_pr</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">or</span> <span class="nb">any</span><span class="p">(</span><span class="n">is_primitive_root</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">predicted</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">):</span> <span class="k">return</span> <span class="kc">True</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">n</span> <span class="o">//</span> <span class="mi">2</span> <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="p">(</span><span class="n">n</span> <span class="o">//</span> <span class="mi">2</span><span class="p">)</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">n</span>
+    <span class="k">if</span> <span class="n">m</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span> <span class="k">return</span> <span class="kc">False</span>
+    <span class="n">ps_</span> <span class="o">=</span> <span class="n">prime_factors</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="n">ps_</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span>
+<span class="n">mismatch</span> <span class="o">=</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">401</span><span class="p">)</span> <span class="k">if</span> <span class="n">has_pr</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">!=</span> <span class="n">predicted</span><span class="p">(</span><span class="n">n</span><span class="p">)]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"moduli n &lt;= 400 with a primitive root:"</span><span class="p">,</span> <span class="nb">sum</span><span class="p">(</span><span class="n">has_pr</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">401</span><span class="p">)),</span> <span class="s2">"| mismatches with the classification:"</span><span class="p">,</span> <span class="n">mismatch</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"n &lt;= 30 with a primitive root:"</span><span class="p">,</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">31</span><span class="p">)</span> <span class="k">if</span> <span class="n">has_pr</span><span class="p">(</span><span class="n">n</span><span class="p">)])</span>
+
+<span class="c1"># Theorem 6.5.6: number of solutions of x^k = 1 mod p^2 is gcd(k, phi(p^2)); x^(p-1) = 1 mod p^2 has p-1 solutions</span>
+<span class="n">bad</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">tot</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">9</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">27</span><span class="p">,</span> <span class="mi">49</span><span class="p">,</span> <span class="mi">121</span><span class="p">,</span> <span class="mi">169</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">18</span><span class="p">]:</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">40</span><span class="p">):</span>
+        <span class="n">sols</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">pow</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">gcd</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">tot</span> <span class="o">+=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">bad</span> <span class="o">+=</span> <span class="n">sols</span> <span class="o">!=</span> <span class="n">math</span><span class="o">.</span><span class="n">gcd</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">phi</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"x^k = 1 counts checked:"</span><span class="p">,</span> <span class="n">tot</span><span class="p">,</span> <span class="s2">"| mismatches with gcd(k, phi(n)):"</span><span class="p">,</span> <span class="n">bad</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"solutions of x^(p-1) = 1 mod p^2 for p = 3,5,7,11,13:"</span><span class="p">,</span> <span class="p">[</span><span class="nb">sum</span><span class="p">(</span><span class="nb">pow</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">p</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">p</span> <span class="o">*</span> <span class="n">p</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">p</span> <span class="o">*</span> <span class="n">p</span><span class="p">))</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">13</span><span class="p">)])</span>
+</pre></div>
+</div>
+<p>All checks confirm the theory: for every prime below 500 and every divisor <span class="math notranslate nohighlight">\(d\)</span> of <span class="math notranslate nohighlight">\(p - 1\)</span> there are exactly <span class="math notranslate nohighlight">\(\varphi(d)\)</span> residues of order <span class="math notranslate nohighlight">\(d\)</span>; every prime below 200 has exactly <span class="math notranslate nohighlight">\(\varphi(p - 1)\)</span> primitive roots; one of <span class="math notranslate nohighlight">\(g\)</span>, <span class="math notranslate nohighlight">\(g + p\)</span> is a primitive root modulo <span class="math notranslate nohighlight">\(p^2\)</span> (and some primitive roots modulo <span class="math notranslate nohighlight">\(p\)</span> fail modulo <span class="math notranslate nohighlight">\(p^2\)</span>, as <span class="math notranslate nohighlight">\(7\)</span> modulo <span class="math notranslate nohighlight">\(25\)</span> does); the brute-force list of moduli with primitive roots matches the classification; and <span class="math notranslate nohighlight">\(x^k \equiv 1\)</span> has <span class="math notranslate nohighlight">\(\gcd(k, \varphi(n))\)</span> solutions.</p>
+</section>
+<section id="data-science-connection">
+<h2>6.5.9 Data science connection<a class="headerlink" href="#data-science-connection" title="Link to this heading">#</a></h2>
+<p><strong>Diffie–Hellman key exchange.</strong> Two parties publicly agree on a prime <span class="math notranslate nohighlight">\(p\)</span> and a generator <span class="math notranslate nohighlight">\(g\)</span>. Alice picks a secret <span class="math notranslate nohighlight">\(a\)</span> and sends <span class="math notranslate nohighlight">\(A = g^a \bmod p\)</span>; Bob picks <span class="math notranslate nohighlight">\(b\)</span> and sends <span class="math notranslate nohighlight">\(B = g^b \bmod p\)</span>; both compute the shared secret <span class="math notranslate nohighlight">\(s = B^a = A^b = g^{ab} \bmod p\)</span> (Diffie and Hellman, “New Directions in Cryptography,” <em>IEEE Transactions on Information Theory</em>, 1976). An eavesdropper sees <span class="math notranslate nohighlight">\(p, g, A, B\)</span> and would have to find <span class="math notranslate nohighlight">\(a\)</span> from <span class="math notranslate nohighlight">\(A = g^a\)</span>, the <strong>discrete logarithm</strong>. Primitive roots matter in two ways. First, if <span class="math notranslate nohighlight">\(g\)</span> is a primitive root, the public value <span class="math notranslate nohighlight">\(A\)</span> can be <em>any</em> of the <span class="math notranslate nohighlight">\(p - 1\)</span> units, so the secret <span class="math notranslate nohighlight">\(a\)</span> is hidden among <span class="math notranslate nohighlight">\(p - 1\)</span> possibilities; if <span class="math notranslate nohighlight">\(g\)</span> has small order <span class="math notranslate nohighlight">\(d\)</span>, only <span class="math notranslate nohighlight">\(d\)</span> different public values exist and an attacker needs only <span class="math notranslate nohighlight">\(d\)</span> guesses. Second, a <strong>safe prime</strong> <span class="math notranslate nohighlight">\(p = 2q + 1\)</span> (<span class="math notranslate nohighlight">\(q\)</span> prime) makes the order test trivial: the possible orders are <span class="math notranslate nohighlight">\(1, 2, q, 2q\)</span>, and <span class="math notranslate nohighlight">\(g\)</span> is a primitive root iff <span class="math notranslate nohighlight">\(g^2 \not\equiv 1\)</span> and <span class="math notranslate nohighlight">\(g^q \not\equiv 1\)</span>.</p>
+<p>We run three experiments (all computed; no external data). <strong>(1)</strong> For the safe prime <span class="math notranslate nohighlight">\(p = 1019\)</span>, count the elements of each order. <strong>(2)</strong> For a small safe prime, verify that all key-exchange outputs agree and count how many different public values each choice of <span class="math notranslate nohighlight">\(g\)</span> yields. <strong>(3)</strong> Measure the cost of the discrete logarithm for safe primes of <span class="math notranslate nohighlight">\(b\)</span> bits: brute force (try <span class="math notranslate nohighlight">\(a = 0, 1, 2, \dots\)</span>) against baby-step giant-step (BSGS), which finds <span class="math notranslate nohighlight">\(a\)</span> in about <span class="math notranslate nohighlight">\(\sqrt p\)</span> steps by writing <span class="math notranslate nohighlight">\(a = im + j\)</span> with <span class="math notranslate nohighlight">\(m = \lceil\sqrt p\,\rceil\)</span> and matching <span class="math notranslate nohighlight">\(A\,g^{-im}\)</span> with the table of <span class="math notranslate nohighlight">\(g^j\)</span> (the method itself is cited, not proved here; its correctness is Exercise 22).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">is_prime_mr</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span> <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">13</span><span class="p">,</span> <span class="mi">17</span><span class="p">,</span> <span class="mi">19</span><span class="p">,</span> <span class="mi">23</span><span class="p">,</span> <span class="mi">29</span><span class="p">,</span> <span class="mi">31</span><span class="p">,</span> <span class="mi">37</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="n">q</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span> <span class="k">return</span> <span class="n">n</span> <span class="o">==</span> <span class="n">q</span>
+    <span class="n">d</span><span class="p">,</span> <span class="n">s</span> <span class="o">=</span> <span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span>
+    <span class="k">while</span> <span class="n">d</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span> <span class="n">d</span> <span class="o">//=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">s</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">13</span><span class="p">,</span> <span class="mi">17</span><span class="p">,</span> <span class="mi">19</span><span class="p">,</span> <span class="mi">23</span><span class="p">,</span> <span class="mi">29</span><span class="p">,</span> <span class="mi">31</span><span class="p">,</span> <span class="mi">37</span><span class="p">):</span>      <span class="c1"># deterministic for n &lt; 3.3e24</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="nb">pow</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">x</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span> <span class="k">continue</span>
+        <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">s</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
+            <span class="n">x</span> <span class="o">=</span> <span class="n">x</span> <span class="o">*</span> <span class="n">x</span> <span class="o">%</span> <span class="n">n</span>
+            <span class="k">if</span> <span class="n">x</span> <span class="o">==</span> <span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:</span> <span class="k">break</span>
+        <span class="k">else</span><span class="p">:</span> <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">return</span> <span class="kc">True</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">safe_prime</span><span class="p">(</span><span class="n">bits</span><span class="p">,</span> <span class="n">rg</span><span class="p">):</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">q</span> <span class="o">=</span> <span class="n">rg</span><span class="o">.</span><span class="n">getrandbits</span><span class="p">(</span><span class="n">bits</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="p">(</span><span class="n">bits</span> <span class="o">-</span> <span class="mi">2</span><span class="p">))</span> <span class="o">|</span> <span class="mi">1</span>
+        <span class="k">if</span> <span class="n">is_prime_mr</span><span class="p">(</span><span class="n">q</span><span class="p">)</span> <span class="ow">and</span> <span class="n">is_prime_mr</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">q</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span> <span class="k">return</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">q</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">q</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">generator</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">rg</span><span class="p">):</span>                       <span class="c1"># safe prime: order test needs only g^2 and g^q</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">g</span> <span class="o">=</span> <span class="n">rg</span><span class="o">.</span><span class="n">randrange</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">p</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">pow</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span> <span class="ow">and</span> <span class="nb">pow</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span> <span class="k">return</span> <span class="n">g</span>
+
+<span class="c1"># (1) orders modulo the safe prime 1019 (q = 509)</span>
+<span class="n">p0</span><span class="p">,</span> <span class="n">q0</span> <span class="o">=</span> <span class="mi">1019</span><span class="p">,</span> <span class="mi">509</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"1019 and 509 prime:"</span><span class="p">,</span> <span class="n">is_prime</span><span class="p">(</span><span class="mi">1019</span><span class="p">),</span> <span class="n">is_prime</span><span class="p">(</span><span class="mi">509</span><span class="p">))</span>
+<span class="n">orders</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="n">mult_order</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">p0</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">p0</span><span class="p">)])</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">sort_index</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"elements of each order mod 1019:"</span><span class="p">,</span> <span class="n">orders</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(),</span> <span class="s2">"| phi(d):"</span><span class="p">,</span> <span class="p">{</span><span class="n">d</span><span class="p">:</span> <span class="n">phi</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">orders</span><span class="o">.</span><span class="n">index</span><span class="p">})</span>
+
+<span class="c1"># (2) key exchange with a primitive root and with a generator of small order</span>
+<span class="n">rg</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">Random</span><span class="p">(</span><span class="mi">6505</span><span class="p">)</span>
+<span class="n">p</span><span class="p">,</span> <span class="n">q</span> <span class="o">=</span> <span class="n">safe_prime</span><span class="p">(</span><span class="mi">24</span><span class="p">,</span> <span class="n">rg</span><span class="p">)</span>
+<span class="n">g</span> <span class="o">=</span> <span class="n">generator</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">rg</span><span class="p">)</span>
+<span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">rg</span><span class="o">.</span><span class="n">randrange</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">p</span> <span class="o">-</span> <span class="mi">1</span><span class="p">),</span> <span class="n">rg</span><span class="o">.</span><span class="n">randrange</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">p</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">A</span><span class="p">,</span> <span class="n">B</span> <span class="o">=</span> <span class="nb">pow</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">p</span><span class="p">),</span> <span class="nb">pow</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"p ="</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="s2">"| g ="</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="s2">"| shared secrets agree:"</span><span class="p">,</span> <span class="nb">pow</span><span class="p">(</span><span class="n">B</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span> <span class="o">==</span> <span class="nb">pow</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">p</span><span class="p">))</span>
+<span class="n">bad_g</span> <span class="o">=</span> <span class="n">p</span> <span class="o">-</span> <span class="mi">1</span>                                    <span class="c1"># order 2</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"public values reachable with a primitive root g:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">({</span><span class="nb">pow</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">p</span><span class="p">)}),</span> <span class="s2">"of"</span><span class="p">,</span> <span class="n">p</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span>
+      <span class="s2">"| with g = p - 1 (order 2):"</span><span class="p">,</span> <span class="nb">len</span><span class="p">({</span><span class="nb">pow</span><span class="p">(</span><span class="n">bad_g</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">p</span><span class="p">)}))</span>
+
+<span class="c1"># (3) cost of discrete logs: brute force vs baby-step giant-step on safe primes of b bits</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">dlog_brute</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">p</span><span class="p">):</span>
+    <span class="n">x</span><span class="p">,</span> <span class="n">steps</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span>
+    <span class="k">while</span> <span class="n">x</span> <span class="o">!=</span> <span class="n">h</span><span class="p">:</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">x</span> <span class="o">*</span> <span class="n">g</span> <span class="o">%</span> <span class="n">p</span><span class="p">;</span> <span class="n">steps</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">steps</span><span class="p">,</span> <span class="n">steps</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">dlog_bsgs</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">p</span><span class="p">):</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">isqrt</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="n">table</span> <span class="o">=</span> <span class="p">{};</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">m</span><span class="p">):</span>
+        <span class="n">table</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">j</span><span class="p">);</span> <span class="n">x</span> <span class="o">=</span> <span class="n">x</span> <span class="o">*</span> <span class="n">g</span> <span class="o">%</span> <span class="n">p</span>
+    <span class="n">factor</span> <span class="o">=</span> <span class="nb">pow</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="o">-</span><span class="n">m</span><span class="p">,</span> <span class="n">p</span><span class="p">);</span> <span class="n">y</span> <span class="o">=</span> <span class="n">h</span><span class="p">;</span> <span class="n">steps</span> <span class="o">=</span> <span class="n">m</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">m</span><span class="p">):</span>
+        <span class="n">steps</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">if</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">table</span><span class="p">:</span> <span class="k">return</span> <span class="n">i</span> <span class="o">*</span> <span class="n">m</span> <span class="o">+</span> <span class="n">table</span><span class="p">[</span><span class="n">y</span><span class="p">],</span> <span class="n">steps</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="n">y</span> <span class="o">*</span> <span class="n">factor</span> <span class="o">%</span> <span class="n">p</span>
+    <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="n">steps</span>
+
+<span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">bits</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">41</span><span class="p">,</span> <span class="mi">4</span><span class="p">):</span>
+    <span class="n">p</span><span class="p">,</span> <span class="n">q</span> <span class="o">=</span> <span class="n">safe_prime</span><span class="p">(</span><span class="n">bits</span><span class="p">,</span> <span class="n">rg</span><span class="p">);</span> <span class="n">g</span> <span class="o">=</span> <span class="n">generator</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">rg</span><span class="p">)</span>
+    <span class="n">bf</span> <span class="o">=</span> <span class="p">[];</span> <span class="n">bs</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">):</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">rg</span><span class="o">.</span><span class="n">randrange</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">p</span> <span class="o">-</span> <span class="mi">1</span><span class="p">);</span> <span class="n">h</span> <span class="o">=</span> <span class="nb">pow</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span>
+        <span class="n">xx</span><span class="p">,</span> <span class="n">s</span> <span class="o">=</span> <span class="n">dlog_bsgs</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">p</span><span class="p">);</span> <span class="k">assert</span> <span class="nb">pow</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">xx</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span> <span class="o">==</span> <span class="n">h</span><span class="p">;</span> <span class="n">bs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">bits</span> <span class="o">&lt;=</span> <span class="mi">20</span><span class="p">:</span> <span class="n">bf</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">dlog_brute</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">p</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">bits</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">bf</span><span class="p">)</span> <span class="k">if</span> <span class="n">bf</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">bs</span><span class="p">)))</span>
+<span class="n">cost</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"bits"</span><span class="p">,</span> <span class="s2">"p"</span><span class="p">,</span> <span class="s2">"brute_steps"</span><span class="p">,</span> <span class="s2">"bsgs_steps"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cost</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">float_format</span><span class="o">=</span><span class="k">lambda</span> <span class="n">v</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2">,.0f</span><span class="si">}</span><span class="s2">"</span><span class="p">))</span>
+
+<span class="c1"># share of primitive roots equals phi(p-1)/(p-1)</span>
+<span class="n">pp</span> <span class="o">=</span> <span class="p">[</span><span class="n">q</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2000</span><span class="p">)</span> <span class="k">if</span> <span class="n">is_prime</span><span class="p">(</span><span class="n">q</span><span class="p">)]</span>
+<span class="n">share</span> <span class="o">=</span> <span class="p">[</span><span class="nb">sum</span><span class="p">(</span><span class="n">is_primitive_root</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">p</span><span class="p">))</span> <span class="o">/</span> <span class="p">(</span><span class="n">p</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">pp</span><span class="p">]</span>
+<span class="n">theory</span> <span class="o">=</span> <span class="p">[</span><span class="n">phi</span><span class="p">(</span><span class="n">p</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">p</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">pp</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"share of primitive roots equals phi(p-1)/(p-1) for all"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">pp</span><span class="p">),</span> <span class="s2">"primes &lt; 2000:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">share</span><span class="p">,</span> <span class="n">theory</span><span class="p">))</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">))</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">pp</span><span class="p">,</span> <span class="n">share</span><span class="p">,</span> <span class="s2">"."</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#4C72B0"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"measured share of primitive roots"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">pp</span><span class="p">,</span> <span class="n">theory</span><span class="p">,</span> <span class="s2">"x"</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#C44E52"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"phi(p-1)/(p-1)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"prime p"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"share of residues that are primitive roots"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Exactly phi(p-1) primitive roots"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">cost</span><span class="o">.</span><span class="n">bits</span><span class="p">,</span> <span class="n">cost</span><span class="o">.</span><span class="n">bsgs_steps</span><span class="p">,</span> <span class="s2">"o-"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#4C72B0"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"baby-step giant-step (about sqrt p)"</span><span class="p">)</span>
+<span class="n">okb</span> <span class="o">=</span> <span class="n">cost</span><span class="o">.</span><span class="n">brute_steps</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">cost</span><span class="o">.</span><span class="n">bits</span><span class="p">[</span><span class="n">okb</span><span class="p">],</span> <span class="n">cost</span><span class="o">.</span><span class="n">brute_steps</span><span class="p">[</span><span class="n">okb</span><span class="p">],</span> <span class="s2">"s-"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#C44E52"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"brute force (about p/2)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"bits of the safe prime"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"steps to find the discrete log (mean of 5)"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Cost of the discrete logarithm"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span> <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"../figures/fig_6_5_dh.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">130</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><img alt="Figure 6.5" src="../_images/fig_6_5_dh.png" /></p>
+<p><em>Figure 6.5. Left: for every prime below 2,000, the measured share of residues that are primitive roots coincides with <span class="math notranslate nohighlight">\(\varphi(p - 1)/(p - 1)\)</span>. Right: the average number of steps to compute a discrete logarithm modulo a safe prime of <span class="math notranslate nohighlight">\(b\)</span> bits, by brute force (only measured up to 20 bits) and by baby-step giant-step.</em></p>
+<p><strong>Reading the result.</strong> Modulo <span class="math notranslate nohighlight">\(1019\)</span> the elements have orders <span class="math notranslate nohighlight">\(1, 2, 509, 1018\)</span> in numbers <span class="math notranslate nohighlight">\(1, 1, 508, 508\)</span>, which equal <span class="math notranslate nohighlight">\(\varphi(1), \varphi(2), \varphi(509), \varphi(1018)\)</span> as Theorem 6.5.2 predicts; half of the nonzero residues (508 of 1,018) are primitive roots. For the 24-bit safe prime <span class="math notranslate nohighlight">\(p = 11{,}096{,}507\)</span> the shared secrets agree, a primitive root reaches all <span class="math notranslate nohighlight">\(11{,}096{,}506\)</span> possible public values, and <span class="math notranslate nohighlight">\(g = p - 1\)</span> reaches only <span class="math notranslate nohighlight">\(2\)</span>. In the cost table, going from 12 to 20 bits (a factor of about <span class="math notranslate nohighlight">\(346\)</span> in <span class="math notranslate nohighlight">\(p\)</span>) raised brute-force steps from <span class="math notranslate nohighlight">\(1{,}720\)</span> to <span class="math notranslate nohighlight">\(396{,}642\)</span> (about <span class="math notranslate nohighlight">\(230\times\)</span>) and BSGS steps from <span class="math notranslate nohighlight">\(86\)</span> to <span class="math notranslate nohighlight">\(1{,}390\)</span> (about <span class="math notranslate nohighlight">\(16\times\)</span>). Over the whole 12 to 40 bit range BSGS needed <span class="math notranslate nohighlight">\(1{,}142{,}537\)</span> steps at 40 bits, against an expected brute-force cost near <span class="math notranslate nohighlight">\(p/2 \approx 2.8\times 10^{11}\)</span> (not measured). Theory: brute force grows like <span class="math notranslate nohighlight">\(p\)</span> and BSGS like <span class="math notranslate nohighlight">\(\sqrt p\)</span>, so each added bit of <span class="math notranslate nohighlight">\(p\)</span> doubles the first and multiplies the second by about <span class="math notranslate nohighlight">\(\sqrt 2\)</span>. Both costs are still exponential in the number of bits, which is why real deployments use much larger primes. I have not verified current key-size guidance or the speed of index-calculus attacks here, so consult a current standard before choosing parameters. These toy sizes offer no security.</p>
+<p><strong>Looking ahead.</strong> Unit 7 returns to equations in integers: Pythagorean triples, sums of squares, and Pell’s equation, whose solutions we already met as the convergents of <span class="math notranslate nohighlight">\(\sqrt 2\)</span> and <span class="math notranslate nohighlight">\(\sqrt 3\)</span> in Lecture 6.3.</p>
+</section>
+<section id="exercises">
+<h2>6.5.10 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>How many primitive roots does 13 have? 17?</p></li>
+<li><p>If <span class="math notranslate nohighlight">\(\operatorname{ord}_{11}(2) = 10\)</span>, what is <span class="math notranslate nohighlight">\(\operatorname{ord}_{11}(2^4)\)</span>?</p></li>
+<li><p>Does <span class="math notranslate nohighlight">\(12\)</span> have a primitive root? Does <span class="math notranslate nohighlight">\(18\)</span>?</p></li>
+<li><p>True or false: a primitive root modulo an odd prime is a quadratic residue.</p></li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="5">
+<li><p>Find the order of <span class="math notranslate nohighlight">\(2\)</span> and of <span class="math notranslate nohighlight">\(3\)</span> modulo <span class="math notranslate nohighlight">\(17\)</span>, and list all primitive roots modulo <span class="math notranslate nohighlight">\(17\)</span>.</p></li>
+<li><p>Find a primitive root modulo <span class="math notranslate nohighlight">\(19\)</span> using the order test, and count how many there are.</p></li>
+<li><p>Show that <span class="math notranslate nohighlight">\(3\)</span> is a primitive root modulo <span class="math notranslate nohighlight">\(7\)</span> and determine whether it is a primitive root modulo <span class="math notranslate nohighlight">\(49\)</span>.</p></li>
+<li><p>For each divisor <span class="math notranslate nohighlight">\(d\)</span> of <span class="math notranslate nohighlight">\(12\)</span> list the elements of order <span class="math notranslate nohighlight">\(d\)</span> modulo <span class="math notranslate nohighlight">\(13\)</span> (use <span class="math notranslate nohighlight">\(2\)</span> as a primitive root).</p></li>
+</ol>
+</section>
+<section id="intermediate-practice">
+<h3>Intermediate Practice<a class="headerlink" href="#intermediate-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="9">
+<li><p>Prove, as a two-column proof, that if <span class="math notranslate nohighlight">\(g\)</span> is a primitive root modulo an odd prime <span class="math notranslate nohighlight">\(p\)</span> then <span class="math notranslate nohighlight">\(g^{(p-1)/2} \equiv -1 \pmod p\)</span>.</p></li>
+<li><p>Prove that no primitive root modulo an odd prime <span class="math notranslate nohighlight">\(p\)</span> is a quadratic residue, and that when <span class="math notranslate nohighlight">\(p - 1\)</span> is a power of 2 (a Fermat prime) <em>every</em> quadratic non-residue is a primitive root. (Hint: Euler’s criterion, Lecture 5.3.)</p></li>
+<li><p>Prove that the number of primitive roots modulo <span class="math notranslate nohighlight">\(p^k\)</span> is <span class="math notranslate nohighlight">\(\varphi(p^{k-1}(p-1))\)</span>.</p></li>
+<li><p>Prove that if <span class="math notranslate nohighlight">\(g\)</span> is a primitive root modulo <span class="math notranslate nohighlight">\(n\)</span>, then <span class="math notranslate nohighlight">\(g^k\)</span> is a primitive root iff <span class="math notranslate nohighlight">\(\gcd(k, \varphi(n)) = 1\)</span>.</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="13">
+<li><p><strong>Valid or invalid?</strong> “<span class="math notranslate nohighlight">\(\operatorname{ord}_7(2) = 3\)</span>, so <span class="math notranslate nohighlight">\(\operatorname{ord}_{49}(2) = 3\)</span>.” Decide; compute the true value.</p></li>
+<li><p><strong>Is it true?</strong> “If <span class="math notranslate nohighlight">\(g\)</span> is a primitive root modulo <span class="math notranslate nohighlight">\(p\)</span>, it is a primitive root modulo <span class="math notranslate nohighlight">\(p^2\)</span>.” Use <span class="math notranslate nohighlight">\(p = 5\)</span>, <span class="math notranslate nohighlight">\(g = 7\)</span>.</p></li>
+<li><p><strong>Counterexample or proof?</strong> “Every integer <span class="math notranslate nohighlight">\(n &gt; 2\)</span> has a primitive root.” Decide using <span class="math notranslate nohighlight">\(n = 8\)</span> and <span class="math notranslate nohighlight">\(n = 15\)</span>.</p></li>
+<li><p><strong>Where is the error?</strong> “There are <span class="math notranslate nohighlight">\(5\)</span> elements of order <span class="math notranslate nohighlight">\(5\)</span> modulo <span class="math notranslate nohighlight">\(11\)</span>, because <span class="math notranslate nohighlight">\(5 \mid 10\)</span>.” Correct it.</p></li>
+</ol>
+</section>
+<section id="python-practice">
+<h3>Python Practice<a class="headerlink" href="#python-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="17">
+<li><p>Verify Theorem 6.5.2 for all primes below 1,000 (count elements of each order and compare with <span class="math notranslate nohighlight">\(\varphi(d)\)</span>).</p></li>
+<li><p>For <span class="math notranslate nohighlight">\(n \le 200\)</span> list the <span class="math notranslate nohighlight">\(n\)</span> that have a primitive root and the number of primitive roots, and compare with <span class="math notranslate nohighlight">\(\varphi(\varphi(n))\)</span>.</p></li>
+<li><p>For each prime <span class="math notranslate nohighlight">\(p &lt; 1000\)</span> find the smallest primitive root and plot it against <span class="math notranslate nohighlight">\(p\)</span>. What is the largest value? (No bound is proved here.)</p></li>
+<li><p>Run the Diffie–Hellman toy with a 30-bit safe prime. Show that if Alice uses <span class="math notranslate nohighlight">\(g\)</span> of order <span class="math notranslate nohighlight">\(q\)</span> (a square), the shared secret lies in a subgroup of size <span class="math notranslate nohighlight">\(q\)</span>, and count the distinct secrets over 1,000 random exchanges.</p></li>
+</ol>
+</section>
+<section id="visualization-practice">
+<h3>Visualization Practice<a class="headerlink" href="#visualization-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="21">
+<li><p>Plot <span class="math notranslate nohighlight">\(x \mapsto g^x \bmod 17\)</span> for <span class="math notranslate nohighlight">\(x = 0, \dots, 31\)</span> with <span class="math notranslate nohighlight">\(g = 3\)</span> (primitive) and <span class="math notranslate nohighlight">\(g = 2\)</span> (order 8).</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="22">
+<li><p>Prove that baby-step giant-step is correct: if <span class="math notranslate nohighlight">\(a = im + j\)</span> with <span class="math notranslate nohighlight">\(0 \le j &lt; m\)</span>, then <span class="math notranslate nohighlight">\(A\,g^{-im} = g^j\)</span>.</p></li>
+<li><p>Prove Wilson’s theorem from primitive roots: the product of all units modulo <span class="math notranslate nohighlight">\(p\)</span> is <span class="math notranslate nohighlight">\(g^{0 + 1 + \cdots + (p-2)}\)</span>; show it is <span class="math notranslate nohighlight">\(\equiv -1\)</span>.</p></li>
+</ol>
+</section>
+<section id="hints-and-solutions">
+<h3>Hints and Solutions<a class="headerlink" href="#hints-and-solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(\varphi(12) = 4\)</span> for 13; <span class="math notranslate nohighlight">\(\varphi(16) = 8\)</span> for 17.</p></li>
+<li><p><span class="math notranslate nohighlight">\(10/\gcd(4, 10) = 10/2 = 5\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(12 = 4\cdot 3\)</span> is not of the form <span class="math notranslate nohighlight">\(1, 2, 4, p^k, 2p^k\)</span>: no. <span class="math notranslate nohighlight">\(18 = 2\cdot 3^2\)</span>: yes.</p></li>
+<li><p>False: <span class="math notranslate nohighlight">\(g^{(p-1)/2} \equiv -1\)</span>, so <span class="math notranslate nohighlight">\(\left(\tfrac gp\right) = -1\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<ol class="arabic simple" start="5">
+<li><p><span class="math notranslate nohighlight">\(\operatorname{ord}_{17}(2) = 8\)</span> (<span class="math notranslate nohighlight">\(2^8 = 256 = 15\cdot 17 + 1\)</span> and <span class="math notranslate nohighlight">\(2^4 = 16 \ne 1\)</span>). <span class="math notranslate nohighlight">\(\operatorname{ord}_{17}(3) = 16\)</span> (<span class="math notranslate nohighlight">\(3^8 \equiv -1\)</span>). Primitive roots: <span class="math notranslate nohighlight">\(3^k\)</span> with <span class="math notranslate nohighlight">\(\gcd(k, 16) = 1\)</span>: <span class="math notranslate nohighlight">\(3, 10, 5, 11, 14, 7, 12, 6\)</span>, i.e., <span class="math notranslate nohighlight">\(\{3, 5, 6, 7, 10, 11, 12, 14\}\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(18 = 2\cdot 3^2\)</span>; test <span class="math notranslate nohighlight">\(2\)</span>: <span class="math notranslate nohighlight">\(2^9 = 512 = 26\cdot 19 + 18 \equiv -1 \ne 1\)</span> and <span class="math notranslate nohighlight">\(2^6 = 64 \equiv 7 \ne 1\)</span>, so <span class="math notranslate nohighlight">\(2\)</span> is a primitive root modulo <span class="math notranslate nohighlight">\(19\)</span>. There are <span class="math notranslate nohighlight">\(\varphi(18) = 6\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(3\)</span> modulo 7: <span class="math notranslate nohighlight">\(3^2 = 2\)</span>, <span class="math notranslate nohighlight">\(3^3 = 6\)</span>, order 6, yes. Modulo 49: <span class="math notranslate nohighlight">\(3^6 = 729 = 14\cdot 49 + 43 \not\equiv 1\)</span>, so <span class="math notranslate nohighlight">\(3\)</span> is a primitive root modulo 49.</p></li>
+<li><p>Order 1: <span class="math notranslate nohighlight">\(\{1\}\)</span>; order 2: <span class="math notranslate nohighlight">\(\{12\}\)</span>; order 3: <span class="math notranslate nohighlight">\(\{3, 9\}\)</span>; order 4: <span class="math notranslate nohighlight">\(\{5, 8\}\)</span>; order 6: <span class="math notranslate nohighlight">\(\{4, 10\}\)</span>; order 12: <span class="math notranslate nohighlight">\(\{2, 6, 7, 11\}\)</span>. (Check by computer.)</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Intermediate Practice</p>
+<ol class="arabic simple" start="9">
+<li><p><span class="math notranslate nohighlight">\(y = g^{(p-1)/2}\)</span> satisfies <span class="math notranslate nohighlight">\(y^2 = g^{p-1} \equiv 1\)</span>, so <span class="math notranslate nohighlight">\(y \equiv \pm 1\)</span> (Lagrange: <span class="math notranslate nohighlight">\(y^2 - 1\)</span> has at most 2 roots). <span class="math notranslate nohighlight">\(y \not\equiv 1\)</span> because <span class="math notranslate nohighlight">\(0 &lt; (p-1)/2 &lt; p - 1 = \operatorname{ord}(g)\)</span>. So <span class="math notranslate nohighlight">\(y \equiv -1\)</span>.</p></li>
+<li><p>By Euler’s criterion <span class="math notranslate nohighlight">\(\left(\tfrac gp\right) \equiv g^{(p-1)/2} \equiv -1\)</span>. The primitive roots are <span class="math notranslate nohighlight">\(\varphi(p-1)\)</span> of the <span class="math notranslate nohighlight">\((p-1)/2\)</span> non-residues; if <span class="math notranslate nohighlight">\(p - 1 = 2^s\)</span> then <span class="math notranslate nohighlight">\(\varphi(p-1) = 2^{s-1} = (p-1)/2\)</span>, so <em>every</em> non-residue is a primitive root. Check with <span class="math notranslate nohighlight">\(p = 17\)</span>: 8 primitive roots, 8 non-residues.</p></li>
+<li><p>Theorem 6.5.4(b) and the count of generators of a cyclic group of order <span class="math notranslate nohighlight">\(N = \varphi(p^k)\)</span> is <span class="math notranslate nohighlight">\(\varphi(N)\)</span> (Exercise 12).</p></li>
+<li><p>By Theorem 6.5.6 the powers of <span class="math notranslate nohighlight">\(g\)</span> are all the units and <span class="math notranslate nohighlight">\(\operatorname{ord}(g^k) = N/\gcd(k, N)\)</span> by Lemma 6.5.1; this equals <span class="math notranslate nohighlight">\(N\)</span> iff <span class="math notranslate nohighlight">\(\gcd(k, N) = 1\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<ol class="arabic simple" start="13">
+<li><p>Invalid: <span class="math notranslate nohighlight">\(2^3 = 8 \not\equiv 1 \pmod{49}\)</span>. The order modulo 49 is a multiple of 3 dividing 42 and not 3; <span class="math notranslate nohighlight">\(2^{21} \equiv 1\)</span>, so it is <span class="math notranslate nohighlight">\(21\)</span> (check by computer).</p></li>
+<li><p>False: <span class="math notranslate nohighlight">\(7 \equiv 2\)</span> is a primitive root modulo 5 but <span class="math notranslate nohighlight">\(7^4 \equiv 1 \pmod{25}\)</span>.</p></li>
+<li><p>False: <span class="math notranslate nohighlight">\(8\)</span> and <span class="math notranslate nohighlight">\(15\)</span> have none (Examples 6.5.6).</p></li>
+<li><p>The number of elements of order 5 is <span class="math notranslate nohighlight">\(\varphi(5) = 4\)</span>, not 5.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Hints for Python, Visualization, and Challenge problems</p>
+<p><strong>17.</strong> Reuse the code of Section 6.5.8 with <code class="docutils literal notranslate"><span class="pre">range(2,</span> <span class="pre">1000)</span></code>.</p>
+<p><strong>18.</strong> Compare <code class="docutils literal notranslate"><span class="pre">sum(is_primitive_root(g,</span> <span class="pre">n)</span> <span class="pre">for</span> <span class="pre">g</span> <span class="pre">in</span> <span class="pre">range(1,</span> <span class="pre">n))</span></code> with <code class="docutils literal notranslate"><span class="pre">phi(phi(n))</span></code>.</p>
+<p><strong>19.</strong> For the smallest primitive roots: start at <span class="math notranslate nohighlight">\(g = 2\)</span> and use the order test.</p>
+<p><strong>20.</strong> A generator of order <span class="math notranslate nohighlight">\(q\)</span> is <span class="math notranslate nohighlight">\(g^2\)</span> for a primitive root <span class="math notranslate nohighlight">\(g\)</span> (a square); the shared secret then lies in the subgroup of squares, which has <span class="math notranslate nohighlight">\(q = (p-1)/2\)</span> elements: one bit of the secret leaks (whether it is a square).</p>
+<p><strong>21.</strong> Use <code class="docutils literal notranslate"><span class="pre">[pow(3,</span> <span class="pre">x,</span> <span class="pre">17)</span> <span class="pre">for</span> <span class="pre">x</span> <span class="pre">in</span> <span class="pre">range(32)]</span></code>.</p>
+<p><strong>22.</strong> <span class="math notranslate nohighlight">\(g^j = g^{a - im} = g^ag^{-im} = A\,g^{-im}\)</span>.</p>
+<p><strong>23.</strong> <span class="math notranslate nohighlight">\(\prod_{x \in \text{units}}x = \prod_{i=0}^{p-2}g^i = g^{(p-1)(p-2)/2} = (g^{(p-1)/2})^{p-2} \equiv (-1)^{p-2}\)</span>, which is <span class="math notranslate nohighlight">\(-1\)</span> for odd <span class="math notranslate nohighlight">\(p\)</span> (and the case <span class="math notranslate nohighlight">\(p = 2\)</span> is trivial).</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>6.5.11 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>Modulo a prime <span class="math notranslate nohighlight">\(p\)</span>, the number of residues of order <span class="math notranslate nohighlight">\(d\)</span> is exactly <span class="math notranslate nohighlight">\(\varphi(d)\)</span> for each <span class="math notranslate nohighlight">\(d \mid p - 1\)</span>, so there are <span class="math notranslate nohighlight">\(\varphi(p-1) \ge 1\)</span> primitive roots. The proof combines <strong>Lagrange’s theorem</strong> (at most <span class="math notranslate nohighlight">\(d\)</span> roots of <span class="math notranslate nohighlight">\(x^d \equiv 1\)</span>) with the identity <span class="math notranslate nohighlight">\(\sum_{d \mid n}\varphi(d) = n\)</span>. Lifting: for odd <span class="math notranslate nohighlight">\(p\)</span>, <span class="math notranslate nohighlight">\(g\)</span> or <span class="math notranslate nohighlight">\(g + p\)</span> is a primitive root modulo <span class="math notranslate nohighlight">\(p^2\)</span>, any primitive root modulo <span class="math notranslate nohighlight">\(p^2\)</span> works modulo all <span class="math notranslate nohighlight">\(p^k\)</span> (the key is that <span class="math notranslate nohighlight">\(a = 1 + cp^j\)</span> gives <span class="math notranslate nohighlight">\(a^p = 1 + c'p^{j+1}\)</span>), and an odd one works modulo <span class="math notranslate nohighlight">\(2p^k\)</span>. Primitive roots exist <strong>exactly</strong> for <span class="math notranslate nohighlight">\(n = 1, 2, 4, p^k, 2p^k\)</span>. When a primitive root exists, <span class="math notranslate nohighlight">\(x^k \equiv 1\)</span> has <span class="math notranslate nohighlight">\(\gcd(k, \varphi(n))\)</span> solutions and multiplication becomes addition of indices. In cryptography this structure is the basis of Diffie–Hellman: the generator must have large order, and the difficulty of the discrete logarithm protects the shared secret.</p>
+<div class="note admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>In 60 seconds, explain to a classmate why there are exactly <span class="math notranslate nohighlight">\(\varphi(d)\)</span> elements of order <span class="math notranslate nohighlight">\(d\)</span> modulo a prime, naming the two facts (Lagrange’s theorem and the identity <span class="math notranslate nohighlight">\(\sum_{d \mid n}\varphi(d) = n\)</span>) that the proof combines.</p>
+</div>
+<p><em>Parallel reading:</em> Burton, <em>Elementary Number Theory</em>, Chapter 8 (Section 8.1 The Order of an Integer Modulo <span class="math notranslate nohighlight">\(n\)</span>, Section 8.2 Primitive Roots for Primes, Section 8.3 Composite Numbers Having Primitive Roots, Section 8.4 The Theory of Indices); Rosen, <em>Elementary Number Theory and Its Applications</em>, Section 8.1 (Order and Primitive Roots), Section 8.2 (Primitive Roots for Primes), Section 8.3 (The Existence of Primitive Roots), and Section 8.4 (Index Arithmetic).</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch06"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="04-decimal-representation.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">6.4 Decimal Representation</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../ch07/00-overview.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Unit 7: Diophantine Equations</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#orders-of-elements">6.5.1 Orders of elements</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#primitive-roots-modulo-a-prime">6.5.2 Primitive roots modulo a prime</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#primitive-roots-modulo-p-k-and-2p-k">6.5.3 Primitive roots modulo <span class="math notranslate nohighlight">\(p^k\)</span> and <span class="math notranslate nohighlight">\(2p^k\)</span></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#which-moduli-have-primitive-roots">6.5.4 Which moduli have primitive roots?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#consequences-counting-solutions-of-x-k-equiv-1">6.5.5 Consequences: counting solutions of <span class="math notranslate nohighlight">\(x^k \equiv 1\)</span></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">6.5.6 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">6.5.7 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">6.5.8 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">6.5.9 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">6.5.10 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">6.5.11 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

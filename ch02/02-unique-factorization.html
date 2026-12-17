@@ -1,0 +1,982 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>2.2 Unique Factorization &#8212; MTSC 317 Number Theory for Data Science</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "Q": "\\mathbb{Q}", "R": "\\mathbb{R}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch02/02-unique-factorization';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="2.3 The Infinitude of Primes" href="03-infinitude-of-primes.html" />
+    <link rel="prev" title="2.1 The Fundamental Theorem of Arithmetic" href="01-fundamental-theorem.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">MTSC 317 Number Theory for Data Science</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    MTSC 317 Number Theory for Data Science
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Lecture Notes</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch01/00-overview.html">Unit 1: Divisibility</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/01-gcd-lcm.html">1.1 GCD and LCM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/02-division-algorithm.html">1.2 The Division Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/03-euclidean-algorithm.html">1.3 Euclid’s Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/04-linear-combinations.html">1.4 Linear Combinations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/05-congruences.html">1.5 Congruences</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview.html">Unit 2: Prime Numbers</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01-fundamental-theorem.html">2.1 The Fundamental Theorem of Arithmetic</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">2.2 Unique Factorization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-infinitude-of-primes.html">2.3 The Infinitude of Primes</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch03/00-overview.html">Unit 3: Numerical Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/01-sum-of-divisors.html">3.1 The Sum of Divisors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/02-multiplicative-functions.html">3.2 Multiplicative Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/03-perfect-numbers.html">3.3 Perfect Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/04-mersenne-fermat.html">3.4 Mersenne and Fermat Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/05-euler-phi.html">3.5 Euler’s Phi Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/06-mobius-inversion.html">3.6 Möbius Inversion</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch04/00-overview.html">Unit 4: Congruence Classes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/01-linear-recurrences.html">4.1 Congruences and Solving Linear Recurrences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/02-chinese-remainder-theorem.html">4.2 The Chinese Remainder Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/03-fermats-little-theorem.html">4.3 Fermat’s Little Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/04-eulers-theorem.html">4.4 Euler’s Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/05-primality.html">4.5 Primality Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/06-public-key-cryptosystems.html">4.6 Public Key Cryptosystems</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch05/00-overview.html">Unit 5: Congruences of Higher Degree</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/01-polynomial-congruences.html">5.1 Polynomial Congruences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/02-prime-power-moduli.html">5.2 Prime Power Moduli</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/03-quadratic-residues.html">5.3 Quadratic Residues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/04-quadratic-reciprocity.html">5.4 Quadratic Reciprocity</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview.html">Unit 6: Theory over the Reals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/01-rational-and-irrational-numbers.html">6.1 Rational and Irrational Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/02-finite-continued-fractions.html">6.2 Finite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/03-infinite-continued-fractions.html">6.3 Infinite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/04-decimal-representation.html">6.4 Decimal Representation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/05-lagranges-theorem-and-primitive-roots.html">6.5 Lagrange’s Theorem and Primitive Roots</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview.html">Unit 7: Diophantine Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/01-pythagorean-triples.html">7.1 Pythagorean Triples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/02-sums-of-two-squares.html">7.2 Sums of Two Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/03-sums-of-four-squares.html">7.3 Sums of Four Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/04-sums-of-five-squares.html">7.4 Sums of Five Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/05-pells-equation.html">7.5 Pell’s Equation</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/amokorie/number-theory" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/ch02/02-unique-factorization.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>2.2 Unique Factorization</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#uniqueness-the-proof">2.2.1 Uniqueness: the proof</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#divisors-from-exponents">2.2.2 Divisors from exponents</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gcd-and-lcm-from-exponents">2.2.3 gcd and lcm from exponents</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counting-divisors">2.2.4 Counting divisors</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">2.2.5 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#when-uniqueness-fails">2.2.6 When uniqueness fails</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">2.2.7 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">2.2.8 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">2.2.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">2.2.10 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="unique-factorization">
+<h1>2.2 Unique Factorization<a class="headerlink" href="#unique-factorization" title="Link to this heading">#</a></h1>
+<p>Lecture 2.1 showed that every integer greater than 1 <em>can</em> be factored into primes. This lecture proves that it can be done in only one way, and then cashes in on that fact. Once factorizations are unique, a number is completely described by its list of exponents, and questions about divisors, gcds, and lcms become questions about comparing and counting exponents. We end with a number system where uniqueness <em>fails</em>, to see why the proof matters.</p>
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>2.2.1 Uniqueness: the proof</p></li>
+<li><p>2.2.2 Divisors from exponents</p></li>
+<li><p>2.2.3 gcd and lcm from exponents</p></li>
+<li><p>2.2.4 Counting divisors</p></li>
+<li><p>2.2.5 Do it by hand</p></li>
+<li><p>2.2.6 When uniqueness fails</p></li>
+<li><p>2.2.7 Now do it in Python</p></li>
+<li><p>2.2.8 Data science connection</p></li>
+<li><p>2.2.9 Exercises</p></li>
+<li><p>2.2.10 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-lecture admonition">
+<p class="admonition-title">Objectives for this lecture</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>that uniqueness of prime factorization does not follow from existence, and that it is a consequence of Euclid’s Lemma for primes;</p></li>
+<li><p>that once factorization is unique, every positive integer corresponds to exactly one list of exponents, so arithmetic questions become questions about lists;</p></li>
+<li><p>that a divisor of <span class="math notranslate nohighlight">\(n\)</span> is exactly a number whose exponents are at most those of <span class="math notranslate nohighlight">\(n\)</span>, and why this gives the gcd (minimum of exponents) and the lcm (maximum of exponents);</p></li>
+<li><p>that the number of divisors of <span class="math notranslate nohighlight">\(n\)</span> depends only on its exponents, and that a number has an odd number of divisors exactly when it is a perfect square;</p></li>
+<li><p>that there are number systems in which every element factors into “irreducibles” in two different ways, and that this is a real failure, not a technicality.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>write a complete proof of uniqueness of prime factorization by induction on the number of prime factors;</p></li>
+<li><p>write the prime factorization of a number in standard form and use it to list all of its divisors;</p></li>
+<li><p>compute <span class="math notranslate nohighlight">\(\gcd\)</span>, <span class="math notranslate nohighlight">\(\operatorname{lcm}\)</span>, and the number of divisors <span class="math notranslate nohighlight">\(\tau(n)\)</span> from factorizations, and check with <span class="math notranslate nohighlight">\(\gcd(a,b)\operatorname{lcm}(a,b) = ab\)</span>;</p></li>
+<li><p>prove or disprove statements about divisibility using exponent vectors;</p></li>
+<li><p>explain how the failure of unique factorization in <span class="math notranslate nohighlight">\(\mathbb{Z}[\sqrt{-5}]\)</span> is shown by a counterexample;</p></li>
+<li><p>compute <span class="math notranslate nohighlight">\(\tau(n)\)</span> for a column of row counts in Python and use it to decide how many ways a dataset can be split into equal parts.</p></li>
+</ul>
+</div>
+<section id="uniqueness-the-proof">
+<h2>2.2.1 Uniqueness: the proof<a class="headerlink" href="#uniqueness-the-proof" title="Link to this heading">#</a></h2>
+<p>Here is the statement from Lecture 2.1, with the proof it was waiting for.</p>
+<div class="admonition-theorem-2-2-1-uniqueness-of-prime-factorization admonition">
+<p class="admonition-title">Theorem 2.2.1 (Uniqueness of prime factorization)</p>
+<p>If <span class="math notranslate nohighlight">\(n = p_1 p_2 \cdots p_r = q_1 q_2 \cdots q_s\)</span> where all the <span class="math notranslate nohighlight">\(p_i\)</span> and <span class="math notranslate nohighlight">\(q_j\)</span> are primes, then <span class="math notranslate nohighlight">\(r = s\)</span> and, after reordering, <span class="math notranslate nohighlight">\(p_i = q_i\)</span> for every <span class="math notranslate nohighlight">\(i\)</span>.</p>
+</div>
+<p><em>Two-column proof (induction on <span class="math notranslate nohighlight">\(r\)</span>).</em> Let <span class="math notranslate nohighlight">\(p_1 \cdots p_r = q_1 \cdots q_s\)</span> with all factors prime.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Base case <span class="math notranslate nohighlight">\(r = 1\)</span>: <span class="math notranslate nohighlight">\(p_1 = q_1 \cdots q_s\)</span></p></td>
+<td><p>Given</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><span class="math notranslate nohighlight">\(s = 1\)</span> and <span class="math notranslate nohighlight">\(p_1 = q_1\)</span></p></td>
+<td><p>A prime has no divisor strictly between <span class="math notranslate nohighlight">\(1\)</span> and itself</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>Inductive step: assume the claim for <span class="math notranslate nohighlight">\(r - 1\)</span> factors; let <span class="math notranslate nohighlight">\(r \ge 2\)</span></p></td>
+<td><p>Induction hypothesis</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><span class="math notranslate nohighlight">\(p_1 \mid q_1 \cdots q_s\)</span></p></td>
+<td><p>Given</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p><span class="math notranslate nohighlight">\(p_1 \mid q_j\)</span> for some <span class="math notranslate nohighlight">\(j\)</span>; reorder so <span class="math notranslate nohighlight">\(j = 1\)</span></p></td>
+<td><p>Theorem 2.1.5 (Euclid’s Lemma for primes)</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p><span class="math notranslate nohighlight">\(p_1 = q_1\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(q_1\)</span> is prime and <span class="math notranslate nohighlight">\(p_1 &gt; 1\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p><span class="math notranslate nohighlight">\(p_2 \cdots p_r = q_2 \cdots q_s\)</span></p></td>
+<td><p>Cancel <span class="math notranslate nohighlight">\(p_1\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p><span class="math notranslate nohighlight">\(s \ge 2\)</span></p></td>
+<td><p>If <span class="math notranslate nohighlight">\(s = 1\)</span> the right side is <span class="math notranslate nohighlight">\(1\)</span> but the left side is at least <span class="math notranslate nohighlight">\(2\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p><span class="math notranslate nohighlight">\(r - 1 = s - 1\)</span> and the remaining primes match after reordering</p></td>
+<td><p>Induction hypothesis on Step 7</p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p><span class="math notranslate nohighlight">\(r = s\)</span> and <span class="math notranslate nohighlight">\(p_i = q_i\)</span> for all <span class="math notranslate nohighlight">\(i\)</span></p></td>
+<td><p>Steps 6 and 9 <span class="math notranslate nohighlight">\(\blacksquare\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Notice where the proof used something special about primes: Euclid’s Lemma. If we try to prove “uniqueness of factorization into <em>composite</em> factors” the same way, it falls apart, and indeed <span class="math notranslate nohighlight">\(36 = 4\cdot 9 = 6\cdot 6\)</span> is not unique when the factors are allowed to be composite.</p>
+</section>
+<section id="divisors-from-exponents">
+<h2>2.2.2 Divisors from exponents<a class="headerlink" href="#divisors-from-exponents" title="Link to this heading">#</a></h2>
+<p>Write each positive integer in <strong>standard form</strong> <span class="math notranslate nohighlight">\(n = p_1^{e_1} \cdots p_r^{e_r}\)</span> with <span class="math notranslate nohighlight">\(p_1 &lt; \dots &lt; p_r\)</span> and <span class="math notranslate nohighlight">\(e_i \ge 1\)</span>. It is convenient to allow zero exponents and to write <span class="math notranslate nohighlight">\(n = \prod_p p^{e_p(n)}\)</span> over all primes <span class="math notranslate nohighlight">\(p\)</span>, where <span class="math notranslate nohighlight">\(e_p(n) = 0\)</span> for all but finitely many <span class="math notranslate nohighlight">\(p\)</span>. By Theorem 2.2.1 the list of exponents <span class="math notranslate nohighlight">\((e_p(n))_p\)</span> determines <span class="math notranslate nohighlight">\(n\)</span> and is determined by <span class="math notranslate nohighlight">\(n\)</span>.</p>
+<div class="admonition-theorem-2-2-2-divisors-and-exponents admonition">
+<p class="admonition-title">Theorem 2.2.2 (Divisors and exponents)</p>
+<p>Let <span class="math notranslate nohighlight">\(n = \prod_p p^{\alpha_p}\)</span> and let <span class="math notranslate nohighlight">\(d\)</span> be a positive integer. Then <span class="math notranslate nohighlight">\(d \mid n\)</span> if and only if <span class="math notranslate nohighlight">\(d = \prod_p p^{\delta_p}\)</span> with <span class="math notranslate nohighlight">\(0 \le \delta_p \le \alpha_p\)</span> for every prime <span class="math notranslate nohighlight">\(p\)</span>.</p>
+</div>
+<p><em>Proof.</em> If <span class="math notranslate nohighlight">\(d = \prod p^{\delta_p}\)</span> with <span class="math notranslate nohighlight">\(\delta_p \le \alpha_p\)</span>, then <span class="math notranslate nohighlight">\(n = d \cdot \prod p^{\alpha_p - \delta_p}\)</span>, so <span class="math notranslate nohighlight">\(d \mid n\)</span>. Conversely suppose <span class="math notranslate nohighlight">\(n = dm\)</span>. Write <span class="math notranslate nohighlight">\(d = \prod p^{\delta_p}\)</span> and <span class="math notranslate nohighlight">\(m = \prod p^{\mu_p}\)</span>. Then <span class="math notranslate nohighlight">\(n = \prod p^{\delta_p + \mu_p}\)</span>, and by uniqueness (Theorem 2.2.1) <span class="math notranslate nohighlight">\(\alpha_p = \delta_p + \mu_p \ge \delta_p\)</span> for every <span class="math notranslate nohighlight">\(p\)</span>. <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
+<p><strong>Example 2.2.1.</strong> The divisors of <span class="math notranslate nohighlight">\(360 = 2^3\cdot 3^2\cdot 5\)</span> are the numbers <span class="math notranslate nohighlight">\(2^a 3^b 5^c\)</span> with <span class="math notranslate nohighlight">\(a \in \{0,1,2,3\}\)</span>, <span class="math notranslate nohighlight">\(b \in \{0,1,2\}\)</span>, <span class="math notranslate nohighlight">\(c \in \{0,1\}\)</span>. For example <span class="math notranslate nohighlight">\(2^2\cdot 3\cdot 5 = 60\)</span> divides 360, but <span class="math notranslate nohighlight">\(2^4 = 16\)</span> does not, because 4 exceeds the exponent 3 of 2 in 360.</p>
+</section>
+<section id="gcd-and-lcm-from-exponents">
+<h2>2.2.3 gcd and lcm from exponents<a class="headerlink" href="#gcd-and-lcm-from-exponents" title="Link to this heading">#</a></h2>
+<div class="admonition-theorem-2-2-3-gcd-and-lcm-by-exponents admonition">
+<p class="admonition-title">Theorem 2.2.3 (gcd and lcm by exponents)</p>
+<p>Let <span class="math notranslate nohighlight">\(a = \prod p^{\alpha_p}\)</span> and <span class="math notranslate nohighlight">\(b = \prod p^{\beta_p}\)</span>. Then
+$<span class="math notranslate nohighlight">\(\gcd(a, b) = \prod_p p^{\min(\alpha_p, \beta_p)}, \qquad \operatorname{lcm}(a, b) = \prod_p p^{\max(\alpha_p, \beta_p)}.\)</span><span class="math notranslate nohighlight">\(
+Consequently \)</span>\gcd(a, b)\cdot\operatorname{lcm}(a, b) = ab$.</p>
+</div>
+<p><em>Proof.</em> By Theorem 2.2.2, a positive integer <span class="math notranslate nohighlight">\(d\)</span> divides both <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> exactly when each exponent <span class="math notranslate nohighlight">\(\delta_p\)</span> of <span class="math notranslate nohighlight">\(d\)</span> satisfies <span class="math notranslate nohighlight">\(\delta_p \le \alpha_p\)</span> and <span class="math notranslate nohighlight">\(\delta_p \le \beta_p\)</span>, that is, <span class="math notranslate nohighlight">\(\delta_p \le \min(\alpha_p, \beta_p)\)</span>. The largest such <span class="math notranslate nohighlight">\(d\)</span> takes <span class="math notranslate nohighlight">\(\delta_p = \min(\alpha_p, \beta_p)\)</span> for every <span class="math notranslate nohighlight">\(p\)</span>. For the lcm, a positive <span class="math notranslate nohighlight">\(m\)</span> is a common multiple exactly when <span class="math notranslate nohighlight">\(a \mid m\)</span> and <span class="math notranslate nohighlight">\(b \mid m\)</span>; by Theorem 2.2.2 applied to <span class="math notranslate nohighlight">\(m\)</span>, this means each exponent <span class="math notranslate nohighlight">\(\mu_p\)</span> of <span class="math notranslate nohighlight">\(m\)</span> satisfies <span class="math notranslate nohighlight">\(\mu_p \ge \alpha_p\)</span> and <span class="math notranslate nohighlight">\(\mu_p \ge \beta_p\)</span>, and the smallest such <span class="math notranslate nohighlight">\(m\)</span> takes <span class="math notranslate nohighlight">\(\mu_p = \max(\alpha_p, \beta_p)\)</span>. Finally, <span class="math notranslate nohighlight">\(\min(x, y) + \max(x, y) = x + y\)</span> for any two numbers, so the exponent of <span class="math notranslate nohighlight">\(p\)</span> in <span class="math notranslate nohighlight">\(\gcd\cdot\operatorname{lcm}\)</span> is <span class="math notranslate nohighlight">\(\alpha_p + \beta_p\)</span>, the exponent of <span class="math notranslate nohighlight">\(p\)</span> in <span class="math notranslate nohighlight">\(ab\)</span>. <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
+<p>This gives a second proof of <span class="math notranslate nohighlight">\(\gcd(a,b)\operatorname{lcm}(a,b) = ab\)</span> (Lecture 1.4 proved it without factoring). The exponent method is easy by hand for small numbers; for large numbers Euclid’s Algorithm is far faster, because factoring is slow while Euclid’s Algorithm is not.</p>
+</section>
+<section id="counting-divisors">
+<h2>2.2.4 Counting divisors<a class="headerlink" href="#counting-divisors" title="Link to this heading">#</a></h2>
+<div class="admonition-theorem-2-2-4-number-of-divisors admonition">
+<p class="admonition-title">Theorem 2.2.4 (Number of divisors)</p>
+<p>If <span class="math notranslate nohighlight">\(n = p_1^{e_1}\cdots p_r^{e_r}\)</span>, then the number of positive divisors of <span class="math notranslate nohighlight">\(n\)</span> is
+$<span class="math notranslate nohighlight">\(\tau(n) = (e_1 + 1)(e_2 + 1)\cdots(e_r + 1).\)</span><span class="math notranslate nohighlight">\(
+Moreover, \)</span>\tau(n)<span class="math notranslate nohighlight">\( is odd if and only if \)</span>n$ is a perfect square.</p>
+</div>
+<p><em>Proof.</em> By Theorem 2.2.2, choosing a divisor means choosing an exponent <span class="math notranslate nohighlight">\(\delta_i \in \{0, 1, \dots, e_i\}\)</span> for each prime, which can be done in <span class="math notranslate nohighlight">\(e_i + 1\)</span> ways, and different choices give different divisors (uniqueness again). By the multiplication principle there are <span class="math notranslate nohighlight">\(\prod (e_i + 1)\)</span> divisors.</p>
+<p>A product of integers is odd exactly when every factor is odd, so <span class="math notranslate nohighlight">\(\tau(n)\)</span> is odd exactly when every <span class="math notranslate nohighlight">\(e_i + 1\)</span> is odd, that is, every <span class="math notranslate nohighlight">\(e_i\)</span> is even. That happens exactly when <span class="math notranslate nohighlight">\(n = \left(\prod p_i^{e_i/2}\right)^2\)</span> is a perfect square. <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
+<p><strong>A second explanation of the square statement.</strong> Divisors come in pairs <span class="math notranslate nohighlight">\((d, n/d)\)</span>. The two members of a pair are equal only when <span class="math notranslate nohighlight">\(d^2 = n\)</span>. So the divisors split into pairs, with a single unpaired divisor exactly when <span class="math notranslate nohighlight">\(n\)</span> is a square.</p>
+</section>
+<section id="do-it-by-hand">
+<h2>2.2.5 Do it by hand<a class="headerlink" href="#do-it-by-hand" title="Link to this heading">#</a></h2>
+<p><strong>Example 2.2.2.</strong> Compute <span class="math notranslate nohighlight">\(\gcd(48, 180)\)</span> and <span class="math notranslate nohighlight">\(\operatorname{lcm}(48, 180)\)</span>. We have <span class="math notranslate nohighlight">\(48 = 2^4\cdot 3\)</span> and <span class="math notranslate nohighlight">\(180 = 2^2\cdot 3^2\cdot 5\)</span>. Taking minimum exponents: <span class="math notranslate nohighlight">\(2^2\cdot 3^1\cdot 5^0 = 12\)</span>. Taking maximum exponents: <span class="math notranslate nohighlight">\(2^4\cdot 3^2\cdot 5 = 720\)</span>. Check: <span class="math notranslate nohighlight">\(12\cdot 720 = 8640 = 48\cdot 180\)</span>.</p>
+<p><strong>Example 2.2.3.</strong> How many divisors does 360 have? <span class="math notranslate nohighlight">\(360 = 2^3\cdot 3^2\cdot 5^1\)</span> so <span class="math notranslate nohighlight">\(\tau(360) = 4\cdot 3\cdot 2 = 24\)</span>. And 720 <span class="math notranslate nohighlight">\(= 2^4\cdot 3^2\cdot 5\)</span> has <span class="math notranslate nohighlight">\(5\cdot 3\cdot 2 = 30\)</span>.</p>
+<p><strong>Example 2.2.4 (a proof using exponents).</strong> Prove that if <span class="math notranslate nohighlight">\(\gcd(a, b) = 1\)</span> and <span class="math notranslate nohighlight">\(ab\)</span> is a perfect square, then <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> are both perfect squares (for positive <span class="math notranslate nohighlight">\(a, b\)</span>). Since <span class="math notranslate nohighlight">\(\gcd(a,b) = 1\)</span>, no prime divides both, so each prime of <span class="math notranslate nohighlight">\(ab\)</span> has all of its exponent in <span class="math notranslate nohighlight">\(a\)</span> or all in <span class="math notranslate nohighlight">\(b\)</span>. Since <span class="math notranslate nohighlight">\(ab\)</span> is a square, every exponent in <span class="math notranslate nohighlight">\(ab\)</span> is even; so every exponent in <span class="math notranslate nohighlight">\(a\)</span> is even and every exponent in <span class="math notranslate nohighlight">\(b\)</span> is even. By the argument in Theorem 2.2.4, both are squares. <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Using maximum for the gcd.</strong> The gcd takes the <em>minimum</em> exponent of each prime (primes missing from one number count as exponent 0); the lcm takes the maximum.</p>
+<p><strong>Forgetting primes that appear in only one number.</strong> For <span class="math notranslate nohighlight">\(\gcd(48, 180)\)</span> the prime 5 appears only in 180, so its exponent in 48 is 0 and the minimum is 0.</p>
+<p><strong>Counting divisors as <span class="math notranslate nohighlight">\(e_1 + e_2 + \cdots\)</span>.</strong> The number of divisors is the <em>product</em> of the <span class="math notranslate nohighlight">\((e_i + 1)\)</span>, not the sum.</p>
+<p><strong>Forgetting the “+1”.</strong> The exponent 0 is always allowed. A prime <span class="math notranslate nohighlight">\(p = p^1\)</span> has <span class="math notranslate nohighlight">\(1 + 1 = 2\)</span> divisors.</p>
+</div>
+<p><strong>Quick Check 1.</strong> Find <span class="math notranslate nohighlight">\(\gcd(84, 126)\)</span> and <span class="math notranslate nohighlight">\(\operatorname{lcm}(84, 126)\)</span> using exponents.</p>
+<p><strong>Quick Check 2.</strong> How many positive divisors does <span class="math notranslate nohighlight">\(2^5\cdot 7^2\)</span> have?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answers to Quick Checks</p>
+<p><strong>1.</strong> <span class="math notranslate nohighlight">\(84 = 2^2\cdot 3\cdot 7\)</span> and <span class="math notranslate nohighlight">\(126 = 2\cdot 3^2\cdot 7\)</span>. <span class="math notranslate nohighlight">\(\gcd = 2\cdot 3\cdot 7 = 42\)</span>, <span class="math notranslate nohighlight">\(\operatorname{lcm} = 2^2\cdot 3^2\cdot 7 = 252\)</span>. Check: <span class="math notranslate nohighlight">\(42 \cdot 252 = 10584 = 84\cdot 126\)</span>.</p>
+<p><strong>2.</strong> <span class="math notranslate nohighlight">\((5+1)(2+1) = 18\)</span>.</p>
+</div>
+</section>
+<section id="when-uniqueness-fails">
+<h2>2.2.6 When uniqueness fails<a class="headerlink" href="#when-uniqueness-fails" title="Link to this heading">#</a></h2>
+<p>Unique factorization is a property of the integers, not a law of nature. Consider the set</p>
+<div class="math notranslate nohighlight">
+\[\mathbb{Z}[\sqrt{-5}] = \{a + b\sqrt{-5} : a, b \in \mathbb{Z}\},\]</div>
+<p>which we can add and multiply (using <span class="math notranslate nohighlight">\(\sqrt{-5}^{\,2} = -5\)</span>). In this system,</p>
+<div class="math notranslate nohighlight">
+\[6 = 2\cdot 3 = (1 + \sqrt{-5})(1 - \sqrt{-5}).\]</div>
+<p>Indeed <span class="math notranslate nohighlight">\((1 + \sqrt{-5})(1 - \sqrt{-5}) = 1 - (-5) = 6\)</span>. Are these really two different factorizations, or is one just a rearrangement of the other? We use the <strong>norm</strong> <span class="math notranslate nohighlight">\(N(a + b\sqrt{-5}) = a^2 + 5b^2\)</span>. If <span class="math notranslate nohighlight">\(\overline{x} = a - b\sqrt{-5}\)</span> is the conjugate, then <span class="math notranslate nohighlight">\(N(x) = x\overline{x}\)</span>, and because conjugation respects multiplication, <span class="math notranslate nohighlight">\(N(xy) = N(x)N(y)\)</span>. The norms are</p>
+<div class="math notranslate nohighlight">
+\[N(2) = 4, \quad N(3) = 9, \quad N(1 \pm \sqrt{-5}) = 6.\]</div>
+<p>Suppose <span class="math notranslate nohighlight">\(2 = xy\)</span> with neither <span class="math notranslate nohighlight">\(x\)</span> nor <span class="math notranslate nohighlight">\(y\)</span> equal to <span class="math notranslate nohighlight">\(\pm 1\)</span>. Then <span class="math notranslate nohighlight">\(N(x)N(y) = 4\)</span> with <span class="math notranslate nohighlight">\(N(x), N(y) &gt; 1\)</span> (the only elements of norm 1 are <span class="math notranslate nohighlight">\(\pm 1\)</span>), so <span class="math notranslate nohighlight">\(N(x) = 2\)</span>. But <span class="math notranslate nohighlight">\(a^2 + 5b^2 = 2\)</span> has no integer solutions, since <span class="math notranslate nohighlight">\(b = 0\)</span> gives <span class="math notranslate nohighlight">\(a^2 = 2\)</span> and <span class="math notranslate nohighlight">\(b \neq 0\)</span> gives at least 5. So 2 cannot be split any further: it is an “irreducible” element. In the same way <span class="math notranslate nohighlight">\(N(x) = 3\)</span> has no solution, so 3 and <span class="math notranslate nohighlight">\(1 \pm \sqrt{-5}\)</span> (norm 6, which would have to split as <span class="math notranslate nohighlight">\(2\cdot 3\)</span>) cannot be split either. All four factors are irreducible, and 2 is not a unit multiple of <span class="math notranslate nohighlight">\(1 \pm\sqrt{-5}\)</span> since their norms differ. So <span class="math notranslate nohighlight">\(6\)</span> has two genuinely different factorizations into irreducibles.</p>
+<p>This shows what the proof of Theorem 2.2.1 relied on. In <span class="math notranslate nohighlight">\(\mathbb{Z}[\sqrt{-5}]\)</span> the element 2 divides <span class="math notranslate nohighlight">\(6 = (1+\sqrt{-5})(1-\sqrt{-5})\)</span> but divides neither factor (check the norms: a factor of norm 6 cannot be a multiple of an element of norm 4). So Euclid’s Lemma fails, and with it uniqueness.</p>
+</section>
+<section id="now-do-it-in-python">
+<h2>2.2.7 Now do it in Python<a class="headerlink" href="#now-do-it-in-python" title="Link to this heading">#</a></h2>
+<p><strong>gcd and lcm from exponent dictionaries.</strong> A <code class="docutils literal notranslate"><span class="pre">Counter</span></code> stores the exponent of each prime (and reports 0 for primes that are absent), which is exactly the rule “missing prime means exponent 0”:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">factor_counts</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Prime factorization as a dict {prime: exponent}."""</span>
+    <span class="n">f</span><span class="p">,</span> <span class="n">d</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">(),</span> <span class="mi">2</span>
+    <span class="k">while</span> <span class="n">d</span> <span class="o">*</span> <span class="n">d</span> <span class="o">&lt;=</span> <span class="n">n</span><span class="p">:</span>
+        <span class="k">while</span> <span class="n">n</span> <span class="o">%</span> <span class="n">d</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">f</span><span class="p">[</span><span class="n">d</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">n</span> <span class="o">//=</span> <span class="n">d</span>
+        <span class="n">d</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span> <span class="n">f</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">f</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">gcd_lcm_from_exponents</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+    <span class="n">fa</span><span class="p">,</span> <span class="n">fb</span> <span class="o">=</span> <span class="n">factor_counts</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="n">factor_counts</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+    <span class="n">primes</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">fa</span><span class="p">)</span> <span class="o">|</span> <span class="nb">set</span><span class="p">(</span><span class="n">fb</span><span class="p">)</span>
+    <span class="n">g</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">prod</span><span class="p">(</span><span class="n">p</span> <span class="o">**</span> <span class="nb">min</span><span class="p">(</span><span class="n">fa</span><span class="p">[</span><span class="n">p</span><span class="p">],</span> <span class="n">fb</span><span class="p">[</span><span class="n">p</span><span class="p">])</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">primes</span><span class="p">)</span>
+    <span class="n">l</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">prod</span><span class="p">(</span><span class="n">p</span> <span class="o">**</span> <span class="nb">max</span><span class="p">(</span><span class="n">fa</span><span class="p">[</span><span class="n">p</span><span class="p">],</span> <span class="n">fb</span><span class="p">[</span><span class="n">p</span><span class="p">])</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">primes</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">g</span><span class="p">,</span> <span class="n">l</span>
+
+<span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">48</span><span class="p">,</span> <span class="mi">180</span><span class="p">),</span> <span class="p">(</span><span class="mi">84</span><span class="p">,</span> <span class="mi">126</span><span class="p">),</span> <span class="p">(</span><span class="mi">1001</span><span class="p">,</span> <span class="mi">2024</span><span class="p">),</span> <span class="p">(</span><span class="mi">360</span><span class="p">,</span> <span class="mi">7560</span><span class="p">)]:</span>
+    <span class="n">g</span><span class="p">,</span> <span class="n">l</span> <span class="o">=</span> <span class="n">gcd_lcm_from_exponents</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"a=</span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="s2">, b=</span><span class="si">{</span><span class="n">b</span><span class="si">}</span><span class="s2">: gcd=</span><span class="si">{</span><span class="n">g</span><span class="si">}</span><span class="s2">, lcm=</span><span class="si">{</span><span class="n">l</span><span class="si">}</span><span class="s2"> | agrees with math: </span><span class="si">{</span><span class="n">g</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">math</span><span class="o">.</span><span class="n">gcd</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="n">l</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">math</span><span class="o">.</span><span class="n">lcm</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The results are <span class="math notranslate nohighlight">\((12, 720)\)</span>, <span class="math notranslate nohighlight">\((42, 252)\)</span>, <span class="math notranslate nohighlight">\((11, 184184)\)</span>, and <span class="math notranslate nohighlight">\((360, 7560)\)</span>, and every one agrees with <code class="docutils literal notranslate"><span class="pre">math.gcd</span></code> and <code class="docutils literal notranslate"><span class="pre">math.lcm</span></code>.</p>
+<p><strong>Counting divisors.</strong> We implement Theorem 2.2.4 and compare it with brute force:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">tau</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">prod</span><span class="p">(</span><span class="n">e</span> <span class="o">+</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">factor_counts</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">tau_brute</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="n">d</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"tau(360) ="</span><span class="p">,</span> <span class="n">tau</span><span class="p">(</span><span class="mi">360</span><span class="p">),</span> <span class="s2">"| tau(720) ="</span><span class="p">,</span> <span class="n">tau</span><span class="p">(</span><span class="mi">720</span><span class="p">),</span> <span class="s2">"| tau(7919) ="</span><span class="p">,</span> <span class="n">tau</span><span class="p">(</span><span class="mi">7919</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"formula matches brute force for n &lt;= 2000:"</span><span class="p">,</span> <span class="nb">all</span><span class="p">(</span><span class="n">tau</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">==</span> <span class="n">tau_brute</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2001</span><span class="p">)))</span>
+<span class="n">odd_tau</span> <span class="o">=</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2001</span><span class="p">)</span> <span class="k">if</span> <span class="n">tau</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"n &lt;= 2000 with an odd number of divisors are exactly the squares:"</span><span class="p">,</span>
+      <span class="n">odd_tau</span> <span class="o">==</span> <span class="p">[</span><span class="n">k</span> <span class="o">*</span> <span class="n">k</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">45</span><span class="p">)])</span>
+</pre></div>
+</div>
+<p>We get <span class="math notranslate nohighlight">\(\tau(360) = 24\)</span>, <span class="math notranslate nohighlight">\(\tau(720) = 30\)</span>, and <span class="math notranslate nohighlight">\(\tau(7919) = 2\)</span> (so 7919 is prime), the formula matches brute force for every <span class="math notranslate nohighlight">\(n \le 2000\)</span>, and the numbers with an odd divisor count are exactly <span class="math notranslate nohighlight">\(1, 4, 9, \dots, 44^2 = 1936\)</span>. That is evidence for Theorem 2.2.4; the proof above covers all <span class="math notranslate nohighlight">\(n\)</span>.</p>
+<p><strong>Highly composite numbers.</strong> Which numbers set a new record for the number of divisors?</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">best</span><span class="p">,</span> <span class="n">record</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">10001</span><span class="p">):</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">tau</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">t</span> <span class="o">&gt;</span> <span class="n">best</span><span class="p">:</span>
+        <span class="n">best</span> <span class="o">=</span> <span class="n">t</span><span class="p">;</span> <span class="n">record</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="n">t</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"record-setting tau up to 10000:"</span><span class="p">,</span> <span class="n">record</span><span class="p">[</span><span class="o">-</span><span class="mi">8</span><span class="p">:])</span>
+</pre></div>
+</div>
+<p>The last eight records are <span class="math notranslate nohighlight">\((360, 24)\)</span>, <span class="math notranslate nohighlight">\((720, 30)\)</span>, <span class="math notranslate nohighlight">\((840, 32)\)</span>, <span class="math notranslate nohighlight">\((1260, 36)\)</span>, <span class="math notranslate nohighlight">\((1680, 40)\)</span>, <span class="math notranslate nohighlight">\((2520, 48)\)</span>, <span class="math notranslate nohighlight">\((5040, 60)\)</span>, and <span class="math notranslate nohighlight">\((7560, 64)\)</span>. Numbers like these are built from many small primes with moderate exponents, which is what makes them easy to split evenly.</p>
+<p><strong>Failure of uniqueness, computed.</strong> We represent <span class="math notranslate nohighlight">\(a + b\sqrt{-5}\)</span> by the pair <span class="math notranslate nohighlight">\((a, b)\)</span>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">mul</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+    <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">),</span> <span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span> <span class="o">=</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">a</span> <span class="o">*</span> <span class="n">c</span> <span class="o">-</span> <span class="mi">5</span> <span class="o">*</span> <span class="n">b</span> <span class="o">*</span> <span class="n">d</span><span class="p">,</span> <span class="n">a</span> <span class="o">*</span> <span class="n">d</span> <span class="o">+</span> <span class="n">b</span> <span class="o">*</span> <span class="n">c</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">norm</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="mi">5</span> <span class="o">*</span> <span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"2*3 ="</span><span class="p">,</span> <span class="n">mul</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="s2">"| (1+sqrt-5)(1-sqrt-5) ="</span><span class="p">,</span> <span class="n">mul</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"norms of 2, 3, 1+sqrt(-5), 1-sqrt(-5):"</span><span class="p">,</span> <span class="n">norm</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="n">norm</span><span class="p">((</span><span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="n">norm</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)),</span> <span class="n">norm</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)))</span>
+<span class="n">hits</span> <span class="o">=</span> <span class="p">[(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span> <span class="k">if</span> <span class="n">norm</span><span class="p">((</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">))</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"elements with norm 2 or 3:"</span><span class="p">,</span> <span class="n">hits</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Both products equal <span class="math notranslate nohighlight">\((6, 0)\)</span>, the norms are 4, 9, 6, 6, and the search finds no element of norm 2 or 3 (the proof above shows there are none at all, not just in the search window).</p>
+</section>
+<section id="data-science-connection">
+<h2>2.2.8 Data science connection<a class="headerlink" href="#data-science-connection" title="Link to this heading">#</a></h2>
+<p>Load the simulated file <code class="docutils literal notranslate"><span class="pre">row_counts.csv</span></code>: 300 datasets with <code class="docutils literal notranslate"><span class="pre">dataset_id</span></code> and <code class="docutils literal notranslate"><span class="pre">n_rows</span></code> (between 1,000 and 10,000). A data scientist often wants to split a dataset into <span class="math notranslate nohighlight">\(k\)</span> equal parts (folds, shards, batches), and that is possible exactly when <span class="math notranslate nohighlight">\(k \mid n_{\text{rows}}\)</span>. By Theorem 2.2.4, the number of ways to split into equal parts (including one part and <span class="math notranslate nohighlight">\(n\)</span> parts) is <span class="math notranslate nohighlight">\(\tau(n_{\text{rows}})\)</span>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">rc</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"../data/row_counts.csv"</span><span class="p">)</span>
+<span class="n">rc</span><span class="p">[</span><span class="s2">"tau"</span><span class="p">]</span> <span class="o">=</span> <span class="n">rc</span><span class="p">[</span><span class="s2">"n_rows"</span><span class="p">]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">tau</span><span class="p">)</span>
+<span class="n">ks</span> <span class="o">=</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">10</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">ks</span><span class="p">:</span>
+    <span class="n">rc</span><span class="p">[</span><span class="sa">f</span><span class="s2">"div_</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span> <span class="o">=</span> <span class="n">rc</span><span class="p">[</span><span class="s2">"n_rows"</span><span class="p">]</span> <span class="o">%</span> <span class="n">k</span> <span class="o">==</span> <span class="mi">0</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"shares divisible by k (%):"</span><span class="p">,</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">rc</span><span class="p">[</span><span class="sa">f</span><span class="s2">"div_</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">ks</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">rc</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"tau"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">4</span><span class="p">)[[</span><span class="s2">"n_rows"</span><span class="p">,</span> <span class="s2">"tau"</span><span class="p">]]</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"datasets with a prime row count:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">((</span><span class="n">rc</span><span class="p">[</span><span class="s2">"tau"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"datasets splittable into any of 2..10 equal folds:"</span><span class="p">,</span>
+      <span class="nb">int</span><span class="p">(</span><span class="n">rc</span><span class="p">[</span><span class="s2">"n_rows"</span><span class="p">]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">n</span><span class="p">:</span> <span class="nb">all</span><span class="p">(</span><span class="n">n</span> <span class="o">%</span> <span class="n">k</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">11</span><span class="p">)))</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"median tau:"</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">rc</span><span class="p">[</span><span class="s2">"tau"</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">()),</span> <span class="s2">"| tau(2520) ="</span><span class="p">,</span> <span class="n">tau</span><span class="p">(</span><span class="mi">2520</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>The shares divisible by <span class="math notranslate nohighlight">\(k = 2, 3, 4, 5, 6, 8, 10\)</span> are 50.3%, 32.0%, 27.7%, 19.3%, 16.0%, 14.7%, and 9.3%, close to <span class="math notranslate nohighlight">\(1/k\)</span> (50%, 33.3%, 25%, 20%, 16.7%, 12.5%, 10%), as we expect for row counts that behave like random integers. The datasets with the most equal splits are the ones with 5,040 rows (<span class="math notranslate nohighlight">\(\tau = 60\)</span>), 7,200 rows (<span class="math notranslate nohighlight">\(\tau = 54\)</span>), 2,520 rows (<span class="math notranslate nohighlight">\(\tau = 48\)</span>), and 8,208 rows (<span class="math notranslate nohighlight">\(\tau = 40\)</span>). In contrast, 29 of the 300 datasets have a prime number of rows, so the only equal splits are one big part or <span class="math notranslate nohighlight">\(n\)</span> parts of size 1. Only two datasets (2,520 and 5,040 rows) can be split into <span class="math notranslate nohighlight">\(k\)</span> equal folds for every <span class="math notranslate nohighlight">\(k\)</span> from 2 to 10, because that requires the row count to be a multiple of <span class="math notranslate nohighlight">\(\operatorname{lcm}(1, \dots, 10) = 2520\)</span>; by Theorem 2.2.3 that lcm is <span class="math notranslate nohighlight">\(2^3\cdot 3^2\cdot 5\cdot 7\)</span>. The median number of equal splits is 8.</p>
+<p><img alt="Figure 2.2" src="../_images/fig_2_2_divisors.png" /></p>
+<p><em>Figure 2.2. Left: <span class="math notranslate nohighlight">\(\tau(n)\)</span> for <span class="math notranslate nohighlight">\(n \le 2000\)</span>; the points on the lowest line are the primes (<span class="math notranslate nohighlight">\(\tau = 2\)</span>). Right: the share of simulated row counts divisible by <span class="math notranslate nohighlight">\(k\)</span>, compared with the value <span class="math notranslate nohighlight">\(1/k\)</span> (dots).</em></p>
+<p><strong>Practical consequence.</strong> When a dataset has <span class="math notranslate nohighlight">\(n\)</span> rows and you want <span class="math notranslate nohighlight">\(k\)</span> equal folds, you can check divisibility in one line. If <span class="math notranslate nohighlight">\(k \nmid n\)</span>, you must drop or duplicate rows, or use unequal folds; a prime <span class="math notranslate nohighlight">\(n\)</span> has no equal split other than the trivial ones. Choosing <span class="math notranslate nohighlight">\(n = 2520\)</span> or <span class="math notranslate nohighlight">\(5040\)</span> when you control the sample size gives you many options for free.</p>
+</section>
+<section id="exercises">
+<h2>2.2.9 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Write <span class="math notranslate nohighlight">\(180\)</span> in standard form and list all its divisors.</p></li>
+<li><p>Find <span class="math notranslate nohighlight">\(\tau(1001)\)</span> and <span class="math notranslate nohighlight">\(\tau(2^{10})\)</span>.</p></li>
+<li><p>True or false: <span class="math notranslate nohighlight">\(4 \cdot 9 = 6 \cdot 6\)</span> shows that prime factorization is not unique.</p></li>
+<li><p>Which numbers have an odd number of divisors?</p></li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="5">
+<li><p>Use exponents to find <span class="math notranslate nohighlight">\(\gcd(360, 7560)\)</span> and <span class="math notranslate nohighlight">\(\operatorname{lcm}(360, 7560)\)</span>.</p></li>
+<li><p>How many divisors does <span class="math notranslate nohighlight">\(5040 = 2^4\cdot 3^2\cdot 5\cdot 7\)</span> have? How many of them are even?</p></li>
+<li><p>Find the smallest positive integer with exactly 12 divisors.</p></li>
+<li><p>List all the positive divisors of <span class="math notranslate nohighlight">\(72\)</span> and verify that they pair up as <span class="math notranslate nohighlight">\((d, 72/d)\)</span>.</p></li>
+</ol>
+</section>
+<section id="intermediate-practice">
+<h3>Intermediate Practice<a class="headerlink" href="#intermediate-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="9">
+<li><p>Prove that <span class="math notranslate nohighlight">\(\gcd(a, b) = 1\)</span> if and only if <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> have no prime factor in common.</p></li>
+<li><p>Prove that if <span class="math notranslate nohighlight">\(\gcd(a, b) = 1\)</span>, then <span class="math notranslate nohighlight">\(\tau(ab) = \tau(a)\,\tau(b)\)</span>.</p></li>
+<li><p>Prove that <span class="math notranslate nohighlight">\(\sqrt{2}\)</span> is irrational using unique factorization: if <span class="math notranslate nohighlight">\(2b^2 = a^2\)</span>, compare the exponent of 2 on both sides.</p></li>
+<li><p>Prove that if <span class="math notranslate nohighlight">\(n = a^2\)</span> for a positive integer <span class="math notranslate nohighlight">\(a\)</span>, then every prime exponent of <span class="math notranslate nohighlight">\(n\)</span> is even; and prove the converse.</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="13">
+<li><p><strong>Valid or invalid?</strong> A student claims: “<span class="math notranslate nohighlight">\(\gcd(a,b) + \operatorname{lcm}(a,b) = a + b\)</span>.” Test it with <span class="math notranslate nohighlight">\(a = 12\)</span>, <span class="math notranslate nohighlight">\(b = 18\)</span>. Is the claim valid? What relation between gcd, lcm, <span class="math notranslate nohighlight">\(a\)</span>, and <span class="math notranslate nohighlight">\(b\)</span> <em>is</em> true?</p></li>
+<li><p><strong>Counterexample or proof?</strong> Decide whether this is true for all positive integers: “<span class="math notranslate nohighlight">\(\gcd(a, b)\mid\operatorname{lcm}(a, b)\)</span>.” Prove it or find a counterexample.</p></li>
+<li><p><strong>Is it true?</strong> “If <span class="math notranslate nohighlight">\(a \mid c\)</span> and <span class="math notranslate nohighlight">\(b \mid c\)</span> then <span class="math notranslate nohighlight">\(ab \mid c\)</span>.” Test it with <span class="math notranslate nohighlight">\(a = 4\)</span>, <span class="math notranslate nohighlight">\(b = 6\)</span>, <span class="math notranslate nohighlight">\(c = 12\)</span>. What additional hypothesis repairs the statement, and why does the exponent view show that it works?</p></li>
+<li><p><strong>Is it true?</strong> In <span class="math notranslate nohighlight">\(\mathbb{Z}[\sqrt{-5}]\)</span>, is <span class="math notranslate nohighlight">\(2\)</span> a divisor of <span class="math notranslate nohighlight">\(1 + \sqrt{-5}\)</span>? Use the norm to answer.</p></li>
+</ol>
+</section>
+<section id="python-practice">
+<h3>Python Practice<a class="headerlink" href="#python-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="17">
+<li><p>For all <span class="math notranslate nohighlight">\(n \le 10^4\)</span>, find those with <span class="math notranslate nohighlight">\(\tau(n) = 12\)</span> and report the smallest. Compare with Exercise 7.</p></li>
+<li><p>Using <code class="docutils literal notranslate"><span class="pre">row_counts.csv</span></code>, find the datasets that can be split into 6 equal folds but not into 4. How many are there?</p></li>
+<li><p>Write a function <code class="docutils literal notranslate"><span class="pre">divisors(n)</span></code> that generates all divisors from the exponent vector. Check it against brute force for <span class="math notranslate nohighlight">\(n \le 500\)</span>.</p></li>
+</ol>
+</section>
+<section id="visualization-practice">
+<h3>Visualization Practice<a class="headerlink" href="#visualization-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="20">
+<li><p>Plot <span class="math notranslate nohighlight">\(\tau(n)\)</span> for <span class="math notranslate nohighlight">\(n \le 2000\)</span> on a log scale for the vertical axis, and mark the record holders. Describe the shape in one sentence.</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="21">
+<li><p>Prove that the product of all positive divisors of <span class="math notranslate nohighlight">\(n\)</span> equals <span class="math notranslate nohighlight">\(n^{\tau(n)/2}\)</span>. (Hint: pair <span class="math notranslate nohighlight">\(d\)</span> with <span class="math notranslate nohighlight">\(n/d\)</span>.)</p></li>
+<li><p>Show that <span class="math notranslate nohighlight">\(\operatorname{lcm}(1, 2, \dots, 10) = 2520\)</span> using exponents, and explain why <span class="math notranslate nohighlight">\(\operatorname{lcm}(1, \dots, n)\)</span> is at most <span class="math notranslate nohighlight">\(n^{\pi(n)}\)</span>, where <span class="math notranslate nohighlight">\(\pi(n)\)</span> is the number of primes up to <span class="math notranslate nohighlight">\(n\)</span>.</p></li>
+</ol>
+</section>
+<section id="hints-and-solutions">
+<h3>Hints and Solutions<a class="headerlink" href="#hints-and-solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(180 = 2^2\cdot 3^2\cdot 5\)</span>; divisors: 1, 2, 3, 4, 5, 6, 9, 10, 12, 15, 18, 20, 30, 36, 45, 60, 90, 180 (18 of them, since <span class="math notranslate nohighlight">\(3\cdot 3\cdot 2 = 18\)</span>).</p></li>
+<li><p><span class="math notranslate nohighlight">\(\tau(1001) = 2\cdot 2\cdot 2 = 8\)</span>; <span class="math notranslate nohighlight">\(\tau(2^{10}) = 11\)</span>.</p></li>
+<li><p>False. <span class="math notranslate nohighlight">\(4\)</span>, <span class="math notranslate nohighlight">\(9\)</span>, and <span class="math notranslate nohighlight">\(6\)</span> are composite, so these are not prime factorizations. In primes both sides are <span class="math notranslate nohighlight">\(2^2\cdot 3^2\)</span>.</p></li>
+<li><p>Exactly the perfect squares (Theorem 2.2.4).</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<ol class="arabic simple" start="5">
+<li><p><span class="math notranslate nohighlight">\(360 = 2^3\cdot 3^2\cdot 5\)</span> and <span class="math notranslate nohighlight">\(7560 = 2^3\cdot 3^3\cdot 5\cdot 7\)</span>. <span class="math notranslate nohighlight">\(\gcd = 2^3\cdot 3^2\cdot 5 = 360\)</span> (so <span class="math notranslate nohighlight">\(360 \mid 7560\)</span>) and <span class="math notranslate nohighlight">\(\operatorname{lcm} = 7560\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\tau = 5\cdot 3\cdot 2\cdot 2 = 60\)</span>. The odd divisors are the divisors of <span class="math notranslate nohighlight">\(3^2\cdot 5\cdot 7 = 315\)</span>, which has <span class="math notranslate nohighlight">\(3\cdot 2\cdot 2 = 12\)</span>, so <span class="math notranslate nohighlight">\(60 - 12 = 48\)</span> are even.</p></li>
+<li><p>We want <span class="math notranslate nohighlight">\(\prod(e_i + 1) = 12\)</span> with the smallest <span class="math notranslate nohighlight">\(n\)</span>. The options are <span class="math notranslate nohighlight">\(2^{11} = 2048\)</span>, <span class="math notranslate nohighlight">\(2^5\cdot 3 = 96\)</span>, <span class="math notranslate nohighlight">\(2^3\cdot 3^2 = 72\)</span>, <span class="math notranslate nohighlight">\(2^2\cdot 3\cdot 5 = 60\)</span>, and <span class="math notranslate nohighlight">\(2\cdot 3\cdot 5\cdot 7\)</span> has 16 divisors. The smallest is <span class="math notranslate nohighlight">\(60 = 2^2\cdot 3\cdot 5\)</span> (check: <span class="math notranslate nohighlight">\(3\cdot 2\cdot 2 = 12\)</span>).</p></li>
+<li><p>1, 2, 3, 4, 6, 8, 9, 12, 18, 24, 36, 72. Pairs: <span class="math notranslate nohighlight">\((1,72), (2,36), (3,24), (4,18), (6,12), (8,9)\)</span>; six pairs, 12 divisors, and 72 is not a square.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Intermediate Practice</p>
+<ol class="arabic simple" start="9">
+<li><p>By Theorem 2.2.3, <span class="math notranslate nohighlight">\(\gcd(a, b) = \prod p^{\min(\alpha_p, \beta_p)}\)</span>, which equals 1 exactly when <span class="math notranslate nohighlight">\(\min(\alpha_p, \beta_p) = 0\)</span> for every <span class="math notranslate nohighlight">\(p\)</span>, that is, no prime appears in both.</p></li>
+<li><p>A divisor of <span class="math notranslate nohighlight">\(ab\)</span> splits uniquely as <span class="math notranslate nohighlight">\(d_1 d_2\)</span> with <span class="math notranslate nohighlight">\(d_1 \mid a\)</span> and <span class="math notranslate nohighlight">\(d_2 \mid b\)</span>, because no prime is shared (Theorem 2.2.3). So the divisors of <span class="math notranslate nohighlight">\(ab\)</span> correspond to pairs of divisors. Or: the exponent list of <span class="math notranslate nohighlight">\(ab\)</span> is the union of the two lists, so the product formula factors.</p></li>
+<li><p>Suppose <span class="math notranslate nohighlight">\(a^2 = 2b^2\)</span> with positive integers. The exponent of 2 in <span class="math notranslate nohighlight">\(a^2\)</span> is even; in <span class="math notranslate nohighlight">\(2b^2\)</span> it is odd. By uniqueness these cannot be equal, a contradiction.</p></li>
+<li><p>If <span class="math notranslate nohighlight">\(n = a^2\)</span> and <span class="math notranslate nohighlight">\(a = \prod p^{\alpha_p}\)</span>, then <span class="math notranslate nohighlight">\(n = \prod p^{2\alpha_p}\)</span>, with all exponents even by uniqueness. Conversely, if all exponents are even, <span class="math notranslate nohighlight">\(n = (\prod p^{e_p/2})^2\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<ol class="arabic simple" start="13">
+<li><p>Invalid. For <span class="math notranslate nohighlight">\(12 = 2^2\cdot 3\)</span> and <span class="math notranslate nohighlight">\(18 = 2\cdot 3^2\)</span>: <span class="math notranslate nohighlight">\(\gcd = 6\)</span>, <span class="math notranslate nohighlight">\(\operatorname{lcm} = 36\)</span>, and <span class="math notranslate nohighlight">\(6 + 36 = 42 \ne 30 = 12 + 18\)</span>. The true relation is for <em>products</em>: <span class="math notranslate nohighlight">\(6\cdot 36 = 216 = 12\cdot 18\)</span>, because <span class="math notranslate nohighlight">\(\min(\alpha,\beta) + \max(\alpha,\beta) = \alpha + \beta\)</span> for exponents.</p></li>
+<li><p>True. <span class="math notranslate nohighlight">\(\gcd(a,b) \mid a \mid \operatorname{lcm}(a,b)\)</span>, by transitivity. In exponents, <span class="math notranslate nohighlight">\(\min(\alpha_p,\beta_p) \le \max(\alpha_p,\beta_p)\)</span> for every <span class="math notranslate nohighlight">\(p\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(4 \mid 12\)</span> and <span class="math notranslate nohighlight">\(6 \mid 12\)</span> but <span class="math notranslate nohighlight">\(24 \nmid 12\)</span>. The statement is repaired by <span class="math notranslate nohighlight">\(\gcd(a, b) = 1\)</span> (Theorem 1.4.4): then <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> share no primes, so the exponents of <span class="math notranslate nohighlight">\(c\)</span> at the primes of <span class="math notranslate nohighlight">\(a\)</span> and the primes of <span class="math notranslate nohighlight">\(b\)</span> are independent, and <span class="math notranslate nohighlight">\(ab \mid c\)</span>.</p></li>
+<li><p>No. If <span class="math notranslate nohighlight">\(1 + \sqrt{-5} = 2x\)</span>, then <span class="math notranslate nohighlight">\(N(1+\sqrt{-5}) = 6 = N(2)N(x) = 4N(x)\)</span>, but <span class="math notranslate nohighlight">\(N(x)\)</span> is an integer and <span class="math notranslate nohighlight">\(6/4\)</span> is not.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Hints for Python, Visualization, and Challenge problems</p>
+<p><strong>17.</strong> Loop over <span class="math notranslate nohighlight">\(n\)</span> and test <code class="docutils literal notranslate"><span class="pre">tau(n)</span> <span class="pre">==</span> <span class="pre">12</span></code>. The smallest is 60; the next are 72, 84, 90, 96, 108.</p>
+<p><strong>18.</strong> Use <code class="docutils literal notranslate"><span class="pre">(rc['n_rows']</span> <span class="pre">%</span> <span class="pre">6</span> <span class="pre">==</span> <span class="pre">0)</span> <span class="pre">&amp;</span> <span class="pre">(rc['n_rows']</span> <span class="pre">%</span> <span class="pre">4</span> <span class="pre">!=</span> <span class="pre">0)</span></code>. A multiple of 6 that is not a multiple of 4 is <span class="math notranslate nohighlight">\(2 \cdot\)</span> (odd multiple of 3); roughly <span class="math notranslate nohighlight">\(1/6 - 1/12 = 1/12\)</span> of the data; with 300 datasets you expect about 25, and this file has 20.</p>
+<p><strong>19.</strong> Use <code class="docutils literal notranslate"><span class="pre">itertools.product(*[range(e</span> <span class="pre">+</span> <span class="pre">1)</span> <span class="pre">for</span> <span class="pre">e</span> <span class="pre">in</span> <span class="pre">exponents])</span></code> and <code class="docutils literal notranslate"><span class="pre">math.prod(p</span> <span class="pre">**</span> <span class="pre">k</span> <span class="pre">...)</span></code>.</p>
+<p><strong>20.</strong> Use <code class="docutils literal notranslate"><span class="pre">plt.yscale('log')</span></code>; the points lie between the primes (at <span class="math notranslate nohighlight">\(\tau = 2\)</span>) and the record holders, which grow slowly.</p>
+<p><strong>21.</strong> Pair each divisor <span class="math notranslate nohighlight">\(d\)</span> with <span class="math notranslate nohighlight">\(n/d\)</span>; each pair has product <span class="math notranslate nohighlight">\(n\)</span>, and there are <span class="math notranslate nohighlight">\(\tau(n)/2\)</span> pairs. If <span class="math notranslate nohighlight">\(n\)</span> is a square, the middle divisor <span class="math notranslate nohighlight">\(\sqrt{n}\)</span> is paired with itself, and it contributes <span class="math notranslate nohighlight">\(\sqrt{n} = n^{1/2}\)</span>, so the formula still gives <span class="math notranslate nohighlight">\(n^{\tau(n)/2}\)</span>.</p>
+<p><strong>22.</strong> The exponent of a prime <span class="math notranslate nohighlight">\(p \le 10\)</span> in <span class="math notranslate nohighlight">\(\operatorname{lcm}(1..10)\)</span> is the largest <span class="math notranslate nohighlight">\(e\)</span> with <span class="math notranslate nohighlight">\(p^e \le 10\)</span>: <span class="math notranslate nohighlight">\(2^3, 3^2, 5, 7\)</span>, so <span class="math notranslate nohighlight">\(8\cdot 9\cdot 5\cdot 7 = 2520\)</span>. For general <span class="math notranslate nohighlight">\(n\)</span>, each prime <span class="math notranslate nohighlight">\(p \le n\)</span> contributes <span class="math notranslate nohighlight">\(p^{e}\)</span> with <span class="math notranslate nohighlight">\(p^e \le n\)</span>, so each prime contributes at most <span class="math notranslate nohighlight">\(n\)</span>, and there are <span class="math notranslate nohighlight">\(\pi(n)\)</span> primes.</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>2.2.10 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>The <strong>Fundamental Theorem of Arithmetic</strong> says every integer greater than 1 factors into primes in exactly one way, apart from order. Existence was proved in Lecture 2.1; uniqueness (Theorem 2.2.1) follows by induction from Euclid’s Lemma for primes. Unique factorization turns each positive integer into a list of exponents. A divisor of <span class="math notranslate nohighlight">\(n\)</span> has exponents no larger than those of <span class="math notranslate nohighlight">\(n\)</span>; the gcd takes the minimum exponent and the lcm the maximum; the number of divisors is <span class="math notranslate nohighlight">\(\tau(n) = \prod(e_i + 1)\)</span>, which is odd exactly for squares. In the system <span class="math notranslate nohighlight">\(\mathbb{Z}[\sqrt{-5}]\)</span>, <span class="math notranslate nohighlight">\(6 = 2\cdot 3 = (1+\sqrt{-5})(1-\sqrt{-5})\)</span> shows that uniqueness can fail when Euclid’s Lemma fails. In Python, <code class="docutils literal notranslate"><span class="pre">factor_counts</span></code> and <code class="docutils literal notranslate"><span class="pre">tau</span></code> computed gcds, lcms, and divisor counts from exponents, and on 300 simulated row counts they showed that 29 datasets can only be split trivially while only two can be split into <span class="math notranslate nohighlight">\(k\)</span> equal folds for every <span class="math notranslate nohighlight">\(k\)</span> from 2 to 10.</p>
+<div class="note admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>In 60 seconds, explain to a classmate <em>why <span class="math notranslate nohighlight">\(\gcd(48, 180)\)</span> can be read off from exponents</em>. Your explanation should include the words “divisor”, “minimum”, and “unique”, and say what goes wrong in a number system where factorization is not unique.</p>
+</div>
+<p><em>Parallel reading:</em> Burton, <em>Elementary Number Theory</em>, Section 3.1 (The Fundamental Theorem of Arithmetic); Rosen, <em>Elementary Number Theory and Its Applications</em>, Section 2.3 (The Fundamental Theorem of Arithmetic) and Section 6.2 (The Sum and Number of Divisors).</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch02"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="01-fundamental-theorem.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">2.1 The Fundamental Theorem of Arithmetic</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="03-infinitude-of-primes.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">2.3 The Infinitude of Primes</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#uniqueness-the-proof">2.2.1 Uniqueness: the proof</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#divisors-from-exponents">2.2.2 Divisors from exponents</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gcd-and-lcm-from-exponents">2.2.3 gcd and lcm from exponents</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counting-divisors">2.2.4 Counting divisors</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">2.2.5 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#when-uniqueness-fails">2.2.6 When uniqueness fails</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">2.2.7 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">2.2.8 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">2.2.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">2.2.10 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

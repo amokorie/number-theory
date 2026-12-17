@@ -1,0 +1,1060 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>4.6 Public Key Cryptosystems &#8212; MTSC 317 Number Theory for Data Science</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "Q": "\\mathbb{Q}", "R": "\\mathbb{R}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch04/06-public-key-cryptosystems';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Unit 5: Congruences of Higher Degree" href="../ch05/00-overview.html" />
+    <link rel="prev" title="4.5 Primality Testing" href="05-primality.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">MTSC 317 Number Theory for Data Science</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    MTSC 317 Number Theory for Data Science
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Lecture Notes</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch01/00-overview.html">Unit 1: Divisibility</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/01-gcd-lcm.html">1.1 GCD and LCM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/02-division-algorithm.html">1.2 The Division Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/03-euclidean-algorithm.html">1.3 Euclid’s Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/04-linear-combinations.html">1.4 Linear Combinations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/05-congruences.html">1.5 Congruences</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch02/00-overview.html">Unit 2: Prime Numbers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/01-fundamental-theorem.html">2.1 The Fundamental Theorem of Arithmetic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/02-unique-factorization.html">2.2 Unique Factorization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/03-infinitude-of-primes.html">2.3 The Infinitude of Primes</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch03/00-overview.html">Unit 3: Numerical Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/01-sum-of-divisors.html">3.1 The Sum of Divisors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/02-multiplicative-functions.html">3.2 Multiplicative Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/03-perfect-numbers.html">3.3 Perfect Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/04-mersenne-fermat.html">3.4 Mersenne and Fermat Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/05-euler-phi.html">3.5 Euler’s Phi Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/06-mobius-inversion.html">3.6 Möbius Inversion</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview.html">Unit 4: Congruence Classes</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01-linear-recurrences.html">4.1 Congruences and Solving Linear Recurrences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-chinese-remainder-theorem.html">4.2 The Chinese Remainder Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-fermats-little-theorem.html">4.3 Fermat’s Little Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-eulers-theorem.html">4.4 Euler’s Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-primality.html">4.5 Primality Testing</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">4.6 Public Key Cryptosystems</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch05/00-overview.html">Unit 5: Congruences of Higher Degree</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/01-polynomial-congruences.html">5.1 Polynomial Congruences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/02-prime-power-moduli.html">5.2 Prime Power Moduli</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/03-quadratic-residues.html">5.3 Quadratic Residues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/04-quadratic-reciprocity.html">5.4 Quadratic Reciprocity</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview.html">Unit 6: Theory over the Reals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/01-rational-and-irrational-numbers.html">6.1 Rational and Irrational Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/02-finite-continued-fractions.html">6.2 Finite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/03-infinite-continued-fractions.html">6.3 Infinite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/04-decimal-representation.html">6.4 Decimal Representation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/05-lagranges-theorem-and-primitive-roots.html">6.5 Lagrange’s Theorem and Primitive Roots</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview.html">Unit 7: Diophantine Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/01-pythagorean-triples.html">7.1 Pythagorean Triples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/02-sums-of-two-squares.html">7.2 Sums of Two Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/03-sums-of-four-squares.html">7.3 Sums of Four Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/04-sums-of-five-squares.html">7.4 Sums of Five Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/05-pells-equation.html">7.5 Pell’s Equation</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/amokorie/number-theory" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/ch04/06-public-key-cryptosystems.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>4.6 Public Key Cryptosystems</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-idea-of-a-public-key">4.6.1 The idea of a public key</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rsa-and-why-it-works">4.6.2 RSA and why it works</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#signatures-and-why-factoring-breaks-rsa">4.6.3 Signatures, and why factoring breaks RSA</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">4.6.4 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">4.6.5 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">4.6.6 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">4.6.7 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">4.6.8 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">4.6.9 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="public-key-cryptosystems">
+<h1>4.6 Public Key Cryptosystems<a class="headerlink" href="#public-key-cryptosystems" title="Link to this heading">#</a></h1>
+<p>Until the 1970s, every secret message system shared one weakness: sender and receiver had to agree on a secret key first, which means meeting, or trusting a courier. A <strong>public-key cryptosystem</strong> removes that requirement. Each person publishes a <em>public</em> key that anyone can use to send them a message, and keeps a <em>private</em> key that is the only way to read it. The RSA system, published by Rivest, Shamir, and Adleman in 1978, builds this from the number theory of this unit: Euler’s theorem makes decryption work, fast exponentiation makes it practical, Miller–Rabin supplies the large primes, and the apparent difficulty of factoring <span class="math notranslate nohighlight">\(n = pq\)</span> makes it (believed) secure. This lecture proves that RSA works, shows how recovering <span class="math notranslate nohighlight">\(\varphi(n)\)</span> is equivalent to factoring <span class="math notranslate nohighlight">\(n\)</span>, and then uses a data-science example to show what goes wrong when the textbook version is used carelessly.</p>
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>4.6.1 The idea of a public key</p></li>
+<li><p>4.6.2 RSA and why it works</p></li>
+<li><p>4.6.3 Signatures, and why factoring breaks RSA</p></li>
+<li><p>4.6.4 Do it by hand</p></li>
+<li><p>4.6.5 Counterexamples and flawed proofs</p></li>
+<li><p>4.6.6 Now do it in Python</p></li>
+<li><p>4.6.7 Data science connection</p></li>
+<li><p>4.6.8 Exercises</p></li>
+<li><p>4.6.9 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-lecture admonition">
+<p class="admonition-title">Objectives for this lecture</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>that a public-key system uses two different keys and relies on a function that is easy to compute but believed hard to invert without extra information;</p></li>
+<li><p>that RSA decryption works because <span class="math notranslate nohighlight">\(ed \equiv 1 \pmod{\varphi(n)}\)</span>, and why the proof must also cover messages divisible by <span class="math notranslate nohighlight">\(p\)</span> or <span class="math notranslate nohighlight">\(q\)</span>;</p></li>
+<li><p>that knowing <span class="math notranslate nohighlight">\(\varphi(n)\)</span> (or the private exponent <span class="math notranslate nohighlight">\(d\)</span>) lets an attacker factor <span class="math notranslate nohighlight">\(n\)</span>, so RSA is no harder than factoring;</p></li>
+<li><p>that a <em>signature</em> reverses the roles of the two keys;</p></li>
+<li><p>that “textbook” RSA is deterministic and malleable, so real systems add randomized padding.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>generate RSA keys by hand for small primes, encrypt, decrypt, and sign;</p></li>
+<li><p>write a two-column proof that <span class="math notranslate nohighlight">\((m^e)^d \equiv m \pmod{pq}\)</span> for every integer <span class="math notranslate nohighlight">\(m\)</span>;</p></li>
+<li><p>recover <span class="math notranslate nohighlight">\(p\)</span> and <span class="math notranslate nohighlight">\(q\)</span> from <span class="math notranslate nohighlight">\(n\)</span> and <span class="math notranslate nohighlight">\(\varphi(n)\)</span>;</p></li>
+<li><p>implement toy RSA in Python with exact integers, using the primality tools of Lecture 4.5;</p></li>
+<li><p>explain, with a demonstration, why deterministic encryption of a small set of possible values is insecure.</p></li>
+</ul>
+</div>
+<section id="the-idea-of-a-public-key">
+<h2>4.6.1 The idea of a public key<a class="headerlink" href="#the-idea-of-a-public-key" title="Link to this heading">#</a></h2>
+<p>In a <strong>symmetric</strong> system, one secret key both locks and unlocks. In a <strong>public-key</strong> system there are two keys: anyone can lock with the <em>public</em> key, only the owner can unlock with the <em>private</em> key. The needed ingredient is a <strong>trapdoor one-way function</strong>: easy to compute, hard to invert, unless you know a secret (the trapdoor). The concept was introduced by Diffie and Hellman (1976); the first practical implementation was RSA.</p>
+<p>For RSA the one-way function is <span class="math notranslate nohighlight">\(m \mapsto m^e \bmod n\)</span> with <span class="math notranslate nohighlight">\(n = pq\)</span>. Computing it takes a few multiplications (square-and-multiply, Lecture 4.3). Inverting it means finding an <span class="math notranslate nohighlight">\(e\)</span>-th root modulo <span class="math notranslate nohighlight">\(n\)</span>, which is easy if you know the factorization of <span class="math notranslate nohighlight">\(n\)</span> (the trapdoor) and believed to be hard otherwise.</p>
+</section>
+<section id="rsa-and-why-it-works">
+<h2>4.6.2 RSA and why it works<a class="headerlink" href="#rsa-and-why-it-works" title="Link to this heading">#</a></h2>
+<p><strong>Key generation.</strong></p>
+<ol class="arabic simple">
+<li><p>Choose two distinct large primes <span class="math notranslate nohighlight">\(p\)</span> and <span class="math notranslate nohighlight">\(q\)</span> (Lecture 4.5) and let <span class="math notranslate nohighlight">\(n = pq\)</span>. Then <span class="math notranslate nohighlight">\(\varphi(n) = (p - 1)(q - 1)\)</span>.</p></li>
+<li><p>Choose <span class="math notranslate nohighlight">\(e\)</span> with <span class="math notranslate nohighlight">\(1 &lt; e &lt; \varphi(n)\)</span> and <span class="math notranslate nohighlight">\(\gcd(e, \varphi(n)) = 1\)</span>.</p></li>
+<li><p>Compute <span class="math notranslate nohighlight">\(d\)</span> with <span class="math notranslate nohighlight">\(ed \equiv 1 \pmod{\varphi(n)}\)</span> (Theorem 4.1.4; extended Euclid).</p></li>
+<li><p><strong>Public key:</strong> <span class="math notranslate nohighlight">\((n, e)\)</span>. <strong>Private key:</strong> <span class="math notranslate nohighlight">\(d\)</span> (and <span class="math notranslate nohighlight">\(p, q\)</span> are destroyed or kept secret).</p></li>
+</ol>
+<p><strong>Encryption:</strong> for a message <span class="math notranslate nohighlight">\(0 \le m &lt; n\)</span>, send <span class="math notranslate nohighlight">\(c = m^e \bmod n\)</span>. <strong>Decryption:</strong> <span class="math notranslate nohighlight">\(m = c^d \bmod n\)</span>.</p>
+<div class="admonition-theorem-4-6-1-rsa-correctness admonition">
+<p class="admonition-title">Theorem 4.6.1 (RSA correctness)</p>
+<p>Let <span class="math notranslate nohighlight">\(n = pq\)</span> with <span class="math notranslate nohighlight">\(p \ne q\)</span> primes, and let <span class="math notranslate nohighlight">\(ed \equiv 1 \pmod{(p-1)(q-1)}\)</span>. Then <span class="math notranslate nohighlight">\((m^e)^d \equiv m \pmod n\)</span> for <strong>every</strong> integer <span class="math notranslate nohighlight">\(m\)</span>.</p>
+</div>
+<p>Note that the theorem includes the case <span class="math notranslate nohighlight">\(\gcd(m, n) &gt; 1\)</span>, where Euler’s theorem does not apply directly. The proof goes prime by prime and then glues the results with the CRT.</p>
+<p><em>Two-column proof.</em></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><span class="math notranslate nohighlight">\(ed = 1 + k(p-1)(q-1)\)</span> for some integer <span class="math notranslate nohighlight">\(k \ge 0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(ed \equiv 1 \pmod{(p-1)(q-1)}\)</span>, and <span class="math notranslate nohighlight">\(ed \ge 1\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><strong>Case A:</strong> <span class="math notranslate nohighlight">\(p \mid m\)</span>. Then <span class="math notranslate nohighlight">\(m^{ed} \equiv 0 \equiv m \pmod p\)</span></p></td>
+<td><p>Both sides are multiples of <span class="math notranslate nohighlight">\(p\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><strong>Case B:</strong> <span class="math notranslate nohighlight">\(p \nmid m\)</span>. Then <span class="math notranslate nohighlight">\(m^{p-1} \equiv 1 \pmod p\)</span></p></td>
+<td><p>Fermat’s Little Theorem</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><span class="math notranslate nohighlight">\(m^{ed} = m\cdot\big(m^{p-1}\big)^{k(q-1)} \equiv m\cdot 1^{k(q-1)} = m \pmod p\)</span></p></td>
+<td><p>Step 1, Step 3, rules for powers of congruences</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>In both cases <span class="math notranslate nohighlight">\(m^{ed} \equiv m \pmod p\)</span></p></td>
+<td><p>Steps 2 and 4</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>By the same argument with the roles of <span class="math notranslate nohighlight">\(p\)</span> and <span class="math notranslate nohighlight">\(q\)</span> swapped, <span class="math notranslate nohighlight">\(m^{ed} \equiv m \pmod q\)</span></p></td>
+<td><p>Same steps, using <span class="math notranslate nohighlight">\(ed = 1 + k(q-1)(p-1)\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p><span class="math notranslate nohighlight">\(p \mid m^{ed} - m\)</span> and <span class="math notranslate nohighlight">\(q \mid m^{ed} - m\)</span></p></td>
+<td><p>Steps 5 and 6</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p><span class="math notranslate nohighlight">\(pq \mid m^{ed} - m\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\gcd(p, q) = 1\)</span> (Lecture 4.2, proof of uniqueness in the CRT)</p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p><span class="math notranslate nohighlight">\((m^e)^d = m^{ed} \equiv m \pmod n\)</span></p></td>
+<td><p>Step 8 and <span class="math notranslate nohighlight">\(n = pq\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Since <span class="math notranslate nohighlight">\(0 \le m &lt; n\)</span>, this shows that decryption returns exactly the original message <span class="math notranslate nohighlight">\(m\)</span>.</p>
+</section>
+<section id="signatures-and-why-factoring-breaks-rsa">
+<h2>4.6.3 Signatures, and why factoring breaks RSA<a class="headerlink" href="#signatures-and-why-factoring-breaks-rsa" title="Link to this heading">#</a></h2>
+<p><strong>Signatures.</strong> Because the keys <span class="math notranslate nohighlight">\(e\)</span> and <span class="math notranslate nohighlight">\(d\)</span> are symmetric, <span class="math notranslate nohighlight">\((m^d)^e \equiv m\)</span> as well. So the owner of the private key can compute <span class="math notranslate nohighlight">\(s = m^d \bmod n\)</span> (the <strong>signature</strong> of <span class="math notranslate nohighlight">\(m\)</span>), and anyone can check <span class="math notranslate nohighlight">\(s^e \equiv m \pmod n\)</span> with the public key. Only the holder of <span class="math notranslate nohighlight">\(d\)</span> could have produced such an <span class="math notranslate nohighlight">\(s\)</span>. (In practice one signs a hash of the document, not the document.)</p>
+<div class="admonition-theorem-4-6-2-knowing-varphi-n-is-equivalent-to-factoring-n admonition">
+<p class="admonition-title">Theorem 4.6.2 (Knowing <span class="math notranslate nohighlight">\(\varphi(n)\)</span> is equivalent to factoring <span class="math notranslate nohighlight">\(n\)</span>)</p>
+<p>If <span class="math notranslate nohighlight">\(n = pq\)</span> with <span class="math notranslate nohighlight">\(p \ne q\)</span> primes and <span class="math notranslate nohighlight">\(\varphi(n)\)</span> is known, then <span class="math notranslate nohighlight">\(p\)</span> and <span class="math notranslate nohighlight">\(q\)</span> are the two roots of <span class="math notranslate nohighlight">\(x^2 - (n - \varphi(n) + 1)x + n = 0\)</span>.</p>
+</div>
+<p><em>Two-column proof.</em></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><span class="math notranslate nohighlight">\(\varphi(n) = (p-1)(q-1) = pq - p - q + 1\)</span></p></td>
+<td><p>Multiplicativity, Lecture 3.5</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>So <span class="math notranslate nohighlight">\(p + q = n - \varphi(n) + 1\)</span></p></td>
+<td><p>Rearrange Step 1, <span class="math notranslate nohighlight">\(n = pq\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><span class="math notranslate nohighlight">\((x - p)(x - q) = x^2 - (p + q)x + pq\)</span></p></td>
+<td><p>Expand</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><span class="math notranslate nohighlight">\(x^2 - (n - \varphi(n) + 1)x + n = (x - p)(x - q)\)</span></p></td>
+<td><p>Steps 2 and 3 with <span class="math notranslate nohighlight">\(pq = n\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>The roots are <span class="math notranslate nohighlight">\(p\)</span> and <span class="math notranslate nohighlight">\(q\)</span></p></td>
+<td><p>Zero-product property</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Consequently an attacker who learns <span class="math notranslate nohighlight">\(\varphi(n)\)</span> (or the private exponent <span class="math notranslate nohighlight">\(d\)</span>, from which <span class="math notranslate nohighlight">\(\varphi(n)\)</span> can be recovered with a little extra work) learns the factorization. RSA cannot be harder to break than factoring <span class="math notranslate nohighlight">\(n\)</span>. Whether it is <em>exactly</em> as hard as factoring is a different, open question. The best known attacks on the “hard” part are factoring algorithms.</p>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Choosing <span class="math notranslate nohighlight">\(e\)</span> not coprime to <span class="math notranslate nohighlight">\(\varphi(n)\)</span>.</strong> Then <span class="math notranslate nohighlight">\(d\)</span> does not exist (Theorem 4.1.4).</p>
+<p><strong>Using the modulus <span class="math notranslate nohighlight">\(n\)</span> instead of <span class="math notranslate nohighlight">\(\varphi(n)\)</span> to find <span class="math notranslate nohighlight">\(d\)</span>.</strong> <span class="math notranslate nohighlight">\(d\)</span> is the inverse of <span class="math notranslate nohighlight">\(e\)</span> modulo <span class="math notranslate nohighlight">\(\varphi(n) = (p-1)(q-1)\)</span>, not modulo <span class="math notranslate nohighlight">\(n\)</span>.</p>
+<p><strong>Encrypting a message <span class="math notranslate nohighlight">\(m \ge n\)</span>.</strong> Messages must be smaller than <span class="math notranslate nohighlight">\(n\)</span>; longer data is split into blocks (or, in practice, RSA encrypts a short symmetric key).</p>
+<p><strong>Thinking the proof needs <span class="math notranslate nohighlight">\(\gcd(m, n) = 1\)</span>.</strong> The result holds for all <span class="math notranslate nohighlight">\(m\)</span>; see the cases in the proof.</p>
+<p><strong>Choosing <span class="math notranslate nohighlight">\(p\)</span> and <span class="math notranslate nohighlight">\(q\)</span> too close together or too small.</strong> Close primes are found by Fermat’s factorization method; small primes by trial division (Section 4.6.7).</p>
+</div>
+<p><strong>Quick Check 1.</strong> If <span class="math notranslate nohighlight">\(p = 7\)</span> and <span class="math notranslate nohighlight">\(q = 11\)</span>, what are <span class="math notranslate nohighlight">\(n\)</span> and <span class="math notranslate nohighlight">\(\varphi(n)\)</span>?</p>
+<p><strong>Quick Check 2.</strong> Why can the public exponent <span class="math notranslate nohighlight">\(e\)</span> not be 2 when <span class="math notranslate nohighlight">\(n = pq\)</span> with <span class="math notranslate nohighlight">\(p\)</span>, <span class="math notranslate nohighlight">\(q\)</span> odd?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answers to Quick Checks</p>
+<p><strong>1.</strong> <span class="math notranslate nohighlight">\(n = 77\)</span> and <span class="math notranslate nohighlight">\(\varphi(n) = 6\cdot 10 = 60\)</span>.</p>
+<p><strong>2.</strong> <span class="math notranslate nohighlight">\(\varphi(n) = (p-1)(q-1)\)</span> is even, so <span class="math notranslate nohighlight">\(\gcd(2, \varphi(n)) = 2 \ne 1\)</span>, and <span class="math notranslate nohighlight">\(2\)</span> has no inverse modulo <span class="math notranslate nohighlight">\(\varphi(n)\)</span>.</p>
+</div>
+</section>
+<section id="do-it-by-hand">
+<h2>4.6.4 Do it by hand<a class="headerlink" href="#do-it-by-hand" title="Link to this heading">#</a></h2>
+<p><strong>Example 4.6.1.</strong> Let <span class="math notranslate nohighlight">\(p = 5\)</span>, <span class="math notranslate nohighlight">\(q = 11\)</span>, so <span class="math notranslate nohighlight">\(n = 55\)</span> and <span class="math notranslate nohighlight">\(\varphi(n) = 40\)</span>. Take <span class="math notranslate nohighlight">\(e = 3\)</span> (<span class="math notranslate nohighlight">\(\gcd(3, 40) = 1\)</span>). Then <span class="math notranslate nohighlight">\(d\)</span> satisfies <span class="math notranslate nohighlight">\(3d \equiv 1 \pmod{40}\)</span>: <span class="math notranslate nohighlight">\(3\cdot 27 = 81 = 2\cdot 40 + 1\)</span>, so <span class="math notranslate nohighlight">\(d = 27\)</span>. Public key <span class="math notranslate nohighlight">\((55, 3)\)</span>; private key <span class="math notranslate nohighlight">\(27\)</span>.</p>
+<p><em>Encrypt</em> <span class="math notranslate nohighlight">\(m = 8\)</span>: <span class="math notranslate nohighlight">\(c = 8^3 = 512 = 9\cdot 55 + 17\)</span>, so <span class="math notranslate nohighlight">\(c = 17\)</span>.</p>
+<p><em>Decrypt:</em> <span class="math notranslate nohighlight">\(17^{27} \bmod 55\)</span>. By repeated squaring: <span class="math notranslate nohighlight">\(17^2 = 289 \equiv 14\)</span>, <span class="math notranslate nohighlight">\(17^4 \equiv 196 \equiv 31\)</span>, <span class="math notranslate nohighlight">\(17^8 \equiv 961 \equiv 26\)</span>, <span class="math notranslate nohighlight">\(17^{16} \equiv 676 \equiv 16\)</span>. Since <span class="math notranslate nohighlight">\(27 = 16 + 8 + 2 + 1\)</span>: <span class="math notranslate nohighlight">\(17^{27} \equiv 16\cdot 26\cdot 14\cdot 17 \pmod{55}\)</span>. <span class="math notranslate nohighlight">\(16\cdot 26 = 416 \equiv 31\)</span>; <span class="math notranslate nohighlight">\(31\cdot 14 = 434 \equiv 49\)</span>; <span class="math notranslate nohighlight">\(49\cdot 17 = 833 = 15\cdot 55 + 8\)</span>. We recover <span class="math notranslate nohighlight">\(m = 8\)</span>. ✓</p>
+<p><strong>Example 4.6.2 (a message not coprime to <span class="math notranslate nohighlight">\(n\)</span>).</strong> With the same key, encrypt <span class="math notranslate nohighlight">\(m = 11\)</span> (divisible by <span class="math notranslate nohighlight">\(q = 11\)</span>): <span class="math notranslate nohighlight">\(11^3 = 1331 = 24\cdot 55 + 11\)</span>, so <span class="math notranslate nohighlight">\(c = 11\)</span>. Decryption gives <span class="math notranslate nohighlight">\(11^{27} \equiv 11 \pmod{55}\)</span> (modulo 5, <span class="math notranslate nohighlight">\(11 \equiv 1\)</span>; modulo 11 it is 0), as Theorem 4.6.1 promises even though <span class="math notranslate nohighlight">\(\gcd(11, 55) \ne 1\)</span>.</p>
+<p><strong>Example 4.6.3 (a signature).</strong> Sign <span class="math notranslate nohighlight">\(m = 9\)</span>: <span class="math notranslate nohighlight">\(s = 9^{27} \bmod 55\)</span>. Modulo 5: <span class="math notranslate nohighlight">\(9 \equiv 4 \equiv -1\)</span>, so <span class="math notranslate nohighlight">\((-1)^{27} = -1 \equiv 4\)</span>. Modulo 11: <span class="math notranslate nohighlight">\(9^{10} \equiv 1\)</span>, so <span class="math notranslate nohighlight">\(9^{27} = 9^{20}\cdot 9^7 \equiv 9^7\)</span>; <span class="math notranslate nohighlight">\(9^2 = 81 \equiv 4\)</span>, <span class="math notranslate nohighlight">\(9^4 \equiv 16 \equiv 5\)</span>, <span class="math notranslate nohighlight">\(9^6 \equiv 20 \equiv 9\)</span>, <span class="math notranslate nohighlight">\(9^7 \equiv 81 \equiv 4\)</span>. So <span class="math notranslate nohighlight">\(s \equiv 4 \pmod 5\)</span> and <span class="math notranslate nohighlight">\(s \equiv 4 \pmod{11}\)</span>, giving <span class="math notranslate nohighlight">\(s = 4\)</span>. Verify with the public key: <span class="math notranslate nohighlight">\(4^3 = 64 \equiv 9 \pmod{55}\)</span>. ✓</p>
+<p><strong>Example 4.6.4 (breaking a tiny key).</strong> An attacker sees <span class="math notranslate nohighlight">\(n = 143\)</span> and finds <span class="math notranslate nohighlight">\(\varphi(143) = 120\)</span> (somehow). Then <span class="math notranslate nohighlight">\(p + q = 143 - 120 + 1 = 24\)</span> and <span class="math notranslate nohighlight">\(pq = 143\)</span>: the roots of <span class="math notranslate nohighlight">\(x^2 - 24x + 143 = (x - 11)(x - 13)\)</span> are 11 and 13.</p>
+</section>
+<section id="counterexamples-and-flawed-proofs">
+<h2>4.6.5 Counterexamples and flawed proofs<a class="headerlink" href="#counterexamples-and-flawed-proofs" title="Link to this heading">#</a></h2>
+<div class="admonition-where-is-the-error admonition">
+<p class="admonition-title">Where is the error?</p>
+<p>A student argues: <em>“RSA decryption works because <span class="math notranslate nohighlight">\(m^{\varphi(n)} \equiv 1 \pmod n\)</span> by Euler’s theorem, so <span class="math notranslate nohighlight">\(m^{ed} = m^{1 + k\varphi(n)} = m\cdot 1 = m\)</span>.”</em></p>
+<p><strong>What is wrong?</strong> The argument is correct only when <span class="math notranslate nohighlight">\(\gcd(m, n) = 1\)</span>, since Euler’s theorem needs that hypothesis. For <span class="math notranslate nohighlight">\(m\)</span> divisible by <span class="math notranslate nohighlight">\(p\)</span> or <span class="math notranslate nohighlight">\(q\)</span> (for example <span class="math notranslate nohighlight">\(m = 11\)</span> with <span class="math notranslate nohighlight">\(n = 55\)</span>) <span class="math notranslate nohighlight">\(m^{\varphi(n)} \equiv 1\)</span> is <em>false</em>: <span class="math notranslate nohighlight">\(11^{40} \equiv 0 \pmod{11}\)</span>. The complete proof (Theorem 4.6.1) treats the case <span class="math notranslate nohighlight">\(p \mid m\)</span> separately and glues the two primes with the CRT.</p>
+</div>
+<p><strong>Is it true?</strong> “Encrypting the same message twice with the same public key gives different ciphertexts.” False for textbook RSA: <span class="math notranslate nohighlight">\(c = m^e \bmod n\)</span> is a function of <span class="math notranslate nohighlight">\(m\)</span> alone. This determinism is a weakness (Section 4.6.7).</p>
+<p><strong>Is it true?</strong> “If <span class="math notranslate nohighlight">\(e = 3\)</span>, then every message can be recovered from its ciphertext by taking a cube root in the integers.” False in general, true when <span class="math notranslate nohighlight">\(m^3 &lt; n\)</span> so that no reduction mod <span class="math notranslate nohighlight">\(n\)</span> takes place: that is a famous attack on unpadded small messages, demonstrated below.</p>
+</section>
+<section id="now-do-it-in-python">
+<h2>4.6.6 Now do it in Python<a class="headerlink" href="#now-do-it-in-python" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">strong_probable_prime</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">a</span><span class="p">):</span>
+    <span class="n">d</span><span class="p">,</span> <span class="n">s</span> <span class="o">=</span> <span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span>
+    <span class="k">while</span> <span class="n">d</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">d</span> <span class="o">//=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">s</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="nb">pow</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">x</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">True</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">s</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">x</span> <span class="o">*</span> <span class="n">x</span> <span class="o">%</span> <span class="n">n</span>
+        <span class="k">if</span> <span class="n">x</span> <span class="o">==</span> <span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">True</span>
+    <span class="k">return</span> <span class="kc">False</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">probably_prime</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">rng</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">4</span><span class="p">:</span> <span class="k">return</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span> <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">return</span> <span class="nb">all</span><span class="p">(</span><span class="n">strong_probable_prime</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">rng</span><span class="o">.</span><span class="n">randrange</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">k</span><span class="p">))</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">random_prime</span><span class="p">(</span><span class="n">bits</span><span class="p">,</span> <span class="n">rng</span><span class="p">):</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">getrandbits</span><span class="p">(</span><span class="n">bits</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="p">(</span><span class="n">bits</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span> <span class="o">|</span> <span class="mi">1</span>
+        <span class="k">if</span> <span class="n">probably_prime</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">rng</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">n</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">make_key</span><span class="p">(</span><span class="n">bits</span><span class="p">,</span> <span class="n">rng</span><span class="p">,</span> <span class="n">e</span><span class="o">=</span><span class="mi">65537</span><span class="p">):</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">p</span><span class="p">,</span> <span class="n">q</span> <span class="o">=</span> <span class="n">random_prime</span><span class="p">(</span><span class="n">bits</span><span class="p">,</span> <span class="n">rng</span><span class="p">),</span> <span class="n">random_prime</span><span class="p">(</span><span class="n">bits</span><span class="p">,</span> <span class="n">rng</span><span class="p">)</span>
+        <span class="n">phi</span> <span class="o">=</span> <span class="p">(</span><span class="n">p</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">q</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">p</span> <span class="o">!=</span> <span class="n">q</span> <span class="ow">and</span> <span class="n">math</span><span class="o">.</span><span class="n">gcd</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="n">phi</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">{</span><span class="s2">"n"</span><span class="p">:</span> <span class="n">p</span> <span class="o">*</span> <span class="n">q</span><span class="p">,</span> <span class="s2">"e"</span><span class="p">:</span> <span class="n">e</span><span class="p">,</span> <span class="s2">"d"</span><span class="p">:</span> <span class="nb">pow</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">phi</span><span class="p">),</span> <span class="s2">"p"</span><span class="p">:</span> <span class="n">p</span><span class="p">,</span> <span class="s2">"q"</span><span class="p">:</span> <span class="n">q</span><span class="p">,</span> <span class="s2">"phi"</span><span class="p">:</span> <span class="n">phi</span><span class="p">}</span>
+
+<span class="c1"># By hand (Example 4.6.1): p = 5, q = 11, e = 3</span>
+<span class="n">n</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">d</span> <span class="o">=</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">27</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"hand key: 3*27 mod 40 ="</span><span class="p">,</span> <span class="mi">3</span> <span class="o">*</span> <span class="mi">27</span> <span class="o">%</span> <span class="mi">40</span><span class="p">,</span> <span class="s2">"| encrypt 8:"</span><span class="p">,</span> <span class="nb">pow</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">n</span><span class="p">),</span> <span class="s2">"| decrypt 17:"</span><span class="p">,</span> <span class="nb">pow</span><span class="p">(</span><span class="mi">17</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"m = 11 (not coprime to n): c ="</span><span class="p">,</span> <span class="nb">pow</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">n</span><span class="p">),</span> <span class="s2">"-&gt; back to"</span><span class="p">,</span> <span class="nb">pow</span><span class="p">(</span><span class="nb">pow</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">n</span><span class="p">),</span> <span class="n">d</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"signature of 9:"</span><span class="p">,</span> <span class="nb">pow</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">n</span><span class="p">),</span> <span class="s2">"| verify:"</span><span class="p">,</span> <span class="nb">pow</span><span class="p">(</span><span class="nb">pow</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">n</span><span class="p">),</span> <span class="n">e</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span>
+
+<span class="c1"># Theorem 4.6.1 for every message and several small keys</span>
+<span class="n">good</span> <span class="o">=</span> <span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">q</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">11</span><span class="p">),</span> <span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mi">13</span><span class="p">),</span> <span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">11</span><span class="p">),</span> <span class="p">(</span><span class="mi">17</span><span class="p">,</span> <span class="mi">19</span><span class="p">),</span> <span class="p">(</span><span class="mi">23</span><span class="p">,</span> <span class="mi">29</span><span class="p">)]:</span>
+    <span class="n">n</span><span class="p">,</span> <span class="n">phi</span> <span class="o">=</span> <span class="n">p</span> <span class="o">*</span> <span class="n">q</span><span class="p">,</span> <span class="p">(</span><span class="n">p</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">q</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">e</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">phi</span><span class="p">)</span> <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">gcd</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">phi</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="nb">pow</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">phi</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+        <span class="n">total</span> <span class="o">+=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">good</span> <span class="o">+=</span> <span class="nb">pow</span><span class="p">(</span><span class="nb">pow</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">n</span><span class="p">),</span> <span class="n">d</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="o">==</span> <span class="n">m</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"RSA round trip holds for"</span><span class="p">,</span> <span class="n">good</span><span class="p">,</span> <span class="s2">"of"</span><span class="p">,</span> <span class="n">total</span><span class="p">,</span> <span class="s2">"messages (all m with 0 &lt;= m &lt; n, five keys)"</span><span class="p">)</span>
+
+<span class="c1"># Theorem 4.6.2: recover p and q from n and phi(n)</span>
+<span class="n">n</span><span class="p">,</span> <span class="n">phi</span> <span class="o">=</span> <span class="mi">143</span><span class="p">,</span> <span class="mi">120</span>
+<span class="n">s</span> <span class="o">=</span> <span class="n">n</span> <span class="o">-</span> <span class="n">phi</span> <span class="o">+</span> <span class="mi">1</span><span class="p">;</span> <span class="n">disc</span> <span class="o">=</span> <span class="n">s</span> <span class="o">*</span> <span class="n">s</span> <span class="o">-</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">n</span><span class="p">;</span> <span class="n">r</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">isqrt</span><span class="p">(</span><span class="n">disc</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"recovered factors of 143:"</span><span class="p">,</span> <span class="p">(</span><span class="n">s</span> <span class="o">-</span> <span class="n">r</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span><span class="p">,</span> <span class="p">(</span><span class="n">s</span> <span class="o">+</span> <span class="n">r</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The hand computations agree: encrypting 8 gives 17 and decrypting returns 8; the message 11 (not coprime to 55) survives the round trip; the signature of 9 is 4 and verifies. Across five different small keys, every message <span class="math notranslate nohighlight">\(0 \le m &lt; n\)</span> makes the round trip (that is, all 55 + 143 + 77 + 323 + 667 = 1,265 messages), which is exactly what Theorem 4.6.1 proves for all <span class="math notranslate nohighlight">\(m\)</span>. And <span class="math notranslate nohighlight">\(p, q = 11, 13\)</span> are recovered from <span class="math notranslate nohighlight">\(n = 143\)</span> and <span class="math notranslate nohighlight">\(\varphi(n) = 120\)</span>.</p>
+<p><strong>A toy RSA with 64-bit modulus.</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">rng</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">Random</span><span class="p">(</span><span class="mi">4601</span><span class="p">)</span>
+<span class="n">key</span> <span class="o">=</span> <span class="n">make_key</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="n">rng</span><span class="p">)</span>
+<span class="n">n</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">d</span> <span class="o">=</span> <span class="n">key</span><span class="p">[</span><span class="s2">"n"</span><span class="p">],</span> <span class="n">key</span><span class="p">[</span><span class="s2">"e"</span><span class="p">],</span> <span class="n">key</span><span class="p">[</span><span class="s2">"d"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"modulus bits:"</span><span class="p">,</span> <span class="n">n</span><span class="o">.</span><span class="n">bit_length</span><span class="p">(),</span> <span class="s2">"| e ="</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="s2">"| d has"</span><span class="p">,</span> <span class="n">d</span><span class="o">.</span><span class="n">bit_length</span><span class="p">(),</span> <span class="s2">"bits"</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">to_blocks</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">7</span><span class="p">):</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">encode</span><span class="p">()</span>
+    <span class="k">return</span> <span class="p">[</span><span class="nb">int</span><span class="o">.</span><span class="n">from_bytes</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="n">i</span><span class="p">:</span><span class="n">i</span> <span class="o">+</span> <span class="n">size</span><span class="p">],</span> <span class="s2">"big"</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">b</span><span class="p">),</span> <span class="n">size</span><span class="p">)]</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">from_blocks</span><span class="p">(</span><span class="n">blocks</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">7</span><span class="p">):</span>
+    <span class="k">return</span> <span class="sa">b</span><span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">to_bytes</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="s2">"big"</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">blocks</span><span class="p">)</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="sa">b</span><span class="s2">"</span><span class="se">\x00</span><span class="s2">"</span><span class="p">)</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span>
+
+<span class="n">msg</span> <span class="o">=</span> <span class="s2">"Number theory!"</span>
+<span class="n">blocks</span> <span class="o">=</span> <span class="n">to_blocks</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<span class="n">cipher</span> <span class="o">=</span> <span class="p">[</span><span class="nb">pow</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">blocks</span><span class="p">]</span>
+<span class="n">plain</span> <span class="o">=</span> <span class="p">[</span><span class="nb">pow</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cipher</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"blocks &lt; n:"</span><span class="p">,</span> <span class="nb">all</span><span class="p">(</span><span class="n">m</span> <span class="o">&lt;</span> <span class="n">n</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">blocks</span><span class="p">),</span> <span class="s2">"| decrypted:"</span><span class="p">,</span> <span class="nb">repr</span><span class="p">(</span><span class="n">from_blocks</span><span class="p">(</span><span class="n">plain</span><span class="p">)))</span>
+
+<span class="c1"># Signature of a hash (toy: SHA-256 reduced mod n)</span>
+<span class="n">digest</span> <span class="o">=</span> <span class="nb">int</span><span class="o">.</span><span class="n">from_bytes</span><span class="p">(</span><span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="n">msg</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span><span class="o">.</span><span class="n">digest</span><span class="p">(),</span> <span class="s2">"big"</span><span class="p">)</span> <span class="o">%</span> <span class="n">n</span>
+<span class="n">sig</span> <span class="o">=</span> <span class="nb">pow</span><span class="p">(</span><span class="n">digest</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"signature verifies:"</span><span class="p">,</span> <span class="nb">pow</span><span class="p">(</span><span class="n">sig</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="o">==</span> <span class="n">digest</span><span class="p">,</span>
+      <span class="s2">"| verifies after changing the message:"</span><span class="p">,</span>
+      <span class="nb">pow</span><span class="p">(</span><span class="n">sig</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="o">==</span> <span class="nb">int</span><span class="o">.</span><span class="n">from_bytes</span><span class="p">(</span><span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">((</span><span class="n">msg</span> <span class="o">+</span> <span class="s1">'.'</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span><span class="o">.</span><span class="n">digest</span><span class="p">(),</span> <span class="s2">"big"</span><span class="p">)</span> <span class="o">%</span> <span class="n">n</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>A 14-character message splits into two 7-byte blocks, each smaller than the 64-bit modulus; encryption and decryption return the original text. The signature of the hash verifies, and it stops verifying if the message changes by even one character. (This toy uses a 64-bit modulus, which any laptop can factor in a fraction of a second; real keys use 2048 bits or more. It must <strong>never</strong> be used to protect real data.)</p>
+</section>
+<section id="data-science-connection">
+<h2>4.6.7 Data science connection<a class="headerlink" href="#data-science-connection" title="Link to this heading">#</a></h2>
+<p><strong>Pseudonymizing identifiers.</strong> A data team wants to share a table with a partner without revealing raw customer IDs, so it replaces each ID by its RSA encryption under a public key whose private key is kept by the data owner. The file <code class="docutils literal notranslate"><span class="pre">customer_ids.csv</span></code> has 300 simulated six-digit customer IDs (100000 to 999999). Because the encryption is deterministic, the same ID always maps to the same token, so tables can still be <em>joined</em>. But is it safe?</p>
+<p>An attacker holding only the public key can encrypt <em>every possible ID</em> (there are only 900,000 six-digit numbers), build a lookup table from token to ID, and invert the whole file without ever touching the private key.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ids</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"../data/customer_ids.csv"</span><span class="p">)</span>
+<span class="n">ids</span><span class="p">[</span><span class="s2">"token"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="nb">pow</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="n">e</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">ids</span><span class="o">.</span><span class="n">customer_id</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span>   <span class="c1"># tokens exceed 2^63</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"first rows (id, token):"</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">ids</span><span class="o">.</span><span class="n">customer_id</span><span class="p">[:</span><span class="mi">2</span><span class="p">],</span> <span class="n">ids</span><span class="o">.</span><span class="n">token</span><span class="p">[:</span><span class="mi">2</span><span class="p">])))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"same ID gives same token:"</span><span class="p">,</span> <span class="nb">pow</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">ids</span><span class="o">.</span><span class="n">customer_id</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="n">e</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="o">==</span> <span class="n">ids</span><span class="o">.</span><span class="n">token</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+      <span class="s2">"| distinct tokens:"</span><span class="p">,</span> <span class="n">ids</span><span class="o">.</span><span class="n">token</span><span class="o">.</span><span class="n">nunique</span><span class="p">(),</span> <span class="s2">"of"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">ids</span><span class="p">))</span>
+
+<span class="n">lookup</span> <span class="o">=</span> <span class="p">{</span><span class="nb">pow</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span> <span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">100000</span><span class="p">,</span> <span class="mi">1000000</span><span class="p">)}</span>          <span class="c1"># attacker's table, public key only</span>
+<span class="n">recovered</span> <span class="o">=</span> <span class="n">ids</span><span class="o">.</span><span class="n">token</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">lookup</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"IDs recovered by the dictionary attack:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">((</span><span class="n">recovered</span> <span class="o">==</span> <span class="n">ids</span><span class="o">.</span><span class="n">customer_id</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">"of"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">ids</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"size of the attacker's table:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">lookup</span><span class="p">),</span> <span class="s2">"entries"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>All 300 IDs are recovered, using only the public key and a table of 900,000 entries that takes seconds to build. The weakness is not in the number theory of RSA (Theorem 4.6.1 is correct) but in its <em>deterministic</em> use on a small space of possible messages. Real systems add random padding, so that the same message encrypts to a different ciphertext each time, which would also remove the joinability that the data team wanted. That is a genuine design trade-off, and it shows why “encrypting the ID” is not a substitute for a privacy design.</p>
+<p><strong>Small messages and small exponents.</strong> If <span class="math notranslate nohighlight">\(m^e &lt; n\)</span>, no reduction takes place and the ciphertext is just the integer <span class="math notranslate nohighlight">\(m^e\)</span>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">icbrt</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+    <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="p">((</span><span class="n">x</span><span class="o">.</span><span class="n">bit_length</span><span class="p">()</span> <span class="o">+</span> <span class="mi">2</span><span class="p">)</span> <span class="o">//</span> <span class="mi">3</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">while</span> <span class="n">lo</span> <span class="o">&lt;</span> <span class="n">hi</span><span class="p">:</span>
+        <span class="n">mid</span> <span class="o">=</span> <span class="p">(</span><span class="n">lo</span> <span class="o">+</span> <span class="n">hi</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
+        <span class="k">if</span> <span class="n">mid</span><span class="o">**</span><span class="mi">3</span> <span class="o">&lt;=</span> <span class="n">x</span><span class="p">:</span> <span class="n">lo</span> <span class="o">=</span> <span class="n">mid</span>
+        <span class="k">else</span><span class="p">:</span> <span class="n">hi</span> <span class="o">=</span> <span class="n">mid</span> <span class="o">-</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">lo</span>
+
+<span class="n">key3</span> <span class="o">=</span> <span class="n">make_key</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="n">random</span><span class="o">.</span><span class="n">Random</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="n">e</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>                  <span class="c1"># a 128-bit modulus with public exponent 3</span>
+<span class="n">m_small</span> <span class="o">=</span> <span class="nb">int</span><span class="o">.</span><span class="n">from_bytes</span><span class="p">(</span><span class="sa">b</span><span class="s2">"YES"</span><span class="p">,</span> <span class="s2">"big"</span><span class="p">)</span>
+<span class="n">c3</span> <span class="o">=</span> <span class="nb">pow</span><span class="p">(</span><span class="n">m_small</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">key3</span><span class="p">[</span><span class="s2">"n"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"modulus bits:"</span><span class="p">,</span> <span class="n">key3</span><span class="p">[</span><span class="s2">"n"</span><span class="p">]</span><span class="o">.</span><span class="n">bit_length</span><span class="p">(),</span> <span class="s2">"| m^3 &lt; n:"</span><span class="p">,</span> <span class="n">m_small</span><span class="o">**</span><span class="mi">3</span> <span class="o">&lt;</span> <span class="n">key3</span><span class="p">[</span><span class="s2">"n"</span><span class="p">],</span>
+      <span class="s2">"| recovered by an integer cube root:"</span><span class="p">,</span> <span class="n">icbrt</span><span class="p">(</span><span class="n">c3</span><span class="p">)</span><span class="o">.</span><span class="n">to_bytes</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="s2">"big"</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>With <span class="math notranslate nohighlight">\(e = 3\)</span> and a 128-bit modulus, the three-byte message <span class="math notranslate nohighlight">\(\texttt{YES}\)</span> has <span class="math notranslate nohighlight">\(m^3 &lt; n\)</span> (no reduction mod <span class="math notranslate nohighlight">\(n\)</span> happens), so an integer cube root recovers it immediately, with no private key. (With the 64-bit modulus above, <span class="math notranslate nohighlight">\(m^3\)</span> would exceed <span class="math notranslate nohighlight">\(n\)</span> and this particular attack would not apply.) (This is why unpadded RSA with small <span class="math notranslate nohighlight">\(e\)</span> is unsafe for short messages.)</p>
+<p><strong>How hard is factoring?</strong> For a modulus <span class="math notranslate nohighlight">\(n = pq\)</span>, trial division finds the smaller prime after about <span class="math notranslate nohighlight">\(p/2\)</span> trials of odd divisors, so the work doubles with every extra bit. We count the trial divisions needed for random primes of <span class="math notranslate nohighlight">\(b\)</span> bits.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">rng2</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">Random</span><span class="p">(</span><span class="mi">46</span><span class="p">)</span>
+<span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">bits</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">27</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span>
+    <span class="n">counts</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">20</span><span class="p">):</span>
+        <span class="n">p</span><span class="p">,</span> <span class="n">q</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">([</span><span class="n">random_prime</span><span class="p">(</span><span class="n">bits</span><span class="p">,</span> <span class="n">rng2</span><span class="p">),</span> <span class="n">random_prime</span><span class="p">(</span><span class="n">bits</span><span class="p">,</span> <span class="n">rng2</span><span class="p">)])</span>
+        <span class="n">N</span><span class="p">,</span> <span class="n">trials</span><span class="p">,</span> <span class="n">f</span> <span class="o">=</span> <span class="n">p</span> <span class="o">*</span> <span class="n">q</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">3</span>
+        <span class="k">while</span> <span class="n">N</span> <span class="o">%</span> <span class="n">f</span><span class="p">:</span>
+            <span class="n">f</span> <span class="o">+=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">trials</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="n">counts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">trials</span><span class="p">)</span>
+    <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">bits</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">counts</span><span class="p">))))</span>
+<span class="n">fac</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"bits_per_prime"</span><span class="p">,</span> <span class="s2">"median_trial_divisions"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fac</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">))</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">semilogy</span><span class="p">(</span><span class="n">fac</span><span class="o">.</span><span class="n">bits_per_prime</span><span class="p">,</span> <span class="n">fac</span><span class="o">.</span><span class="n">median_trial_divisions</span><span class="p">,</span> <span class="s2">"o-"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#C44E52"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"median trial divisions"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">semilogy</span><span class="p">(</span><span class="n">fac</span><span class="o">.</span><span class="n">bits_per_prime</span><span class="p">,</span> <span class="mf">2.0</span><span class="o">**</span><span class="p">(</span><span class="n">fac</span><span class="o">.</span><span class="n">bits_per_prime</span> <span class="o">-</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">"--"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">r</span><span class="s2">"$2^{b-2}$"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"bits per prime"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"trial divisions to factor n = pq"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Trial division: work doubles per bit"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">bar</span><span class="p">([</span><span class="s2">"IDs recovered"</span><span class="p">,</span> <span class="s2">"IDs not recovered"</span><span class="p">],</span> <span class="p">[</span><span class="nb">int</span><span class="p">((</span><span class="n">recovered</span> <span class="o">==</span> <span class="n">ids</span><span class="o">.</span><span class="n">customer_id</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="nb">int</span><span class="p">((</span><span class="n">recovered</span> <span class="o">!=</span> <span class="n">ids</span><span class="o">.</span><span class="n">customer_id</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())],</span>
+          <span class="n">color</span><span class="o">=</span><span class="p">[</span><span class="s2">"#C44E52"</span><span class="p">,</span> <span class="s2">"#55A868"</span><span class="p">])</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"number of customer IDs"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Dictionary attack on deterministic tokens"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span> <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"../figures/fig_4_6_rsa.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">130</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><img alt="Figure 4.6" src="../_images/fig_4_6_rsa.png" /></p>
+<p><em>Figure 4.6. Left: the number of trial divisions needed to factor <span class="math notranslate nohighlight">\(n = pq\)</span> grows by a factor of about 2 for each extra bit of the smaller prime (log scale). Right: results of the dictionary attack on the deterministic tokens.</em></p>
+<p><strong>Reading the result.</strong> Trial division becomes infeasible quickly, which supports the intuition behind RSA, but note two cautions. First, the best factoring algorithms are far faster than trial division, so key sizes are chosen against those algorithms, not against this one. Second, the dictionary attack needed <em>no</em> factoring at all: the real risk is often in how a cipher is used, not in the mathematics of the cipher. (Counts here come from simulated data and a seeded random generator.)</p>
+<p><strong>Looking ahead.</strong> In Unit 5 we turn from linear to polynomial congruences, which will lead us to quadratic residues and to the law of quadratic reciprocity.</p>
+</section>
+<section id="exercises">
+<h2>4.6.8 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Which key is published in RSA, and which is kept secret?</p></li>
+<li><p>For <span class="math notranslate nohighlight">\(p = 3\)</span> and <span class="math notranslate nohighlight">\(q = 11\)</span> find <span class="math notranslate nohighlight">\(n\)</span> and <span class="math notranslate nohighlight">\(\varphi(n)\)</span>.</p></li>
+<li><p>Is <span class="math notranslate nohighlight">\(e = 5\)</span> a valid public exponent when <span class="math notranslate nohighlight">\(\varphi(n) = 40\)</span>?</p></li>
+<li><p>True or false: RSA encryption of the same message with the same key always produces the same ciphertext.</p></li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="5">
+<li><p>For <span class="math notranslate nohighlight">\(p = 11\)</span>, <span class="math notranslate nohighlight">\(q = 13\)</span>, <span class="math notranslate nohighlight">\(e = 7\)</span>: find <span class="math notranslate nohighlight">\(n\)</span>, <span class="math notranslate nohighlight">\(\varphi(n)\)</span>, and <span class="math notranslate nohighlight">\(d\)</span> (note <span class="math notranslate nohighlight">\(7\cdot 103 = 721 = 6\cdot 120 + 1\)</span>). Encrypt <span class="math notranslate nohighlight">\(m = 9\)</span> and decrypt your answer.</p></li>
+<li><p>For <span class="math notranslate nohighlight">\(p = 7\)</span>, <span class="math notranslate nohighlight">\(q = 11\)</span>, <span class="math notranslate nohighlight">\(e = 7\)</span>: find <span class="math notranslate nohighlight">\(d\)</span> and encrypt <span class="math notranslate nohighlight">\(m = 2\)</span>.</p></li>
+<li><p>A public key is <span class="math notranslate nohighlight">\((n, e) = (91, 5)\)</span>. Factor <span class="math notranslate nohighlight">\(n\)</span>, find <span class="math notranslate nohighlight">\(\varphi(n)\)</span> and the private key <span class="math notranslate nohighlight">\(d\)</span>.</p></li>
+<li><p>For the key of Example 4.6.1 sign <span class="math notranslate nohighlight">\(m = 4\)</span> and verify the signature.</p></li>
+</ol>
+</section>
+<section id="intermediate-practice">
+<h3>Intermediate Practice<a class="headerlink" href="#intermediate-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="9">
+<li><p>Prove, as a two-column proof, that if <span class="math notranslate nohighlight">\(n = pq\)</span> with distinct primes <span class="math notranslate nohighlight">\(p, q\)</span> and <span class="math notranslate nohighlight">\(ed \equiv 1 \pmod{\operatorname{lcm}(p-1, q-1)}\)</span>, then <span class="math notranslate nohighlight">\(m^{ed} \equiv m \pmod n\)</span> for all <span class="math notranslate nohighlight">\(m\)</span>. (So the smaller modulus <span class="math notranslate nohighlight">\(\operatorname{lcm}(p-1, q-1)\)</span> also works.)</p></li>
+<li><p>Prove that <span class="math notranslate nohighlight">\(\gcd(e, \varphi(n)) = 1\)</span> is necessary: if <span class="math notranslate nohighlight">\(\gcd(e, \varphi(n)) &gt; 1\)</span>, show that encryption is not one-to-one on units modulo <span class="math notranslate nohighlight">\(n\)</span> (there are two units with the same <span class="math notranslate nohighlight">\(e\)</span>-th power).</p></li>
+<li><p>Prove that the signature scheme cannot be forged by multiplication of signatures in the following sense: if <span class="math notranslate nohighlight">\(s_1, s_2\)</span> are signatures of <span class="math notranslate nohighlight">\(m_1, m_2\)</span>, then <span class="math notranslate nohighlight">\(s_1s_2 \bmod n\)</span> is a signature of <span class="math notranslate nohighlight">\(m_1m_2 \bmod n\)</span>. (This property is a weakness; explain why hashing helps.)</p></li>
+<li><p>Prove that if <span class="math notranslate nohighlight">\(n = pq\)</span> and an attacker finds an <span class="math notranslate nohighlight">\(m \not\equiv 0\)</span> with <span class="math notranslate nohighlight">\(m^2 \equiv 1 \pmod n\)</span> and <span class="math notranslate nohighlight">\(m \not\equiv \pm 1 \pmod n\)</span>, then <span class="math notranslate nohighlight">\(\gcd(m - 1, n)\)</span> is a nontrivial factor of <span class="math notranslate nohighlight">\(n\)</span>.</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="13">
+<li><p><strong>Valid or invalid?</strong> “RSA is secure because <span class="math notranslate nohighlight">\(n\)</span> is large.” Evaluate the claim using the dictionary attack.</p></li>
+<li><p><strong>Counterexample or proof?</strong> “If <span class="math notranslate nohighlight">\(p = q\)</span> then RSA with <span class="math notranslate nohighlight">\(n = p^2\)</span> still works for every message <span class="math notranslate nohighlight">\(m\)</span>.” Test <span class="math notranslate nohighlight">\(p = 3\)</span>, <span class="math notranslate nohighlight">\(e = 5\)</span> with a suitable <span class="math notranslate nohighlight">\(d\)</span>, and decide.</p></li>
+<li><p><strong>Is it true?</strong> “Anyone who can compute <span class="math notranslate nohighlight">\(d\)</span> from <span class="math notranslate nohighlight">\((n, e)\)</span> can factor <span class="math notranslate nohighlight">\(n\)</span>.” Argue using Theorem 4.6.2 and the relation <span class="math notranslate nohighlight">\(ed \equiv 1 \pmod{\varphi(n)}\)</span>.</p></li>
+<li><p><strong>Is it true?</strong> “If the same message is sent to three different people with pairwise coprime moduli <span class="math notranslate nohighlight">\(n_1, n_2, n_3\)</span> and the same <span class="math notranslate nohighlight">\(e = 3\)</span>, nothing leaks.” Think about the CRT.</p></li>
+</ol>
+</section>
+<section id="python-practice">
+<h3>Python Practice<a class="headerlink" href="#python-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="17">
+<li><p>Generate a toy 64-bit RSA key with <code class="docutils literal notranslate"><span class="pre">make_key(32,</span> <span class="pre">random.Random(5))</span></code> and encrypt/decrypt the text “Hello, number theory”. How many 7-byte blocks are needed?</p></li>
+<li><p>Verify Theorem 4.6.1 exhaustively for all keys with <span class="math notranslate nohighlight">\(p, q\)</span> odd primes below 30, <span class="math notranslate nohighlight">\(p &lt; q\)</span>, using the smallest valid <span class="math notranslate nohighlight">\(e &gt; 1\)</span>. Count the keys and the messages tested.</p></li>
+<li><p>Factor <span class="math notranslate nohighlight">\(n = 8051\)</span> and <span class="math notranslate nohighlight">\(n = 10403\)</span> by Fermat’s method (look for <span class="math notranslate nohighlight">\(a \ge \lceil\sqrt n\rceil\)</span> with <span class="math notranslate nohighlight">\(a^2 - n\)</span> a perfect square), and compare the number of steps with trial division. When is Fermat’s method fast?</p></li>
+<li><p>Rebuild the dictionary attack for IDs of 4 digits and for 8 digits (only for a random sample of 1,000 candidates in the 8-digit case, extrapolating the time) and report how the attack cost grows.</p></li>
+</ol>
+</section>
+<section id="visualization-practice">
+<h3>Visualization Practice<a class="headerlink" href="#visualization-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="21">
+<li><p>Plot the ciphertexts <span class="math notranslate nohighlight">\(c = m^3 \bmod 55\)</span> for <span class="math notranslate nohighlight">\(m = 0, \dots, 54\)</span> and describe the pattern. Is the map one-to-one?</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="22">
+<li><p>Prove that if <span class="math notranslate nohighlight">\(n = pq\)</span> with <span class="math notranslate nohighlight">\(q = p + 2\)</span> (twin primes), then Fermat’s method factors <span class="math notranslate nohighlight">\(n\)</span> in the very first step. (Write <span class="math notranslate nohighlight">\(n = a^2 - b^2\)</span> with <span class="math notranslate nohighlight">\(a = (p+q)/2\)</span> and <span class="math notranslate nohighlight">\(b = (q-p)/2\)</span>.)</p></li>
+<li><p>Prove that for <span class="math notranslate nohighlight">\(n = pq\)</span> the number of messages <span class="math notranslate nohighlight">\(m\)</span> with <span class="math notranslate nohighlight">\(0 \le m &lt; n\)</span> and <span class="math notranslate nohighlight">\(m^e \equiv m \pmod n\)</span> (the “unconcealed” messages) is <span class="math notranslate nohighlight">\((1 + \gcd(e - 1, p - 1))(1 + \gcd(e - 1, q - 1))\)</span>.</p></li>
+</ol>
+</section>
+<section id="hints-and-solutions">
+<h3>Hints and Solutions<a class="headerlink" href="#hints-and-solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p>The public key <span class="math notranslate nohighlight">\((n, e)\)</span> is published; the private key <span class="math notranslate nohighlight">\(d\)</span> is secret.</p></li>
+<li><p><span class="math notranslate nohighlight">\(n = 33\)</span>, <span class="math notranslate nohighlight">\(\varphi(n) = 2\cdot 10 = 20\)</span>.</p></li>
+<li><p>No: <span class="math notranslate nohighlight">\(\gcd(5, 40) = 5\)</span>.</p></li>
+<li><p>True (textbook RSA is deterministic).</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<ol class="arabic simple" start="5">
+<li><p><span class="math notranslate nohighlight">\(n = 143\)</span>, <span class="math notranslate nohighlight">\(\varphi = 120\)</span>, <span class="math notranslate nohighlight">\(d = 103\)</span>. <span class="math notranslate nohighlight">\(9^7 \bmod 143\)</span>: <span class="math notranslate nohighlight">\(9^2 = 81\)</span>, <span class="math notranslate nohighlight">\(9^4 = 6561 \equiv 6561 - 45\cdot 143 = 6561 - 6435 = 126\)</span>, <span class="math notranslate nohighlight">\(9^6 = 126\cdot 81 = 10206 \equiv 10206 - 71\cdot 143 = 10206 - 10153 = 53\)</span>, <span class="math notranslate nohighlight">\(9^7 \equiv 53\cdot 9 = 477 \equiv 477 - 3\cdot 143 = 48\)</span>. So <span class="math notranslate nohighlight">\(c = 48\)</span>. Decrypting <span class="math notranslate nohighlight">\(48^{103} \bmod 143\)</span> returns 9 (check by computer).</p></li>
+<li><p><span class="math notranslate nohighlight">\(\varphi(77) = 60\)</span> and <span class="math notranslate nohighlight">\(\gcd(7, 60) = 1\)</span>; <span class="math notranslate nohighlight">\(7\cdot 43 = 301 = 5\cdot 60 + 1\)</span>, so <span class="math notranslate nohighlight">\(d = 43\)</span>. <span class="math notranslate nohighlight">\(2^7 = 128 \equiv 51 \pmod{77}\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(91 = 7\cdot 13\)</span>, <span class="math notranslate nohighlight">\(\varphi = 72\)</span>; <span class="math notranslate nohighlight">\(5d \equiv 1 \pmod{72}\)</span>: <span class="math notranslate nohighlight">\(5\cdot 29 = 145 = 2\cdot 72 + 1\)</span>, so <span class="math notranslate nohighlight">\(d = 29\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(s = 4^{27} \bmod 55\)</span>. Modulo 5: <span class="math notranslate nohighlight">\(4 \equiv -1\)</span>, <span class="math notranslate nohighlight">\(s \equiv -1 = 4\)</span>. Modulo 11: <span class="math notranslate nohighlight">\(4^{5} = 1024 \equiv 1\)</span>, so <span class="math notranslate nohighlight">\(4^{27} = 4^{25}\cdot 4^2 \equiv 16 \equiv 5\)</span>. So <span class="math notranslate nohighlight">\(s \equiv 4 \pmod 5\)</span>, <span class="math notranslate nohighlight">\(s \equiv 5 \pmod{11}\)</span>, giving <span class="math notranslate nohighlight">\(s = 49\)</span>. Verify <span class="math notranslate nohighlight">\(49^3 \bmod 55\)</span>: <span class="math notranslate nohighlight">\(49 \equiv -6\)</span>, <span class="math notranslate nohighlight">\((-6)^3 = -216 \equiv -216 + 220 = 4\)</span>. ✓</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Intermediate Practice</p>
+<ol class="arabic simple" start="9">
+<li><p>Same proof as Theorem 4.6.1: <span class="math notranslate nohighlight">\(ed = 1 + k\cdot\operatorname{lcm}(p-1, q-1)\)</span>, and <span class="math notranslate nohighlight">\(p - 1\)</span> divides <span class="math notranslate nohighlight">\(\operatorname{lcm}\)</span>, so <span class="math notranslate nohighlight">\(m^{p-1} \equiv 1\)</span> still gives <span class="math notranslate nohighlight">\(m^{ed} \equiv m \pmod p\)</span>; likewise for <span class="math notranslate nohighlight">\(q\)</span>.</p></li>
+<li><p>If <span class="math notranslate nohighlight">\(g = \gcd(e, \varphi(n)) &gt; 1\)</span>, the units modulo <span class="math notranslate nohighlight">\(p\)</span> have an element <span class="math notranslate nohighlight">\(u\)</span> of order <span class="math notranslate nohighlight">\(g'\)</span> dividing <span class="math notranslate nohighlight">\(g\)</span> with <span class="math notranslate nohighlight">\(g' &gt; 1\)</span> (Lecture 6.5 for existence); then <span class="math notranslate nohighlight">\(u^e = 1 = 1^e\)</span> with <span class="math notranslate nohighlight">\(u \ne 1\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\((m_1^d)(m_2^d) = (m_1m_2)^d\)</span>. Hashing breaks the multiplicative structure: <span class="math notranslate nohighlight">\(H(m_1)H(m_2) \ne H(m_1m_2)\)</span> in general.</p></li>
+<li><p><span class="math notranslate nohighlight">\(n \mid (m - 1)(m + 1)\)</span> but <span class="math notranslate nohighlight">\(n \nmid m - 1\)</span> and <span class="math notranslate nohighlight">\(n \nmid m + 1\)</span>, so <span class="math notranslate nohighlight">\(\gcd(m - 1, n)\)</span> is a divisor of <span class="math notranslate nohighlight">\(n\)</span> other than <span class="math notranslate nohighlight">\(1\)</span> and <span class="math notranslate nohighlight">\(n\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<ol class="arabic simple" start="13">
+<li><p>Invalid. The dictionary attack recovered all IDs with a large modulus: security depends on the use (padding, size of the message space), not on <span class="math notranslate nohighlight">\(n\)</span> alone.</p></li>
+<li><p>False. Take <span class="math notranslate nohighlight">\(p = 3\)</span>, <span class="math notranslate nohighlight">\(n = 9\)</span>, <span class="math notranslate nohighlight">\(\varphi(9) = 6\)</span>, <span class="math notranslate nohighlight">\(e = 5\)</span>, so <span class="math notranslate nohighlight">\(d = 5\)</span> (<span class="math notranslate nohighlight">\(5\cdot 5 = 25 \equiv 1 \pmod 6\)</span>). For <span class="math notranslate nohighlight">\(m = 3\)</span>: <span class="math notranslate nohighlight">\(3^5 = 243 \equiv 0 \pmod 9\)</span>, and then <span class="math notranslate nohighlight">\(0^5 = 0 \ne 3\)</span>. The proof of Theorem 4.6.1 needs <em>distinct</em> primes: for <span class="math notranslate nohighlight">\(n = p^2\)</span> messages divisible by <span class="math notranslate nohighlight">\(p\)</span> are not recovered.</p></li>
+<li><p>True. If <span class="math notranslate nohighlight">\(d\)</span> is known then <span class="math notranslate nohighlight">\(ed - 1\)</span> is a multiple of <span class="math notranslate nohighlight">\(\varphi(n)\)</span>, and there is a standard randomized method that turns such a multiple into a factorization of <span class="math notranslate nohighlight">\(n\)</span> (it finds a non-trivial square root of 1, as in Exercise 12); I do not prove that method here. If <span class="math notranslate nohighlight">\(\varphi(n)\)</span> itself is known, Theorem 4.6.2 factors <span class="math notranslate nohighlight">\(n\)</span> at once.</p></li>
+<li><p>False. The three ciphertexts <span class="math notranslate nohighlight">\(c_i \equiv m^3 \pmod{n_i}\)</span> determine <span class="math notranslate nohighlight">\(m^3\)</span> modulo <span class="math notranslate nohighlight">\(n_1n_2n_3\)</span> by the CRT, and since <span class="math notranslate nohighlight">\(m &lt; n_i\)</span> we have <span class="math notranslate nohighlight">\(m^3 &lt; n_1n_2n_3\)</span>, so <span class="math notranslate nohighlight">\(m^3\)</span> is recovered exactly and <span class="math notranslate nohighlight">\(m\)</span> is its integer cube root. (This is known as Håstad’s broadcast attack; I have only sketched it here.)</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Hints for Python, Visualization, and Challenge problems</p>
+<p><strong>17.</strong> The text has 20 bytes, so <span class="math notranslate nohighlight">\(\lceil 20/7 \rceil = 3\)</span> blocks of 7 bytes.</p>
+<p><strong>18.</strong> Loop over prime pairs, find the smallest <span class="math notranslate nohighlight">\(e &gt; 1\)</span> with <code class="docutils literal notranslate"><span class="pre">math.gcd(e,</span> <span class="pre">phi)</span> <span class="pre">==</span> <span class="pre">1</span></code>, and test every <span class="math notranslate nohighlight">\(m\)</span>; report both counts.</p>
+<p><strong>19.</strong> Start from <span class="math notranslate nohighlight">\(a = \lceil\sqrt n\rceil\)</span> and increase until <span class="math notranslate nohighlight">\(a^2 - n\)</span> is a perfect square. Fast when <span class="math notranslate nohighlight">\(p\)</span> and <span class="math notranslate nohighlight">\(q\)</span> are close together.</p>
+<p><strong>20.</strong> The table has <span class="math notranslate nohighlight">\(9\times 10^{d-1}\)</span> entries for <span class="math notranslate nohighlight">\(d\)</span>-digit IDs, so the attack cost is multiplied by 10 for each extra digit.</p>
+<p><strong>21.</strong> The map is one-to-one on all of <span class="math notranslate nohighlight">\(0, \dots, 54\)</span> (Theorem 4.6.1: <span class="math notranslate nohighlight">\(m \mapsto m^3\)</span> has inverse <span class="math notranslate nohighlight">\(m \mapsto m^{27}\)</span>).</p>
+<p><strong>22.</strong> <span class="math notranslate nohighlight">\(n = pq = a^2 - b^2\)</span> with <span class="math notranslate nohighlight">\(a = (p+q)/2\)</span> and <span class="math notranslate nohighlight">\(b = (q-p)/2\)</span>. If <span class="math notranslate nohighlight">\(q - p = 2\)</span>, then <span class="math notranslate nohighlight">\(b = 1\)</span> and <span class="math notranslate nohighlight">\(a = \lceil\sqrt n\rceil\)</span> (since <span class="math notranslate nohighlight">\(a^2 = n + 1\)</span>).</p>
+<p><strong>23.</strong> <span class="math notranslate nohighlight">\(m^e \equiv m \pmod p\)</span> has <span class="math notranslate nohighlight">\(1 + \gcd(e - 1, p - 1)\)</span> solutions modulo <span class="math notranslate nohighlight">\(p\)</span> (the solution <span class="math notranslate nohighlight">\(0\)</span> plus the <span class="math notranslate nohighlight">\(\gcd\)</span>-many solutions of <span class="math notranslate nohighlight">\(m^{e-1} \equiv 1\)</span>, using a primitive root, Lecture 6.5); combine with the CRT.</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>4.6.9 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>A public-key cryptosystem lets anyone encrypt with a published key while only the owner can decrypt. In <strong>RSA</strong>, <span class="math notranslate nohighlight">\(n = pq\)</span>, <span class="math notranslate nohighlight">\(e\)</span> is coprime to <span class="math notranslate nohighlight">\(\varphi(n)\)</span>, and <span class="math notranslate nohighlight">\(d\)</span> is the inverse of <span class="math notranslate nohighlight">\(e\)</span> modulo <span class="math notranslate nohighlight">\(\varphi(n)\)</span>; encryption is <span class="math notranslate nohighlight">\(c = m^e \bmod n\)</span> and decryption is <span class="math notranslate nohighlight">\(m = c^d \bmod n\)</span>. The proof that <span class="math notranslate nohighlight">\((m^e)^d \equiv m\)</span> for <strong>every</strong> <span class="math notranslate nohighlight">\(m\)</span> uses Fermat’s Little Theorem modulo each prime and the CRT, so it also covers messages divisible by <span class="math notranslate nohighlight">\(p\)</span> or <span class="math notranslate nohighlight">\(q\)</span>. Signatures reverse the roles of the keys, and knowing <span class="math notranslate nohighlight">\(\varphi(n)\)</span> is equivalent to knowing the factors of <span class="math notranslate nohighlight">\(n\)</span>. In the simulated example, a deterministic encryption of six-digit IDs was undone completely (300 of 300 recovered) by an attacker who used only the public key, which shows that the mathematical correctness of RSA is not the same as the security of a system built with it.</p>
+<div class="note admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>In 60 seconds, explain to a classmate why RSA decryption returns the original message even when the message shares a factor with <span class="math notranslate nohighlight">\(n\)</span>. Use the phrase “modulo each prime” and the Chinese Remainder Theorem.</p>
+</div>
+<p><em>Parallel reading:</em> Burton, <em>Elementary Number Theory</em>, Chapter 10 (Introduction to Cryptography), especially the section “From Caesar Cipher to Public Key Cryptography”; Rosen, <em>Elementary Number Theory and Its Applications</em>, Section 7.3 (Exponentiation Ciphers) and Section 7.4 (Public-Key Cryptography). Original sources: R. Rivest, A. Shamir, and L. Adleman, “A Method for Obtaining Digital Signatures and Public-Key Cryptosystems,” <em>Communications of the ACM</em> 21(2), 1978, pp. 120–126; W. Diffie and M. Hellman, “New Directions in Cryptography,” <em>IEEE Transactions on Information Theory</em>, 1976.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch04"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="05-primality.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">4.5 Primality Testing</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../ch05/00-overview.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Unit 5: Congruences of Higher Degree</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-idea-of-a-public-key">4.6.1 The idea of a public key</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rsa-and-why-it-works">4.6.2 RSA and why it works</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#signatures-and-why-factoring-breaks-rsa">4.6.3 Signatures, and why factoring breaks RSA</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">4.6.4 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">4.6.5 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">4.6.6 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">4.6.7 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">4.6.8 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">4.6.9 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

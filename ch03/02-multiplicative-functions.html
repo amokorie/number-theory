@@ -1,0 +1,990 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>3.2 Multiplicative Functions &#8212; MTSC 317 Number Theory for Data Science</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "Q": "\\mathbb{Q}", "R": "\\mathbb{R}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch03/02-multiplicative-functions';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="3.3 Perfect Numbers" href="03-perfect-numbers.html" />
+    <link rel="prev" title="3.1 The Sum of Divisors" href="01-sum-of-divisors.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">MTSC 317 Number Theory for Data Science</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    MTSC 317 Number Theory for Data Science
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Lecture Notes</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch01/00-overview.html">Unit 1: Divisibility</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/01-gcd-lcm.html">1.1 GCD and LCM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/02-division-algorithm.html">1.2 The Division Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/03-euclidean-algorithm.html">1.3 Euclid’s Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/04-linear-combinations.html">1.4 Linear Combinations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/05-congruences.html">1.5 Congruences</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch02/00-overview.html">Unit 2: Prime Numbers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/01-fundamental-theorem.html">2.1 The Fundamental Theorem of Arithmetic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/02-unique-factorization.html">2.2 Unique Factorization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/03-infinitude-of-primes.html">2.3 The Infinitude of Primes</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview.html">Unit 3: Numerical Functions</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01-sum-of-divisors.html">3.1 The Sum of Divisors</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">3.2 Multiplicative Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-perfect-numbers.html">3.3 Perfect Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-mersenne-fermat.html">3.4 Mersenne and Fermat Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-euler-phi.html">3.5 Euler’s Phi Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06-mobius-inversion.html">3.6 Möbius Inversion</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch04/00-overview.html">Unit 4: Congruence Classes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/01-linear-recurrences.html">4.1 Congruences and Solving Linear Recurrences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/02-chinese-remainder-theorem.html">4.2 The Chinese Remainder Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/03-fermats-little-theorem.html">4.3 Fermat’s Little Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/04-eulers-theorem.html">4.4 Euler’s Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/05-primality.html">4.5 Primality Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/06-public-key-cryptosystems.html">4.6 Public Key Cryptosystems</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch05/00-overview.html">Unit 5: Congruences of Higher Degree</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/01-polynomial-congruences.html">5.1 Polynomial Congruences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/02-prime-power-moduli.html">5.2 Prime Power Moduli</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/03-quadratic-residues.html">5.3 Quadratic Residues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/04-quadratic-reciprocity.html">5.4 Quadratic Reciprocity</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview.html">Unit 6: Theory over the Reals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/01-rational-and-irrational-numbers.html">6.1 Rational and Irrational Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/02-finite-continued-fractions.html">6.2 Finite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/03-infinite-continued-fractions.html">6.3 Infinite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/04-decimal-representation.html">6.4 Decimal Representation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/05-lagranges-theorem-and-primitive-roots.html">6.5 Lagrange’s Theorem and Primitive Roots</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview.html">Unit 7: Diophantine Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/01-pythagorean-triples.html">7.1 Pythagorean Triples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/02-sums-of-two-squares.html">7.2 Sums of Two Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/03-sums-of-four-squares.html">7.3 Sums of Four Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/04-sums-of-five-squares.html">7.4 Sums of Five Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/05-pells-equation.html">7.5 Pell’s Equation</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/amokorie/number-theory" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/ch03/02-multiplicative-functions.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>3.2 Multiplicative Functions</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#definition-and-examples">3.2.1 Definition and examples</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-multiplicative-function-is-determined-by-prime-powers">3.2.2 A multiplicative function is determined by prime powers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#divisors-of-a-product-of-coprime-numbers">3.2.3 Divisors of a product of coprime numbers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sums-over-divisors">3.2.4 Sums over divisors</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">3.2.5 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">3.2.6 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">3.2.7 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">3.2.8 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">3.2.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">3.2.10 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="multiplicative-functions">
+<h1>3.2 Multiplicative Functions<a class="headerlink" href="#multiplicative-functions" title="Link to this heading">#</a></h1>
+<p>The formulas for <span class="math notranslate nohighlight">\(\tau(n)\)</span> and <span class="math notranslate nohighlight">\(\sigma(n)\)</span> in Unit 2 and Lecture 3.1 both have the same shape: a product over the prime powers of <span class="math notranslate nohighlight">\(n\)</span>. That is not an accident. Both functions have a property called <em>multiplicativity</em>, which says that a function can be computed on pieces that share no prime factor and then multiplied together. This lecture defines the property, proves that it is preserved when we sum a function over divisors, and shows how to use it both to compute and to test code.</p>
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>3.2.1 Definition and examples</p></li>
+<li><p>3.2.2 A multiplicative function is determined by prime powers</p></li>
+<li><p>3.2.3 Divisors of a product of coprime numbers</p></li>
+<li><p>3.2.4 Sums over divisors</p></li>
+<li><p>3.2.5 Do it by hand</p></li>
+<li><p>3.2.6 Counterexamples and flawed proofs</p></li>
+<li><p>3.2.7 Now do it in Python</p></li>
+<li><p>3.2.8 Data science connection</p></li>
+<li><p>3.2.9 Exercises</p></li>
+<li><p>3.2.10 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-lecture admonition">
+<p class="admonition-title">Objectives for this lecture</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>that “multiplicative” means <span class="math notranslate nohighlight">\(f(mn) = f(m)f(n)\)</span> <em>only when <span class="math notranslate nohighlight">\(m\)</span> and <span class="math notranslate nohighlight">\(n\)</span> are relatively prime</em>, and that this restriction is what makes the idea fit divisors;</p></li>
+<li><p>that a multiplicative function is completely determined by its values on prime powers;</p></li>
+<li><p>that the divisors of <span class="math notranslate nohighlight">\(mn\)</span>, when <span class="math notranslate nohighlight">\(\gcd(m,n) = 1\)</span>, correspond exactly to pairs of a divisor of <span class="math notranslate nohighlight">\(m\)</span> and a divisor of <span class="math notranslate nohighlight">\(n\)</span>, and that this correspondence is the engine of every proof in this lecture;</p></li>
+<li><p>that summing a multiplicative function over the divisors of <span class="math notranslate nohighlight">\(n\)</span> gives another multiplicative function, which is why <span class="math notranslate nohighlight">\(\tau\)</span> and <span class="math notranslate nohighlight">\(\sigma\)</span> have product formulas;</p></li>
+<li><p>that testing a property on thousands of random cases can reveal a counterexample but cannot prove the property.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>state the definitions of multiplicative and completely multiplicative functions, and give examples and non-examples;</p></li>
+<li><p>prove that a multiplicative function is determined by its values on prime powers;</p></li>
+<li><p>prove that if <span class="math notranslate nohighlight">\(f\)</span> is multiplicative then <span class="math notranslate nohighlight">\(F(n) = \sum_{d \mid n} f(d)\)</span> is multiplicative;</p></li>
+<li><p>use multiplicativity to compute <span class="math notranslate nohighlight">\(\tau\)</span>, <span class="math notranslate nohighlight">\(\sigma\)</span>, and related functions of composite numbers by hand;</p></li>
+<li><p>find counterexamples to false claims about multiplicative functions;</p></li>
+<li><p>write Python code that computes a numerical function for every integer up to <span class="math notranslate nohighlight">\(N\)</span>, and that tests multiplicativity on random coprime pairs.</p></li>
+</ul>
+</div>
+<section id="definition-and-examples">
+<h2>3.2.1 Definition and examples<a class="headerlink" href="#definition-and-examples" title="Link to this heading">#</a></h2>
+<div class="admonition-definition-3-2-1-multiplicative-function admonition">
+<p class="admonition-title">Definition 3.2.1 (Multiplicative function)</p>
+<p>A numerical function <span class="math notranslate nohighlight">\(f\)</span> is <strong>multiplicative</strong> if <span class="math notranslate nohighlight">\(f(1) = 1\)</span> and
+$<span class="math notranslate nohighlight">\(f(mn) = f(m)\,f(n) \quad \text{whenever } \gcd(m, n) = 1.\)</span><span class="math notranslate nohighlight">\(
+It is **completely multiplicative** if \)</span>f(mn) = f(m) f(n)<span class="math notranslate nohighlight">\( for *all* positive integers \)</span>m, n$.</p>
+</div>
+<p>(Some books only require <span class="math notranslate nohighlight">\(f\)</span> not to be identically zero. For such an <span class="math notranslate nohighlight">\(f\)</span>, choose <span class="math notranslate nohighlight">\(n\)</span> with <span class="math notranslate nohighlight">\(f(n) \ne 0\)</span>; then <span class="math notranslate nohighlight">\(f(n) = f(n\cdot 1) = f(n)f(1)\)</span> forces <span class="math notranslate nohighlight">\(f(1) = 1\)</span>, so the two definitions agree on nonzero functions.)</p>
+<p><strong>Examples.</strong></p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(f(n) = n^k\)</span> for a fixed <span class="math notranslate nohighlight">\(k\)</span> is completely multiplicative, since <span class="math notranslate nohighlight">\((mn)^k = m^k n^k\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(f(n) = 1\)</span> for all <span class="math notranslate nohighlight">\(n\)</span> is completely multiplicative.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\tau(n)\)</span> and <span class="math notranslate nohighlight">\(\sigma(n)\)</span> are multiplicative (Theorem 3.2.5 below), but not completely: <span class="math notranslate nohighlight">\(\tau(2\cdot 2) = 3 \ne \tau(2)^2 = 4\)</span> and <span class="math notranslate nohighlight">\(\sigma(2\cdot 2) = 7 \ne 9\)</span>.</p></li>
+<li><p>Euler’s <span class="math notranslate nohighlight">\(\varphi\)</span> and the Möbius function <span class="math notranslate nohighlight">\(\mu\)</span> (Lectures 3.5 and 3.6) are multiplicative.</p></li>
+</ul>
+<p><strong>Non-examples.</strong></p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(f(n) = n + 1\)</span>: <span class="math notranslate nohighlight">\(f(1) = 2 \neq 1\)</span>, and <span class="math notranslate nohighlight">\(f(2\cdot 3) = 7 \ne f(2)f(3) = 12\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\omega(n)\)</span>, the number of distinct prime factors: <span class="math notranslate nohighlight">\(\omega(2\cdot 3) = 2\)</span> but <span class="math notranslate nohighlight">\(\omega(2)\omega(3) = 1\)</span>. It is <em>additive</em> on coprime pairs, <span class="math notranslate nohighlight">\(\omega(mn) = \omega(m) + \omega(n)\)</span>, not multiplicative.</p></li>
+</ul>
+</section>
+<section id="a-multiplicative-function-is-determined-by-prime-powers">
+<h2>3.2.2 A multiplicative function is determined by prime powers<a class="headerlink" href="#a-multiplicative-function-is-determined-by-prime-powers" title="Link to this heading">#</a></h2>
+<div class="admonition-theorem-3-2-2 admonition">
+<p class="admonition-title">Theorem 3.2.2</p>
+<p>If <span class="math notranslate nohighlight">\(f\)</span> is multiplicative and <span class="math notranslate nohighlight">\(n = p_1^{e_1}\cdots p_r^{e_r}\)</span> is the prime factorization of <span class="math notranslate nohighlight">\(n\)</span>, then
+$<span class="math notranslate nohighlight">\(f(n) = f(p_1^{e_1})\, f(p_2^{e_2}) \cdots f(p_r^{e_r}).\)</span><span class="math notranslate nohighlight">\(
+If \)</span>f<span class="math notranslate nohighlight">\( is completely multiplicative, then moreover \)</span>f(n) = f(p_1)^{e_1}\cdots f(p_r)^{e_r}$.</p>
+</div>
+<p><em>Proof.</em> We use induction on the number <span class="math notranslate nohighlight">\(r\)</span> of distinct primes. For <span class="math notranslate nohighlight">\(r = 1\)</span> there is nothing to prove (and for <span class="math notranslate nohighlight">\(n = 1\)</span>, <span class="math notranslate nohighlight">\(f(1) = 1\)</span> is the empty product). Suppose the claim holds for <span class="math notranslate nohighlight">\(r - 1\)</span> primes, and write <span class="math notranslate nohighlight">\(n = (p_1^{e_1}\cdots p_{r-1}^{e_{r-1}})\cdot p_r^{e_r}\)</span>. The two factors share no prime, so they are coprime, and <span class="math notranslate nohighlight">\(f(n) = f(p_1^{e_1}\cdots p_{r-1}^{e_{r-1}})f(p_r^{e_r})\)</span>. Apply the induction hypothesis to the first factor. If <span class="math notranslate nohighlight">\(f\)</span> is completely multiplicative, <span class="math notranslate nohighlight">\(f(p^e) = f(p)^e\)</span> by repeated use of <span class="math notranslate nohighlight">\(f(ab) = f(a)f(b)\)</span>. <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
+<p>So to <em>define</em> or <em>compute</em> a multiplicative function, it is enough to specify its values at prime powers. For <span class="math notranslate nohighlight">\(\sigma\)</span>, that value is <span class="math notranslate nohighlight">\(\sigma(p^e) = (p^{e+1} - 1)/(p - 1)\)</span> from Theorem 3.1.3.</p>
+</section>
+<section id="divisors-of-a-product-of-coprime-numbers">
+<h2>3.2.3 Divisors of a product of coprime numbers<a class="headerlink" href="#divisors-of-a-product-of-coprime-numbers" title="Link to this heading">#</a></h2>
+<div class="admonition-lemma-3-2-3 admonition">
+<p class="admonition-title">Lemma 3.2.3</p>
+<p>Let <span class="math notranslate nohighlight">\(\gcd(m, n) = 1\)</span>. Then the map <span class="math notranslate nohighlight">\((d_1, d_2) \mapsto d_1 d_2\)</span> is a bijection from the set of pairs (<span class="math notranslate nohighlight">\(d_1\)</span> a positive divisor of <span class="math notranslate nohighlight">\(m\)</span>, <span class="math notranslate nohighlight">\(d_2\)</span> a positive divisor of <span class="math notranslate nohighlight">\(n\)</span>) onto the set of positive divisors of <span class="math notranslate nohighlight">\(mn\)</span>. Moreover, <span class="math notranslate nohighlight">\(\gcd(d_1, d_2) = 1\)</span> for every such pair.</p>
+</div>
+<p><em>Proof.</em> If <span class="math notranslate nohighlight">\(d_1 \mid m\)</span> and <span class="math notranslate nohighlight">\(d_2 \mid n\)</span>, then <span class="math notranslate nohighlight">\(d_1 d_2 \mid mn\)</span>, so the map lands in the divisors of <span class="math notranslate nohighlight">\(mn\)</span>. Any common divisor of <span class="math notranslate nohighlight">\(d_1\)</span> and <span class="math notranslate nohighlight">\(d_2\)</span> divides both <span class="math notranslate nohighlight">\(m\)</span> and <span class="math notranslate nohighlight">\(n\)</span>, hence divides <span class="math notranslate nohighlight">\(\gcd(m, n) = 1\)</span>; so <span class="math notranslate nohighlight">\(\gcd(d_1, d_2) = 1\)</span>.</p>
+<p><em>One-to-one.</em> Suppose <span class="math notranslate nohighlight">\(d_1 d_2 = d_1' d_2'\)</span> with <span class="math notranslate nohighlight">\(d_1, d_1' \mid m\)</span> and <span class="math notranslate nohighlight">\(d_2, d_2' \mid n\)</span>. Then <span class="math notranslate nohighlight">\(d_1 \mid d_1' d_2'\)</span>, and <span class="math notranslate nohighlight">\(\gcd(d_1, d_2') = 1\)</span> (they divide the coprime numbers <span class="math notranslate nohighlight">\(m\)</span> and <span class="math notranslate nohighlight">\(n\)</span>), so Euclid’s Lemma (Theorem 1.4.3) gives <span class="math notranslate nohighlight">\(d_1 \mid d_1'\)</span>. By symmetry <span class="math notranslate nohighlight">\(d_1' \mid d_1\)</span>, so <span class="math notranslate nohighlight">\(d_1 = d_1'\)</span> (both positive), and cancelling gives <span class="math notranslate nohighlight">\(d_2 = d_2'\)</span>.</p>
+<p><em>Onto.</em> Let <span class="math notranslate nohighlight">\(d \mid mn\)</span>, and write <span class="math notranslate nohighlight">\(d = \prod_p p^{v_p}\)</span>. Every prime <span class="math notranslate nohighlight">\(p\)</span> dividing <span class="math notranslate nohighlight">\(d\)</span> divides <span class="math notranslate nohighlight">\(mn\)</span>, so it divides <span class="math notranslate nohighlight">\(m\)</span> or <span class="math notranslate nohighlight">\(n\)</span>, and not both because <span class="math notranslate nohighlight">\(\gcd(m, n) = 1\)</span>. Let <span class="math notranslate nohighlight">\(d_1\)</span> be the product of the prime powers <span class="math notranslate nohighlight">\(p^{v_p}\)</span> over the primes dividing <span class="math notranslate nohighlight">\(m\)</span>, and <span class="math notranslate nohighlight">\(d_2\)</span> the product over the primes dividing <span class="math notranslate nohighlight">\(n\)</span>. Then <span class="math notranslate nohighlight">\(d = d_1 d_2\)</span>. For a prime <span class="math notranslate nohighlight">\(p\)</span> dividing <span class="math notranslate nohighlight">\(m\)</span> we have <span class="math notranslate nohighlight">\(v_p \le v_p(mn) = v_p(m)\)</span> (because <span class="math notranslate nohighlight">\(p \nmid n\)</span>), so <span class="math notranslate nohighlight">\(d_1 \mid m\)</span> by Theorem 2.2.2; likewise <span class="math notranslate nohighlight">\(d_2 \mid n\)</span>. <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
+<p><strong>Example 3.2.1.</strong> Take <span class="math notranslate nohighlight">\(m = 4\)</span>, <span class="math notranslate nohighlight">\(n = 9\)</span>. The divisors of 4 are <span class="math notranslate nohighlight">\(\{1, 2, 4\}\)</span> and of 9 are <span class="math notranslate nohighlight">\(\{1, 3, 9\}\)</span>. The nine products <span class="math notranslate nohighlight">\(d_1 d_2\)</span> are 1, 3, 9, 2, 6, 18, 4, 12, 36, which are exactly the nine divisors of 36, each once.</p>
+</section>
+<section id="sums-over-divisors">
+<h2>3.2.4 Sums over divisors<a class="headerlink" href="#sums-over-divisors" title="Link to this heading">#</a></h2>
+<div class="admonition-theorem-3-2-4 admonition">
+<p class="admonition-title">Theorem 3.2.4</p>
+<p>If <span class="math notranslate nohighlight">\(f\)</span> is multiplicative, then <span class="math notranslate nohighlight">\(F(n) = \sum_{d \mid n} f(d)\)</span> is multiplicative.</p>
+</div>
+<p><em>Two-column proof.</em> Let <span class="math notranslate nohighlight">\(f\)</span> be multiplicative and <span class="math notranslate nohighlight">\(F(n) = \sum_{d \mid n} f(d)\)</span>. Prove <span class="math notranslate nohighlight">\(F\)</span> is multiplicative.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><span class="math notranslate nohighlight">\(F(1) = f(1) = 1\)</span></p></td>
+<td><p>Definition of <span class="math notranslate nohighlight">\(F\)</span>; <span class="math notranslate nohighlight">\(f\)</span> multiplicative</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>Let <span class="math notranslate nohighlight">\(\gcd(m, n) = 1\)</span></p></td>
+<td><p>Setup</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>Each divisor of <span class="math notranslate nohighlight">\(mn\)</span> is <span class="math notranslate nohighlight">\(d_1 d_2\)</span> for exactly one pair <span class="math notranslate nohighlight">\(d_1 \mid m\)</span>, <span class="math notranslate nohighlight">\(d_2 \mid n\)</span>, with <span class="math notranslate nohighlight">\(\gcd(d_1, d_2) = 1\)</span></p></td>
+<td><p>Lemma 3.2.3</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><span class="math notranslate nohighlight">\(F(mn) = \sum_{d_1 \mid m}\sum_{d_2 \mid n} f(d_1 d_2)\)</span></p></td>
+<td><p>Steps 2, 3</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p><span class="math notranslate nohighlight">\(f(d_1 d_2) = f(d_1) f(d_2)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(f\)</span> multiplicative, <span class="math notranslate nohighlight">\(\gcd(d_1, d_2) = 1\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p><span class="math notranslate nohighlight">\(F(mn) = \big(\sum_{d_1 \mid m} f(d_1)\big)\big(\sum_{d_2 \mid n} f(d_2)\big)\)</span></p></td>
+<td><p>Steps 4, 5, factor the double sum</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p><span class="math notranslate nohighlight">\(F(mn) = F(m)F(n)\)</span></p></td>
+<td><p>Definition of <span class="math notranslate nohighlight">\(F\)</span> <span class="math notranslate nohighlight">\(\blacksquare\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition-theorem-3-2-5-tau-and-sigma-are-multiplicative admonition">
+<p class="admonition-title">Theorem 3.2.5 (<span class="math notranslate nohighlight">\(\tau\)</span> and <span class="math notranslate nohighlight">\(\sigma\)</span> are multiplicative)</p>
+<p>The functions <span class="math notranslate nohighlight">\(\tau(n) = \sum_{d \mid n} 1\)</span> and <span class="math notranslate nohighlight">\(\sigma(n) = \sum_{d \mid n} d\)</span> are multiplicative. Consequently, if <span class="math notranslate nohighlight">\(n = p_1^{e_1}\cdots p_r^{e_r}\)</span>,
+$<span class="math notranslate nohighlight">\(\tau(n) = \prod (e_i + 1), \qquad \sigma(n) = \prod \frac{p_i^{e_i + 1} - 1}{p_i - 1}.\)</span>$</p>
+</div>
+<p><em>Proof.</em> <span class="math notranslate nohighlight">\(f(n) = 1\)</span> and <span class="math notranslate nohighlight">\(f(n) = n\)</span> are multiplicative, so Theorem 3.2.4 applies. The product formulas follow from Theorem 3.2.2 and the values at prime powers: <span class="math notranslate nohighlight">\(\tau(p^e) = e + 1\)</span> and <span class="math notranslate nohighlight">\(\sigma(p^e) = 1 + p + \cdots + p^e\)</span>. <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
+<p>This gives a second, cleaner proof of the formulas in Lecture 2.2 and Lecture 3.1. The same proof works for <span class="math notranslate nohighlight">\(\sigma_k(n) = \sum_{d \mid n} d^k\)</span>, since <span class="math notranslate nohighlight">\(d \mapsto d^k\)</span> is multiplicative.</p>
+</section>
+<section id="do-it-by-hand">
+<h2>3.2.5 Do it by hand<a class="headerlink" href="#do-it-by-hand" title="Link to this heading">#</a></h2>
+<p><strong>Example 3.2.2.</strong> Compute <span class="math notranslate nohighlight">\(\sigma(504)\)</span> and <span class="math notranslate nohighlight">\(\tau(504)\)</span>. We have <span class="math notranslate nohighlight">\(504 = 8\cdot 9\cdot 7 = 2^3\cdot 3^2\cdot 7\)</span> with pairwise coprime factors, so <span class="math notranslate nohighlight">\(\sigma(504) = \sigma(8)\sigma(9)\sigma(7) = 15\cdot 13\cdot 8 = 1560\)</span> and <span class="math notranslate nohighlight">\(\tau(504) = 4\cdot 3\cdot 2 = 24\)</span>.</p>
+<p><strong>Example 3.2.3 (a new multiplicative function).</strong> Let <span class="math notranslate nohighlight">\(g(n) = \sum_{d \mid n} d^2\)</span>. It is multiplicative by Theorem 3.2.4, and <span class="math notranslate nohighlight">\(g(p^e) = 1 + p^2 + \cdots + p^{2e}\)</span>. So <span class="math notranslate nohighlight">\(g(12) = g(4)g(3) = (1 + 4 + 16)(1 + 9) = 21\cdot 10 = 210\)</span>. Check by listing: <span class="math notranslate nohighlight">\(1 + 4 + 9 + 16 + 36 + 144 = 210\)</span>.</p>
+<p><strong>Example 3.2.4 (defining a function by its prime-power values).</strong> Define a multiplicative function <span class="math notranslate nohighlight">\(f\)</span> by <span class="math notranslate nohighlight">\(f(p^e) = e\)</span>. Then <span class="math notranslate nohighlight">\(f(360) = f(2^3)f(3^2)f(5) = 3\cdot 2\cdot 1 = 6\)</span>. Since <span class="math notranslate nohighlight">\(f(n)\)</span> is the product of the exponents, <span class="math notranslate nohighlight">\(f(n) = 1\)</span> exactly when every prime exponent is 1, that is, when <span class="math notranslate nohighlight">\(n\)</span> is squarefree (for example <span class="math notranslate nohighlight">\(f(30) = 1\)</span>).</p>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Forgetting the coprime condition.</strong> <span class="math notranslate nohighlight">\(\tau(4)\ne\tau(2)\tau(2)\)</span>. Always split <span class="math notranslate nohighlight">\(n\)</span> into prime powers <em>before</em> multiplying.</p>
+<p><strong>Splitting into non-coprime pieces.</strong> <span class="math notranslate nohighlight">\(360 = 6\cdot 60\)</span> is not a valid split for <span class="math notranslate nohighlight">\(\sigma\)</span> because <span class="math notranslate nohighlight">\(\gcd(6, 60) = 6\)</span>. Use <span class="math notranslate nohighlight">\(360 = 8\cdot 9\cdot 5\)</span>.</p>
+<p><strong>Calling an additive function multiplicative.</strong> <span class="math notranslate nohighlight">\(\omega(mn) = \omega(m) + \omega(n)\)</span> for coprime <span class="math notranslate nohighlight">\(m, n\)</span>; it is not multiplicative.</p>
+<p><strong>Assuming that “multiplicative” means “completely multiplicative”.</strong> Most useful functions (<span class="math notranslate nohighlight">\(\tau\)</span>, <span class="math notranslate nohighlight">\(\sigma\)</span>, <span class="math notranslate nohighlight">\(\varphi\)</span>, <span class="math notranslate nohighlight">\(\mu\)</span>) are only multiplicative.</p>
+</div>
+<p><strong>Quick Check 1.</strong> Use multiplicativity to compute <span class="math notranslate nohighlight">\(\sigma(56)\)</span>.</p>
+<p><strong>Quick Check 2.</strong> Is <span class="math notranslate nohighlight">\(f(n) = n^2\)</span> multiplicative? Completely multiplicative?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answers to Quick Checks</p>
+<p><strong>1.</strong> <span class="math notranslate nohighlight">\(56 = 8\cdot 7\)</span>, so <span class="math notranslate nohighlight">\(\sigma(56) = 15\cdot 8 = 120\)</span>. Check: <span class="math notranslate nohighlight">\(1 + 2 + 4 + 7 + 8 + 14 + 28 + 56 = 120\)</span>.</p>
+<p><strong>2.</strong> Yes to both: <span class="math notranslate nohighlight">\(f(1) = 1\)</span> and <span class="math notranslate nohighlight">\((mn)^2 = m^2 n^2\)</span> for all <span class="math notranslate nohighlight">\(m, n\)</span>.</p>
+</div>
+</section>
+<section id="counterexamples-and-flawed-proofs">
+<h2>3.2.6 Counterexamples and flawed proofs<a class="headerlink" href="#counterexamples-and-flawed-proofs" title="Link to this heading">#</a></h2>
+<div class="admonition-where-is-the-error admonition">
+<p class="admonition-title">Where is the error?</p>
+<p>A student writes: <em>“<span class="math notranslate nohighlight">\(\sigma\)</span> is multiplicative, so <span class="math notranslate nohighlight">\(\sigma(360) = \sigma(6)\sigma(60) = 12\cdot 168 = 2016\)</span>.”</em></p>
+<p><strong>What is wrong?</strong> The factors 6 and 60 are not coprime (<span class="math notranslate nohighlight">\(\gcd(6, 60) = 6\)</span>), so multiplicativity does not apply. The correct value is <span class="math notranslate nohighlight">\(\sigma(360) = \sigma(8)\sigma(9)\sigma(5) = 15\cdot 13\cdot 6 = 1170\)</span>.</p>
+</div>
+<p><strong>Is it true?</strong> “If <span class="math notranslate nohighlight">\(f\)</span> is multiplicative then <span class="math notranslate nohighlight">\(f(n^2) = f(n)^2\)</span> for every <span class="math notranslate nohighlight">\(n\)</span>.” For <span class="math notranslate nohighlight">\(n = 1\)</span> it holds, and for completely multiplicative functions it holds, but for <span class="math notranslate nohighlight">\(\tau\)</span> and <span class="math notranslate nohighlight">\(n = 2\)</span>: <span class="math notranslate nohighlight">\(\tau(4) = 3 \ne \tau(2)^2 = 4\)</span>. So the statement is false for multiplicative functions in general.</p>
+<p><strong>Is it true?</strong> “The sum of two multiplicative functions is multiplicative.” Take <span class="math notranslate nohighlight">\(f(n) = 1\)</span> and <span class="math notranslate nohighlight">\(g(n) = n\)</span>; then <span class="math notranslate nohighlight">\((f + g)(n) = n + 1\)</span>, which is not multiplicative (<span class="math notranslate nohighlight">\(f(1) + g(1) = 2\)</span>). False.</p>
+</section>
+<section id="now-do-it-in-python">
+<h2>3.2.7 Now do it in Python<a class="headerlink" href="#now-do-it-in-python" title="Link to this heading">#</a></h2>
+<p><strong>Computing <span class="math notranslate nohighlight">\(\tau\)</span> and <span class="math notranslate nohighlight">\(\sigma\)</span> for every <span class="math notranslate nohighlight">\(n \le N\)</span> at once.</strong> Instead of factoring each number, add each <span class="math notranslate nohighlight">\(d\)</span> to all of its multiples. NumPy slices do this fast:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">N</span> <span class="o">=</span> <span class="mi">200_000</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">divisor_sieve</span><span class="p">(</span><span class="n">N</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""tau[n], sigma[n] for all n &lt;= N: add each d to its multiples."""</span>
+    <span class="n">tau</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">N</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+    <span class="n">sig</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">N</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">N</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">tau</span><span class="p">[</span><span class="n">d</span><span class="p">::</span><span class="n">d</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="n">sig</span><span class="p">[</span><span class="n">d</span><span class="p">::</span><span class="n">d</span><span class="p">]</span> <span class="o">+=</span> <span class="n">d</span>
+    <span class="k">return</span> <span class="n">tau</span><span class="p">,</span> <span class="n">sig</span>
+
+<span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+<span class="n">tau</span><span class="p">,</span> <span class="n">sig</span> <span class="o">=</span> <span class="n">divisor_sieve</span><span class="p">(</span><span class="n">N</span><span class="p">)</span>
+<span class="n">t1</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"tau(360), sigma(360):"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">tau</span><span class="p">[</span><span class="mi">360</span><span class="p">]),</span> <span class="nb">int</span><span class="p">(</span><span class="n">sig</span><span class="p">[</span><span class="mi">360</span><span class="p">]))</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">factor_counts</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="n">f</span><span class="p">,</span> <span class="n">d</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">(),</span> <span class="mi">2</span>
+    <span class="k">while</span> <span class="n">d</span> <span class="o">*</span> <span class="n">d</span> <span class="o">&lt;=</span> <span class="n">n</span><span class="p">:</span>
+        <span class="k">while</span> <span class="n">n</span> <span class="o">%</span> <span class="n">d</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">f</span><span class="p">[</span><span class="n">d</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">n</span> <span class="o">//=</span> <span class="n">d</span>
+        <span class="n">d</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span> <span class="n">f</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">f</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">sigma_f</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">prod</span><span class="p">((</span><span class="n">p</span><span class="o">**</span><span class="p">(</span><span class="n">e</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">//</span> <span class="p">(</span><span class="n">p</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">factor_counts</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">())</span>
+
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>
+<span class="n">sample</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">N</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2000</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"sieve agrees with the product formula on 2000 random n:"</span><span class="p">,</span>
+      <span class="nb">all</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">sig</span><span class="p">[</span><span class="n">n</span><span class="p">])</span> <span class="o">==</span> <span class="n">sigma_f</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">n</span><span class="p">))</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">sample</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>For <span class="math notranslate nohighlight">\(n = 360\)</span> we get <span class="math notranslate nohighlight">\(\tau = 24\)</span> and <span class="math notranslate nohighlight">\(\sigma = 1170\)</span> as in Lecture 3.1, and the sieve agrees with the product formula on all 2,000 random values.</p>
+<p><strong>Testing multiplicativity.</strong> A multiplicative function should satisfy <span class="math notranslate nohighlight">\(f(ab) = f(a)f(b)\)</span> on <em>every</em> coprime pair. We cannot test every pair, but we can test thousands of random ones, which is a good way to catch a wrong formula (and a bad way to prove a right one).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">phi</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">prod</span><span class="p">(</span><span class="n">p</span><span class="o">**</span><span class="p">(</span><span class="n">e</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">p</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">factor_counts</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">())</span> <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="mi">1</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">mu</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="n">f</span> <span class="o">=</span> <span class="n">factor_counts</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="k">return</span> <span class="mi">0</span> <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">e</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">f</span><span class="o">.</span><span class="n">values</span><span class="p">())</span> <span class="k">else</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">**</span> <span class="nb">len</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">omega</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="n">factor_counts</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
+
+<span class="n">pairs</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">pairs</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">3000</span><span class="p">:</span>
+    <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">400</span><span class="p">)),</span> <span class="nb">int</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">400</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">gcd</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">a</span> <span class="o">*</span> <span class="n">b</span> <span class="o">&lt;=</span> <span class="n">N</span><span class="p">:</span>
+        <span class="n">pairs</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">))</span>
+
+<span class="n">tests</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"tau"</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">tau</span><span class="p">[</span><span class="n">n</span><span class="p">]),</span> <span class="s2">"sigma"</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">sig</span><span class="p">[</span><span class="n">n</span><span class="p">]),</span> <span class="s2">"phi"</span><span class="p">:</span> <span class="n">phi</span><span class="p">,</span> <span class="s2">"mu"</span><span class="p">:</span> <span class="n">mu</span><span class="p">,</span>
+         <span class="s2">"n^2"</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">n</span><span class="p">:</span> <span class="n">n</span> <span class="o">*</span> <span class="n">n</span><span class="p">,</span> <span class="s2">"omega"</span><span class="p">:</span> <span class="n">omega</span><span class="p">,</span> <span class="s2">"n+1"</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">n</span><span class="p">:</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">}</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">tests</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">ok</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="n">a</span> <span class="o">*</span> <span class="n">b</span><span class="p">)</span> <span class="o">==</span> <span class="n">f</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">*</span> <span class="n">f</span><span class="p">(</span><span class="n">b</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">pairs</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">6s</span><span class="si">}</span><span class="s2"> satisfies f(ab) = f(a) f(b) on </span><span class="si">{</span><span class="n">ok</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">pairs</span><span class="p">)</span><span class="si">}</span><span class="s2"> coprime pairs"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The functions <span class="math notranslate nohighlight">\(\tau\)</span>, <span class="math notranslate nohighlight">\(\sigma\)</span>, <span class="math notranslate nohighlight">\(\varphi\)</span>, <span class="math notranslate nohighlight">\(\mu\)</span>, and <span class="math notranslate nohighlight">\(n^2\)</span> pass on all 3,000 pairs, which is evidence (not proof) that they are multiplicative. The function <span class="math notranslate nohighlight">\(\omega\)</span> passes on only 793 of the 3,000 pairs, and <span class="math notranslate nohighlight">\(n + 1\)</span> on none, so both are rejected. Because one failing pair disproves the property, the <em>failures</em> are conclusive and the <em>passes</em> are not.</p>
+<p><strong>Sums over divisors.</strong> Theorem 3.2.4 says <span class="math notranslate nohighlight">\(F(n) = \sum_{d \mid n} f(d)\)</span> is multiplicative if <span class="math notranslate nohighlight">\(f\)</span> is. We can look at two examples of <span class="math notranslate nohighlight">\(F\)</span> values, using the Möbius function and Euler’s <span class="math notranslate nohighlight">\(\varphi\)</span> that we meet in Lectures 3.5 and 3.6:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">F_of</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="n">d</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"sum_{d|n} mu(d) for n = 1..12:"</span><span class="p">,</span> <span class="p">[</span><span class="n">F_of</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">13</span><span class="p">)])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"sum_{d|n} phi(d) for n = 1..12:"</span><span class="p">,</span> <span class="p">[</span><span class="n">F_of</span><span class="p">(</span><span class="n">phi</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">13</span><span class="p">)])</span>
+</pre></div>
+</div>
+<p>The first list is <span class="math notranslate nohighlight">\([1, 0, 0, \dots, 0]\)</span> and the second is <span class="math notranslate nohighlight">\([1, 2, 3, \dots, 12]\)</span>, which are two remarkable identities we will prove later. Both are multiplicative functions of <span class="math notranslate nohighlight">\(n\)</span>, by Theorem 3.2.4.</p>
+</section>
+<section id="data-science-connection">
+<h2>3.2.8 Data science connection<a class="headerlink" href="#data-science-connection" title="Link to this heading">#</a></h2>
+<p>Suppose each record in a pipeline carries an integer key, and we want, for every key up to <span class="math notranslate nohighlight">\(N\)</span>, the number of ways to split it into equal parts (<span class="math notranslate nohighlight">\(\tau\)</span>) and the abundancy index (<span class="math notranslate nohighlight">\(\sigma(n)/n\)</span>). Computing these for every key up to <span class="math notranslate nohighlight">\(N\)</span> is a column computation, and the divisor sieve above does it in a single pass. We compare two approaches:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">t2</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+<span class="n">_</span> <span class="o">=</span> <span class="p">[</span><span class="n">sigma_f</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">n</span><span class="p">))</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">20001</span><span class="p">)]</span>
+<span class="n">t3</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"per-number factor formula, 20,000 values (s):"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">t3</span> <span class="o">-</span> <span class="n">t2</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"divisor sieve, 200,000 values (s):"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">t1</span> <span class="o">-</span> <span class="n">t0</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+
+<span class="n">ids</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">10001</span><span class="p">)</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"n"</span><span class="p">:</span> <span class="n">ids</span><span class="p">,</span> <span class="s2">"tau"</span><span class="p">:</span> <span class="n">tau</span><span class="p">[</span><span class="n">ids</span><span class="p">],</span> <span class="s2">"sigma_over_n"</span><span class="p">:</span> <span class="n">sig</span><span class="p">[</span><span class="n">ids</span><span class="p">]</span> <span class="o">/</span> <span class="n">ids</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"mean tau(n) for n &lt;= 10^4:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"tau"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"| ln(10^4):"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mi">10</span><span class="o">**</span><span class="mi">4</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"mean tau(n) for n &lt;= 200000:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">tau</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"| ln(200000):"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mi">200000</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"max tau for n &lt;= 10^4:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"tau"</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()),</span> <span class="s2">"at n ="</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"tau"</span><span class="p">]</span><span class="o">.</span><span class="n">idxmax</span><span class="p">(),</span> <span class="s2">"n"</span><span class="p">]))</span>
+</pre></div>
+</div>
+<p>Timings vary from run to run and from computer to computer. In our runs the per-number method took roughly 0.1 s for 20,000 values and the sieve roughly 0.6 to 0.8 s for 200,000 values, so both cost a few microseconds per value. The sieve’s advantage is not speed but simplicity, and the fact that it fills the whole table at once.</p>
+<p>The <em>average</em> number of divisors is a useful planning number. For <span class="math notranslate nohighlight">\(n \le 10^4\)</span> the mean of <span class="math notranslate nohighlight">\(\tau(n)\)</span> is 9.367, and for <span class="math notranslate nohighlight">\(n \le 200{,}000\)</span> it is 12.361, in each case a little above <span class="math notranslate nohighlight">\(\ln N\)</span> (9.210 and 12.206). This matches a classical result of Dirichlet that the average of <span class="math notranslate nohighlight">\(\tau(n)\)</span> up to <span class="math notranslate nohighlight">\(x\)</span> is <span class="math notranslate nohighlight">\(\ln x + (2\gamma - 1) + \dots\)</span>, where <span class="math notranslate nohighlight">\(\gamma \approx 0.5772\)</span> is Euler’s constant, so <span class="math notranslate nohighlight">\(2\gamma - 1 \approx 0.154\)</span>: the observed gaps are 0.157 and 0.155. (We state this result without proof.) The largest value of <span class="math notranslate nohighlight">\(\tau\)</span> up to <span class="math notranslate nohighlight">\(10^4\)</span> is 64, at <span class="math notranslate nohighlight">\(n = 7560\)</span>.</p>
+<p><img alt="Figure 3.2" src="../_images/fig_3_2_multiplicative.png" /></p>
+<p><em>Figure 3.2. Left: the running average of <span class="math notranslate nohighlight">\(\tau(n)\)</span> up to <span class="math notranslate nohighlight">\(x\)</span> (solid) hugs <span class="math notranslate nohighlight">\(\ln x\)</span> (dashed) from slightly above. Right: <span class="math notranslate nohighlight">\(\tau(n)\)</span> against <span class="math notranslate nohighlight">\(\sigma(n)/n\)</span> for <span class="math notranslate nohighlight">\(n \le 2000\)</span>. Numbers with many divisors tend to have a large abundancy index, but the relationship is not exact.</em></p>
+<p><strong>Reading the result.</strong> On average a key has about <span class="math notranslate nohighlight">\(\ln N\)</span> divisors, so a typical integer around <span class="math notranslate nohighlight">\(10^5\)</span> offers about a dozen equal splits. A few special numbers, such as 7,560 with 64 divisors, offer many more.</p>
+<p><strong>A practical use of multiplicativity: property-based testing.</strong> When you write a data-pipeline function that is supposed to satisfy a mathematical property, a random test like the one above is a cheap way to find bugs. If your implementation of <span class="math notranslate nohighlight">\(\sigma\)</span> fails the coprime test on any pair, it has a bug; if it passes thousands of pairs, you have <em>evidence</em> but still rely on the proof for certainty.</p>
+<p><strong>Looking ahead.</strong> Lecture 3.3 uses <span class="math notranslate nohighlight">\(\sigma\)</span> to study perfect numbers: the even ones turn out to be completely classified by Mersenne primes.</p>
+</section>
+<section id="exercises">
+<h2>3.2.9 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Is <span class="math notranslate nohighlight">\(f(n) = n^2\)</span> multiplicative? Completely multiplicative?</p></li>
+<li><p>Compute <span class="math notranslate nohighlight">\(\sigma(56)\)</span> from <span class="math notranslate nohighlight">\(\sigma(8)\)</span> and <span class="math notranslate nohighlight">\(\sigma(7)\)</span>.</p></li>
+<li><p>True or false: <span class="math notranslate nohighlight">\(\tau(4) = \tau(2)\tau(2)\)</span>.</p></li>
+<li><p>What are <span class="math notranslate nohighlight">\(\tau(p^e)\)</span> and <span class="math notranslate nohighlight">\(\sigma(p^e)\)</span> for a prime <span class="math notranslate nohighlight">\(p\)</span>?</p></li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="5">
+<li><p>Compute <span class="math notranslate nohighlight">\(\sigma(504)\)</span> and <span class="math notranslate nohighlight">\(\tau(504)\)</span> and check <span class="math notranslate nohighlight">\(504 = 2^3\cdot 3^2\cdot 7\)</span>.</p></li>
+<li><p>Let <span class="math notranslate nohighlight">\(g(n) = \sum_{d \mid n} d^2\)</span>. Compute <span class="math notranslate nohighlight">\(g(12)\)</span> both by listing divisors and from multiplicativity.</p></li>
+<li><p>Let <span class="math notranslate nohighlight">\(f\)</span> be multiplicative with <span class="math notranslate nohighlight">\(f(p^e) = e\)</span>. Compute <span class="math notranslate nohighlight">\(f(360)\)</span> and <span class="math notranslate nohighlight">\(f(2310)\)</span>.</p></li>
+<li><p>Verify Lemma 3.2.3 for <span class="math notranslate nohighlight">\(m = 5\)</span> and <span class="math notranslate nohighlight">\(n = 12\)</span> by listing all pairs <span class="math notranslate nohighlight">\((d_1, d_2)\)</span> and their products.</p></li>
+</ol>
+</section>
+<section id="intermediate-practice">
+<h3>Intermediate Practice<a class="headerlink" href="#intermediate-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="9">
+<li><p>Prove that if <span class="math notranslate nohighlight">\(f\)</span> is completely multiplicative, then <span class="math notranslate nohighlight">\(f(n) = \prod f(p_i)^{e_i}\)</span> (the second statement of Theorem 3.2.2).</p></li>
+<li><p>Prove that if <span class="math notranslate nohighlight">\(f\)</span> and <span class="math notranslate nohighlight">\(g\)</span> are multiplicative, then so is the pointwise product <span class="math notranslate nohighlight">\(h(n) = f(n) g(n)\)</span>.</p></li>
+<li><p>Prove that <span class="math notranslate nohighlight">\(g(n) = \sum_{d \mid n} d^2\)</span> is multiplicative and compute <span class="math notranslate nohighlight">\(g(100)\)</span>.</p></li>
+<li><p>Prove that <span class="math notranslate nohighlight">\(f(n) = \gcd(n, 12)\)</span> is multiplicative.</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="13">
+<li><p><strong>Valid or invalid?</strong> “<span class="math notranslate nohighlight">\(f(n) = n + 1\)</span> is multiplicative because <span class="math notranslate nohighlight">\(f(2 \cdot 3) = 7\)</span> and <span class="math notranslate nohighlight">\(f(2) + f(3) - 1 = 7\)</span>.” Explain the error.</p></li>
+<li><p><strong>Counterexample or proof?</strong> Decide: “<span class="math notranslate nohighlight">\(\omega(n)\)</span> is multiplicative.” Prove or find a counterexample, and say what property it does satisfy.</p></li>
+<li><p><strong>Is it true?</strong> “If <span class="math notranslate nohighlight">\(f\)</span> is multiplicative, then <span class="math notranslate nohighlight">\(f(n^2) = f(n)^2\)</span> for all <span class="math notranslate nohighlight">\(n\)</span>.” Test with <span class="math notranslate nohighlight">\(f = \sigma\)</span> and <span class="math notranslate nohighlight">\(f = \tau\)</span>.</p></li>
+<li><p><strong>Is it true?</strong> “The sum of two multiplicative functions is multiplicative.” Prove or give a counterexample.</p></li>
+</ol>
+</section>
+<section id="python-practice">
+<h3>Python Practice<a class="headerlink" href="#python-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="17">
+<li><p>Using <code class="docutils literal notranslate"><span class="pre">sig</span></code> and <code class="docutils literal notranslate"><span class="pre">tau</span></code> from the divisor sieve, verify that <span class="math notranslate nohighlight">\(\sigma(ab) = \sigma(a)\sigma(b)\)</span> for all coprime pairs <span class="math notranslate nohighlight">\(a &lt; b \le 100\)</span>. How many pairs are there?</p></li>
+<li><p>Compute the mean of <span class="math notranslate nohighlight">\(\tau(n)\)</span> for <span class="math notranslate nohighlight">\(n \le 10^3, 10^4, 10^5\)</span> and subtract <span class="math notranslate nohighlight">\(\ln N\)</span>. Describe the values.</p></li>
+<li><p>Write a function <code class="docutils literal notranslate"><span class="pre">test_multiplicative(f,</span> <span class="pre">trials)</span></code> that tests random coprime pairs and returns the fraction that pass. Test it on <span class="math notranslate nohighlight">\(\sigma_2(n) = \sum_{d \mid n} d^2\)</span> and on <span class="math notranslate nohighlight">\(f(n) = n \bmod 7\)</span>.</p></li>
+</ol>
+</section>
+<section id="visualization-practice">
+<h3>Visualization Practice<a class="headerlink" href="#visualization-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="20">
+<li><p>Plot <span class="math notranslate nohighlight">\(\tau(n)\)</span> for <span class="math notranslate nohighlight">\(n \le 2000\)</span> and mark the numbers where <span class="math notranslate nohighlight">\(\tau(n)\)</span> sets a new record. Describe the pattern.</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="21">
+<li><p>Prove Liouville’s identity: <span class="math notranslate nohighlight">\(\sum_{d \mid n} \tau(d)^3 = \Big(\sum_{d \mid n} \tau(d)\Big)^2\)</span>. (Hint: both sides are multiplicative, so check prime powers.)</p></li>
+<li><p>Let <span class="math notranslate nohighlight">\(f, g\)</span> be multiplicative and define <span class="math notranslate nohighlight">\(h(n) = \sum_{d \mid n} f(d)\,g(n/d)\)</span>. Prove that <span class="math notranslate nohighlight">\(h\)</span> is multiplicative. (This generalizes Theorem 3.2.4: take <span class="math notranslate nohighlight">\(g(n) = 1\)</span>.)</p></li>
+</ol>
+</section>
+<section id="hints-and-solutions">
+<h3>Hints and Solutions<a class="headerlink" href="#hints-and-solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p>Yes to both.</p></li>
+<li><p><span class="math notranslate nohighlight">\(15\cdot 8 = 120\)</span>.</p></li>
+<li><p>False: <span class="math notranslate nohighlight">\(\tau(4) = 3\)</span> and <span class="math notranslate nohighlight">\(\tau(2)^2 = 4\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\tau(p^e) = e + 1\)</span> and <span class="math notranslate nohighlight">\(\sigma(p^e) = (p^{e+1} - 1)/(p - 1)\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<ol class="arabic simple" start="5">
+<li><p><span class="math notranslate nohighlight">\(\sigma(504) = 15\cdot 13\cdot 8 = 1560\)</span>; <span class="math notranslate nohighlight">\(\tau(504) = 4\cdot 3\cdot 2 = 24\)</span>.</p></li>
+<li><p>Listing: <span class="math notranslate nohighlight">\(1 + 4 + 9 + 16 + 36 + 144 = 210\)</span>. Multiplicativity: <span class="math notranslate nohighlight">\(g(4) = 1 + 4 + 16 = 21\)</span>, <span class="math notranslate nohighlight">\(g(3) = 10\)</span>, product 210.</p></li>
+<li><p><span class="math notranslate nohighlight">\(f(360) = 3\cdot 2\cdot 1 = 6\)</span>; <span class="math notranslate nohighlight">\(f(2310) = 1\)</span> (all exponents are 1).</p></li>
+<li><p>The divisors of 5 are 1, 5 and of 12 are 1, 2, 3, 4, 6, 12. The 12 products are 1, 2, 3, 4, 6, 12, 5, 10, 15, 20, 30, 60: exactly the 12 divisors of 60, each once.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Intermediate Practice</p>
+<ol class="arabic simple" start="9">
+<li><p>Write <span class="math notranslate nohighlight">\(n = p_1^{e_1}\cdots p_r^{e_r}\)</span>. By Theorem 3.2.2, <span class="math notranslate nohighlight">\(f(n) = \prod f(p_i^{e_i})\)</span>. Complete multiplicativity gives <span class="math notranslate nohighlight">\(f(p^e) = f(p)f(p^{e-1}) = \dots = f(p)^e\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(h(1) = f(1)g(1) = 1\)</span>. If <span class="math notranslate nohighlight">\(\gcd(m, n) = 1\)</span>: <span class="math notranslate nohighlight">\(h(mn) = f(mn)g(mn) = f(m)f(n)g(m)g(n) = h(m)h(n)\)</span>.</p></li>
+<li><p>The function <span class="math notranslate nohighlight">\(d \mapsto d^2\)</span> is multiplicative, so Theorem 3.2.4 applies. <span class="math notranslate nohighlight">\(g(100) = g(4)g(25) = 21\cdot 651 = 13{,}671\)</span> (since <span class="math notranslate nohighlight">\(g(25) = 1 + 25 + 625 = 651\)</span>).</p></li>
+<li><p>If <span class="math notranslate nohighlight">\(\gcd(a, b) = 1\)</span>, then <span class="math notranslate nohighlight">\(\gcd(ab, 12) = \gcd(a, 12)\gcd(b, 12)\)</span>. Only the primes 2 and 3 matter. If <span class="math notranslate nohighlight">\(p \in \{2, 3\}\)</span> divides <span class="math notranslate nohighlight">\(a\)</span>, then <span class="math notranslate nohighlight">\(p \nmid b\)</span>, so the exponent of <span class="math notranslate nohighlight">\(p\)</span> in <span class="math notranslate nohighlight">\(\gcd(ab, 12)\)</span> equals that in <span class="math notranslate nohighlight">\(\gcd(a, 12)\)</span>, while <span class="math notranslate nohighlight">\(\gcd(b, 12)\)</span> contributes <span class="math notranslate nohighlight">\(p^0\)</span>; the case where <span class="math notranslate nohighlight">\(p \mid b\)</span> is symmetric, and if <span class="math notranslate nohighlight">\(p\)</span> divides neither both sides have <span class="math notranslate nohighlight">\(p^0\)</span>. Also <span class="math notranslate nohighlight">\(\gcd(1, 12) = 1\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<ol class="arabic simple" start="13">
+<li><p>The correct test is <span class="math notranslate nohighlight">\(f(mn) = f(m)f(n)\)</span>, not <span class="math notranslate nohighlight">\(f(mn) = f(m) + f(n) - 1\)</span>; and <span class="math notranslate nohighlight">\(f(2)f(3) = 3\cdot 4 = 12 \ne 7\)</span>. Also <span class="math notranslate nohighlight">\(f(1) = 2 \ne 1\)</span>.</p></li>
+<li><p>False: <span class="math notranslate nohighlight">\(\omega(6) = 2\)</span> but <span class="math notranslate nohighlight">\(\omega(2)\omega(3) = 1\)</span>. It satisfies <span class="math notranslate nohighlight">\(\omega(mn) = \omega(m) + \omega(n)\)</span> for coprime <span class="math notranslate nohighlight">\(m, n\)</span> (it is <em>additive</em>).</p></li>
+<li><p>False: <span class="math notranslate nohighlight">\(\tau(2^2) = 3 \ne 4 = \tau(2)^2\)</span> and <span class="math notranslate nohighlight">\(\sigma(2^2) = 7 \ne 9\)</span>.</p></li>
+<li><p>False: with <span class="math notranslate nohighlight">\(f = 1\)</span> and <span class="math notranslate nohighlight">\(g(n) = n\)</span>, <span class="math notranslate nohighlight">\((f+g)(1) = 2 \ne 1\)</span> and <span class="math notranslate nohighlight">\((f+g)(6) = 7 \ne 3\cdot 4 = 12\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Hints for Python, Visualization, and Challenge problems</p>
+<p><strong>17.</strong> Loop over pairs with <code class="docutils literal notranslate"><span class="pre">math.gcd(a,</span> <span class="pre">b)</span> <span class="pre">==</span> <span class="pre">1</span></code>; there are 3,043 such pairs with <span class="math notranslate nohighlight">\(a &lt; b \le 100\)</span> (this equals <span class="math notranslate nohighlight">\(\varphi(2) + \cdots + \varphi(100)\)</span>), and the identity holds for all of them.</p>
+<p><strong>18.</strong> The differences are 0.161, 0.156, and 0.155 for <span class="math notranslate nohighlight">\(N = 10^3, 10^4, 10^5\)</span>, settling near <span class="math notranslate nohighlight">\(2\gamma - 1 \approx 0.154\)</span>.</p>
+<p><strong>19.</strong> <span class="math notranslate nohighlight">\(\sigma_2\)</span> should pass every trial (it is multiplicative); <span class="math notranslate nohighlight">\(n \bmod 7\)</span> should fail on most trials (for example <span class="math notranslate nohighlight">\(f(2\cdot 3) = 6\)</span> but <span class="math notranslate nohighlight">\(f(2)f(3) = 6\)</span> passes, while <span class="math notranslate nohighlight">\(f(3\cdot 5) = 1\)</span> and <span class="math notranslate nohighlight">\(f(3)f(5) = 15\)</span> fails).</p>
+<p><strong>20.</strong> Use <code class="docutils literal notranslate"><span class="pre">np.maximum.accumulate(tau[1:2001])</span></code> to find records, and plot them as larger points.</p>
+<p><strong>21.</strong> For a prime power <span class="math notranslate nohighlight">\(p^e\)</span>: <span class="math notranslate nohighlight">\(\sum_{k=0}^{e}(k+1)^3 = \big(\tfrac{(e+1)(e+2)}{2}\big)^2 = \big(\sum_{k=0}^e (k+1)\big)^2\)</span>. The left side is <span class="math notranslate nohighlight">\(F(n)\)</span> for <span class="math notranslate nohighlight">\(f = \tau^3\)</span> (multiplicative) and the right side is the square of <span class="math notranslate nohighlight">\(\sum_{d \mid n}\tau(d)\)</span>, which is multiplicative by Theorem 3.2.4 (applied to <span class="math notranslate nohighlight">\(\tau\)</span>); squares of multiplicative functions are multiplicative. Two multiplicative functions that agree on all prime powers agree everywhere.</p>
+<p><strong>22.</strong> For <span class="math notranslate nohighlight">\(\gcd(m, n) = 1\)</span>, each divisor <span class="math notranslate nohighlight">\(d\)</span> of <span class="math notranslate nohighlight">\(mn\)</span> is <span class="math notranslate nohighlight">\(d_1 d_2\)</span> uniquely, and <span class="math notranslate nohighlight">\(mn/d = (m/d_1)(n/d_2)\)</span> with <span class="math notranslate nohighlight">\(\gcd(d_1, n/d_2) = 1\)</span> and <span class="math notranslate nohighlight">\(\gcd(d_2, m/d_1) = 1\)</span>, so <span class="math notranslate nohighlight">\(f(d)g(mn/d) = f(d_1)f(d_2)g(m/d_1)g(n/d_2)\)</span>. Summing over <span class="math notranslate nohighlight">\((d_1, d_2)\)</span> gives <span class="math notranslate nohighlight">\(h(m)h(n)\)</span>.</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>3.2.10 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>A numerical function is <strong>multiplicative</strong> if <span class="math notranslate nohighlight">\(f(1) = 1\)</span> and <span class="math notranslate nohighlight">\(f(mn) = f(m)f(n)\)</span> whenever <span class="math notranslate nohighlight">\(\gcd(m, n) = 1\)</span>, and <strong>completely multiplicative</strong> if the identity holds for all <span class="math notranslate nohighlight">\(m, n\)</span>. A multiplicative function is determined by its values on prime powers (Theorem 3.2.2). When <span class="math notranslate nohighlight">\(\gcd(m, n) = 1\)</span> the divisors of <span class="math notranslate nohighlight">\(mn\)</span> are exactly the products <span class="math notranslate nohighlight">\(d_1 d_2\)</span> with <span class="math notranslate nohighlight">\(d_1 \mid m\)</span>, <span class="math notranslate nohighlight">\(d_2 \mid n\)</span>, each arising once (Lemma 3.2.3), and this shows that <span class="math notranslate nohighlight">\(\sum_{d \mid n} f(d)\)</span> is multiplicative whenever <span class="math notranslate nohighlight">\(f\)</span> is (Theorem 3.2.4); in particular <span class="math notranslate nohighlight">\(\tau\)</span> and <span class="math notranslate nohighlight">\(\sigma\)</span> are multiplicative, with the product formulas from earlier lectures. In Python, a divisor sieve computed <span class="math notranslate nohighlight">\(\tau\)</span> and <span class="math notranslate nohighlight">\(\sigma\)</span> for every <span class="math notranslate nohighlight">\(n \le 200{,}000\)</span>, random tests accepted <span class="math notranslate nohighlight">\(\tau, \sigma, \varphi, \mu, n^2\)</span> and rejected <span class="math notranslate nohighlight">\(\omega\)</span> and <span class="math notranslate nohighlight">\(n + 1\)</span>, and the average of <span class="math notranslate nohighlight">\(\tau\)</span> up to <span class="math notranslate nohighlight">\(N\)</span> was a little above <span class="math notranslate nohighlight">\(\ln N\)</span>, as a classical theorem predicts.</p>
+<div class="note admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>In 60 seconds, explain to a classmate <em>why <span class="math notranslate nohighlight">\(\sigma(360) = \sigma(8)\sigma(9)\sigma(5)\)</span> but <span class="math notranslate nohighlight">\(\sigma(360) \ne \sigma(6)\sigma(60)\)</span></em>. Your explanation should include the words “coprime” and “divisors”, and say what the pairs of divisors look like when the factors are coprime.</p>
+</div>
+<p><em>Parallel reading:</em> Burton, <em>Elementary Number Theory</em>, Section 6.1 (The Sum and Number of Divisors); Rosen, <em>Elementary Number Theory and Its Applications</em>, Section 6.2 (The Sum and Number of Divisors).</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch03"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="01-sum-of-divisors.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">3.1 The Sum of Divisors</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="03-perfect-numbers.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">3.3 Perfect Numbers</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#definition-and-examples">3.2.1 Definition and examples</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-multiplicative-function-is-determined-by-prime-powers">3.2.2 A multiplicative function is determined by prime powers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#divisors-of-a-product-of-coprime-numbers">3.2.3 Divisors of a product of coprime numbers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sums-over-divisors">3.2.4 Sums over divisors</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">3.2.5 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">3.2.6 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">3.2.7 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">3.2.8 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">3.2.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">3.2.10 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

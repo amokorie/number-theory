@@ -1,0 +1,1002 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>2.1 The Fundamental Theorem of Arithmetic &#8212; MTSC 317 Number Theory for Data Science</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "Q": "\\mathbb{Q}", "R": "\\mathbb{R}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch02/01-fundamental-theorem';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="2.2 Unique Factorization" href="02-unique-factorization.html" />
+    <link rel="prev" title="Unit 2: Prime Numbers" href="00-overview.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">MTSC 317 Number Theory for Data Science</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    MTSC 317 Number Theory for Data Science
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Lecture Notes</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch01/00-overview.html">Unit 1: Divisibility</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/01-gcd-lcm.html">1.1 GCD and LCM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/02-division-algorithm.html">1.2 The Division Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/03-euclidean-algorithm.html">1.3 Euclid’s Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/04-linear-combinations.html">1.4 Linear Combinations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/05-congruences.html">1.5 Congruences</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview.html">Unit 2: Prime Numbers</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">2.1 The Fundamental Theorem of Arithmetic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-unique-factorization.html">2.2 Unique Factorization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-infinitude-of-primes.html">2.3 The Infinitude of Primes</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch03/00-overview.html">Unit 3: Numerical Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/01-sum-of-divisors.html">3.1 The Sum of Divisors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/02-multiplicative-functions.html">3.2 Multiplicative Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/03-perfect-numbers.html">3.3 Perfect Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/04-mersenne-fermat.html">3.4 Mersenne and Fermat Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/05-euler-phi.html">3.5 Euler’s Phi Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/06-mobius-inversion.html">3.6 Möbius Inversion</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch04/00-overview.html">Unit 4: Congruence Classes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/01-linear-recurrences.html">4.1 Congruences and Solving Linear Recurrences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/02-chinese-remainder-theorem.html">4.2 The Chinese Remainder Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/03-fermats-little-theorem.html">4.3 Fermat’s Little Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/04-eulers-theorem.html">4.4 Euler’s Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/05-primality.html">4.5 Primality Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/06-public-key-cryptosystems.html">4.6 Public Key Cryptosystems</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch05/00-overview.html">Unit 5: Congruences of Higher Degree</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/01-polynomial-congruences.html">5.1 Polynomial Congruences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/02-prime-power-moduli.html">5.2 Prime Power Moduli</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/03-quadratic-residues.html">5.3 Quadratic Residues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/04-quadratic-reciprocity.html">5.4 Quadratic Reciprocity</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview.html">Unit 6: Theory over the Reals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/01-rational-and-irrational-numbers.html">6.1 Rational and Irrational Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/02-finite-continued-fractions.html">6.2 Finite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/03-infinite-continued-fractions.html">6.3 Infinite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/04-decimal-representation.html">6.4 Decimal Representation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/05-lagranges-theorem-and-primitive-roots.html">6.5 Lagrange’s Theorem and Primitive Roots</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview.html">Unit 7: Diophantine Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/01-pythagorean-triples.html">7.1 Pythagorean Triples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/02-sums-of-two-squares.html">7.2 Sums of Two Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/03-sums-of-four-squares.html">7.3 Sums of Four Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/04-sums-of-five-squares.html">7.4 Sums of Five Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/05-pells-equation.html">7.5 Pell’s Equation</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/amokorie/number-theory" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/ch02/01-fundamental-theorem.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>2.1 The Fundamental Theorem of Arithmetic</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#primes-and-composites">2.1.1 Primes and composites</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#every-integer-has-a-prime-factor">2.1.2 Every integer has a prime factor</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#every-integer-is-a-product-of-primes">2.1.3 Every integer is a product of primes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">2.1.4 The Fundamental Theorem of Arithmetic</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">2.1.5 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">2.1.6 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">2.1.7 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">2.1.8 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">2.1.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">2.1.10 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="the-fundamental-theorem-of-arithmetic">
+<h1>2.1 The Fundamental Theorem of Arithmetic<a class="headerlink" href="#the-fundamental-theorem-of-arithmetic" title="Link to this heading">#</a></h1>
+<p>Every whole number larger than 1 is either a prime or can be built by multiplying primes together. Chemists build every substance from the elements; number theorists build every integer from the primes. This lecture states that claim precisely, proves the half of it that says a factorization <em>exists</em>, proves the key property of primes that makes the other half work (Euclid’s Lemma for primes), and then uses the idea on order quantities in a simulated sales dataset.</p>
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>2.1.1 Primes and composites</p></li>
+<li><p>2.1.2 Every integer has a prime factor</p></li>
+<li><p>2.1.3 Every integer is a product of primes</p></li>
+<li><p>2.1.4 The Fundamental Theorem of Arithmetic</p></li>
+<li><p>2.1.5 Do it by hand</p></li>
+<li><p>2.1.6 Counterexamples and flawed proofs</p></li>
+<li><p>2.1.7 Now do it in Python</p></li>
+<li><p>2.1.8 Data science connection</p></li>
+<li><p>2.1.9 Exercises</p></li>
+<li><p>2.1.10 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-lecture admonition">
+<p class="admonition-title">Objectives for this lecture</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>that a prime is defined by what divides it (only 1 and itself), and that this is a statement about <em>all</em> possible divisors, not about the ones you happen to try;</p></li>
+<li><p>that the existence of a prime factorization is proved by looking at the smallest counterexample, which is the Well-Ordering Principle again;</p></li>
+<li><p>that primes have a stronger property than their definition suggests: if a prime divides a product, it divides one of the factors;</p></li>
+<li><p>that the Fundamental Theorem of Arithmetic has two parts, existence and uniqueness, and that each needs its own argument;</p></li>
+<li><p>that trial division only needs to test divisors up to <span class="math notranslate nohighlight">\(\sqrt{n}\)</span>, and why that makes factoring practical for moderately large numbers but slow for very large ones.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>state the definitions of prime and composite number and the statement of the Fundamental Theorem of Arithmetic;</p></li>
+<li><p>write a complete proof that every integer greater than 1 has a prime divisor and is a product of primes;</p></li>
+<li><p>prove Euclid’s Lemma for primes from Euclid’s Lemma (Theorem 1.4.3) and extend it to products of several factors;</p></li>
+<li><p>factor integers of moderate size by hand, using the <span class="math notranslate nohighlight">\(\sqrt{n}\)</span> bound to know when to stop;</p></li>
+<li><p>decide whether an argument about primes is valid, and give counterexamples to false claims about primes;</p></li>
+<li><p>implement trial division and a smallest-prime-factor sieve in Python, and use them to summarize the factor structure of a column of order quantities.</p></li>
+</ul>
+</div>
+<section id="primes-and-composites">
+<h2>2.1.1 Primes and composites<a class="headerlink" href="#primes-and-composites" title="Link to this heading">#</a></h2>
+<div class="admonition-definition-2-1-1-prime-and-composite admonition">
+<p class="admonition-title">Definition 2.1.1 (Prime and composite)</p>
+<p>An integer <span class="math notranslate nohighlight">\(p &gt; 1\)</span> is <strong>prime</strong> if its only positive divisors are 1 and <span class="math notranslate nohighlight">\(p\)</span>. An integer <span class="math notranslate nohighlight">\(n &gt; 1\)</span> that is not prime is <strong>composite</strong>; that is, <span class="math notranslate nohighlight">\(n = ab\)</span> for some integers with <span class="math notranslate nohighlight">\(1 &lt; a &lt; n\)</span> and <span class="math notranslate nohighlight">\(1 &lt; b &lt; n\)</span>.</p>
+</div>
+<p>The number 1 is neither prime nor composite. This is a convention, but it is chosen on purpose: if 1 were prime, then <span class="math notranslate nohighlight">\(6 = 2\cdot 3 = 1\cdot 2\cdot 3 = 1\cdot 1 \cdot 2 \cdot 3\)</span> would have infinitely many different factorizations, and the uniqueness part of the Fundamental Theorem would be false as stated.</p>
+<p>The first primes are <span class="math notranslate nohighlight">\(2, 3, 5, 7, 11, 13, 17, 19, 23, 29, \dots\)</span> The number 2 is the only even prime, because every larger even number is divisible by 2.</p>
+<p><strong>Example 2.1.1.</strong> Is 91 prime? It is odd, its digit sum is 10 (so 3 does not divide it), and it does not end in 0 or 5. Try 7: <span class="math notranslate nohighlight">\(91 = 7\cdot 13\)</span>. So 91 is composite. Notice that 91 <em>looks</em> prime, and that is the reason it is a favorite trap.</p>
+</section>
+<section id="every-integer-has-a-prime-factor">
+<h2>2.1.2 Every integer has a prime factor<a class="headerlink" href="#every-integer-has-a-prime-factor" title="Link to this heading">#</a></h2>
+<div class="admonition-lemma-2-1-2 admonition">
+<p class="admonition-title">Lemma 2.1.2</p>
+<p>Every integer <span class="math notranslate nohighlight">\(n &gt; 1\)</span> has a prime divisor.</p>
+</div>
+<p><em>Proof.</em> Suppose not. Then the set <span class="math notranslate nohighlight">\(S\)</span> of integers greater than 1 with no prime divisor is nonempty. By the Well-Ordering Principle, <span class="math notranslate nohighlight">\(S\)</span> has a smallest member <span class="math notranslate nohighlight">\(m\)</span>. Now <span class="math notranslate nohighlight">\(m\)</span> is not prime (a prime divides itself, so it would have a prime divisor). So <span class="math notranslate nohighlight">\(m\)</span> is composite: <span class="math notranslate nohighlight">\(m = ab\)</span> with <span class="math notranslate nohighlight">\(1 &lt; a &lt; m\)</span>. Since <span class="math notranslate nohighlight">\(a &lt; m\)</span>, <span class="math notranslate nohighlight">\(a\)</span> is not in <span class="math notranslate nohighlight">\(S\)</span>, so <span class="math notranslate nohighlight">\(a\)</span> has a prime divisor <span class="math notranslate nohighlight">\(p\)</span>. Then <span class="math notranslate nohighlight">\(p \mid a\)</span> and <span class="math notranslate nohighlight">\(a \mid m\)</span>, so <span class="math notranslate nohighlight">\(p \mid m\)</span> by transitivity (Theorem 1.1.2). That contradicts <span class="math notranslate nohighlight">\(m \in S\)</span>. <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
+<div class="admonition-theorem-2-1-3-where-to-stop-looking admonition">
+<p class="admonition-title">Theorem 2.1.3 (Where to stop looking)</p>
+<p>If <span class="math notranslate nohighlight">\(n &gt; 1\)</span> is composite, then <span class="math notranslate nohighlight">\(n\)</span> has a prime divisor <span class="math notranslate nohighlight">\(p\)</span> with <span class="math notranslate nohighlight">\(p \le \sqrt{n}\)</span>.</p>
+</div>
+<p><em>Proof.</em> Write <span class="math notranslate nohighlight">\(n = ab\)</span> with <span class="math notranslate nohighlight">\(1 &lt; a \le b &lt; n\)</span>. Then <span class="math notranslate nohighlight">\(a^2 \le ab = n\)</span>, so <span class="math notranslate nohighlight">\(a \le \sqrt{n}\)</span>. By Lemma 2.1.2, <span class="math notranslate nohighlight">\(a\)</span> has a prime divisor <span class="math notranslate nohighlight">\(p\)</span>, and <span class="math notranslate nohighlight">\(p \le a \le \sqrt{n}\)</span>. Also <span class="math notranslate nohighlight">\(p \mid a \mid n\)</span>. <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
+<p>This is the reason for the stopping rule in trial division: <strong>to test whether <span class="math notranslate nohighlight">\(n\)</span> is prime, divide by the primes up to <span class="math notranslate nohighlight">\(\sqrt{n}\)</span>.</strong> If none divides <span class="math notranslate nohighlight">\(n\)</span>, then <span class="math notranslate nohighlight">\(n\)</span> is prime.</p>
+</section>
+<section id="every-integer-is-a-product-of-primes">
+<h2>2.1.3 Every integer is a product of primes<a class="headerlink" href="#every-integer-is-a-product-of-primes" title="Link to this heading">#</a></h2>
+<div class="admonition-theorem-2-1-4-existence-of-prime-factorizations admonition">
+<p class="admonition-title">Theorem 2.1.4 (Existence of prime factorizations)</p>
+<p>Every integer <span class="math notranslate nohighlight">\(n &gt; 1\)</span> can be written as a product of primes <span class="math notranslate nohighlight">\(n = p_1 p_2 \cdots p_k\)</span> (a prime counts as a product with one factor).</p>
+</div>
+<p><em>Two-column proof.</em> Prove every integer <span class="math notranslate nohighlight">\(n &gt; 1\)</span> is a product of primes.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Suppose some integer <span class="math notranslate nohighlight">\(&gt;1\)</span> is not a product of primes</p></td>
+<td><p>Assumption for contradiction</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>Let <span class="math notranslate nohighlight">\(m\)</span> be the smallest such integer</p></td>
+<td><p>Well-Ordering Principle</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><span class="math notranslate nohighlight">\(m\)</span> is not prime</p></td>
+<td><p>A prime is a product of one prime</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><span class="math notranslate nohighlight">\(m = ab\)</span> with <span class="math notranslate nohighlight">\(1 &lt; a, b &lt; m\)</span></p></td>
+<td><p>Step 3, definition of composite</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p><span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> are each products of primes</p></td>
+<td><p>Minimality of <span class="math notranslate nohighlight">\(m\)</span> (Step 2)</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p><span class="math notranslate nohighlight">\(m = ab\)</span> is a product of primes</p></td>
+<td><p>Multiply the products in Step 5</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>Steps 2 and 6 contradict each other, so no such <span class="math notranslate nohighlight">\(m\)</span> exists <span class="math notranslate nohighlight">\(\blacksquare\)</span></p></td>
+<td><p>Contradiction</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The proof tells us nothing about <em>how</em> to find the primes; it only says that the process of splitting a composite number into smaller factors must end. Trial division, in Section 2.1.7, is the way to carry it out.</p>
+</section>
+<section id="id1">
+<h2>2.1.4 The Fundamental Theorem of Arithmetic<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<p>Existence is half of the story. Is the factorization <em>the only one</em>? Your first instinct is probably “obviously”. But for other number systems it fails (Lecture 2.2 shows an example), so uniqueness is a real theorem that needs a real proof. It rests on one fact about primes.</p>
+<div class="admonition-theorem-2-1-5-euclid-s-lemma-for-primes admonition">
+<p class="admonition-title">Theorem 2.1.5 (Euclid’s Lemma for primes)</p>
+<p>Let <span class="math notranslate nohighlight">\(p\)</span> be a prime. If <span class="math notranslate nohighlight">\(p \mid ab\)</span>, then <span class="math notranslate nohighlight">\(p \mid a\)</span> or <span class="math notranslate nohighlight">\(p \mid b\)</span>. More generally, if <span class="math notranslate nohighlight">\(p \mid a_1 a_2 \cdots a_k\)</span>, then <span class="math notranslate nohighlight">\(p \mid a_i\)</span> for at least one <span class="math notranslate nohighlight">\(i\)</span>.</p>
+</div>
+<p><em>Two-column proof (two factors).</em> Assume <span class="math notranslate nohighlight">\(p\)</span> is prime, <span class="math notranslate nohighlight">\(p \mid ab\)</span> and <span class="math notranslate nohighlight">\(p \nmid a\)</span>. Prove <span class="math notranslate nohighlight">\(p \mid b\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>The positive divisors of <span class="math notranslate nohighlight">\(p\)</span> are <span class="math notranslate nohighlight">\(1\)</span> and <span class="math notranslate nohighlight">\(p\)</span></p></td>
+<td><p>Definition of prime</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><span class="math notranslate nohighlight">\(\gcd(p, a) \in \{1, p\}\)</span></p></td>
+<td><p>Step 1</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><span class="math notranslate nohighlight">\(\gcd(p, a) \ne p\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(p \nmid a\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><span class="math notranslate nohighlight">\(\gcd(p, a) = 1\)</span></p></td>
+<td><p>Steps 2 and 3</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p><span class="math notranslate nohighlight">\(p \mid b\)</span></p></td>
+<td><p>Steps 4, <span class="math notranslate nohighlight">\(p \mid ab\)</span>, Euclid’s Lemma (Theorem 1.4.3) <span class="math notranslate nohighlight">\(\blacksquare\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For <span class="math notranslate nohighlight">\(p \mid a_1 \cdots a_k\)</span>, apply this repeatedly, using induction on <span class="math notranslate nohighlight">\(k\)</span>: if <span class="math notranslate nohighlight">\(p \mid (a_1 \cdots a_k)\,a_{k+1}\)</span>, then <span class="math notranslate nohighlight">\(p \mid a_{k+1}\)</span> or <span class="math notranslate nohighlight">\(p \mid a_1 \cdots a_k\)</span>, and in the second case the induction hypothesis gives some <span class="math notranslate nohighlight">\(a_i\)</span> with <span class="math notranslate nohighlight">\(p \mid a_i\)</span>.</p>
+<p>Compare this with the false statement “<span class="math notranslate nohighlight">\(6 \mid 4\cdot 3\)</span>, so <span class="math notranslate nohighlight">\(6 \mid 4\)</span> or <span class="math notranslate nohighlight">\(6 \mid 3\)</span>”: the lemma needs <span class="math notranslate nohighlight">\(p\)</span> <em>prime</em>. Primes are exactly the numbers for which the lemma holds.</p>
+<div class="admonition-theorem-2-1-6-fundamental-theorem-of-arithmetic admonition">
+<p class="admonition-title">Theorem 2.1.6 (Fundamental Theorem of Arithmetic)</p>
+<p>Every integer <span class="math notranslate nohighlight">\(n &gt; 1\)</span> can be written as a product of primes, and this factorization is unique apart from the order of the factors. Equivalently, every <span class="math notranslate nohighlight">\(n &gt; 1\)</span> can be written in exactly one way as
+$<span class="math notranslate nohighlight">\(n = p_1^{e_1} p_2^{e_2} \cdots p_r^{e_r}, \qquad p_1 &lt; p_2 &lt; \cdots &lt; p_r \text{ primes},\ e_i \ge 1.\)</span>$</p>
+</div>
+<p>Existence is Theorem 2.1.4. The proof of uniqueness uses Theorem 2.1.5 and is the subject of Lecture 2.2. We will use the full theorem freely from now on.</p>
+</section>
+<section id="do-it-by-hand">
+<h2>2.1.5 Do it by hand<a class="headerlink" href="#do-it-by-hand" title="Link to this heading">#</a></h2>
+<p><strong>Example 2.1.2 (factor by hand).</strong> Factor 360. Divide out the smallest prime again and again:</p>
+<div class="math notranslate nohighlight">
+\[360 = 2\cdot 180 = 2\cdot 2\cdot 90 = 2\cdot 2\cdot 2\cdot 45 = 2^3\cdot 3\cdot 15 = 2^3\cdot 3^2\cdot 5.\]</div>
+<p><strong>Example 2.1.3 (use the <span class="math notranslate nohighlight">\(\sqrt{n}\)</span> bound).</strong> Factor 1001. Since <span class="math notranslate nohighlight">\(\sqrt{1001} &lt; 32\)</span>, we only test the primes up to 31. It is odd; the digit sum is 2, so 3 fails; it does not end in 0 or 5. Try 7: <span class="math notranslate nohighlight">\(1001 = 7\cdot 143\)</span>. Now <span class="math notranslate nohighlight">\(\sqrt{143} &lt; 12\)</span>, so test 11: <span class="math notranslate nohighlight">\(143 = 11\cdot 13\)</span>. Both 11 and 13 are primes, so <span class="math notranslate nohighlight">\(1001 = 7\cdot 11\cdot 13\)</span>.</p>
+<p><strong>Example 2.1.4 (prove that a number is prime).</strong> Show that 97 is prime. Since <span class="math notranslate nohighlight">\(\sqrt{97} &lt; 10\)</span>, we only test 2, 3, 5, 7. It is odd, the digit sum is 16 (not divisible by 3), it does not end in 0 or 5, and <span class="math notranslate nohighlight">\(97 = 7\cdot 13 + 6\)</span>. None divides 97, so by Theorem 2.1.3 it is prime.</p>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Testing only a few small primes.</strong> To show <span class="math notranslate nohighlight">\(n\)</span> is prime you must test <em>every</em> prime up to <span class="math notranslate nohighlight">\(\sqrt{n}\)</span>. Skipping 7 is how 91 fools people.</p>
+<p><strong>Testing past the end for no reason.</strong> You never need to test beyond <span class="math notranslate nohighlight">\(\sqrt{n}\)</span>; a larger factor always pairs with a smaller one that you already tested.</p>
+<p><strong>Calling 1 prime</strong> or <strong>calling 2 composite.</strong> Neither is correct: 1 is neither prime nor composite, and 2 is prime.</p>
+<p><strong>Using the lemma for composite numbers.</strong> “<span class="math notranslate nohighlight">\(6 \mid 12 = 4\cdot 3\)</span> so <span class="math notranslate nohighlight">\(6 \mid 4\)</span> or <span class="math notranslate nohighlight">\(6 \mid 3\)</span>” is false. Euclid’s Lemma for primes needs <span class="math notranslate nohighlight">\(p\)</span> prime.</p>
+</div>
+<p><strong>Quick Check 1.</strong> Factor 2024 into primes.</p>
+<p><strong>Quick Check 2.</strong> To decide whether 211 is prime, which primes must you test?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answers to Quick Checks</p>
+<p><strong>1.</strong> <span class="math notranslate nohighlight">\(2024 = 2\cdot 1012 = 2^2 \cdot 506 = 2^3\cdot 253 = 2^3\cdot 11\cdot 23\)</span>.</p>
+<p><strong>2.</strong> <span class="math notranslate nohighlight">\(\sqrt{211} &lt; 15\)</span> (because <span class="math notranslate nohighlight">\(15^2 = 225\)</span>), so test 2, 3, 5, 7, 11, 13. None divides 211, so it is prime.</p>
+</div>
+</section>
+<section id="counterexamples-and-flawed-proofs">
+<h2>2.1.6 Counterexamples and flawed proofs<a class="headerlink" href="#counterexamples-and-flawed-proofs" title="Link to this heading">#</a></h2>
+<p><strong>Is it true?</strong> “The number <span class="math notranslate nohighlight">\(n^2 + n + 41\)</span> is prime for every nonnegative integer <span class="math notranslate nohighlight">\(n\)</span>.” For <span class="math notranslate nohighlight">\(n = 0, 1, 2, \dots, 39\)</span> it is prime (Euler noticed this). But for <span class="math notranslate nohighlight">\(n = 40\)</span> we get <span class="math notranslate nohighlight">\(40^2 + 40 + 41 = 1681 = 41^2\)</span>, which is composite. One counterexample is enough. Forty successes are evidence; they are not a proof.</p>
+<div class="admonition-where-is-the-error admonition">
+<p class="admonition-title">Where is the error?</p>
+<p>A student writes: <em>“Every integer <span class="math notranslate nohighlight">\(n &gt; 1\)</span> has a prime factor <span class="math notranslate nohighlight">\(p \le \sqrt{n}\)</span>. Proof: by Theorem 2.1.3.”</em></p>
+<p><strong>What is wrong?</strong> Theorem 2.1.3 has the hypothesis that <span class="math notranslate nohighlight">\(n\)</span> is <strong>composite</strong>. The claim is false for primes: <span class="math notranslate nohighlight">\(n = 13\)</span> has <span class="math notranslate nohighlight">\(\sqrt{13} \approx 3.6\)</span>, and its only prime factor is 13 itself. The student dropped a hypothesis.</p>
+</div>
+<p><strong>Is it true?</strong> “If <span class="math notranslate nohighlight">\(p\)</span> and <span class="math notranslate nohighlight">\(q\)</span> are different primes, then <span class="math notranslate nohighlight">\(pq + 1\)</span> is prime.” Try <span class="math notranslate nohighlight">\(2\cdot 7 + 1 = 15 = 3 \cdot 5\)</span>. One counterexample settles it.</p>
+</section>
+<section id="now-do-it-in-python">
+<h2>2.1.7 Now do it in Python<a class="headerlink" href="#now-do-it-in-python" title="Link to this heading">#</a></h2>
+<p><strong>Trial division.</strong> The function below is Theorem 2.1.3 turned into code: divide out each <span class="math notranslate nohighlight">\(d\)</span> while <span class="math notranslate nohighlight">\(d^2 \le n\)</span>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">factorize_trial</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Prime factorization of n &gt;= 2 as a sorted list, by trial division up to sqrt(n)."""</span>
+    <span class="n">factors</span><span class="p">,</span> <span class="n">d</span> <span class="o">=</span> <span class="p">[],</span> <span class="mi">2</span>
+    <span class="k">while</span> <span class="n">d</span> <span class="o">*</span> <span class="n">d</span> <span class="o">&lt;=</span> <span class="n">n</span><span class="p">:</span>
+        <span class="k">while</span> <span class="n">n</span> <span class="o">%</span> <span class="n">d</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">factors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+            <span class="n">n</span> <span class="o">//=</span> <span class="n">d</span>
+        <span class="n">d</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">factors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">factors</span>
+
+<span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">360</span><span class="p">,</span> <span class="mi">1001</span><span class="p">,</span> <span class="mi">2024</span><span class="p">,</span> <span class="mi">7919</span><span class="p">,</span> <span class="mi">65536</span><span class="p">,</span> <span class="mi">600851475143</span><span class="p">]:</span>
+    <span class="n">f</span> <span class="o">=</span> <span class="n">factorize_trial</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="s2">"="</span><span class="p">,</span> <span class="s2">" * "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">f</span><span class="p">)),</span> <span class="s2">"| product check:"</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">prod</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="o">==</span> <span class="n">n</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The output reproduces <span class="math notranslate nohighlight">\(360 = 2^3 \cdot 3^2\cdot 5\)</span>, <span class="math notranslate nohighlight">\(1001 = 7\cdot 11\cdot 13\)</span>, and <span class="math notranslate nohighlight">\(2024 = 2^3\cdot 11 \cdot 23\)</span>. It shows that 7919 is prime, <span class="math notranslate nohighlight">\(65536 = 2^{16}\)</span>, and <span class="math notranslate nohighlight">\(600851475143 = 71\cdot 839\cdot 1471\cdot 6857\)</span>, found with about 1,500 trial divisions, not 600 billion.</p>
+<p><strong>How much does the <span class="math notranslate nohighlight">\(\sqrt{n}\)</span> bound save?</strong> To certify that <span class="math notranslate nohighlight">\(n = 999{,}999{,}937\)</span> is prime, trial division performs about 31,621 divisions; testing every number up to <span class="math notranslate nohighlight">\(n\)</span> would need almost a billion:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">n</span> <span class="o">=</span> <span class="mi">999_999_937</span>
+<span class="n">cnt</span><span class="p">,</span> <span class="n">d</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span>
+<span class="k">while</span> <span class="n">d</span> <span class="o">*</span> <span class="n">d</span> <span class="o">&lt;=</span> <span class="n">n</span><span class="p">:</span>
+    <span class="n">cnt</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="n">d</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">break</span>
+    <span class="n">d</span> <span class="o">+=</span> <span class="mi">1</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"trial divisions needed to certify 999999937 is prime:"</span><span class="p">,</span> <span class="n">cnt</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>For a 300-digit number, <span class="math notranslate nohighlight">\(\sqrt{n}\)</span> has 150 digits, far beyond any computer. This is why factoring large numbers is considered hard, and why Lecture 4.6 on cryptography can rely on it.</p>
+<p><strong>A faster way for many numbers: the smallest-prime-factor sieve.</strong> If we need to factor <em>every</em> number up to <span class="math notranslate nohighlight">\(N\)</span>, it is wasteful to run trial division on each. Instead we record, for each <span class="math notranslate nohighlight">\(k\)</span>, its smallest prime factor, by crossing out multiples of each prime:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">spf_sieve</span><span class="p">(</span><span class="n">N</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""spf[k] = smallest prime factor of k, for 2 &lt;= k &lt;= N."""</span>
+    <span class="n">spf</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">N</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">N</span> <span class="o">**</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">spf</span><span class="p">[</span><span class="n">p</span><span class="p">]</span> <span class="o">==</span> <span class="n">p</span><span class="p">:</span>                         <span class="c1"># p has not been crossed out: p is prime</span>
+            <span class="n">idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">p</span> <span class="o">*</span> <span class="n">p</span><span class="p">,</span> <span class="n">N</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span>
+            <span class="n">mask</span> <span class="o">=</span> <span class="n">spf</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">==</span> <span class="n">idx</span>              <span class="c1"># multiples not yet marked</span>
+            <span class="n">spf</span><span class="p">[</span><span class="n">idx</span><span class="p">[</span><span class="n">mask</span><span class="p">]]</span> <span class="o">=</span> <span class="n">p</span>
+    <span class="k">return</span> <span class="n">spf</span>
+
+<span class="n">N</span> <span class="o">=</span> <span class="mi">10_000</span>
+<span class="n">spf</span> <span class="o">=</span> <span class="n">spf_sieve</span><span class="p">(</span><span class="n">N</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">factorize_spf</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">while</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">spf</span><span class="p">[</span><span class="n">n</span><span class="p">]));</span> <span class="n">n</span> <span class="o">//=</span> <span class="nb">int</span><span class="p">(</span><span class="n">spf</span><span class="p">[</span><span class="n">n</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">out</span>
+
+<span class="n">agree</span> <span class="o">=</span> <span class="nb">all</span><span class="p">(</span><span class="n">factorize_spf</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">==</span> <span class="n">factorize_trial</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">N</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"sieve and trial division agree for 2..10000:"</span><span class="p">,</span> <span class="n">agree</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"primes up to 10000:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">spf</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">==</span> <span class="n">k</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">N</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))))</span>
+</pre></div>
+</div>
+<p>The two methods agree on every integer from 2 to 10,000, and there are 1,229 primes in that range. A check on 10,000 numbers is <em>evidence</em> that the code is right; Theorem 2.1.4 is the proof that factorizations exist.</p>
+</section>
+<section id="data-science-connection">
+<h2>2.1.8 Data science connection<a class="headerlink" href="#data-science-connection" title="Link to this heading">#</a></h2>
+<p>Load the simulated file <code class="docutils literal notranslate"><span class="pre">order_quantities.csv</span></code>: 1,000 orders with <code class="docutils literal notranslate"><span class="pre">order_id</span></code> and <code class="docutils literal notranslate"><span class="pre">quantity</span></code> (an integer from 2 to 5,000). The factor structure of a quantity tells us how it can be packed into equal boxes, and which pack sizes divide every order.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">q</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"../data/order_quantities.csv"</span><span class="p">)</span>
+<span class="n">big_spf</span> <span class="o">=</span> <span class="n">spf_sieve</span><span class="p">(</span><span class="mi">5000</span><span class="p">)</span>
+
+<span class="n">q</span><span class="p">[</span><span class="s2">"spf"</span><span class="p">]</span> <span class="o">=</span> <span class="n">q</span><span class="p">[</span><span class="s2">"quantity"</span><span class="p">]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">v</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">big_spf</span><span class="p">[</span><span class="n">v</span><span class="p">]))</span>
+<span class="n">q</span><span class="p">[</span><span class="s2">"is_prime"</span><span class="p">]</span> <span class="o">=</span> <span class="n">q</span><span class="p">[</span><span class="s2">"quantity"</span><span class="p">]</span> <span class="o">==</span> <span class="n">q</span><span class="p">[</span><span class="s2">"spf"</span><span class="p">]</span>
+<span class="n">q</span><span class="p">[</span><span class="s2">"omega"</span><span class="p">]</span> <span class="o">=</span> <span class="n">q</span><span class="p">[</span><span class="s2">"quantity"</span><span class="p">]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">v</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">factorize_trial</span><span class="p">(</span><span class="n">v</span><span class="p">))))</span>   <span class="c1"># distinct primes</span>
+<span class="n">q</span><span class="p">[</span><span class="s2">"Omega"</span><span class="p">]</span> <span class="o">=</span> <span class="n">q</span><span class="p">[</span><span class="s2">"quantity"</span><span class="p">]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">v</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">factorize_trial</span><span class="p">(</span><span class="n">v</span><span class="p">)))</span>        <span class="c1"># primes with repetition</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"quantities that are prime:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">q</span><span class="p">[</span><span class="s2">"is_prime"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">"of"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">q</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"smallest-prime-factor shares (%):"</span><span class="p">,</span>
+      <span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">q</span><span class="p">[</span><span class="s2">"spf"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">(</span><span class="n">normalize</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"distinct primes per quantity:"</span><span class="p">,</span> <span class="n">q</span><span class="p">[</span><span class="s2">"omega"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">sort_index</span><span class="p">()</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
+<span class="n">smooth</span> <span class="o">=</span> <span class="n">q</span><span class="p">[</span><span class="s2">"quantity"</span><span class="p">]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">v</span><span class="p">:</span> <span class="nb">set</span><span class="p">(</span><span class="n">factorize_trial</span><span class="p">(</span><span class="n">v</span><span class="p">))</span> <span class="o">&lt;=</span> <span class="p">{</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"quantities whose only prime factors are 2, 3, 5:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">smooth</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+</pre></div>
+</div>
+<p>In this simulated data, 131 of the 1,000 quantities are prime, which means those orders cannot be split into equal boxes of any size other than 1 or the whole order. About 48.8% of quantities have smallest prime factor 2 (they are even), 18.2% have 3, and 7.5% have 5. Most quantities have two or three distinct prime factors (412 and 372 orders), and 35 of the 1,000 quantities are made only of the primes 2, 3, and 5.</p>
+<p><img alt="Figure 2.1" src="../_images/fig_2_1_factors.png" /></p>
+<p><em>Figure 2.1. Left: the number of distinct primes dividing each simulated order quantity. Right: the share of orders by smallest prime factor. About half of the orders are even, so the smallest prime factor 2 dominates.</em></p>
+<p><strong>Reading the result.</strong> The share of primes among integers up to 5,000 is <span class="math notranslate nohighlight">\(\pi(5000)/5000 = 669/5000 \approx 13.4\%\)</span>, close to the 13.1% in the data. This is no accident: the quantities were drawn uniformly, so they should look like integers in this range. In Lecture 2.3 we will study how often primes appear.</p>
+<p><strong>Looking ahead.</strong> We have shown that factorizations exist but not that they are unique. Lecture 2.2 proves uniqueness and uses it to compute gcds, lcms, and the number of divisors from exponents.</p>
+</section>
+<section id="exercises">
+<h2>2.1.9 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>List all primes less than 50.</p></li>
+<li><p>Is 1 prime? Is 2 prime? Is 51 prime?</p></li>
+<li><p>Factor 84 into primes.</p></li>
+<li><p>Complete: to show <span class="math notranslate nohighlight">\(n\)</span> is prime you need to test primes up to ____.</p></li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="5">
+<li><p>Factor 1001, 1155, and 2310 into primes.</p></li>
+<li><p>Show that 211 and 221 are different kinds of numbers: one is prime and one is composite. Which is which, and how do you know?</p></li>
+<li><p>Write <span class="math notranslate nohighlight">\(12!\)</span> as a product of primes, finding the exponent of each prime.</p></li>
+<li><p>How many primes must you test to prove that 1,009 is prime?</p></li>
+</ol>
+</section>
+<section id="intermediate-practice">
+<h3>Intermediate Practice<a class="headerlink" href="#intermediate-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="9">
+<li><p>Prove that if <span class="math notranslate nohighlight">\(n &gt; 1\)</span> is not divisible by any prime <span class="math notranslate nohighlight">\(p \le \sqrt{n}\)</span>, then <span class="math notranslate nohighlight">\(n\)</span> is prime.</p></li>
+<li><p>Prove Theorem 2.1.5 for three factors without using induction: if <span class="math notranslate nohighlight">\(p \mid abc\)</span>, then <span class="math notranslate nohighlight">\(p \mid a\)</span> or <span class="math notranslate nohighlight">\(p \mid b\)</span> or <span class="math notranslate nohighlight">\(p \mid c\)</span>.</p></li>
+<li><p>Prove that if <span class="math notranslate nohighlight">\(p\)</span> is prime and <span class="math notranslate nohighlight">\(p \mid a^k\)</span> for some <span class="math notranslate nohighlight">\(k \ge 1\)</span>, then <span class="math notranslate nohighlight">\(p \mid a\)</span>.</p></li>
+<li><p>Prove that if <span class="math notranslate nohighlight">\(p\)</span> is prime and <span class="math notranslate nohighlight">\(p \mid q\)</span> for another prime <span class="math notranslate nohighlight">\(q\)</span>, then <span class="math notranslate nohighlight">\(p = q\)</span>.</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="13">
+<li><p><strong>Valid or invalid?</strong> “Since <span class="math notranslate nohighlight">\(6 \mid 4 \cdot 15 = 60\)</span>, Euclid’s Lemma says <span class="math notranslate nohighlight">\(6 \mid 4\)</span> or <span class="math notranslate nohighlight">\(6 \mid 15\)</span>.” Is this valid? Explain.</p></li>
+<li><p><strong>Counterexample or proof?</strong> Decide: “If <span class="math notranslate nohighlight">\(n\)</span> is composite, then <span class="math notranslate nohighlight">\(n\)</span> has a prime factor strictly less than <span class="math notranslate nohighlight">\(\sqrt{n}\)</span>.” Prove or find a counterexample.</p></li>
+<li><p><strong>Is it true?</strong> Euler’s polynomial <span class="math notranslate nohighlight">\(n^2 + n + 41\)</span> is prime for <span class="math notranslate nohighlight">\(n = 0, \dots, 39\)</span>. Use Python to find the first <span class="math notranslate nohighlight">\(n\)</span> where it fails, and explain why this does not prove it is always prime.</p></li>
+<li><p><strong>Is it true?</strong> “Every integer greater than 1 is the sum of two primes.” Test it for all <span class="math notranslate nohighlight">\(n\)</span> up to 100. If it fails, give the smallest counterexample. If it holds, say what you can and cannot conclude.</p></li>
+</ol>
+</section>
+<section id="python-practice">
+<h3>Python Practice<a class="headerlink" href="#python-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="17">
+<li><p>Write <code class="docutils literal notranslate"><span class="pre">is_prime(n)</span></code> using trial division up to <span class="math notranslate nohighlight">\(\sqrt{n}\)</span>. Test it against <code class="docutils literal notranslate"><span class="pre">spf_sieve</span></code> for all <span class="math notranslate nohighlight">\(n \le 10^4\)</span>.</p></li>
+<li><p>Using <code class="docutils literal notranslate"><span class="pre">order_quantities.csv</span></code>, compute the number of quantities divisible by 7, and compare with <span class="math notranslate nohighlight">\(1000/7\)</span>.</p></li>
+<li><p>Using <code class="docutils literal notranslate"><span class="pre">order_quantities.csv</span></code>, list the five quantities with the most distinct prime factors, with their factorizations.</p></li>
+</ol>
+</section>
+<section id="visualization-practice">
+<h3>Visualization Practice<a class="headerlink" href="#visualization-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="20">
+<li><p>Plot a bar chart of <span class="math notranslate nohighlight">\(\omega(n)\)</span> (the number of distinct prime factors) for <span class="math notranslate nohighlight">\(n = 2, \dots, 100\)</span>. What is the largest value, and which numbers reach it?</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="21">
+<li><p>Prove that every prime <span class="math notranslate nohighlight">\(p &gt; 3\)</span> has the form <span class="math notranslate nohighlight">\(6k + 1\)</span> or <span class="math notranslate nohighlight">\(6k + 5\)</span> for some integer <span class="math notranslate nohighlight">\(k\)</span>. (Hint: Division Algorithm by 6, and rule out the other four remainders.)</p></li>
+<li><p>Prove that for every integer <span class="math notranslate nohighlight">\(n \ge 2\)</span> there are <span class="math notranslate nohighlight">\(n - 1\)</span> consecutive composite integers. (Hint: look at <span class="math notranslate nohighlight">\(n! + 2, n!+3, \dots, n! + n\)</span>.)</p></li>
+</ol>
+</section>
+<section id="hints-and-solutions">
+<h3>Hints and Solutions<a class="headerlink" href="#hints-and-solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p>2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47.</p></li>
+<li><p>1 is neither prime nor composite; 2 is prime; 51 = 3·17 is composite.</p></li>
+<li><p><span class="math notranslate nohighlight">\(84 = 2^2\cdot 3\cdot 7\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\sqrt{n}\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<ol class="arabic simple" start="5">
+<li><p><span class="math notranslate nohighlight">\(1001 = 7\cdot 11\cdot 13\)</span>; <span class="math notranslate nohighlight">\(1155 = 3\cdot 5\cdot 7\cdot 11\)</span>; <span class="math notranslate nohighlight">\(2310 = 2\cdot 3\cdot 5\cdot 7\cdot 11\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\sqrt{211} &lt; 15\)</span>: test 2, 3, 5, 7, 11, 13; none divides 211, so 211 is prime. <span class="math notranslate nohighlight">\(221 = 13\cdot 17\)</span> is composite.</p></li>
+<li><p><span class="math notranslate nohighlight">\(12! = 2^{10}\cdot 3^5 \cdot 5^2\cdot 7\cdot 11\)</span>. (Count the factors of each prime: 2 appears in 2, 4, 6, 8, 10, 12 with exponents 1, 2, 1, 3, 1, 2 for a total of 10; 3 appears in 3, 6, 9, 12 with exponents 1, 1, 2, 1 for a total of 5; 5 in 5 and 10; 7 in 7; 11 in 11.)</p></li>
+<li><p><span class="math notranslate nohighlight">\(\sqrt{1009} &lt; 32\)</span> (since <span class="math notranslate nohighlight">\(32^2 = 1024\)</span>), so the primes up to 31: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, which is 11 primes.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Intermediate Practice</p>
+<ol class="arabic simple" start="9">
+<li><p>Suppose <span class="math notranslate nohighlight">\(n\)</span> is not prime. Then <span class="math notranslate nohighlight">\(n\)</span> is composite, and Theorem 2.1.3 gives a prime divisor <span class="math notranslate nohighlight">\(p \le \sqrt{n}\)</span>, contradicting the hypothesis. So <span class="math notranslate nohighlight">\(n\)</span> is prime.</p></li>
+<li><p>If <span class="math notranslate nohighlight">\(p \mid abc = (ab)c\)</span>, Theorem 2.1.5 (two factors) gives <span class="math notranslate nohighlight">\(p \mid ab\)</span> or <span class="math notranslate nohighlight">\(p \mid c\)</span>. In the first case, apply it again to get <span class="math notranslate nohighlight">\(p \mid a\)</span> or <span class="math notranslate nohighlight">\(p \mid b\)</span>.</p></li>
+<li><p>By the general form of Theorem 2.1.5 with <span class="math notranslate nohighlight">\(a_1 = \dots = a_k = a\)</span>.</p></li>
+<li><p>The only positive divisors of <span class="math notranslate nohighlight">\(q\)</span> are 1 and <span class="math notranslate nohighlight">\(q\)</span>. Since <span class="math notranslate nohighlight">\(p &gt; 1\)</span> and <span class="math notranslate nohighlight">\(p \mid q\)</span>, <span class="math notranslate nohighlight">\(p = q\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<ol class="arabic simple" start="13">
+<li><p>Invalid. Euclid’s Lemma for primes needs the divisor to be prime, and 6 is not. Indeed <span class="math notranslate nohighlight">\(6 \nmid 4\)</span> and <span class="math notranslate nohighlight">\(6 \nmid 15\)</span>, yet <span class="math notranslate nohighlight">\(6 \mid 60\)</span>.</p></li>
+<li><p>False. <span class="math notranslate nohighlight">\(n = 9\)</span> is composite, but its only prime factor is 3, which equals <span class="math notranslate nohighlight">\(\sqrt{9}\)</span>, not less. (Theorem 2.1.3 says <span class="math notranslate nohighlight">\(\le\)</span>, and that is correct.)</p></li>
+<li><p>The first failure is <span class="math notranslate nohighlight">\(n = 40\)</span> (<span class="math notranslate nohighlight">\(40^2 + 40 + 41 = 41^2\)</span>). Forty successes are evidence; one failure is a disproof.</p></li>
+<li><p>The smallest counterexample is <span class="math notranslate nohighlight">\(n = 2\)</span> (the only way to write 2 as a sum of two positive integers is <span class="math notranslate nohighlight">\(1 + 1\)</span>, and 1 is not prime); <span class="math notranslate nohighlight">\(n = 3 = 1 + 2\)</span> also fails. The statement fails at the start; the Goldbach conjecture is the version for even <span class="math notranslate nohighlight">\(n \ge 4\)</span> (Lecture 2.3).</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Hints for Python, Visualization, and Challenge problems</p>
+<p><strong>17.</strong> Return <code class="docutils literal notranslate"><span class="pre">False</span></code> for <span class="math notranslate nohighlight">\(n &lt; 2\)</span>; loop <span class="math notranslate nohighlight">\(d\)</span> from 2 while <span class="math notranslate nohighlight">\(d \cdot d \le n\)</span>.</p>
+<p><strong>18.</strong> Use <code class="docutils literal notranslate"><span class="pre">(q['quantity']</span> <span class="pre">%</span> <span class="pre">7</span> <span class="pre">==</span> <span class="pre">0).sum()</span></code> and compare with <span class="math notranslate nohighlight">\(1000/7 \approx 143\)</span>.</p>
+<p><strong>19.</strong> Sort by <code class="docutils literal notranslate"><span class="pre">omega</span></code> descending and show <code class="docutils literal notranslate"><span class="pre">factorize_trial</span></code>.</p>
+<p><strong>20.</strong> Use <code class="docutils literal notranslate"><span class="pre">plt.bar(range(2,101),</span> <span class="pre">[len(set(factorize_trial(n)))</span> <span class="pre">for</span> <span class="pre">n</span> <span class="pre">in</span> <span class="pre">range(2,101)])</span></code>. The largest value is 3 (for example 30, 42, 60, 66, 70, 78, 84, 90).</p>
+<p><strong>21.</strong> Write <span class="math notranslate nohighlight">\(p = 6k + r\)</span> with <span class="math notranslate nohighlight">\(r \in \{0, 1, 2, 3, 4, 5\}\)</span>. If <span class="math notranslate nohighlight">\(r = 0, 2, 4\)</span> then <span class="math notranslate nohighlight">\(2 \mid p\)</span>; if <span class="math notranslate nohighlight">\(r = 3\)</span> then <span class="math notranslate nohighlight">\(3 \mid p\)</span>. Since <span class="math notranslate nohighlight">\(p &gt; 3\)</span> is prime, none of these can happen, so <span class="math notranslate nohighlight">\(r = 1\)</span> or <span class="math notranslate nohighlight">\(5\)</span>.</p>
+<p><strong>22.</strong> For <span class="math notranslate nohighlight">\(2 \le k \le n\)</span>, <span class="math notranslate nohighlight">\(k \mid n!\)</span> and <span class="math notranslate nohighlight">\(k \mid k\)</span>, so <span class="math notranslate nohighlight">\(k \mid n! + k\)</span>. Since <span class="math notranslate nohighlight">\(n! + k &gt; k\)</span>, each of the <span class="math notranslate nohighlight">\(n - 1\)</span> numbers <span class="math notranslate nohighlight">\(n!+2, \dots, n!+n\)</span> is composite.</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>2.1.10 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>A <strong>prime</strong> is an integer <span class="math notranslate nohighlight">\(p &gt; 1\)</span> whose only positive divisors are 1 and <span class="math notranslate nohighlight">\(p\)</span>. Every integer greater than 1 has a prime divisor (Lemma 2.1.2), a composite <span class="math notranslate nohighlight">\(n\)</span> has one no larger than <span class="math notranslate nohighlight">\(\sqrt{n}\)</span> (Theorem 2.1.3), and every integer greater than 1 is a product of primes (Theorem 2.1.4), all proved by looking at a smallest counterexample. Primes satisfy Euclid’s Lemma: <span class="math notranslate nohighlight">\(p \mid ab\)</span> implies <span class="math notranslate nohighlight">\(p \mid a\)</span> or <span class="math notranslate nohighlight">\(p \mid b\)</span>, and this is the property that will give <em>uniqueness</em> of the factorization in the next lecture. In Python, trial division factors a single number in at most <span class="math notranslate nohighlight">\(\sqrt{n}\)</span> steps, and a smallest-prime-factor sieve factors every number up to <span class="math notranslate nohighlight">\(N\)</span> quickly. On simulated order quantities, 13.1% of orders were prime and about half had smallest prime factor 2.</p>
+<div class="note admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>In 60 seconds, explain to a classmate <em>why you only need to test divisors up to <span class="math notranslate nohighlight">\(\sqrt{n}\)</span></em> when deciding whether <span class="math notranslate nohighlight">\(n\)</span> is prime. Use <span class="math notranslate nohighlight">\(n = 97\)</span> or <span class="math notranslate nohighlight">\(n = 91\)</span> as your example, and mention what “composite” means in your explanation.</p>
+</div>
+<p><em>Parallel reading:</em> Burton, <em>Elementary Number Theory</em>, Section 3.1 (The Fundamental Theorem of Arithmetic); Rosen, <em>Elementary Number Theory and Its Applications</em>, Section 1.5 (Prime Numbers) and Section 2.3 (The Fundamental Theorem of Arithmetic).</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch02"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="00-overview.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Unit 2: Prime Numbers</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="02-unique-factorization.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">2.2 Unique Factorization</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#primes-and-composites">2.1.1 Primes and composites</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#every-integer-has-a-prime-factor">2.1.2 Every integer has a prime factor</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#every-integer-is-a-product-of-primes">2.1.3 Every integer is a product of primes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">2.1.4 The Fundamental Theorem of Arithmetic</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">2.1.5 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">2.1.6 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">2.1.7 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">2.1.8 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">2.1.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">2.1.10 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,998 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>4.4 Euler’s Theorem &#8212; MTSC 317 Number Theory for Data Science</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "Q": "\\mathbb{Q}", "R": "\\mathbb{R}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch04/04-eulers-theorem';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="4.5 Primality Testing" href="05-primality.html" />
+    <link rel="prev" title="4.3 Fermat’s Little Theorem" href="03-fermats-little-theorem.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">MTSC 317 Number Theory for Data Science</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    MTSC 317 Number Theory for Data Science
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Lecture Notes</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch01/00-overview.html">Unit 1: Divisibility</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/01-gcd-lcm.html">1.1 GCD and LCM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/02-division-algorithm.html">1.2 The Division Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/03-euclidean-algorithm.html">1.3 Euclid’s Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/04-linear-combinations.html">1.4 Linear Combinations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/05-congruences.html">1.5 Congruences</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch02/00-overview.html">Unit 2: Prime Numbers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/01-fundamental-theorem.html">2.1 The Fundamental Theorem of Arithmetic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/02-unique-factorization.html">2.2 Unique Factorization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/03-infinitude-of-primes.html">2.3 The Infinitude of Primes</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch03/00-overview.html">Unit 3: Numerical Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/01-sum-of-divisors.html">3.1 The Sum of Divisors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/02-multiplicative-functions.html">3.2 Multiplicative Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/03-perfect-numbers.html">3.3 Perfect Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/04-mersenne-fermat.html">3.4 Mersenne and Fermat Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/05-euler-phi.html">3.5 Euler’s Phi Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/06-mobius-inversion.html">3.6 Möbius Inversion</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview.html">Unit 4: Congruence Classes</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01-linear-recurrences.html">4.1 Congruences and Solving Linear Recurrences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-chinese-remainder-theorem.html">4.2 The Chinese Remainder Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-fermats-little-theorem.html">4.3 Fermat’s Little Theorem</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">4.4 Euler’s Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-primality.html">4.5 Primality Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06-public-key-cryptosystems.html">4.6 Public Key Cryptosystems</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch05/00-overview.html">Unit 5: Congruences of Higher Degree</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/01-polynomial-congruences.html">5.1 Polynomial Congruences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/02-prime-power-moduli.html">5.2 Prime Power Moduli</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/03-quadratic-residues.html">5.3 Quadratic Residues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/04-quadratic-reciprocity.html">5.4 Quadratic Reciprocity</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview.html">Unit 6: Theory over the Reals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/01-rational-and-irrational-numbers.html">6.1 Rational and Irrational Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/02-finite-continued-fractions.html">6.2 Finite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/03-infinite-continued-fractions.html">6.3 Infinite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/04-decimal-representation.html">6.4 Decimal Representation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/05-lagranges-theorem-and-primitive-roots.html">6.5 Lagrange’s Theorem and Primitive Roots</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview.html">Unit 7: Diophantine Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/01-pythagorean-triples.html">7.1 Pythagorean Triples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/02-sums-of-two-squares.html">7.2 Sums of Two Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/03-sums-of-four-squares.html">7.3 Sums of Four Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/04-sums-of-five-squares.html">7.4 Sums of Five Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/05-pells-equation.html">7.5 Pell’s Equation</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/amokorie/number-theory" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/ch04/04-eulers-theorem.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>4.4 Euler’s Theorem</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reduced-residues">4.4.1 Reduced residues</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">4.4.2 Euler’s theorem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#orders-and-the-order-test">4.4.3 Orders and the order test</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">4.4.4 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">4.4.5 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">4.4.6 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">4.4.7 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">4.4.8 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">4.4.9 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="euler-s-theorem">
+<h1>4.4 Euler’s Theorem<a class="headerlink" href="#euler-s-theorem" title="Link to this heading">#</a></h1>
+<p>Fermat’s Little Theorem works for a prime modulus. What if the modulus is <span class="math notranslate nohighlight">\(15\)</span>, or <span class="math notranslate nohighlight">\(100\)</span>, or the product of two enormous primes? <strong>Euler’s theorem</strong> replaces the exponent <span class="math notranslate nohighlight">\(p - 1\)</span> by <span class="math notranslate nohighlight">\(\varphi(n)\)</span>, the number of integers up to <span class="math notranslate nohighlight">\(n\)</span> that are coprime to <span class="math notranslate nohighlight">\(n\)</span>: for every <span class="math notranslate nohighlight">\(a\)</span> coprime to <span class="math notranslate nohighlight">\(n\)</span>, <span class="math notranslate nohighlight">\(a^{\varphi(n)} \equiv 1 \pmod n\)</span>. The proof is the same trick as before, applied to the set of residues coprime to <span class="math notranslate nohighlight">\(n\)</span>. In this lecture we prove the theorem, use it to find last digits and inverses, study the <em>order</em> of an element (the length of its cycle under repeated multiplication), and apply it to the multiplicative random number generators of Lecture 3.4, where it finally explains why the Park–Miller generator has the longest possible period.</p>
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>4.4.1 Reduced residues</p></li>
+<li><p>4.4.2 Euler’s theorem</p></li>
+<li><p>4.4.3 Orders and the order test</p></li>
+<li><p>4.4.4 Do it by hand</p></li>
+<li><p>4.4.5 Counterexamples and flawed proofs</p></li>
+<li><p>4.4.6 Now do it in Python</p></li>
+<li><p>4.4.7 Data science connection</p></li>
+<li><p>4.4.8 Exercises</p></li>
+<li><p>4.4.9 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-lecture admonition">
+<p class="admonition-title">Objectives for this lecture</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>that the residues coprime to <span class="math notranslate nohighlight">\(n\)</span> are closed under multiplication and inverses, and that there are <span class="math notranslate nohighlight">\(\varphi(n)\)</span> of them;</p></li>
+<li><p>that <span class="math notranslate nohighlight">\(a^{\varphi(n)} \equiv 1 \pmod n\)</span> whenever <span class="math notranslate nohighlight">\(\gcd(a, n) = 1\)</span>, and that the theorem fails without the coprimality condition;</p></li>
+<li><p>that exponents can be reduced modulo <span class="math notranslate nohighlight">\(\varphi(n)\)</span> (only when <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(n\)</span> are coprime);</p></li>
+<li><p>that the order of <span class="math notranslate nohighlight">\(a\)</span> modulo <span class="math notranslate nohighlight">\(n\)</span> always divides <span class="math notranslate nohighlight">\(\varphi(n)\)</span>, and that <span class="math notranslate nohighlight">\(a\)</span> has the largest possible order exactly when no proper “shortcut” <span class="math notranslate nohighlight">\(a^{\varphi(n)/q}\)</span> equals 1;</p></li>
+<li><p>that in a multiplicative generator <span class="math notranslate nohighlight">\(x \mapsto ax \bmod m\)</span> the period is the order of <span class="math notranslate nohighlight">\(a\)</span>.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>compute <span class="math notranslate nohighlight">\(\varphi(n)\)</span> and use it to reduce large powers modulo <span class="math notranslate nohighlight">\(n\)</span> by hand;</p></li>
+<li><p>write a two-column proof of Euler’s theorem and of the order test;</p></li>
+<li><p>decide whether a given modulus and multiplier give the longest possible period for a multiplicative generator;</p></li>
+<li><p>find a counterexample showing why the hypothesis <span class="math notranslate nohighlight">\(\gcd(a, n) = 1\)</span> is required;</p></li>
+<li><p>compute orders in Python, check them against <span class="math notranslate nohighlight">\(\varphi(n)\)</span>, and verify that 16807 has full order modulo <span class="math notranslate nohighlight">\(2^{31} - 1\)</span>.</p></li>
+</ul>
+</div>
+<section id="reduced-residues">
+<h2>4.4.1 Reduced residues<a class="headerlink" href="#reduced-residues" title="Link to this heading">#</a></h2>
+<div class="admonition-definition-4-4-1-reduced-residue-system admonition">
+<p class="admonition-title">Definition 4.4.1 (Reduced residue system)</p>
+<p>A <strong>reduced residue system</strong> modulo <span class="math notranslate nohighlight">\(n\)</span> is a set of <span class="math notranslate nohighlight">\(\varphi(n)\)</span> integers, one from each residue class that is coprime to <span class="math notranslate nohighlight">\(n\)</span>. The standard one is <span class="math notranslate nohighlight">\(\{r : 1 \le r \le n,\ \gcd(r, n) = 1\}\)</span>. We write <span class="math notranslate nohighlight">\(U_n\)</span> for the set of residue classes coprime to <span class="math notranslate nohighlight">\(n\)</span>.</p>
+</div>
+<p>For example <span class="math notranslate nohighlight">\(U_{12} = \{1, 5, 7, 11\}\)</span> and <span class="math notranslate nohighlight">\(U_{10} = \{1, 3, 7, 9\}\)</span>.</p>
+<div class="admonition-lemma-4-4-2-units-are-closed-under-multiplication admonition">
+<p class="admonition-title">Lemma 4.4.2 (Units are closed under multiplication)</p>
+<p>If <span class="math notranslate nohighlight">\(\gcd(a, n) = 1\)</span> and <span class="math notranslate nohighlight">\(\gcd(b, n) = 1\)</span>, then <span class="math notranslate nohighlight">\(\gcd(ab, n) = 1\)</span>. Moreover, if <span class="math notranslate nohighlight">\(r_1, \dots, r_{\varphi(n)}\)</span> is a reduced residue system and <span class="math notranslate nohighlight">\(\gcd(a, n) = 1\)</span>, then <span class="math notranslate nohighlight">\(ar_1, \dots, ar_{\varphi(n)}\)</span> is also a reduced residue system: they are congruent, in some order, to <span class="math notranslate nohighlight">\(r_1, \dots, r_{\varphi(n)}\)</span>.</p>
+</div>
+<p><em>Proof.</em> If a prime <span class="math notranslate nohighlight">\(p\)</span> divided both <span class="math notranslate nohighlight">\(ab\)</span> and <span class="math notranslate nohighlight">\(n\)</span>, then <span class="math notranslate nohighlight">\(p \mid a\)</span> or <span class="math notranslate nohighlight">\(p \mid b\)</span>, so <span class="math notranslate nohighlight">\(p\)</span> would divide <span class="math notranslate nohighlight">\(n\)</span> and one of <span class="math notranslate nohighlight">\(a\)</span> or <span class="math notranslate nohighlight">\(b\)</span>, contradicting coprimality. So <span class="math notranslate nohighlight">\(\gcd(ab, n) = 1\)</span>; in particular each <span class="math notranslate nohighlight">\(ar_i\)</span> is coprime to <span class="math notranslate nohighlight">\(n\)</span>. The numbers <span class="math notranslate nohighlight">\(ar_i\)</span> are pairwise incongruent: if <span class="math notranslate nohighlight">\(ar_i \equiv ar_j\)</span> then, cancelling the unit <span class="math notranslate nohighlight">\(a\)</span> (allowed since <span class="math notranslate nohighlight">\(\gcd(a, n) = 1\)</span>), <span class="math notranslate nohighlight">\(r_i \equiv r_j\)</span>, so <span class="math notranslate nohighlight">\(i = j\)</span>. So the <span class="math notranslate nohighlight">\(ar_i\)</span> are <span class="math notranslate nohighlight">\(\varphi(n)\)</span> distinct residue classes, all coprime to <span class="math notranslate nohighlight">\(n\)</span>. There are exactly <span class="math notranslate nohighlight">\(\varphi(n)\)</span> such classes, so each appears once. <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
+</section>
+<section id="id1">
+<h2>4.4.2 Euler’s theorem<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<div class="admonition-theorem-4-4-3-euler-s-theorem admonition">
+<p class="admonition-title">Theorem 4.4.3 (Euler’s theorem)</p>
+<p>If <span class="math notranslate nohighlight">\(n \ge 1\)</span> and <span class="math notranslate nohighlight">\(\gcd(a, n) = 1\)</span>, then <span class="math notranslate nohighlight">\(a^{\varphi(n)} \equiv 1 \pmod n\)</span>.</p>
+</div>
+<p><em>Two-column proof.</em> Let <span class="math notranslate nohighlight">\(r_1, \dots, r_k\)</span> be a reduced residue system modulo <span class="math notranslate nohighlight">\(n\)</span>, where <span class="math notranslate nohighlight">\(k = \varphi(n)\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><span class="math notranslate nohighlight">\(\gcd(a, n) = 1\)</span></p></td>
+<td><p>Hypothesis</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><span class="math notranslate nohighlight">\(ar_1, \dots, ar_k\)</span> are congruent to <span class="math notranslate nohighlight">\(r_1, \dots, r_k\)</span> in some order</p></td>
+<td><p>Lemma 4.4.2</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><span class="math notranslate nohighlight">\((ar_1)(ar_2)\cdots(ar_k) \equiv r_1r_2\cdots r_k \pmod n\)</span></p></td>
+<td><p>Step 2; multiply the congruences</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><span class="math notranslate nohighlight">\(a^k\,(r_1\cdots r_k) \equiv r_1\cdots r_k \pmod n\)</span></p></td>
+<td><p>Collect the <span class="math notranslate nohighlight">\(k\)</span> factors of <span class="math notranslate nohighlight">\(a\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p><span class="math notranslate nohighlight">\(\gcd(r_1\cdots r_k,\ n) = 1\)</span></p></td>
+<td><p>Each <span class="math notranslate nohighlight">\(r_i\)</span> is coprime to <span class="math notranslate nohighlight">\(n\)</span> (Lemma 4.4.2, first part)</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p><span class="math notranslate nohighlight">\(a^k \equiv 1 \pmod n\)</span></p></td>
+<td><p>Cancel <span class="math notranslate nohighlight">\(r_1\cdots r_k\)</span> in Step 4 (allowed by Step 5)</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p><span class="math notranslate nohighlight">\(a^{\varphi(n)} \equiv 1 \pmod n\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(k = \varphi(n)\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>When <span class="math notranslate nohighlight">\(n = p\)</span> is prime, <span class="math notranslate nohighlight">\(\varphi(p) = p - 1\)</span> and we recover Fermat’s Little Theorem.</p>
+<p><strong>Consequences.</strong> For <span class="math notranslate nohighlight">\(\gcd(a, n) = 1\)</span>:</p>
+<ul class="simple">
+<li><p><strong>Reducing exponents:</strong> <span class="math notranslate nohighlight">\(a^e \equiv a^{e \bmod \varphi(n)} \pmod n\)</span>.</p></li>
+<li><p><strong>Inverses:</strong> <span class="math notranslate nohighlight">\(a^{-1} \equiv a^{\varphi(n) - 1} \pmod n\)</span>.</p></li>
+</ul>
+</section>
+<section id="orders-and-the-order-test">
+<h2>4.4.3 Orders and the order test<a class="headerlink" href="#orders-and-the-order-test" title="Link to this heading">#</a></h2>
+<p>Recall (Definition 4.3.3) that <span class="math notranslate nohighlight">\(\operatorname{ord}_n(a)\)</span> is the smallest <span class="math notranslate nohighlight">\(k \ge 1\)</span> with <span class="math notranslate nohighlight">\(a^k \equiv 1 \pmod n\)</span>. Euler’s theorem shows it exists, and Lemma 4.3.4 shows that <strong><span class="math notranslate nohighlight">\(\operatorname{ord}_n(a)\)</span> divides <span class="math notranslate nohighlight">\(\varphi(n)\)</span></strong>.</p>
+<p><strong>Why orders matter for generators.</strong> For the multiplicative generator <span class="math notranslate nohighlight">\(x_{k+1} = a x_k \bmod m\)</span> with <span class="math notranslate nohighlight">\(\gcd(a, m) = 1\)</span> and <span class="math notranslate nohighlight">\(\gcd(x_0, m) = 1\)</span>, the closed form (Theorem 4.1.5 with <span class="math notranslate nohighlight">\(c = 0\)</span>) is <span class="math notranslate nohighlight">\(x_k \equiv a^k x_0\)</span>, so <span class="math notranslate nohighlight">\(x_k = x_0\)</span> exactly when <span class="math notranslate nohighlight">\(a^k \equiv 1\)</span>. The period is <span class="math notranslate nohighlight">\(\operatorname{ord}_m(a)\)</span>, and it can never exceed <span class="math notranslate nohighlight">\(\varphi(m)\)</span>. When <span class="math notranslate nohighlight">\(m = p\)</span> is prime, the longest possible period is <span class="math notranslate nohighlight">\(p - 1\)</span>.</p>
+<div class="admonition-theorem-4-4-4-order-test-for-a-prime-modulus admonition">
+<p class="admonition-title">Theorem 4.4.4 (Order test for a prime modulus)</p>
+<p>Let <span class="math notranslate nohighlight">\(p\)</span> be prime, <span class="math notranslate nohighlight">\(p \nmid a\)</span>, and let <span class="math notranslate nohighlight">\(q_1, \dots, q_s\)</span> be the distinct primes dividing <span class="math notranslate nohighlight">\(p - 1\)</span>. Then <span class="math notranslate nohighlight">\(\operatorname{ord}_p(a) = p - 1\)</span> if and only if <span class="math notranslate nohighlight">\(a^{(p-1)/q_i} \not\equiv 1 \pmod p\)</span> for every <span class="math notranslate nohighlight">\(i\)</span>.</p>
+</div>
+<p><em>Two-column proof.</em> Let <span class="math notranslate nohighlight">\(k = \operatorname{ord}_p(a)\)</span>, so <span class="math notranslate nohighlight">\(k \mid p - 1\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><span class="math notranslate nohighlight">\((\Rightarrow)\)</span> Suppose <span class="math notranslate nohighlight">\(k = p - 1\)</span> and <span class="math notranslate nohighlight">\(a^{(p-1)/q_i} \equiv 1\)</span> for some <span class="math notranslate nohighlight">\(i\)</span></p></td>
+<td><p>Assumption for contradiction</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>Then <span class="math notranslate nohighlight">\(k \mid (p-1)/q_i\)</span></p></td>
+<td><p>Lemma 4.3.4</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>A positive divisor of a positive number is at most that number, so <span class="math notranslate nohighlight">\(k \le (p-1)/q_i\)</span>; but <span class="math notranslate nohighlight">\((p-1)/q_i &lt; p - 1 = k\)</span></p></td>
+<td><p>Step 2 and <span class="math notranslate nohighlight">\(q_i \ge 2\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>Contradiction; so <span class="math notranslate nohighlight">\(a^{(p-1)/q_i} \not\equiv 1\)</span> for all <span class="math notranslate nohighlight">\(i\)</span></p></td>
+<td><p>Steps 1 to 3</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p><span class="math notranslate nohighlight">\((\Leftarrow)\)</span> Suppose <span class="math notranslate nohighlight">\(a^{(p-1)/q_i} \not\equiv 1\)</span> for all <span class="math notranslate nohighlight">\(i\)</span> and <span class="math notranslate nohighlight">\(k &lt; p - 1\)</span></p></td>
+<td><p>Assumption for contradiction</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p><span class="math notranslate nohighlight">\(k \mid p - 1\)</span> and <span class="math notranslate nohighlight">\(k &lt; p - 1\)</span>, so <span class="math notranslate nohighlight">\((p - 1)/k &gt; 1\)</span></p></td>
+<td><p>Lemma 4.3.4 and Step 5</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>Some prime <span class="math notranslate nohighlight">\(q_i\)</span> divides <span class="math notranslate nohighlight">\((p-1)/k\)</span>, say <span class="math notranslate nohighlight">\((p-1)/k = q_i t\)</span></p></td>
+<td><p>Every integer <span class="math notranslate nohighlight">\(&gt; 1\)</span> has a prime factor</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p>Then <span class="math notranslate nohighlight">\(k \mid (p-1)/q_i\)</span>, because <span class="math notranslate nohighlight">\((p-1)/q_i = kt\)</span></p></td>
+<td><p>Rearrange Step 7</p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p><span class="math notranslate nohighlight">\(a^{(p-1)/q_i} = (a^k)^t \equiv 1\)</span></p></td>
+<td><p>Definition of <span class="math notranslate nohighlight">\(k\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p>This contradicts the hypothesis, so <span class="math notranslate nohighlight">\(k = p - 1\)</span></p></td>
+<td><p>Steps 5 and 9</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>An integer <span class="math notranslate nohighlight">\(a\)</span> with <span class="math notranslate nohighlight">\(\operatorname{ord}_p(a) = p - 1\)</span> is called a <strong>primitive root</strong> modulo <span class="math notranslate nohighlight">\(p\)</span>. Lecture 6.5 studies them in depth; here we only use the test.</p>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Using Euler’s theorem when <span class="math notranslate nohighlight">\(\gcd(a, n) &gt; 1\)</span>.</strong> <span class="math notranslate nohighlight">\(2^{\varphi(8)} = 2^4 = 16 \equiv 0 \pmod 8\)</span>, not 1.</p>
+<p><strong>Reducing the exponent mod <span class="math notranslate nohighlight">\(n\)</span> instead of mod <span class="math notranslate nohighlight">\(\varphi(n)\)</span>.</strong> To compute <span class="math notranslate nohighlight">\(7^{2026} \bmod 100\)</span> reduce <span class="math notranslate nohighlight">\(2026\)</span> modulo <span class="math notranslate nohighlight">\(\varphi(100) = 40\)</span>, not modulo 100.</p>
+<p><strong>Forgetting to compute <span class="math notranslate nohighlight">\(\varphi(n)\)</span> correctly.</strong> <span class="math notranslate nohighlight">\(\varphi(100) = 100\cdot\tfrac12\cdot\tfrac45 = 40\)</span>, not 99.</p>
+<p><strong>Thinking the order always equals <span class="math notranslate nohighlight">\(\varphi(n)\)</span>.</strong> It only <em>divides</em> <span class="math notranslate nohighlight">\(\varphi(n)\)</span>: <span class="math notranslate nohighlight">\(\operatorname{ord}_{15}(2) = 4\)</span> while <span class="math notranslate nohighlight">\(\varphi(15) = 8\)</span>.</p>
+</div>
+<p><strong>Quick Check 1.</strong> Compute <span class="math notranslate nohighlight">\(\varphi(21)\)</span> and say what <span class="math notranslate nohighlight">\(a^{\varphi(21)} \bmod 21\)</span> equals for <span class="math notranslate nohighlight">\(a = 2\)</span>.</p>
+<p><strong>Quick Check 2.</strong> Why is <span class="math notranslate nohighlight">\(\operatorname{ord}_{11}(3) \ne 10\)</span>? (Compute <span class="math notranslate nohighlight">\(3^5 \bmod 11\)</span>.)</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answers to Quick Checks</p>
+<p><strong>1.</strong> <span class="math notranslate nohighlight">\(\varphi(21) = 2\cdot 6 = 12\)</span>, and <span class="math notranslate nohighlight">\(2^{12} \equiv 1 \pmod{21}\)</span> since <span class="math notranslate nohighlight">\(\gcd(2, 21) = 1\)</span>. (Check: <span class="math notranslate nohighlight">\(2^6 = 64 = 3\cdot 21 + 1\)</span>, so even <span class="math notranslate nohighlight">\(2^6 \equiv 1\)</span>.)</p>
+<p><strong>2.</strong> <span class="math notranslate nohighlight">\(3^5 = 243 = 22\cdot 11 + 1 \equiv 1 \pmod{11}\)</span>, so the order is 5 (it divides 10), not 10.</p>
+</div>
+</section>
+<section id="do-it-by-hand">
+<h2>4.4.4 Do it by hand<a class="headerlink" href="#do-it-by-hand" title="Link to this heading">#</a></h2>
+<p><strong>Example 4.4.1 (Last two digits).</strong> Find the last two digits of <span class="math notranslate nohighlight">\(7^{2026}\)</span>, i.e., <span class="math notranslate nohighlight">\(7^{2026} \bmod 100\)</span>. <span class="math notranslate nohighlight">\(\gcd(7, 100) = 1\)</span> and <span class="math notranslate nohighlight">\(\varphi(100) = 40\)</span>. <span class="math notranslate nohighlight">\(2026 = 40\cdot 50 + 26\)</span>, so <span class="math notranslate nohighlight">\(7^{2026} \equiv 7^{26}\)</span>. Now <span class="math notranslate nohighlight">\(7^2 = 49\)</span>, <span class="math notranslate nohighlight">\(7^4 = 2401 \equiv 1 \pmod{100}\)</span>, so <span class="math notranslate nohighlight">\(7^{26} = (7^4)^6\cdot 7^2 \equiv 49\)</span>. The last two digits are 49. (Here the true order of 7 is 4, a divisor of 40.)</p>
+<p><strong>Example 4.4.2.</strong> Find <span class="math notranslate nohighlight">\(3^{1000} \bmod 1000\)</span>. <span class="math notranslate nohighlight">\(\varphi(1000) = 400\)</span> and <span class="math notranslate nohighlight">\(\gcd(3, 1000) = 1\)</span>. <span class="math notranslate nohighlight">\(1000 = 2\cdot 400 + 200\)</span>, so <span class="math notranslate nohighlight">\(3^{1000} \equiv 3^{200}\)</span>. Compute by repeated squaring modulo 1000: <span class="math notranslate nohighlight">\(3^2 = 9\)</span>, <span class="math notranslate nohighlight">\(3^4 = 81\)</span>, <span class="math notranslate nohighlight">\(3^8 = 6561 \equiv 561\)</span>, <span class="math notranslate nohighlight">\(3^{16} \equiv 561^2 = 314721 \equiv 721\)</span>, <span class="math notranslate nohighlight">\(3^{32} \equiv 721^2 = 519841 \equiv 841\)</span>, <span class="math notranslate nohighlight">\(3^{64} \equiv 841^2 = 707281 \equiv 281\)</span>, <span class="math notranslate nohighlight">\(3^{128} \equiv 281^2 = 78961 \equiv 961\)</span>. Since <span class="math notranslate nohighlight">\(200 = 128 + 64 + 8\)</span>: <span class="math notranslate nohighlight">\(3^{200} \equiv 961\cdot 281\cdot 561\)</span>. <span class="math notranslate nohighlight">\(961\cdot 281 = 270041 \equiv 41\)</span>, and <span class="math notranslate nohighlight">\(41\cdot 561 = 23001 \equiv 1\)</span>. So <span class="math notranslate nohighlight">\(3^{1000} \equiv 1 \pmod{1000}\)</span> (in fact the order of 3 modulo 1000 is 100, a divisor of 400).</p>
+<p><strong>Example 4.4.3 (Inverse modulo a composite).</strong> Find the inverse of 7 modulo 30. <span class="math notranslate nohighlight">\(\varphi(30) = 8\)</span>, so <span class="math notranslate nohighlight">\(7^{-1} \equiv 7^7 \pmod{30}\)</span>. <span class="math notranslate nohighlight">\(7^2 = 49 \equiv 19\)</span>, <span class="math notranslate nohighlight">\(7^4 \equiv 361 \equiv 1\)</span>, so <span class="math notranslate nohighlight">\(7^7 = 7^4\cdot 7^2\cdot 7 \equiv 19\cdot 7 = 133 \equiv 13\)</span>. Check: <span class="math notranslate nohighlight">\(7\cdot 13 = 91 = 3\cdot 30 + 1\)</span>. ✓</p>
+<p><strong>Example 4.4.4 (Order test).</strong> Is 2 a primitive root modulo 13? <span class="math notranslate nohighlight">\(13 - 1 = 12 = 2^2\cdot 3\)</span>, so test <span class="math notranslate nohighlight">\(2^{12/2} = 2^6 = 64 \equiv 12 \not\equiv 1\)</span> and <span class="math notranslate nohighlight">\(2^{12/3} = 2^4 = 16 \equiv 3 \not\equiv 1\)</span>. Both tests pass, so <span class="math notranslate nohighlight">\(\operatorname{ord}_{13}(2) = 12\)</span>. For 3 modulo 13: <span class="math notranslate nohighlight">\(3^3 = 27 \equiv 1\)</span>, so <span class="math notranslate nohighlight">\(3^{12/3} \equiv 1\)</span> and the order is smaller (it is 3).</p>
+</section>
+<section id="counterexamples-and-flawed-proofs">
+<h2>4.4.5 Counterexamples and flawed proofs<a class="headerlink" href="#counterexamples-and-flawed-proofs" title="Link to this heading">#</a></h2>
+<div class="admonition-where-is-the-error admonition">
+<p class="admonition-title">Where is the error?</p>
+<p>A student computes: <em>“<span class="math notranslate nohighlight">\(2^{100} \bmod 15\)</span>: <span class="math notranslate nohighlight">\(\varphi(15) = 8\)</span> and <span class="math notranslate nohighlight">\(100 = 8\cdot 12 + 4\)</span>, so <span class="math notranslate nohighlight">\(2^{100} \equiv 2^4 = 16 \equiv 1\)</span>; but also <span class="math notranslate nohighlight">\(2^{100} \bmod 12\)</span>: <span class="math notranslate nohighlight">\(\varphi(12) = 4\)</span> and <span class="math notranslate nohighlight">\(100 \equiv 0 \pmod 4\)</span>, so <span class="math notranslate nohighlight">\(2^{100} \equiv 1 \pmod{12}\)</span>.”</em></p>
+<p><strong>What is wrong?</strong> The first computation is fine (<span class="math notranslate nohighlight">\(\gcd(2, 15) = 1\)</span>). The second is not: <span class="math notranslate nohighlight">\(\gcd(2, 12) = 2\)</span>, so Euler’s theorem does not apply. In fact <span class="math notranslate nohighlight">\(2^{100}\)</span> is divisible by 4, so <span class="math notranslate nohighlight">\(2^{100} \bmod 12 \in \{0, 4, 8\}\)</span>, and a direct computation gives <span class="math notranslate nohighlight">\(2^{100} \equiv 4 \pmod{12}\)</span>.</p>
+</div>
+<p><strong>Is it true?</strong> “<span class="math notranslate nohighlight">\(\operatorname{ord}_n(a) = \varphi(n)\)</span> for every <span class="math notranslate nohighlight">\(a\)</span> coprime to <span class="math notranslate nohighlight">\(n\)</span>.” False: <span class="math notranslate nohighlight">\(\operatorname{ord}_{15}(2) = 4 \ne 8\)</span>; the order only divides <span class="math notranslate nohighlight">\(\varphi(n)\)</span>.</p>
+<p><strong>Is it true?</strong> “If <span class="math notranslate nohighlight">\(a^{n-1} \equiv 1 \pmod n\)</span> then <span class="math notranslate nohighlight">\(a^{\varphi(n)} \equiv 1 \pmod n\)</span>.” True for <span class="math notranslate nohighlight">\(\gcd(a, n) = 1\)</span>: by Lemma 4.3.4, <span class="math notranslate nohighlight">\(\operatorname{ord}_n(a)\)</span> divides both <span class="math notranslate nohighlight">\(n - 1\)</span> and <span class="math notranslate nohighlight">\(\varphi(n)\)</span>, hence divides <span class="math notranslate nohighlight">\(\gcd(n - 1, \varphi(n))\)</span>, and so <span class="math notranslate nohighlight">\(a^{\gcd(n-1, \varphi(n))} \equiv 1\)</span>. This is a useful extra test for compositeness: if <span class="math notranslate nohighlight">\(a^{\gcd(n-1, \varphi(n))} \not\equiv 1 \pmod n\)</span> for some <span class="math notranslate nohighlight">\(a\)</span> coprime to <span class="math notranslate nohighlight">\(n\)</span>, then <span class="math notranslate nohighlight">\(n\)</span> is composite.</p>
+</section>
+<section id="now-do-it-in-python">
+<h2>4.4.6 Now do it in Python<a class="headerlink" href="#now-do-it-in-python" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">phi</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">gcd</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">order</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Smallest k &gt;= 1 with a^k = 1 (mod n); requires gcd(a, n) = 1."""</span>
+    <span class="n">k</span><span class="p">,</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">a</span> <span class="o">%</span> <span class="n">n</span>
+    <span class="k">while</span> <span class="n">x</span> <span class="o">!=</span> <span class="mi">1</span> <span class="o">%</span> <span class="n">n</span><span class="p">:</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">x</span> <span class="o">*</span> <span class="n">a</span> <span class="o">%</span> <span class="n">n</span>
+        <span class="n">k</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">k</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"7^2026 mod 100 ="</span><span class="p">,</span> <span class="nb">pow</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">2026</span><span class="p">,</span> <span class="mi">100</span><span class="p">),</span> <span class="s2">"| 3^1000 mod 1000 ="</span><span class="p">,</span> <span class="nb">pow</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">1000</span><span class="p">),</span> <span class="s2">"| 7^-1 mod 30 ="</span><span class="p">,</span> <span class="nb">pow</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">30</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"2^4 mod 8 ="</span><span class="p">,</span> <span class="nb">pow</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="s2">"(Euler fails when gcd &gt; 1) | 2^100 mod 12 ="</span><span class="p">,</span> <span class="nb">pow</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">12</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"ord_13(2) ="</span><span class="p">,</span> <span class="n">order</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">13</span><span class="p">),</span> <span class="s2">"| ord_13(3) ="</span><span class="p">,</span> <span class="n">order</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">13</span><span class="p">),</span> <span class="s2">"| ord_15(2) ="</span><span class="p">,</span> <span class="n">order</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">15</span><span class="p">),</span> <span class="s2">"| phi(15) ="</span><span class="p">,</span> <span class="n">phi</span><span class="p">(</span><span class="mi">15</span><span class="p">))</span>
+
+<span class="c1"># Euler's theorem for all n &lt;= 300 and all a coprime to n; and ord | phi</span>
+<span class="n">ok_euler</span> <span class="o">=</span> <span class="n">ok_div</span> <span class="o">=</span> <span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">301</span><span class="p">):</span>
+    <span class="n">f</span> <span class="o">=</span> <span class="n">phi</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">gcd</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">total</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="n">ok_euler</span> <span class="o">+=</span> <span class="nb">pow</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span>
+            <span class="n">ok_div</span> <span class="o">+=</span> <span class="n">f</span> <span class="o">%</span> <span class="n">order</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"pairs (a, n), n &lt;= 300, a coprime to n:"</span><span class="p">,</span> <span class="n">total</span><span class="p">,</span> <span class="s2">"| Euler holds:"</span><span class="p">,</span> <span class="n">ok_euler</span><span class="p">,</span> <span class="s2">"| ord divides phi:"</span><span class="p">,</span> <span class="n">ok_div</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Euler’s theorem holds in all of the 27,397 coprime pairs <span class="math notranslate nohighlight">\((a, n)\)</span> with <span class="math notranslate nohighlight">\(2 \le n \le 300\)</span>, and <span class="math notranslate nohighlight">\(\operatorname{ord}_n(a)\)</span> divides <span class="math notranslate nohighlight">\(\varphi(n)\)</span> in every one of them. The hand answers check out: <span class="math notranslate nohighlight">\(7^{2026} \equiv 49 \pmod{100}\)</span>, <span class="math notranslate nohighlight">\(3^{1000} \equiv 1 \pmod{1000}\)</span>, <span class="math notranslate nohighlight">\(7^{-1} \equiv 13 \pmod{30}\)</span>.</p>
+<p><strong>Park–Miller has the longest possible period.</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">m</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="mi">2</span><span class="o">**</span><span class="mi">31</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">16807</span>
+<span class="n">factors</span> <span class="o">=</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">31</span><span class="p">,</span> <span class="mi">151</span><span class="p">,</span> <span class="mi">331</span><span class="p">]</span>                       <span class="c1"># distinct primes of m - 1</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"m - 1 = 2 * 3^2 * 7 * 11 * 31 * 151 * 331:"</span><span class="p">,</span> <span class="n">m</span> <span class="o">-</span> <span class="mi">1</span> <span class="o">==</span> <span class="mi">2</span> <span class="o">*</span> <span class="mi">3</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="mi">7</span> <span class="o">*</span> <span class="mi">11</span> <span class="o">*</span> <span class="mi">31</span> <span class="o">*</span> <span class="mi">151</span> <span class="o">*</span> <span class="mi">331</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"m is prime:"</span><span class="p">,</span> <span class="nb">all</span><span class="p">(</span><span class="n">m</span> <span class="o">%</span> <span class="n">q</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">m</span><span class="o">**</span><span class="mf">0.5</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="n">q</span> <span class="o">==</span> <span class="mi">2</span> <span class="ow">or</span> <span class="n">q</span> <span class="o">%</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"a^((m-1)/q) != 1 for every q:"</span><span class="p">,</span> <span class="p">[</span><span class="nb">pow</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="p">(</span><span class="n">m</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">//</span> <span class="n">q</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">factors</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"so ord_m(a) = m - 1 ="</span><span class="p">,</span> <span class="n">m</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Every one of the seven tests passes, so by Theorem 4.4.4 the multiplier 16807 has order <span class="math notranslate nohighlight">\(2^{31} - 2 = 2147483646\)</span> modulo the prime <span class="math notranslate nohighlight">\(2^{31} - 1\)</span>: starting from any seed from 1 to <span class="math notranslate nohighlight">\(2^{31} - 2\)</span>, the generator of Lecture 3.4 visits every nonzero residue before repeating. (The primality of <span class="math notranslate nohighlight">\(2^{31} - 1\)</span> was established in Lecture 3.4.)</p>
+</section>
+<section id="data-science-connection">
+<h2>4.4.7 Data science connection<a class="headerlink" href="#data-science-connection" title="Link to this heading">#</a></h2>
+<p>A multiplicative generator <span class="math notranslate nohighlight">\(x \mapsto ax \bmod m\)</span> is the simplest source of reproducible pseudo-random streams. The simulated file <code class="docutils literal notranslate"><span class="pre">mult_generators.csv</span></code> lists 400 settings (columns <code class="docutils literal notranslate"><span class="pre">modulus</span></code>, <code class="docutils literal notranslate"><span class="pre">multiplier</span></code>) where each multiplier is coprime to its modulus. For each we ask: what is the period (the order of the multiplier), and how close is it to the maximum <span class="math notranslate nohighlight">\(\varphi(m)\)</span>?</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">gen</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"../data/mult_generators.csv"</span><span class="p">)</span>
+<span class="n">gen</span><span class="p">[</span><span class="s2">"order"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">order</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span><span class="p">,</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">gen</span><span class="o">.</span><span class="n">modulus</span><span class="p">,</span> <span class="n">gen</span><span class="o">.</span><span class="n">multiplier</span><span class="p">)]</span>
+<span class="n">gen</span><span class="p">[</span><span class="s2">"phi"</span><span class="p">]</span> <span class="o">=</span> <span class="n">gen</span><span class="o">.</span><span class="n">modulus</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">phi</span><span class="p">)</span>
+<span class="n">gen</span><span class="p">[</span><span class="s2">"prime_mod"</span><span class="p">]</span> <span class="o">=</span> <span class="n">gen</span><span class="o">.</span><span class="n">modulus</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">m</span><span class="p">:</span> <span class="nb">all</span><span class="p">(</span><span class="n">m</span> <span class="o">%</span> <span class="n">d</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">m</span><span class="o">**</span><span class="mf">0.5</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)))</span>
+<span class="n">gen</span><span class="p">[</span><span class="s2">"maximal"</span><span class="p">]</span> <span class="o">=</span> <span class="n">gen</span><span class="o">.</span><span class="n">order</span> <span class="o">==</span> <span class="n">gen</span><span class="o">.</span><span class="n">phi</span>
+<span class="n">gen</span><span class="p">[</span><span class="s2">"ratio"</span><span class="p">]</span> <span class="o">=</span> <span class="n">gen</span><span class="o">.</span><span class="n">order</span> <span class="o">/</span> <span class="n">gen</span><span class="o">.</span><span class="n">phi</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"settings:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">gen</span><span class="p">),</span> <span class="s2">"| order divides phi in all:"</span><span class="p">,</span> <span class="nb">bool</span><span class="p">((</span><span class="n">gen</span><span class="o">.</span><span class="n">phi</span> <span class="o">%</span> <span class="n">gen</span><span class="o">.</span><span class="n">order</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"first three (modulus, multiplier, order, phi):"</span><span class="p">,</span> <span class="n">gen</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)[[</span><span class="s2">"modulus"</span><span class="p">,</span> <span class="s2">"multiplier"</span><span class="p">,</span> <span class="s2">"order"</span><span class="p">,</span> <span class="s2">"phi"</span><span class="p">]]</span><span class="o">.</span><span class="n">values</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"maximal-period settings (order = phi):"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">gen</span><span class="o">.</span><span class="n">maximal</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">"="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">gen</span><span class="o">.</span><span class="n">maximal</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"%"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"  prime moduli:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">gen</span><span class="o">.</span><span class="n">prime_mod</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">"settings,"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">gen</span><span class="p">[</span><span class="n">gen</span><span class="o">.</span><span class="n">prime_mod</span><span class="p">]</span><span class="o">.</span><span class="n">maximal</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">"maximal ="</span><span class="p">,</span>
+      <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">gen</span><span class="p">[</span><span class="n">gen</span><span class="o">.</span><span class="n">prime_mod</span><span class="p">]</span><span class="o">.</span><span class="n">maximal</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"%"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"  composite moduli:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">((</span><span class="o">~</span><span class="n">gen</span><span class="o">.</span><span class="n">prime_mod</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">"settings,"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">gen</span><span class="p">[</span><span class="o">~</span><span class="n">gen</span><span class="o">.</span><span class="n">prime_mod</span><span class="p">]</span><span class="o">.</span><span class="n">maximal</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">"maximal ="</span><span class="p">,</span>
+      <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">gen</span><span class="p">[</span><span class="o">~</span><span class="n">gen</span><span class="o">.</span><span class="n">prime_mod</span><span class="p">]</span><span class="o">.</span><span class="n">maximal</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"%"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"moduli (composite) with a maximal setting:"</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">gen</span><span class="p">[</span><span class="o">~</span><span class="n">gen</span><span class="o">.</span><span class="n">prime_mod</span> <span class="o">&amp;</span> <span class="n">gen</span><span class="o">.</span><span class="n">maximal</span><span class="p">]</span><span class="o">.</span><span class="n">modulus</span><span class="p">)))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"median order/phi:"</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">gen</span><span class="o">.</span><span class="n">ratio</span><span class="o">.</span><span class="n">median</span><span class="p">()),</span> <span class="s2">"| smallest:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">gen</span><span class="o">.</span><span class="n">ratio</span><span class="o">.</span><span class="n">min</span><span class="p">()),</span> <span class="mi">4</span><span class="p">))</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">))</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">gen</span><span class="o">.</span><span class="n">ratio</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">21</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#4C72B0"</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"order of multiplier / phi(modulus)"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"number of settings"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"How much of the maximum period is used?"</span><span class="p">)</span>
+<span class="n">share</span> <span class="o">=</span> <span class="p">[</span><span class="n">gen</span><span class="p">[</span><span class="n">gen</span><span class="o">.</span><span class="n">prime_mod</span><span class="p">]</span><span class="o">.</span><span class="n">maximal</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">gen</span><span class="p">[</span><span class="o">~</span><span class="n">gen</span><span class="o">.</span><span class="n">prime_mod</span><span class="p">]</span><span class="o">.</span><span class="n">maximal</span><span class="o">.</span><span class="n">mean</span><span class="p">()]</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">bar</span><span class="p">([</span><span class="s2">"prime modulus"</span><span class="p">,</span> <span class="s2">"composite modulus"</span><span class="p">],</span> <span class="n">share</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="p">[</span><span class="s2">"#55A868"</span><span class="p">,</span> <span class="s2">"#C44E52"</span><span class="p">])</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"share with order = phi"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Maximal-period settings"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span> <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"../figures/fig_4_4_orders.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">130</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><img alt="Figure 4.4" src="../_images/fig_4_4_orders.png" /></p>
+<p><em>Figure 4.4. Left: the period of each simulated multiplicative generator as a fraction of its maximum <span class="math notranslate nohighlight">\(\varphi(m)\)</span> (the ratio is always <span class="math notranslate nohighlight">\(1/k\)</span> for some integer <span class="math notranslate nohighlight">\(k\)</span>, since the order divides <span class="math notranslate nohighlight">\(\varphi(m)\)</span>). Right: share of settings that reach the maximum, for prime and composite moduli.</em></p>
+<p><strong>Reading the result.</strong> The order divides <span class="math notranslate nohighlight">\(\varphi(m)\)</span> in all 400 settings, as Lemma 4.3.4 and Euler’s theorem require. Only 67 of the 400 settings (about 16.8%) achieve the maximum period: 53 of the 126 settings with a prime modulus (42.1%) but only 14 of the 274 settings with a composite modulus (5.1%). Every composite modulus that has a maximal setting here is a prime power or twice a prime power (25, 50, 81, 142, 194, 214, 242, 326, 343, 358, 454, 466). We state this as an observation from the data. Lecture 6.5 proves exactly which moduli have an element of order <span class="math notranslate nohighlight">\(\varphi(m)\)</span>. (These counts come from simulated data.)</p>
+<p><strong>Looking ahead.</strong> Lecture 4.5 turns Fermat and Euler into primality tests, and Lecture 4.6 uses Euler’s theorem to build RSA.</p>
+</section>
+<section id="exercises">
+<h2>4.4.8 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Compute <span class="math notranslate nohighlight">\(\varphi(n)\)</span> for <span class="math notranslate nohighlight">\(n = 9, 14, 20\)</span>.</p></li>
+<li><p>State Euler’s theorem, including its hypothesis.</p></li>
+<li><p>What is <span class="math notranslate nohighlight">\(\operatorname{ord}_7(2)\)</span>?</p></li>
+<li><p>True or false: <span class="math notranslate nohighlight">\(\operatorname{ord}_n(a)\)</span> always divides <span class="math notranslate nohighlight">\(\varphi(n)\)</span> when <span class="math notranslate nohighlight">\(\gcd(a, n) = 1\)</span>.</p></li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="5">
+<li><p>Find the last two digits of <span class="math notranslate nohighlight">\(3^{400}\)</span> and of <span class="math notranslate nohighlight">\(9^{101}\)</span>.</p></li>
+<li><p>Compute <span class="math notranslate nohighlight">\(5^{-1} \bmod 24\)</span> using Euler’s theorem, then solve <span class="math notranslate nohighlight">\(5x \equiv 7 \pmod{24}\)</span>.</p></li>
+<li><p>Find the orders of 2, 3, 4, 5, 6 modulo 7. Which are primitive roots?</p></li>
+<li><p>Compute <span class="math notranslate nohighlight">\(\operatorname{ord}_{20}(3)\)</span> and <span class="math notranslate nohighlight">\(\operatorname{ord}_{20}(7)\)</span> and compare with <span class="math notranslate nohighlight">\(\varphi(20)\)</span>.</p></li>
+</ol>
+</section>
+<section id="intermediate-practice">
+<h3>Intermediate Practice<a class="headerlink" href="#intermediate-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="9">
+<li><p>Prove Lemma 4.4.2 for <span class="math notranslate nohighlight">\(n = 10\)</span> and <span class="math notranslate nohighlight">\(a = 3\)</span> by listing <span class="math notranslate nohighlight">\(3\cdot 1, 3\cdot 3, 3\cdot 7, 3\cdot 9\)</span> modulo 10.</p></li>
+<li><p>Prove that if <span class="math notranslate nohighlight">\(\gcd(a, n) = 1\)</span> then the congruence <span class="math notranslate nohighlight">\(ax \equiv b \pmod n\)</span> has the solution <span class="math notranslate nohighlight">\(x \equiv a^{\varphi(n) - 1}b\)</span>.</p></li>
+<li><p>Prove that if <span class="math notranslate nohighlight">\(\gcd(m, n) = 1\)</span> then <span class="math notranslate nohighlight">\(m^{\varphi(n)} + n^{\varphi(m)} \equiv 1 \pmod{mn}\)</span>.</p></li>
+<li><p>Prove that <span class="math notranslate nohighlight">\(\operatorname{ord}_n(a^k) = \operatorname{ord}_n(a)/\gcd(k, \operatorname{ord}_n(a))\)</span> in the special case <span class="math notranslate nohighlight">\(k = 2\)</span> and <span class="math notranslate nohighlight">\(\operatorname{ord}_n(a)\)</span> odd.</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="13">
+<li><p><strong>Valid or invalid?</strong> “Since <span class="math notranslate nohighlight">\(\varphi(12) = 4\)</span>, <span class="math notranslate nohighlight">\(5^{4} \equiv 1 \pmod{12}\)</span> and <span class="math notranslate nohighlight">\(2^{4} \equiv 1 \pmod{12}\)</span>.” Find the error.</p></li>
+<li><p><strong>Counterexample or proof?</strong> “If <span class="math notranslate nohighlight">\(a^{k} \equiv 1 \pmod n\)</span> then <span class="math notranslate nohighlight">\(k\)</span> is a multiple of <span class="math notranslate nohighlight">\(\varphi(n)\)</span>.” Decide.</p></li>
+<li><p><strong>Is it true?</strong> “If <span class="math notranslate nohighlight">\(\gcd(a, n) = 1\)</span> and <span class="math notranslate nohighlight">\(a^k \equiv 1 \pmod n\)</span>, then <span class="math notranslate nohighlight">\(\operatorname{ord}_n(a) \mid k\)</span>.” Prove it or find a counterexample.</p></li>
+<li><p><strong>Is it true?</strong> “<span class="math notranslate nohighlight">\(\operatorname{ord}_p(a) = p - 1\)</span> for exactly <span class="math notranslate nohighlight">\(\varphi(p-1)\)</span> values of <span class="math notranslate nohighlight">\(a\)</span> modulo a prime <span class="math notranslate nohighlight">\(p\)</span>.” Test <span class="math notranslate nohighlight">\(p = 7\)</span> and <span class="math notranslate nohighlight">\(p = 13\)</span>.</p></li>
+</ol>
+</section>
+<section id="python-practice">
+<h3>Python Practice<a class="headerlink" href="#python-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="17">
+<li><p>Write <code class="docutils literal notranslate"><span class="pre">last_two_digits(a,</span> <span class="pre">e)</span></code> and verify it against <code class="docutils literal notranslate"><span class="pre">pow(a,</span> <span class="pre">e,</span> <span class="pre">100)</span></code> for 50 random pairs with <span class="math notranslate nohighlight">\(\gcd(a, 10) = 1\)</span> by also computing via <span class="math notranslate nohighlight">\(e \bmod 40\)</span>.</p></li>
+<li><p>For every prime <span class="math notranslate nohighlight">\(p &lt; 100\)</span> find the smallest primitive root, using the order test of Theorem 4.4.4, and compare with brute-force <code class="docutils literal notranslate"><span class="pre">order(a,</span> <span class="pre">p)</span> <span class="pre">==</span> <span class="pre">p</span> <span class="pre">-</span> <span class="pre">1</span></code>.</p></li>
+<li><p>Using <code class="docutils literal notranslate"><span class="pre">mult_generators.csv</span></code>, list the five settings with the smallest ratio <span class="math notranslate nohighlight">\(\operatorname{ord}/\varphi\)</span> and explain each (factor the modulus).</p></li>
+<li><p>For each odd <span class="math notranslate nohighlight">\(n \le 2000\)</span> compute <span class="math notranslate nohighlight">\(\gcd(n - 1, \varphi(n))\)</span> and count how many composites <span class="math notranslate nohighlight">\(n\)</span> pass <span class="math notranslate nohighlight">\(2^{\gcd(n-1,\varphi(n))} \equiv 1 \pmod n\)</span> (and are odd).</p></li>
+</ol>
+</section>
+<section id="visualization-practice">
+<h3>Visualization Practice<a class="headerlink" href="#visualization-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="21">
+<li><p>For <span class="math notranslate nohighlight">\(m = 17\)</span>, plot <span class="math notranslate nohighlight">\((k, 3^k \bmod 17)\)</span> and <span class="math notranslate nohighlight">\((k, 4^k \bmod 17)\)</span> for <span class="math notranslate nohighlight">\(k = 0, \dots, 40\)</span>. Compare the periods with the orders.</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="22">
+<li><p>Prove that <span class="math notranslate nohighlight">\(\varphi(n)\)</span> is divisible by <span class="math notranslate nohighlight">\(\operatorname{ord}_n(a)\)</span> for every <span class="math notranslate nohighlight">\(a\)</span> coprime to <span class="math notranslate nohighlight">\(n\)</span>, and that <span class="math notranslate nohighlight">\(\operatorname{ord}_n(a)\)</span> divides <span class="math notranslate nohighlight">\(\operatorname{lcm}\)</span> of <span class="math notranslate nohighlight">\(\varphi(p_i^{e_i})\)</span> over the prime powers dividing <span class="math notranslate nohighlight">\(n\)</span>.</p></li>
+<li><p>Prove that a Carmichael number is squarefree. (Hint: if <span class="math notranslate nohighlight">\(p^2 \mid n\)</span>, use a number <span class="math notranslate nohighlight">\(a\)</span> with <span class="math notranslate nohighlight">\(\operatorname{ord}_{p^2}(a) = p(p-1)\)</span> from Lecture 6.5, or argue directly that <span class="math notranslate nohighlight">\((1 + p)^{n-1} \equiv 1 + (n-1)p \pmod{p^2}\)</span>.)</p></li>
+</ol>
+</section>
+<section id="hints-and-solutions">
+<h3>Hints and Solutions<a class="headerlink" href="#hints-and-solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(\varphi(9) = 6\)</span>, <span class="math notranslate nohighlight">\(\varphi(14) = 6\)</span>, <span class="math notranslate nohighlight">\(\varphi(20) = 8\)</span>.</p></li>
+<li><p>If <span class="math notranslate nohighlight">\(\gcd(a, n) = 1\)</span> then <span class="math notranslate nohighlight">\(a^{\varphi(n)} \equiv 1 \pmod n\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(2^3 = 8 \equiv 1 \pmod 7\)</span>, so the order is 3.</p></li>
+<li><p>True.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<ol class="arabic simple" start="5">
+<li><p><span class="math notranslate nohighlight">\(\varphi(100) = 40\)</span>, so <span class="math notranslate nohighlight">\(3^{400} = (3^{40})^{10} \equiv 1\)</span>: last two digits 01. <span class="math notranslate nohighlight">\(9^{101}\)</span>: <span class="math notranslate nohighlight">\(101 = 2\cdot 40 + 21\)</span>, so <span class="math notranslate nohighlight">\(9^{101} \equiv 9^{21}\)</span>; <span class="math notranslate nohighlight">\(9^{2} = 81\)</span>, <span class="math notranslate nohighlight">\(9^{4} = 6561 \equiv 61\)</span>, <span class="math notranslate nohighlight">\(9^{5} \equiv 61\cdot 9 = 549 \equiv 49\)</span>, <span class="math notranslate nohighlight">\(9^{10} \equiv 49^2 = 2401 \equiv 1\)</span>, so <span class="math notranslate nohighlight">\(9^{21} = 9^{20}\cdot 9 \equiv 9\)</span>. Last two digits: 09.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\varphi(24) = 8\)</span>, <span class="math notranslate nohighlight">\(5^{-1} \equiv 5^7\)</span>. <span class="math notranslate nohighlight">\(5^2 = 25 \equiv 1 \pmod{24}\)</span>, so <span class="math notranslate nohighlight">\(5^7 = (5^2)^3\cdot 5 \equiv 5\)</span>. Check <span class="math notranslate nohighlight">\(5\cdot 5 = 25 \equiv 1\)</span>. So <span class="math notranslate nohighlight">\(x \equiv 5\cdot 7 = 35 \equiv 11 \pmod{24}\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\operatorname{ord}_7\)</span>: <span class="math notranslate nohighlight">\(2 \to 3\)</span>, <span class="math notranslate nohighlight">\(3 \to 6\)</span>, <span class="math notranslate nohighlight">\(4 \to 3\)</span>, <span class="math notranslate nohighlight">\(5 \to 6\)</span>, <span class="math notranslate nohighlight">\(6 \to 2\)</span>. Primitive roots: 3 and 5.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\varphi(20) = 8\)</span>. <span class="math notranslate nohighlight">\(3^1 = 3, 3^2 = 9, 3^3 = 27 \equiv 7, 3^4 \equiv 21 \equiv 1\)</span>: order 4. <span class="math notranslate nohighlight">\(7^2 = 49 \equiv 9\)</span>, <span class="math notranslate nohighlight">\(7^3 \equiv 63 \equiv 3\)</span>, <span class="math notranslate nohighlight">\(7^4 \equiv 21 \equiv 1\)</span>: order 4. Both are half of <span class="math notranslate nohighlight">\(\varphi(20)\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Intermediate Practice</p>
+<ol class="arabic simple" start="9">
+<li><p><span class="math notranslate nohighlight">\(3, 9, 21 \equiv 1, 27 \equiv 7\)</span>: the set <span class="math notranslate nohighlight">\(\{3, 9, 1, 7\}\)</span> is <span class="math notranslate nohighlight">\(\{1, 3, 7, 9\}\)</span> in another order.</p></li>
+<li><p>Multiply <span class="math notranslate nohighlight">\(ax \equiv b\)</span> by <span class="math notranslate nohighlight">\(a^{\varphi(n) - 1}\)</span>: <span class="math notranslate nohighlight">\(a^{\varphi(n)}x \equiv x \equiv a^{\varphi(n)-1}b\)</span>.</p></li>
+<li><p>Modulo <span class="math notranslate nohighlight">\(m\)</span>: <span class="math notranslate nohighlight">\(m^{\varphi(n)} \equiv 0\)</span> and <span class="math notranslate nohighlight">\(n^{\varphi(m)} \equiv 1\)</span> (Euler, <span class="math notranslate nohighlight">\(\gcd(n, m) = 1\)</span>), so the sum is <span class="math notranslate nohighlight">\(\equiv 1\)</span>. Modulo <span class="math notranslate nohighlight">\(n\)</span>: the same with roles swapped. By the CRT the sum is <span class="math notranslate nohighlight">\(\equiv 1 \pmod{mn}\)</span>.</p></li>
+<li><p>If <span class="math notranslate nohighlight">\(k_0 = \operatorname{ord}_n(a)\)</span> is odd, then <span class="math notranslate nohighlight">\((a^2)^j \equiv 1\)</span> iff <span class="math notranslate nohighlight">\(k_0 \mid 2j\)</span> iff <span class="math notranslate nohighlight">\(k_0 \mid j\)</span> (as <span class="math notranslate nohighlight">\(\gcd(k_0, 2) = 1\)</span>), so the order of <span class="math notranslate nohighlight">\(a^2\)</span> is <span class="math notranslate nohighlight">\(k_0\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<ol class="arabic simple" start="13">
+<li><p><span class="math notranslate nohighlight">\(\gcd(2, 12) = 2\)</span>, so Euler’s theorem does not apply to <span class="math notranslate nohighlight">\(2\)</span>. Indeed <span class="math notranslate nohighlight">\(2^4 = 16 \equiv 4 \pmod{12}\)</span>. For 5, <span class="math notranslate nohighlight">\(5^4 = 625 = 52\cdot 12 + 1\)</span>, fine.</p></li>
+<li><p>False in general: the order divides <span class="math notranslate nohighlight">\(\varphi(n)\)</span>, and <span class="math notranslate nohighlight">\(a^k \equiv 1\)</span> means <span class="math notranslate nohighlight">\(\operatorname{ord} \mid k\)</span>. Counterexample: <span class="math notranslate nohighlight">\(a = 4\)</span>, <span class="math notranslate nohighlight">\(n = 7\)</span>, <span class="math notranslate nohighlight">\(k = 3\)</span>: <span class="math notranslate nohighlight">\(4^3 = 64 \equiv 1\)</span> but <span class="math notranslate nohighlight">\(3\)</span> is not a multiple of <span class="math notranslate nohighlight">\(\varphi(7) = 6\)</span>. The correct statement is that <span class="math notranslate nohighlight">\(\operatorname{ord}_n(a) \mid k\)</span>.</p></li>
+<li><p>True; this is Lemma 4.3.4.</p></li>
+<li><p>For <span class="math notranslate nohighlight">\(p = 7\)</span>: primitive roots are 3 and 5, which is <span class="math notranslate nohighlight">\(\varphi(6) = 2\)</span>. For <span class="math notranslate nohighlight">\(p = 13\)</span>: the primitive roots are 2, 6, 7, 11, which is <span class="math notranslate nohighlight">\(\varphi(12) = 4\)</span>. So it holds in these cases (it holds for every prime, as Lecture 6.5 proves).</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Hints for Python, Visualization, and Challenge problems</p>
+<p><strong>17.</strong> <code class="docutils literal notranslate"><span class="pre">pow(a,</span> <span class="pre">e</span> <span class="pre">%</span> <span class="pre">40,</span> <span class="pre">100)</span> <span class="pre">==</span> <span class="pre">pow(a,</span> <span class="pre">e,</span> <span class="pre">100)</span></code> holds when <span class="math notranslate nohighlight">\(\gcd(a, 100) = 1\)</span>; sample <span class="math notranslate nohighlight">\(a\)</span> with <code class="docutils literal notranslate"><span class="pre">math.gcd(a,</span> <span class="pre">100)</span> <span class="pre">==</span> <span class="pre">1</span></code>.</p>
+<p><strong>18.</strong> For each prime <span class="math notranslate nohighlight">\(p\)</span>, loop <span class="math notranslate nohighlight">\(a = 2, 3, \dots\)</span> and apply the test <code class="docutils literal notranslate"><span class="pre">all(pow(a,</span> <span class="pre">(p-1)//q,</span> <span class="pre">p)</span> <span class="pre">!=</span> <span class="pre">1</span> <span class="pre">for</span> <span class="pre">q</span> <span class="pre">in</span> <span class="pre">prime_factors(p-1))</span></code>. Compare with <code class="docutils literal notranslate"><span class="pre">order(a,</span> <span class="pre">p)</span> <span class="pre">==</span> <span class="pre">p</span> <span class="pre">-</span> <span class="pre">1</span></code>.</p>
+<p><strong>19.</strong> Sort by <code class="docutils literal notranslate"><span class="pre">ratio</span></code> ascending; look at the factorization of <code class="docutils literal notranslate"><span class="pre">modulus</span></code> and at the largest prime power. The smallest ratios arise for moduli with many small prime factors.</p>
+<p><strong>20.</strong> Use <code class="docutils literal notranslate"><span class="pre">pow(2,</span> <span class="pre">math.gcd(n</span> <span class="pre">-</span> <span class="pre">1,</span> <span class="pre">phi(n)),</span> <span class="pre">n)</span> <span class="pre">==</span> <span class="pre">1</span></code> for odd composite <span class="math notranslate nohighlight">\(n\)</span>. This test is at least as strong as the base-2 Fermat test. For odd composites up to 2000, the same seven pass both tests (341, 561, 645, 1105, 1387, 1729, 1905), and none below 100 passes either. So for base 2 the gcd version gives no extra power in this range.</p>
+<p><strong>21.</strong> The period of <span class="math notranslate nohighlight">\(3^k \bmod 17\)</span> is 16 (3 is a primitive root); for <span class="math notranslate nohighlight">\(4^k \bmod 17\)</span> the period is 4 because <span class="math notranslate nohighlight">\(4^2 = 16 \equiv -1\)</span>, so <span class="math notranslate nohighlight">\(4^4 \equiv 1\)</span>.</p>
+<p><strong>22.</strong> The first part is Lemma 4.3.4 with Euler’s theorem. For the second, the CRT gives <span class="math notranslate nohighlight">\(a^k \equiv 1 \pmod n\)</span> iff <span class="math notranslate nohighlight">\(a^k \equiv 1\)</span> modulo every prime power <span class="math notranslate nohighlight">\(p_i^{e_i}\)</span> dividing <span class="math notranslate nohighlight">\(n\)</span>; each such condition holds when <span class="math notranslate nohighlight">\(\operatorname{ord}_{p_i^{e_i}}(a) \mid k\)</span>, and the order modulo <span class="math notranslate nohighlight">\(p_i^{e_i}\)</span> divides <span class="math notranslate nohighlight">\(\varphi(p_i^{e_i})\)</span>.</p>
+<p><strong>23.</strong> Write <span class="math notranslate nohighlight">\(n = p^e r\)</span> with <span class="math notranslate nohighlight">\(e \ge 2\)</span> and <span class="math notranslate nohighlight">\(p \nmid r\)</span>. By the CRT choose <span class="math notranslate nohighlight">\(a\)</span> with <span class="math notranslate nohighlight">\(a \equiv 1 + p \pmod{p^e}\)</span> and <span class="math notranslate nohighlight">\(a \equiv 1 \pmod r\)</span>; then <span class="math notranslate nohighlight">\(\gcd(a, n) = 1\)</span>. The binomial theorem gives <span class="math notranslate nohighlight">\((1 + p)^{n-1} \equiv 1 + (n-1)p \equiv 1 - p \pmod{p^2}\)</span>, because <span class="math notranslate nohighlight">\(p \mid n\)</span>. So <span class="math notranslate nohighlight">\(a^{n-1} \not\equiv 1 \pmod{p^2}\)</span>, hence not modulo <span class="math notranslate nohighlight">\(n\)</span>, and <span class="math notranslate nohighlight">\(n\)</span> is not a Carmichael number.</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>4.4.9 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>The residues coprime to <span class="math notranslate nohighlight">\(n\)</span> are closed under multiplication, and multiplying them all by a unit <span class="math notranslate nohighlight">\(a\)</span> only rearranges them. Cancelling their product gives <strong>Euler’s theorem</strong>, <span class="math notranslate nohighlight">\(a^{\varphi(n)} \equiv 1 \pmod n\)</span> for <span class="math notranslate nohighlight">\(\gcd(a, n) = 1\)</span>, which lets us reduce exponents modulo <span class="math notranslate nohighlight">\(\varphi(n)\)</span> and find inverses as <span class="math notranslate nohighlight">\(a^{\varphi(n)-1}\)</span>. The order of <span class="math notranslate nohighlight">\(a\)</span> divides <span class="math notranslate nohighlight">\(\varphi(n)\)</span>; for a prime modulus <span class="math notranslate nohighlight">\(p\)</span> it equals <span class="math notranslate nohighlight">\(p - 1\)</span> exactly when <span class="math notranslate nohighlight">\(a^{(p-1)/q} \not\equiv 1\)</span> for every prime <span class="math notranslate nohighlight">\(q \mid p - 1\)</span> (the order test). This explains why the Park–Miller multiplier 16807 cycles through all <span class="math notranslate nohighlight">\(2^{31} - 2\)</span> nonzero residues, while in the simulated data only 67 of 400 multiplicative generators reached the maximum period for their modulus.</p>
+<div class="note admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>In 60 seconds, explain to a classmate how to find the last two digits of <span class="math notranslate nohighlight">\(7^{2026}\)</span> and why the exponent can be reduced modulo 40. Use the words “coprime” and “totient”.</p>
+</div>
+<p><em>Parallel reading:</em> Burton, <em>Elementary Number Theory</em>, Section 7.3 (Euler’s Theorem) and Section 8.1 (The Order of an Integer Modulo <span class="math notranslate nohighlight">\(n\)</span>); Rosen, <em>Elementary Number Theory and Its Applications</em>, Section 5.3 (Euler’s Theorem) and Section 8.1 (The Order of an Integer and Primitive Roots).</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch04"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="03-fermats-little-theorem.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">4.3 Fermat’s Little Theorem</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="05-primality.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">4.5 Primality Testing</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reduced-residues">4.4.1 Reduced residues</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">4.4.2 Euler’s theorem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#orders-and-the-order-test">4.4.3 Orders and the order test</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">4.4.4 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">4.4.5 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">4.4.6 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">4.4.7 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">4.4.8 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">4.4.9 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

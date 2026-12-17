@@ -1,0 +1,1173 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>7.3 Sums of Four Squares &#8212; MTSC 317 Number Theory for Data Science</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "Q": "\\mathbb{Q}", "R": "\\mathbb{R}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch07/03-sums-of-four-squares';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="7.4 Sums of Five Squares" href="04-sums-of-five-squares.html" />
+    <link rel="prev" title="7.2 Sums of Two Squares" href="02-sums-of-two-squares.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">MTSC 317 Number Theory for Data Science</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    MTSC 317 Number Theory for Data Science
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Lecture Notes</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch01/00-overview.html">Unit 1: Divisibility</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/01-gcd-lcm.html">1.1 GCD and LCM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/02-division-algorithm.html">1.2 The Division Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/03-euclidean-algorithm.html">1.3 Euclid’s Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/04-linear-combinations.html">1.4 Linear Combinations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/05-congruences.html">1.5 Congruences</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch02/00-overview.html">Unit 2: Prime Numbers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/01-fundamental-theorem.html">2.1 The Fundamental Theorem of Arithmetic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/02-unique-factorization.html">2.2 Unique Factorization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/03-infinitude-of-primes.html">2.3 The Infinitude of Primes</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch03/00-overview.html">Unit 3: Numerical Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/01-sum-of-divisors.html">3.1 The Sum of Divisors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/02-multiplicative-functions.html">3.2 Multiplicative Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/03-perfect-numbers.html">3.3 Perfect Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/04-mersenne-fermat.html">3.4 Mersenne and Fermat Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/05-euler-phi.html">3.5 Euler’s Phi Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/06-mobius-inversion.html">3.6 Möbius Inversion</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch04/00-overview.html">Unit 4: Congruence Classes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/01-linear-recurrences.html">4.1 Congruences and Solving Linear Recurrences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/02-chinese-remainder-theorem.html">4.2 The Chinese Remainder Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/03-fermats-little-theorem.html">4.3 Fermat’s Little Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/04-eulers-theorem.html">4.4 Euler’s Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/05-primality.html">4.5 Primality Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/06-public-key-cryptosystems.html">4.6 Public Key Cryptosystems</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch05/00-overview.html">Unit 5: Congruences of Higher Degree</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/01-polynomial-congruences.html">5.1 Polynomial Congruences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/02-prime-power-moduli.html">5.2 Prime Power Moduli</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/03-quadratic-residues.html">5.3 Quadratic Residues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/04-quadratic-reciprocity.html">5.4 Quadratic Reciprocity</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview.html">Unit 6: Theory over the Reals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/01-rational-and-irrational-numbers.html">6.1 Rational and Irrational Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/02-finite-continued-fractions.html">6.2 Finite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/03-infinite-continued-fractions.html">6.3 Infinite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/04-decimal-representation.html">6.4 Decimal Representation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/05-lagranges-theorem-and-primitive-roots.html">6.5 Lagrange’s Theorem and Primitive Roots</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview.html">Unit 7: Diophantine Equations</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01-pythagorean-triples.html">7.1 Pythagorean Triples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-sums-of-two-squares.html">7.2 Sums of Two Squares</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">7.3 Sums of Four Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-sums-of-five-squares.html">7.4 Sums of Five Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-pells-equation.html">7.5 Pell’s Equation</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/amokorie/number-theory" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/ch07/03-sums-of-four-squares.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>7.3 Sums of Four Squares</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#euler-s-four-square-identity">7.3.1 Euler’s four-square identity</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lagrange-s-four-square-theorem">7.3.2 Lagrange’s four-square theorem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-four-squares-three-squares-and-the-exceptions">7.3.3 Why four squares? Three squares and the exceptions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">7.3.4 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">7.3.5 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">7.3.6 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">7.3.7 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">7.3.8 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">7.3.9 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="sums-of-four-squares">
+<h1>7.3 Sums of Four Squares<a class="headerlink" href="#sums-of-four-squares" title="Link to this heading">#</a></h1>
+<p>Lecture 7.2 showed that many integers are <em>not</em> sums of two squares. What if we allow more squares? Three squares still miss some integers (<span class="math notranslate nohighlight">\(7\)</span>, <span class="math notranslate nohighlight">\(15\)</span>, <span class="math notranslate nohighlight">\(23\)</span>, <span class="math notranslate nohighlight">\(28\)</span>, <span class="math notranslate nohighlight">\(31\)</span>, <span class="math notranslate nohighlight">\(\dots\)</span>), but <strong>four squares always suffice</strong>. This is Lagrange’s theorem (1770), and its proof is a beautiful mix of three ideas we have already met: an algebraic identity (Euler’s four-square identity, the analogue of the product formula of 7.2), a pigeonhole argument modulo a prime, and a descent that shrinks a multiplier until it reaches <span class="math notranslate nohighlight">\(1\)</span>. We then show, with an easy congruence argument, that numbers of the form <span class="math notranslate nohighlight">\(4^a(8b+7)\)</span> are <em>never</em> sums of three squares, and we state (without proof) that these are the only exceptions. The data application: when you bin grid points by their <strong>integer squared radius</strong>, the number of empty bins depends on the dimension. In <span class="math notranslate nohighlight">\(2\)</span> dimensions most bins are empty; in <span class="math notranslate nohighlight">\(3\)</span> dimensions about one in six is empty; in <span class="math notranslate nohighlight">\(4\)</span> dimensions <strong>none</strong> is empty, a direct consequence of Lagrange’s theorem.</p>
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>7.3.1 Euler’s four-square identity</p></li>
+<li><p>7.3.2 Lagrange’s four-square theorem</p></li>
+<li><p>7.3.3 Why four squares? Three squares and the exceptions</p></li>
+<li><p>7.3.4 Do it by hand</p></li>
+<li><p>7.3.5 Counterexamples and flawed proofs</p></li>
+<li><p>7.3.6 Now do it in Python</p></li>
+<li><p>7.3.7 Data science connection</p></li>
+<li><p>7.3.8 Exercises</p></li>
+<li><p>7.3.9 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-lecture admonition">
+<p class="admonition-title">Objectives for this lecture</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>why the product of two sums of four squares is a sum of four squares (Euler’s identity) and why it reduces the theorem to primes;</p></li>
+<li><p>how a pigeonhole argument gives a multiple <span class="math notranslate nohighlight">\(mp\)</span> of a prime <span class="math notranslate nohighlight">\(p\)</span> as a sum of four squares with <span class="math notranslate nohighlight">\(m &lt; p\)</span>;</p></li>
+<li><p>how a descent argument shows that the smallest such <span class="math notranslate nohighlight">\(m\)</span> equals <span class="math notranslate nohighlight">\(1\)</span>;</p></li>
+<li><p>why numbers of the form <span class="math notranslate nohighlight">\(4^a(8b + 7)\)</span> are not sums of three squares (and that the converse is Legendre’s theorem, cited);</p></li>
+<li><p>what Jacobi’s formula for the number of representations says (cited).</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>write a number as a sum of four squares by hand and by computer;</p></li>
+<li><p>carry out the descent step numerically on a given multiple <span class="math notranslate nohighlight">\(mp\)</span>;</p></li>
+<li><p>write two-column proofs of the lemmas and of Lagrange’s theorem;</p></li>
+<li><p>decide whether <span class="math notranslate nohighlight">\(n\)</span> is a sum of three squares from its factorization;</p></li>
+<li><p>explain how many bins of an integer radial profile are empty in dimensions <span class="math notranslate nohighlight">\(2\)</span>, <span class="math notranslate nohighlight">\(3\)</span> and <span class="math notranslate nohighlight">\(4\)</span>.</p></li>
+</ul>
+</div>
+<section id="euler-s-four-square-identity">
+<h2>7.3.1 Euler’s four-square identity<a class="headerlink" href="#euler-s-four-square-identity" title="Link to this heading">#</a></h2>
+<p>We begin with a complex-number version, because its proof is a short calculation and it implies the integer identity.</p>
+<div class="admonition-lemma-7-3-1-euler-s-four-square-identity admonition">
+<p class="admonition-title">Lemma 7.3.1 (Euler’s four-square identity)</p>
+<p>For complex numbers <span class="math notranslate nohighlight">\(\alpha, \beta, \gamma, \delta\)</span>:
+$<span class="math notranslate nohighlight">\(\bigl(|\alpha|^2 + |\beta|^2\bigr)\bigl(|\gamma|^2 + |\delta|^2\bigr) = |\alpha\gamma - \beta\bar\delta|^2 + |\alpha\delta + \beta\bar\gamma|^2.\)</span><span class="math notranslate nohighlight">\(
+Consequently, for integers \)</span>a, b, c, d, x, y, z, w<span class="math notranslate nohighlight">\(:
+\)</span><span class="math notranslate nohighlight">\((a^2 + b^2 + c^2 + d^2)(x^2 + y^2 + z^2 + w^2) = A^2 + B^2 + C^2 + D^2,\)</span><span class="math notranslate nohighlight">\(
+where
+\)</span><span class="math notranslate nohighlight">\(\begin{aligned} A &amp;= ax - by - cz - dw, &amp; B &amp;= ay + bx + cw - dz,\\ C &amp;= az - bw + cx + dy, &amp; D &amp;= aw + bz + dx - cy.\end{aligned}\)</span>$</p>
+</div>
+<p><em>Two-column proof of the complex identity.</em></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>$</p></td>
+<td><p>u - v</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>Take <span class="math notranslate nohighlight">\(u_1 = \alpha\gamma\)</span>, <span class="math notranslate nohighlight">\(v_1 = \beta\bar\delta\)</span>. Then $</p></td>
+<td><p>u_1</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>Take <span class="math notranslate nohighlight">\(u_2 = \alpha\delta\)</span>, <span class="math notranslate nohighlight">\(v_2 = \beta\bar\gamma\)</span>. Then $</p></td>
+<td><p>u_2</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><span class="math notranslate nohighlight">\(u_1\bar v_1 = u_2\bar v_2\)</span></p></td>
+<td><p>Multiplication of complex numbers is commutative</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>Adding $</p></td>
+<td><p>u_1 - v_1</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>The sum is $</p></td>
+<td><p>\alpha</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>The integer version.</em> Put <span class="math notranslate nohighlight">\(\alpha = a + bi\)</span>, <span class="math notranslate nohighlight">\(\beta = c + di\)</span>, <span class="math notranslate nohighlight">\(\gamma = x + yi\)</span>, <span class="math notranslate nohighlight">\(\delta = z + wi\)</span>. Then <span class="math notranslate nohighlight">\(\alpha\gamma - \beta\bar\delta = (ax - by - cz - dw) + (ay + bx + cw - dz)i\)</span> and <span class="math notranslate nohighlight">\(\alpha\delta + \beta\bar\gamma = (az - bw + cx + dy) + (aw + bz + dx - cy)i\)</span>. Taking squared absolute values gives the stated identity. <span class="math notranslate nohighlight">\(\blacksquare\)</span> (Section 7.3.6 also checks the identity on random integers.)</p>
+<p><strong>Consequence.</strong> If <span class="math notranslate nohighlight">\(m\)</span> and <span class="math notranslate nohighlight">\(n\)</span> are sums of four squares, so is <span class="math notranslate nohighlight">\(mn\)</span>. Since <span class="math notranslate nohighlight">\(1 = 1^2\)</span>, <span class="math notranslate nohighlight">\(2 = 1^2 + 1^2\)</span>, it is enough to prove Lagrange’s theorem for <strong>odd primes</strong>.</p>
+</section>
+<section id="lagrange-s-four-square-theorem">
+<h2>7.3.2 Lagrange’s four-square theorem<a class="headerlink" href="#lagrange-s-four-square-theorem" title="Link to this heading">#</a></h2>
+<div class="admonition-lemma-7-3-2-a-multiple-of-p-as-a-sum-of-four-squares admonition">
+<p class="admonition-title">Lemma 7.3.2 (A multiple of <span class="math notranslate nohighlight">\(p\)</span> as a sum of four squares)</p>
+<p>Let <span class="math notranslate nohighlight">\(p\)</span> be an odd prime. Then there are integers <span class="math notranslate nohighlight">\(x, y\)</span> with <span class="math notranslate nohighlight">\(0 \le x, y \le \frac{p-1}{2}\)</span> such that <span class="math notranslate nohighlight">\(x^2 + y^2 + 1 \equiv 0 \pmod p\)</span>. Hence <span class="math notranslate nohighlight">\(mp = x^2 + y^2 + 1^2 + 0^2\)</span> for some integer <span class="math notranslate nohighlight">\(m\)</span> with <span class="math notranslate nohighlight">\(1 \le m &lt; p\)</span>.</p>
+</div>
+<p><em>Two-column proof.</em> Let <span class="math notranslate nohighlight">\(h = (p - 1)/2\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>The <span class="math notranslate nohighlight">\(h + 1\)</span> numbers <span class="math notranslate nohighlight">\(x^2\)</span>, <span class="math notranslate nohighlight">\(0 \le x \le h\)</span>, are pairwise incongruent modulo <span class="math notranslate nohighlight">\(p\)</span></p></td>
+<td><p>If <span class="math notranslate nohighlight">\(x^2 \equiv x'^2\)</span> with <span class="math notranslate nohighlight">\(x \ne x'\)</span>, then <span class="math notranslate nohighlight">\(p \mid (x - x')(x + x')\)</span>; but $0 &lt;</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>The <span class="math notranslate nohighlight">\(h + 1\)</span> numbers <span class="math notranslate nohighlight">\(-1 - y^2\)</span>, <span class="math notranslate nohighlight">\(0 \le y \le h\)</span>, are pairwise incongruent modulo <span class="math notranslate nohighlight">\(p\)</span></p></td>
+<td><p>Same argument applied to <span class="math notranslate nohighlight">\(y^2\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>The two lists together have <span class="math notranslate nohighlight">\(2(h + 1) = p + 1 &gt; p\)</span> numbers, so two of them are congruent modulo <span class="math notranslate nohighlight">\(p\)</span></p></td>
+<td><p>Pigeonhole (only <span class="math notranslate nohighlight">\(p\)</span> residue classes)</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>Two numbers from the same list are never congruent, so some <span class="math notranslate nohighlight">\(x^2 \equiv -1 - y^2 \pmod p\)</span>, i.e., <span class="math notranslate nohighlight">\(p \mid x^2 + y^2 + 1\)</span></p></td>
+<td><p>Steps 1 to 3</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p><span class="math notranslate nohighlight">\(x^2 + y^2 + 1 \le 2h^2 + 1 = \dfrac{(p-1)^2}{2} + 1 &lt; p^2\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(p \ge 3\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>So <span class="math notranslate nohighlight">\(x^2 + y^2 + 1 = mp\)</span> with <span class="math notranslate nohighlight">\(m \ge 1\)</span> and <span class="math notranslate nohighlight">\(m &lt; p\)</span></p></td>
+<td><p>Steps 4 and 5</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition-lemma-7-3-3-descent admonition">
+<p class="admonition-title">Lemma 7.3.3 (Descent)</p>
+<p>Let <span class="math notranslate nohighlight">\(p\)</span> be an odd prime and let <span class="math notranslate nohighlight">\(m\)</span> be the <strong>smallest</strong> positive integer such that <span class="math notranslate nohighlight">\(mp\)</span> is a sum of four squares. Then <span class="math notranslate nohighlight">\(m = 1\)</span>.</p>
+</div>
+<p><em>Two-column proof.</em> By Lemma 7.3.2, <span class="math notranslate nohighlight">\(m &lt; p\)</span>. Write <span class="math notranslate nohighlight">\(mp = a^2 + b^2 + c^2 + d^2\)</span> and suppose, for a contradiction, that <span class="math notranslate nohighlight">\(m &gt; 1\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><strong>Case <span class="math notranslate nohighlight">\(m\)</span> even.</strong> Then <span class="math notranslate nohighlight">\(a^2 + b^2 + c^2 + d^2\)</span> is even, so an even number of <span class="math notranslate nohighlight">\(a, b, c, d\)</span> are odd. Renumber so that <span class="math notranslate nohighlight">\(a \equiv b\)</span> and <span class="math notranslate nohighlight">\(c \equiv d \pmod 2\)</span></p></td>
+<td><p>Parity of squares</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><span class="math notranslate nohighlight">\(\dfrac{a + b}{2}, \dfrac{a - b}{2}, \dfrac{c + d}{2}, \dfrac{c - d}{2}\)</span> are integers, and their squares sum to <span class="math notranslate nohighlight">\(\dfrac{a^2 + b^2}{2} + \dfrac{c^2 + d^2}{2} = \dfrac m2\,p\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\left(\frac{a + b}2\right)^2 + \left(\frac{a - b}2\right)^2 = \frac{a^2 + b^2}2\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>So <span class="math notranslate nohighlight">\(\frac m2 p\)</span> is a sum of four squares with <span class="math notranslate nohighlight">\(\frac m2 &lt; m\)</span>, contradicting minimality</p></td>
+<td><p>Step 2</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><strong>Case <span class="math notranslate nohighlight">\(m\)</span> odd, <span class="math notranslate nohighlight">\(m \ge 3\)</span>.</strong> Let <span class="math notranslate nohighlight">\(x, y, z, w\)</span> be the <em>absolutely least residues</em> of <span class="math notranslate nohighlight">\(a, -b, -c, -d\)</span> modulo <span class="math notranslate nohighlight">\(m\)</span>, i.e., <span class="math notranslate nohighlight">\(x \equiv a\)</span>, <span class="math notranslate nohighlight">\(y \equiv -b\)</span>, <span class="math notranslate nohighlight">\(z \equiv -c\)</span>, <span class="math notranslate nohighlight">\(w \equiv -d \pmod m\)</span> and each has absolute value at most <span class="math notranslate nohighlight">\((m-1)/2\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(m\)</span> is odd</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p><span class="math notranslate nohighlight">\(x^2 + y^2 + z^2 + w^2 \equiv a^2 + b^2 + c^2 + d^2 = mp \equiv 0 \pmod m\)</span>, so it equals <span class="math notranslate nohighlight">\(km\)</span> for an integer <span class="math notranslate nohighlight">\(k \ge 0\)</span></p></td>
+<td><p>Step 4</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p><span class="math notranslate nohighlight">\(km \le 4\left(\dfrac{m-1}{2}\right)^2 &lt; m^2\)</span>, so <span class="math notranslate nohighlight">\(k &lt; m\)</span></p></td>
+<td><p>Step 4</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p><span class="math notranslate nohighlight">\(k \ne 0\)</span></p></td>
+<td><p>If <span class="math notranslate nohighlight">\(k = 0\)</span> then <span class="math notranslate nohighlight">\(x = y = z = w = 0\)</span>, so <span class="math notranslate nohighlight">\(m\)</span> divides <span class="math notranslate nohighlight">\(a, b, c, d\)</span>, hence <span class="math notranslate nohighlight">\(m^2 \mid mp\)</span>, so <span class="math notranslate nohighlight">\(m \mid p\)</span>, impossible because <span class="math notranslate nohighlight">\(1 &lt; m &lt; p\)</span> and <span class="math notranslate nohighlight">\(p\)</span> is prime</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p>By Lemma 7.3.1, <span class="math notranslate nohighlight">\((mp)(km) = A^2 + B^2 + C^2 + D^2\)</span> with <span class="math notranslate nohighlight">\(A = ax - by - cz - dw\)</span> etc.</p></td>
+<td><p>Euler’s identity</p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p><span class="math notranslate nohighlight">\(A \equiv a\cdot a - b(-b) - c(-c) - d(-d) = a^2 + b^2 + c^2 + d^2 \equiv 0 \pmod m\)</span></p></td>
+<td><p>Step 4</p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p><span class="math notranslate nohighlight">\(B \equiv a(-b) + ba + c(-d) - d(-c) = 0\)</span>, <span class="math notranslate nohighlight">\(C \equiv a(-c) - b(-d) + ca + d(-b) = 0\)</span>, <span class="math notranslate nohighlight">\(D \equiv a(-d) + b(-c) + da - c(-b) = 0 \pmod m\)</span></p></td>
+<td><p>Step 4: substitute <span class="math notranslate nohighlight">\(x \equiv a\)</span>, <span class="math notranslate nohighlight">\(y \equiv -b\)</span>, <span class="math notranslate nohighlight">\(z \equiv -c\)</span>, <span class="math notranslate nohighlight">\(w \equiv -d\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>11</p></td>
+<td><p>So <span class="math notranslate nohighlight">\(A, B, C, D\)</span> are divisible by <span class="math notranslate nohighlight">\(m\)</span>, and dividing step 8 by <span class="math notranslate nohighlight">\(m^2\)</span> gives <span class="math notranslate nohighlight">\(kp = (A/m)^2 + (B/m)^2 + (C/m)^2 + (D/m)^2\)</span></p></td>
+<td><p>Steps 8 to 10</p></td>
+</tr>
+<tr class="row-odd"><td><p>12</p></td>
+<td><p>This is a smaller positive multiple (<span class="math notranslate nohighlight">\(0 &lt; k &lt; m\)</span>) of <span class="math notranslate nohighlight">\(p\)</span> that is a sum of four squares, contradicting minimality</p></td>
+<td><p>Steps 6, 7, 11</p></td>
+</tr>
+<tr class="row-even"><td><p>13</p></td>
+<td><p>Both cases contradict <span class="math notranslate nohighlight">\(m &gt; 1\)</span>, so <span class="math notranslate nohighlight">\(m = 1\)</span></p></td>
+<td><p>Steps 3 and 12</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition-theorem-7-3-4-lagrange-s-four-square-theorem admonition">
+<p class="admonition-title">Theorem 7.3.4 (Lagrange’s four-square theorem)</p>
+<p>Every positive integer is a sum of four squares of integers (zero allowed).</p>
+</div>
+<p><em>Proof.</em> <span class="math notranslate nohighlight">\(n = 1 = 1^2 + 0 + 0 + 0\)</span>. A prime <span class="math notranslate nohighlight">\(p = 2 = 1^2 + 1^2 + 0 + 0\)</span> and an odd prime <span class="math notranslate nohighlight">\(p\)</span> is a sum of four squares by Lemma 7.3.3. Every <span class="math notranslate nohighlight">\(n &gt; 1\)</span> is a product of primes, and the product of sums of four squares is a sum of four squares (Lemma 7.3.1). <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
+<p>The proof is <strong>constructive</strong>: starting from Lemma 7.3.2 and repeating the descent we obtain a representation of <span class="math notranslate nohighlight">\(p\)</span>, and Section 7.3.6 turns it into a program.</p>
+</section>
+<section id="why-four-squares-three-squares-and-the-exceptions">
+<h2>7.3.3 Why four squares? Three squares and the exceptions<a class="headerlink" href="#why-four-squares-three-squares-and-the-exceptions" title="Link to this heading">#</a></h2>
+<p>Three squares are not enough: <span class="math notranslate nohighlight">\(7 = 4 + 1 + 1 + 1\)</span> is not a sum of three squares. The reason is a congruence.</p>
+<div class="admonition-theorem-7-3-5-the-easy-half-of-legendre-s-three-square-theorem admonition">
+<p class="admonition-title">Theorem 7.3.5 (The easy half of Legendre’s three-square theorem)</p>
+<p>No integer of the form <span class="math notranslate nohighlight">\(4^a(8b + 7)\)</span>, with <span class="math notranslate nohighlight">\(a, b \ge 0\)</span>, is a sum of three squares.</p>
+</div>
+<p><em>Two-column proof.</em></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Squares are congruent to <span class="math notranslate nohighlight">\(0, 1\)</span> or <span class="math notranslate nohighlight">\(4\)</span> modulo <span class="math notranslate nohighlight">\(8\)</span></p></td>
+<td><p>Check <span class="math notranslate nohighlight">\(x = 0, \dots, 7\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>A sum of three of <span class="math notranslate nohighlight">\(\{0, 1, 4\}\)</span> is congruent modulo <span class="math notranslate nohighlight">\(8\)</span> to one of <span class="math notranslate nohighlight">\(0, 1, 2, 3, 4, 5, 6\)</span> and never to <span class="math notranslate nohighlight">\(7\)</span></p></td>
+<td><p>Check the <span class="math notranslate nohighlight">\(10\)</span> combinations</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>So <span class="math notranslate nohighlight">\(a = 0\)</span> is done: <span class="math notranslate nohighlight">\(8b + 7\)</span> is not a sum of three squares</p></td>
+<td><p>Steps 1 and 2</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>Let <span class="math notranslate nohighlight">\(a \ge 1\)</span> and suppose <span class="math notranslate nohighlight">\(x^2 + y^2 + z^2 = 4^a(8b + 7)\)</span>, which is divisible by <span class="math notranslate nohighlight">\(4\)</span></p></td>
+<td><p>Hypothesis</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>Squares are <span class="math notranslate nohighlight">\(0\)</span> or <span class="math notranslate nohighlight">\(1\)</span> modulo <span class="math notranslate nohighlight">\(4\)</span>, so <span class="math notranslate nohighlight">\(x^2 + y^2 + z^2 \equiv 0 \pmod 4\)</span> forces <span class="math notranslate nohighlight">\(x, y, z\)</span> all even</p></td>
+<td><p>Check the cases (the sum equals the number of odd terms modulo <span class="math notranslate nohighlight">\(4\)</span>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>Then <span class="math notranslate nohighlight">\((x/2)^2 + (y/2)^2 + (z/2)^2 = 4^{a-1}(8b + 7)\)</span></p></td>
+<td><p>Divide by <span class="math notranslate nohighlight">\(4\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>Repeating <span class="math notranslate nohighlight">\(a\)</span> times we would write <span class="math notranslate nohighlight">\(8b + 7\)</span> as a sum of three squares, contradicting Step 3</p></td>
+<td><p>Induction on <span class="math notranslate nohighlight">\(a\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Legendre’s three-square theorem</strong> (cited, not proved here): <em>a positive integer is a sum of three squares if and only if it is <strong>not</strong> of the form <span class="math notranslate nohighlight">\(4^a(8b + 7)\)</span>.</em> The hard direction needs more machinery (quadratic forms; see Burton, Section 13.3, for the discussion and Rosen’s chapter on sums of squares). We verify it by computer up to <span class="math notranslate nohighlight">\(10^5\)</span> in Section 7.3.6.</p>
+<p><strong>Jacobi’s four-square formula</strong> (cited, not proved): the number of ordered representations <span class="math notranslate nohighlight">\(n = a^2 + b^2 + c^2 + d^2\)</span> with <span class="math notranslate nohighlight">\(a, b, c, d \in \mathbb Z\)</span> is <span class="math notranslate nohighlight">\(r_4(n) = 8\sum_{d \mid n,\ 4 \nmid d} d\)</span>. We check this numerically for <span class="math notranslate nohighlight">\(n \le 1000\)</span>.</p>
+</section>
+<section id="do-it-by-hand">
+<h2>7.3.4 Do it by hand<a class="headerlink" href="#do-it-by-hand" title="Link to this heading">#</a></h2>
+<p><strong>Example 7.3.1 (a power of 2 and small numbers).</strong> <span class="math notranslate nohighlight">\(7 = 4 + 1 + 1 + 1\)</span>, <span class="math notranslate nohighlight">\(15 = 9 + 4 + 1 + 1\)</span>, <span class="math notranslate nohighlight">\(23 = 9 + 9 + 4 + 1\)</span>, <span class="math notranslate nohighlight">\(28 = 25 + 1 + 1 + 1\)</span>, <span class="math notranslate nohighlight">\(31 = 25 + 4 + 1 + 1\)</span>. These are exactly the numbers <span class="math notranslate nohighlight">\(\le 31\)</span> that need all four squares: <span class="math notranslate nohighlight">\(7, 15, 23, 28, 31 = 8b + 7\)</span> or <span class="math notranslate nohighlight">\(4(8b + 7)\)</span> (<span class="math notranslate nohighlight">\(28 = 4\cdot 7\)</span>).</p>
+<p><strong>Example 7.3.2 (the pigeonhole lemma for <span class="math notranslate nohighlight">\(p = 7\)</span>).</strong> <span class="math notranslate nohighlight">\(h = 3\)</span>. The numbers <span class="math notranslate nohighlight">\(x^2 \bmod 7\)</span> for <span class="math notranslate nohighlight">\(x = 0, 1, 2, 3\)</span> are <span class="math notranslate nohighlight">\(0, 1, 4, 2\)</span>; the numbers <span class="math notranslate nohighlight">\(-1 - y^2 \bmod 7\)</span> for <span class="math notranslate nohighlight">\(y = 0, 1, 2, 3\)</span> are <span class="math notranslate nohighlight">\(6, 5, 2, 4\)</span> (since <span class="math notranslate nohighlight">\(-1 \equiv 6\)</span>, <span class="math notranslate nohighlight">\(-2 \equiv 5\)</span>, <span class="math notranslate nohighlight">\(-5 \equiv 2\)</span>, <span class="math notranslate nohighlight">\(-10 \equiv 4\)</span>). The common value <span class="math notranslate nohighlight">\(2\)</span> gives <span class="math notranslate nohighlight">\(x = 3\)</span> (<span class="math notranslate nohighlight">\(9 \equiv 2\)</span>) and <span class="math notranslate nohighlight">\(y = 2\)</span>: <span class="math notranslate nohighlight">\(9 + 4 + 1 = 14 = 2\cdot 7\)</span>, so <span class="math notranslate nohighlight">\(m = 2\)</span>. Since <span class="math notranslate nohighlight">\(m\)</span> is even, order the numbers <span class="math notranslate nohighlight">\((3, 2, 1, 0)\)</span> so that the two odd ones come first: <span class="math notranslate nohighlight">\((3, 1, 2, 0)\)</span>. Then <span class="math notranslate nohighlight">\(\left(\frac{3 + 1}{2}, \frac{3 - 1}{2}, \frac{2 + 0}{2}, \frac{2 - 0}{2}\right) = (2, 1, 1, 1)\)</span> and <span class="math notranslate nohighlight">\(4 + 1 + 1 + 1 = 7\)</span>.</p>
+<p><strong>Example 7.3.3 (an odd multiplier, <span class="math notranslate nohighlight">\(p = 23\)</span>).</strong> Lemma 7.3.2 gives <span class="math notranslate nohighlight">\(8^2 + 2^2 + 1^2 + 0^2 = 69 = 3\cdot 23\)</span> (here <span class="math notranslate nohighlight">\(x = 8\)</span> and <span class="math notranslate nohighlight">\(y = 2\)</span> both lie in <span class="math notranslate nohighlight">\([0, 11]\)</span>). Here <span class="math notranslate nohighlight">\(m = 3\)</span> is odd and <span class="math notranslate nohighlight">\((a, b, c, d) = (8, 2, 1, 0)\)</span>. The absolutely least residues modulo <span class="math notranslate nohighlight">\(3\)</span> of <span class="math notranslate nohighlight">\(a, -b, -c, -d\)</span> are <span class="math notranslate nohighlight">\((x, y, z, w) = (-1, 1, -1, 0)\)</span>, with <span class="math notranslate nohighlight">\(x^2 + y^2 + z^2 + w^2 = 3 = 1\cdot 3\)</span>, so <span class="math notranslate nohighlight">\(k = 1\)</span>. Euler’s identity gives <span class="math notranslate nohighlight">\(A = ax - by - cz - dw = -8 - 2 + 1 - 0 = -9\)</span>, <span class="math notranslate nohighlight">\(B = ay + bx + cw - dz = 8 - 2 + 0 - 0 = 6\)</span>, <span class="math notranslate nohighlight">\(C = az - bw + cx + dy = -8 - 0 - 1 + 0 = -9\)</span>, <span class="math notranslate nohighlight">\(D = aw + bz + dx - cy = 0 - 2 + 0 - 1 = -3\)</span>. All are divisible by <span class="math notranslate nohighlight">\(3\)</span>: <span class="math notranslate nohighlight">\((A, B, C, D)/3 = (-3, 2, -3, -1)\)</span> and <span class="math notranslate nohighlight">\(9 + 4 + 9 + 1 = 23\)</span>.</p>
+<p><strong>Example 7.3.4 (the identity on numbers).</strong> With <span class="math notranslate nohighlight">\((a, b, c, d) = (1, 1, 1, 1)\)</span> and <span class="math notranslate nohighlight">\((x, y, z, w) = (2, 1, 0, 0)\)</span>: <span class="math notranslate nohighlight">\(A = ax - by - cz - dw = 2 - 1 - 0 - 0 = 1\)</span>; <span class="math notranslate nohighlight">\(B = ay + bx + cw - dz = 1 + 2 + 0 - 0 = 3\)</span>; <span class="math notranslate nohighlight">\(C = az - bw + cx + dy = 0 - 0 + 2 + 1 = 3\)</span>; <span class="math notranslate nohighlight">\(D = aw + bz + dx - cy = 0 + 0 + 2 - 1 = 1\)</span>. Check: <span class="math notranslate nohighlight">\(1 + 9 + 9 + 1 = 20 = 4\cdot 5 = (1 + 1 + 1 + 1)(4 + 1)\)</span>.</p>
+<p><strong>Example 7.3.5 (which numbers need how many squares).</strong> One square: <span class="math notranslate nohighlight">\(1, 4, 9, \dots\)</span>. Two squares: the numbers of Lecture 7.2. Three squares: all except <span class="math notranslate nohighlight">\(4^a(8b + 7)\)</span>. Four squares: all. For <span class="math notranslate nohighlight">\(n = 7\)</span> the representation uses four <em>positive</em> squares.</p>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Believing that three squares suffice for everything.</strong> <span class="math notranslate nohighlight">\(7, 15, 23, 28, 31\)</span> need four.</p>
+<p><strong>Forgetting zero.</strong> <span class="math notranslate nohighlight">\(3 = 1 + 1 + 1 + 0\)</span> uses three squares “with a zero”. The theorem says four squares with zeros allowed.</p>
+<p><strong>Using least positive residues in the descent.</strong> Residues between <span class="math notranslate nohighlight">\(0\)</span> and <span class="math notranslate nohighlight">\(m - 1\)</span> can give <span class="math notranslate nohighlight">\(k \ge m\)</span>; the proof needs the absolutely least residues <span class="math notranslate nohighlight">\(|x| \le (m-1)/2\)</span>.</p>
+<p><strong>Forgetting the <span class="math notranslate nohighlight">\(4^a\)</span> in the exceptions.</strong> <span class="math notranslate nohighlight">\(28 = 4\cdot 7\)</span> is also not a sum of three squares; <span class="math notranslate nohighlight">\(8b + 7\)</span> alone misses it.</p>
+<p><strong>Misreading “the exceptions” as “the numbers <span class="math notranslate nohighlight">\(\equiv 7 \pmod 8\)</span>”.</strong> <span class="math notranslate nohighlight">\(4^a(8b + 7)\)</span> includes <span class="math notranslate nohighlight">\(28, 60, 92, \dots\)</span> and <span class="math notranslate nohighlight">\(112 = 16\cdot 7, \dots\)</span> as well.</p>
+</div>
+<p><strong>Quick Check 1.</strong> Write <span class="math notranslate nohighlight">\(7\)</span> as a sum of four squares.</p>
+<p><strong>Quick Check 2.</strong> Write <span class="math notranslate nohighlight">\(15\)</span> and <span class="math notranslate nohighlight">\(103\)</span> as sums of four squares.</p>
+<p><strong>Quick Check 3.</strong> Is <span class="math notranslate nohighlight">\(28\)</span> a sum of three squares? Is <span class="math notranslate nohighlight">\(29\)</span>?</p>
+<p><strong>Quick Check 4.</strong> Why can the descent use absolutely least residues <span class="math notranslate nohighlight">\(|x| \le (m - 1)/2\)</span> when <span class="math notranslate nohighlight">\(m\)</span> is odd?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answers to Quick Checks</p>
+<p><strong>1.</strong> <span class="math notranslate nohighlight">\(4 + 1 + 1 + 1\)</span>.</p>
+<p><strong>2.</strong> <span class="math notranslate nohighlight">\(15 = 9 + 4 + 1 + 1\)</span>; <span class="math notranslate nohighlight">\(103 = 100 + 1 + 1 + 1\)</span>.</p>
+<p><strong>3.</strong> No: <span class="math notranslate nohighlight">\(28 = 4\cdot 7\)</span>. Yes: <span class="math notranslate nohighlight">\(29 = 25 + 4 + 0 = 5^2 + 2^2 + 0^2\)</span>.</p>
+<p><strong>4.</strong> For odd <span class="math notranslate nohighlight">\(m\)</span> the integers <span class="math notranslate nohighlight">\(-(m-1)/2, \dots, (m-1)/2\)</span> form a complete set of <span class="math notranslate nohighlight">\(m\)</span> residues, so every integer has exactly one representative in that range. For even <span class="math notranslate nohighlight">\(m\)</span> the residue <span class="math notranslate nohighlight">\(m/2\)</span> would tie with <span class="math notranslate nohighlight">\(-m/2\)</span>; that case is handled separately by halving.</p>
+</div>
+</section>
+<section id="counterexamples-and-flawed-proofs">
+<h2>7.3.5 Counterexamples and flawed proofs<a class="headerlink" href="#counterexamples-and-flawed-proofs" title="Link to this heading">#</a></h2>
+<div class="admonition-where-is-the-error admonition">
+<p class="admonition-title">Where is the error?</p>
+<p>A student writes the descent step as follows: <em>“Let <span class="math notranslate nohighlight">\(x, y, z, w\)</span> be the least non-negative residues of <span class="math notranslate nohighlight">\(a, -b, -c, -d\)</span> modulo <span class="math notranslate nohighlight">\(m\)</span>. Then <span class="math notranslate nohighlight">\(x^2 + y^2 + z^2 + w^2 = km\)</span> with <span class="math notranslate nohighlight">\(k &lt; m\)</span>.”</em></p>
+<p><strong>What is wrong?</strong> With residues in <span class="math notranslate nohighlight">\(\{0, \dots, m - 1\}\)</span> the sum of four squares can be as large as <span class="math notranslate nohighlight">\(4(m - 1)^2\)</span>, which can exceed <span class="math notranslate nohighlight">\(m^2\)</span>, so <span class="math notranslate nohighlight">\(k &lt; m\)</span> is not guaranteed: for <span class="math notranslate nohighlight">\(m = 3\)</span> and <span class="math notranslate nohighlight">\((x, y, z, w) = (2, 2, 2, 0)\)</span> the sum is <span class="math notranslate nohighlight">\(12 = 4\cdot 3\)</span>, so <span class="math notranslate nohighlight">\(k = 4 &gt; m\)</span>. The argument needs <span class="math notranslate nohighlight">\(|x|, |y|, |z|, |w| &lt; m/2\)</span>, so that the sum is less than <span class="math notranslate nohighlight">\(4\cdot m^2/4 = m^2\)</span>.</p>
+</div>
+<p><strong>Is it true?</strong> “Every positive integer is a sum of at most three squares <strong>or</strong> of four positive squares.” True but pointless: by Lagrange every integer is a sum of four squares with zeros allowed; “at most three nonzero squares” means one of the terms is zero.</p>
+<p><strong>Is it true?</strong> “If <span class="math notranslate nohighlight">\(m\)</span> and <span class="math notranslate nohighlight">\(n\)</span> are sums of three squares, so is <span class="math notranslate nohighlight">\(mn\)</span>.” False: <span class="math notranslate nohighlight">\(3 = 1 + 1 + 1\)</span> and <span class="math notranslate nohighlight">\(5 = 4 + 1 + 0\)</span> are sums of three squares but <span class="math notranslate nohighlight">\(15 = 8 + 7\)</span> is not.</p>
+</section>
+<section id="now-do-it-in-python">
+<h2>7.3.6 Now do it in Python<a class="headerlink" href="#now-do-it-in-python" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">euler_product</span><span class="p">(</span><span class="n">q1</span><span class="p">,</span> <span class="n">q2</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Lemma 7.3.1 with (x, y, z, w) = q2: returns (A, B, C, D)."""</span>
+    <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">d</span> <span class="o">=</span> <span class="n">q1</span><span class="p">;</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">w</span> <span class="o">=</span> <span class="n">q2</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">a</span><span class="o">*</span><span class="n">x</span> <span class="o">-</span> <span class="n">b</span><span class="o">*</span><span class="n">y</span> <span class="o">-</span> <span class="n">c</span><span class="o">*</span><span class="n">z</span> <span class="o">-</span> <span class="n">d</span><span class="o">*</span><span class="n">w</span><span class="p">,</span> <span class="n">a</span><span class="o">*</span><span class="n">y</span> <span class="o">+</span> <span class="n">b</span><span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="n">c</span><span class="o">*</span><span class="n">w</span> <span class="o">-</span> <span class="n">d</span><span class="o">*</span><span class="n">z</span><span class="p">,</span> <span class="n">a</span><span class="o">*</span><span class="n">z</span> <span class="o">-</span> <span class="n">b</span><span class="o">*</span><span class="n">w</span> <span class="o">+</span> <span class="n">c</span><span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="n">d</span><span class="o">*</span><span class="n">y</span><span class="p">,</span> <span class="n">a</span><span class="o">*</span><span class="n">w</span> <span class="o">+</span> <span class="n">b</span><span class="o">*</span><span class="n">z</span> <span class="o">+</span> <span class="n">d</span><span class="o">*</span><span class="n">x</span> <span class="o">-</span> <span class="n">c</span><span class="o">*</span><span class="n">y</span><span class="p">)</span>
+
+<span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">7301</span><span class="p">)</span>
+<span class="n">ok</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2000</span><span class="p">):</span>
+    <span class="n">q1</span> <span class="o">=</span> <span class="p">[</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="o">-</span><span class="mi">10</span><span class="o">**</span><span class="mi">6</span><span class="p">,</span> <span class="mi">10</span><span class="o">**</span><span class="mi">6</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">)]</span>
+    <span class="n">q2</span> <span class="o">=</span> <span class="p">[</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="o">-</span><span class="mi">10</span><span class="o">**</span><span class="mi">6</span><span class="p">,</span> <span class="mi">10</span><span class="o">**</span><span class="mi">6</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">)]</span>
+    <span class="n">ok</span> <span class="o">&amp;=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">t</span> <span class="o">*</span> <span class="n">t</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">euler_product</span><span class="p">(</span><span class="n">q1</span><span class="p">,</span> <span class="n">q2</span><span class="p">))</span> <span class="o">==</span> <span class="nb">sum</span><span class="p">(</span><span class="n">t</span> <span class="o">*</span> <span class="n">t</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">q1</span><span class="p">)</span> <span class="o">*</span> <span class="nb">sum</span><span class="p">(</span><span class="n">t</span> <span class="o">*</span> <span class="n">t</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">q2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Euler's identity holds on 2000 random integer 8-tuples:"</span><span class="p">,</span> <span class="n">ok</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">lemma_start</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Lemma 7.3.2: x, y in [0, (p-1)/2] with x^2 + y^2 + 1 = 0 (mod p)."""</span>
+    <span class="n">h</span> <span class="o">=</span> <span class="p">(</span><span class="n">p</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
+    <span class="n">seen</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">h</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span> <span class="n">seen</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="n">x</span> <span class="o">%</span> <span class="n">p</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">y</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">h</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="k">if</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span> <span class="o">-</span> <span class="n">y</span> <span class="o">*</span> <span class="n">y</span><span class="p">)</span> <span class="o">%</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">seen</span><span class="p">:</span> <span class="k">return</span> <span class="n">seen</span><span class="p">[(</span><span class="o">-</span><span class="mi">1</span> <span class="o">-</span> <span class="n">y</span> <span class="o">*</span> <span class="n">y</span><span class="p">)</span> <span class="o">%</span> <span class="n">p</span><span class="p">],</span> <span class="n">y</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">four_squares_prime</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">trace</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The proof of Lagrange's theorem as an algorithm (Lemmas 7.3.2 and 7.3.3)."""</span>
+    <span class="k">if</span> <span class="n">p</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span> <span class="k">return</span> <span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">[(</span><span class="mi">1</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))])</span> <span class="k">if</span> <span class="n">trace</span> <span class="k">else</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">lemma_start</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+    <span class="n">q</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">t</span> <span class="o">*</span> <span class="n">t</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">q</span><span class="p">)</span> <span class="o">//</span> <span class="n">p</span>
+    <span class="n">steps</span> <span class="o">=</span> <span class="p">[(</span><span class="n">m</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">q</span><span class="p">))]</span>
+    <span class="k">while</span> <span class="n">m</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">m</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>                                   <span class="c1"># even case: halve</span>
+            <span class="n">odd</span> <span class="o">=</span> <span class="p">[</span><span class="n">t</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">q</span> <span class="k">if</span> <span class="n">t</span> <span class="o">%</span> <span class="mi">2</span><span class="p">];</span> <span class="n">even</span> <span class="o">=</span> <span class="p">[</span><span class="n">t</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">q</span> <span class="k">if</span> <span class="n">t</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span>
+            <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">d</span> <span class="o">=</span> <span class="n">odd</span> <span class="o">+</span> <span class="n">even</span>
+            <span class="n">q</span> <span class="o">=</span> <span class="p">[(</span><span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span><span class="p">,</span> <span class="p">(</span><span class="n">a</span> <span class="o">-</span> <span class="n">b</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span><span class="p">,</span> <span class="p">(</span><span class="n">c</span> <span class="o">+</span> <span class="n">d</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span><span class="p">,</span> <span class="p">(</span><span class="n">c</span> <span class="o">-</span> <span class="n">d</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span><span class="p">];</span> <span class="n">m</span> <span class="o">//=</span> <span class="mi">2</span>
+        <span class="k">else</span><span class="p">:</span>                                            <span class="c1"># odd case: absolutely least residues, then Euler</span>
+            <span class="n">h</span> <span class="o">=</span> <span class="p">(</span><span class="n">m</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
+            <span class="n">red</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">t</span><span class="p">:</span> <span class="p">((</span><span class="n">t</span> <span class="o">+</span> <span class="n">h</span><span class="p">)</span> <span class="o">%</span> <span class="n">m</span><span class="p">)</span> <span class="o">-</span> <span class="n">h</span>
+            <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">d</span> <span class="o">=</span> <span class="n">q</span>
+            <span class="n">r</span> <span class="o">=</span> <span class="p">[</span><span class="n">red</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="n">red</span><span class="p">(</span><span class="o">-</span><span class="n">b</span><span class="p">),</span> <span class="n">red</span><span class="p">(</span><span class="o">-</span><span class="n">c</span><span class="p">),</span> <span class="n">red</span><span class="p">(</span><span class="o">-</span><span class="n">d</span><span class="p">)]</span>
+            <span class="n">k</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">t</span> <span class="o">*</span> <span class="n">t</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">r</span><span class="p">)</span> <span class="o">//</span> <span class="n">m</span>
+            <span class="n">q</span> <span class="o">=</span> <span class="p">[</span><span class="n">t</span> <span class="o">//</span> <span class="n">m</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">euler_product</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">r</span><span class="p">)];</span> <span class="n">m</span> <span class="o">=</span> <span class="n">k</span>
+        <span class="k">assert</span> <span class="nb">sum</span><span class="p">(</span><span class="n">t</span> <span class="o">*</span> <span class="n">t</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">q</span><span class="p">)</span> <span class="o">==</span> <span class="n">m</span> <span class="o">*</span> <span class="n">p</span>
+        <span class="n">steps</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">m</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">q</span><span class="p">)))</span>
+    <span class="k">return</span> <span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">q</span><span class="p">),</span> <span class="n">steps</span><span class="p">)</span> <span class="k">if</span> <span class="n">trace</span> <span class="k">else</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">q</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">is_prime</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="ow">and</span> <span class="nb">all</span><span class="p">(</span><span class="n">n</span> <span class="o">%</span> <span class="n">q</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">isqrt</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+
+<span class="n">primes</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">10_000</span><span class="p">)</span> <span class="k">if</span> <span class="n">is_prime</span><span class="p">(</span><span class="n">p</span><span class="p">)]</span>
+<span class="n">bad</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">primes</span> <span class="k">if</span> <span class="nb">sum</span><span class="p">(</span><span class="n">t</span> <span class="o">*</span> <span class="n">t</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">four_squares_prime</span><span class="p">(</span><span class="n">p</span><span class="p">))</span> <span class="o">!=</span> <span class="n">p</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"primes below 10^4:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">primes</span><span class="p">),</span> <span class="s2">"| failures of the descent algorithm:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">bad</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"trace for p = 23:"</span><span class="p">,</span> <span class="n">four_squares_prime</span><span class="p">(</span><span class="mi">23</span><span class="p">,</span> <span class="n">trace</span><span class="o">=</span><span class="kc">True</span><span class="p">)[</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"trace for p = 79:"</span><span class="p">,</span> <span class="n">four_squares_prime</span><span class="p">(</span><span class="mi">79</span><span class="p">,</span> <span class="n">trace</span><span class="o">=</span><span class="kc">True</span><span class="p">)[</span><span class="mi">1</span><span class="p">])</span>
+<span class="n">longest</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">four_squares_prime</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">trace</span><span class="o">=</span><span class="kc">True</span><span class="p">)[</span><span class="mi">1</span><span class="p">])</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">primes</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"most descent steps (including the start) needed for a prime below 10^4:"</span><span class="p">,</span> <span class="n">longest</span><span class="p">)</span>
+
+<span class="c1"># Lagrange's theorem and Legendre's theorem by direct search, n &lt;= 10^5</span>
+<span class="n">N</span> <span class="o">=</span> <span class="mi">100_000</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">two_square_values</span><span class="p">(</span><span class="n">N</span><span class="p">):</span>
+    <span class="n">f</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">N</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">isqrt</span><span class="p">(</span><span class="n">N</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">ys</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">isqrt</span><span class="p">(</span><span class="n">N</span> <span class="o">-</span> <span class="n">x</span> <span class="o">*</span> <span class="n">x</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">);</span> <span class="n">f</span><span class="p">[</span><span class="n">x</span> <span class="o">*</span> <span class="n">x</span> <span class="o">+</span> <span class="n">ys</span> <span class="o">*</span> <span class="n">ys</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">return</span> <span class="n">f</span>
+<span class="n">f2</span> <span class="o">=</span> <span class="n">two_square_values</span><span class="p">(</span><span class="n">N</span><span class="p">)</span>
+<span class="n">S</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">f2</span><span class="p">)</span>
+<span class="n">has3</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">N</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">z</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">isqrt</span><span class="p">(</span><span class="n">N</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+    <span class="n">has3</span><span class="p">[</span><span class="n">z</span> <span class="o">*</span> <span class="n">z</span> <span class="o">+</span> <span class="n">S</span><span class="p">[</span><span class="n">S</span> <span class="o">&lt;=</span> <span class="n">N</span> <span class="o">-</span> <span class="n">z</span> <span class="o">*</span> <span class="n">z</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="n">has4</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">N</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">S</span><span class="p">:</span>
+    <span class="n">has4</span><span class="p">[</span><span class="n">s</span> <span class="o">+</span> <span class="n">S</span><span class="p">[</span><span class="n">S</span> <span class="o">&lt;=</span> <span class="n">N</span> <span class="o">-</span> <span class="n">s</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="n">exceptions</span> <span class="o">=</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">N</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">has3</span><span class="p">[</span><span class="n">n</span><span class="p">]]</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">legendre_form</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">while</span> <span class="n">n</span> <span class="o">%</span> <span class="mi">4</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span> <span class="n">n</span> <span class="o">//=</span> <span class="mi">4</span>
+    <span class="k">return</span> <span class="n">n</span> <span class="o">%</span> <span class="mi">8</span> <span class="o">==</span> <span class="mi">7</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"n &lt;= 10^5: every n is a sum of four squares:"</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">has4</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span><span class="o">.</span><span class="n">all</span><span class="p">()),</span>
+      <span class="s2">"| numbers that are not sums of three squares:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">exceptions</span><span class="p">),</span>
+      <span class="s2">"| they are exactly 4^a(8b+7):"</span><span class="p">,</span> <span class="n">exceptions</span> <span class="o">==</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">N</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="n">legendre_form</span><span class="p">(</span><span class="n">n</span><span class="p">)])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"first exceptions:"</span><span class="p">,</span> <span class="n">exceptions</span><span class="p">[:</span><span class="mi">12</span><span class="p">])</span>
+
+<span class="c1"># Jacobi's formula r4(n) = 8 * sum of divisors d of n with 4 not dividing d, checked by direct count, n &lt;= 1000</span>
+<span class="n">R</span> <span class="o">=</span> <span class="mi">40</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="o">-</span><span class="n">R</span><span class="p">,</span> <span class="n">R</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">sq</span> <span class="o">=</span> <span class="n">rng</span> <span class="o">**</span> <span class="mi">2</span>
+<span class="n">s2</span> <span class="o">=</span> <span class="p">(</span><span class="n">sq</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">+</span> <span class="n">sq</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:])</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+<span class="n">cnt2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">s2</span><span class="p">,</span> <span class="n">minlength</span><span class="o">=</span><span class="mi">2</span> <span class="o">*</span> <span class="n">R</span> <span class="o">*</span> <span class="n">R</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">M</span> <span class="o">=</span> <span class="mi">1000</span>
+<span class="n">r4_direct</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">cnt2</span><span class="p">[:</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">cnt2</span><span class="p">[</span><span class="n">n</span><span class="p">::</span><span class="o">-</span><span class="mi">1</span><span class="p">]))</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">M</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)])</span>
+<span class="n">r4_formula</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="mi">8</span> <span class="o">*</span> <span class="nb">sum</span><span class="p">(</span><span class="n">d</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="n">d</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">d</span> <span class="o">%</span> <span class="mi">4</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">M</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Jacobi's formula matches the count for 1 &lt;= n &lt;= 1000:"</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">r4_direct</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">==</span> <span class="n">r4_formula</span><span class="p">[</span><span class="mi">1</span><span class="p">:])),</span>
+      <span class="s2">"| r4(7), r4(8), r4(28) ="</span><span class="p">,</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">r4_direct</span><span class="p">[</span><span class="n">n</span><span class="p">])</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">28</span><span class="p">)])</span>
+</pre></div>
+</div>
+<p>The proof-as-algorithm works for every prime below <span class="math notranslate nohighlight">\(10^4\)</span>; the direct search confirms Lagrange’s theorem and Legendre’s description of the exceptions up to <span class="math notranslate nohighlight">\(10^5\)</span>; and Jacobi’s formula matches the direct count up to <span class="math notranslate nohighlight">\(1000\)</span>.</p>
+</section>
+<section id="data-science-connection">
+<h2>7.3.7 Data science connection<a class="headerlink" href="#data-science-connection" title="Link to this heading">#</a></h2>
+<p><strong>Radial profiles and empty bins.</strong> A standard way to summarize an image (or a 3-D volume, or a spatio-temporal tensor) is a <strong>radially averaged profile</strong>: group the pixels by their integer squared distance <span class="math notranslate nohighlight">\(n = x^2 + y^2\)</span> from the center (for the power spectrum of an image, the center is the zero frequency), and average the values in each group. The group <span class="math notranslate nohighlight">\(n\)</span> is nonempty if and only if <span class="math notranslate nohighlight">\(n = x^2 + y^2\)</span> has an integer solution. By Theorem 7.2.4 about <span class="math notranslate nohighlight">\(77\%\)</span> of the integers <span class="math notranslate nohighlight">\(n \le 3\times 10^5\)</span> are <strong>not</strong> sums of two squares, so most of the bins of the exact radial profile of a <span class="math notranslate nohighlight">\(2\)</span>-D image are empty. In <span class="math notranslate nohighlight">\(3\)</span> dimensions the bin <span class="math notranslate nohighlight">\(n\)</span> is empty exactly when <span class="math notranslate nohighlight">\(n = 4^a(8b + 7)\)</span> (Legendre’s theorem), so a fraction close to <span class="math notranslate nohighlight">\(\tfrac16\)</span> (the density of these integers is <span class="math notranslate nohighlight">\(\tfrac18 + \tfrac1{32} + \cdots = \tfrac16\)</span>) is empty. In <span class="math notranslate nohighlight">\(4\)</span> dimensions <strong>no</strong> bin is empty, by Lagrange’s theorem.</p>
+<p>We measure this on integer grids (simulated, with a fixed seed) that are large enough that every bin up to a threshold is complete: a <span class="math notranslate nohighlight">\(255 \times 255\)</span> image (<span class="math notranslate nohighlight">\(|x|, |y| \le 127\)</span>, bins up to <span class="math notranslate nohighlight">\(n = 127^2\)</span>), a <span class="math notranslate nohighlight">\(127^3\)</span> volume (<span class="math notranslate nohighlight">\(|x|, |y|, |z| \le 63\)</span>, bins up to <span class="math notranslate nohighlight">\(63^2\)</span>), and a <span class="math notranslate nohighlight">\(31^4\)</span> hypervolume (<span class="math notranslate nohighlight">\(|x_i| \le 15\)</span>, bins up to <span class="math notranslate nohighlight">\(15^2\)</span>). For the image we also compute the radially averaged power spectrum of simulated noise with a <span class="math notranslate nohighlight">\(1/f^2\)</span> spectrum, once with exact bins <span class="math notranslate nohighlight">\(n = x^2 + y^2\)</span> and once with bins <span class="math notranslate nohighlight">\(\lfloor r\rfloor\)</span> (distance rounded down), which are never empty.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">occupancy</span><span class="p">(</span><span class="n">dim</span><span class="p">,</span> <span class="n">half</span><span class="p">):</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="o">-</span><span class="n">half</span><span class="p">,</span> <span class="n">half</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">([</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">dim</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">axis</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">dim</span><span class="p">):</span>
+        <span class="n">shape</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">dim</span><span class="p">;</span> <span class="n">shape</span><span class="p">[</span><span class="n">axis</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="n">n</span> <span class="o">+</span> <span class="p">(</span><span class="n">r</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span>
+    <span class="n">cnt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">n</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="n">minlength</span><span class="o">=</span><span class="n">half</span> <span class="o">*</span> <span class="n">half</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)[:</span><span class="n">half</span> <span class="o">*</span> <span class="n">half</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">cnt</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>                                         <span class="c1"># bins 1..half^2 (complete)</span>
+
+<span class="n">occ</span> <span class="o">=</span> <span class="p">{</span><span class="n">d</span><span class="p">:</span> <span class="n">occupancy</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">h</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span><span class="p">,</span> <span class="n">h</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">127</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">127</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">63</span><span class="p">),</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">15</span><span class="p">)]}</span>
+<span class="k">for</span> <span class="n">d</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">occ</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"dimension </span><span class="si">{</span><span class="n">d</span><span class="si">}</span><span class="s2">: bins 1..</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="si">}</span><span class="s2">, empty bins: </span><span class="si">{</span><span class="nb">int</span><span class="p">((</span><span class="n">c</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="si">}</span><span class="s2">, share empty: </span><span class="si">{</span><span class="p">(</span><span class="n">c</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">leg3</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">legendre_form</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">occ</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"3-D empty bins are exactly the integers 4^a(8b+7):"</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">((</span><span class="n">occ</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span> <span class="o">==</span> <span class="n">leg3</span><span class="p">)))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"expected share of 4^a(8b+7) among integers (1/8 + 1/32 + ...): "</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+
+<span class="c1"># radially averaged power spectrum of a simulated 1/f^2 image: exact bins versus floor(r) bins</span>
+<span class="n">rg</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">7302</span><span class="p">)</span>
+<span class="n">size</span> <span class="o">=</span> <span class="mi">256</span>
+<span class="n">fx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fftfreq</span><span class="p">(</span><span class="n">size</span><span class="p">)</span> <span class="o">*</span> <span class="n">size</span>
+<span class="n">FX</span><span class="p">,</span> <span class="n">FY</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">fx</span><span class="p">,</span> <span class="n">fx</span><span class="p">)</span>
+<span class="n">amp</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">FX</span><span class="p">,</span> <span class="n">FY</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">img</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">ifft2</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fft2</span><span class="p">(</span><span class="n">rg</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">((</span><span class="n">size</span><span class="p">,</span> <span class="n">size</span><span class="p">)))</span> <span class="o">*</span> <span class="n">amp</span><span class="p">)</span><span class="o">.</span><span class="n">real</span>
+<span class="n">P</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fftshift</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fft2</span><span class="p">(</span><span class="n">img</span><span class="p">)))</span> <span class="o">**</span> <span class="mi">2</span>
+<span class="n">cx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">size</span><span class="p">)</span> <span class="o">-</span> <span class="n">size</span> <span class="o">//</span> <span class="mi">2</span>
+<span class="n">X</span><span class="p">,</span> <span class="n">Y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">cx</span><span class="p">,</span> <span class="n">cx</span><span class="p">)</span>
+<span class="n">n2</span> <span class="o">=</span> <span class="p">(</span><span class="n">X</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">Y</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+<span class="n">inside</span> <span class="o">=</span> <span class="n">n2</span> <span class="o">&lt;=</span> <span class="mi">127</span> <span class="o">**</span> <span class="mi">2</span>
+<span class="n">sums</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">n2</span><span class="p">[</span><span class="n">inside</span><span class="p">],</span> <span class="n">weights</span><span class="o">=</span><span class="n">P</span><span class="o">.</span><span class="n">ravel</span><span class="p">()[</span><span class="n">inside</span><span class="p">],</span> <span class="n">minlength</span><span class="o">=</span><span class="mi">127</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">cnts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">n2</span><span class="p">[</span><span class="n">inside</span><span class="p">],</span> <span class="n">minlength</span><span class="o">=</span><span class="mi">127</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">exact_n</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">cnts</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
+<span class="n">exact_mean</span> <span class="o">=</span> <span class="n">sums</span><span class="p">[</span><span class="n">exact_n</span><span class="p">]</span> <span class="o">/</span> <span class="n">cnts</span><span class="p">[</span><span class="n">exact_n</span><span class="p">]</span>
+<span class="n">rr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">n2</span><span class="p">[</span><span class="n">inside</span><span class="p">]))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+<span class="n">flo_mean</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">rr</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">P</span><span class="o">.</span><span class="n">ravel</span><span class="p">()[</span><span class="n">inside</span><span class="p">])</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">rr</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"exact squared-radius bins 1..16129 that are empty:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">((</span><span class="n">cnts</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">"of"</span><span class="p">,</span> <span class="mi">127</span> <span class="o">**</span> <span class="mi">2</span><span class="p">,</span>
+      <span class="s2">"| floor(r) bins empty:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">rr</span><span class="p">)[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">"of"</span><span class="p">,</span> <span class="mi">127</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">))</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">bar</span><span class="p">([</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">d</span><span class="si">}</span><span class="s2">-D"</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">occ</span><span class="p">],</span> <span class="p">[(</span><span class="n">c</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">occ</span><span class="o">.</span><span class="n">values</span><span class="p">()],</span> <span class="n">color</span><span class="o">=</span><span class="p">[</span><span class="s2">"#8c8c8c"</span><span class="p">,</span> <span class="s2">"#C44E52"</span><span class="p">,</span> <span class="s2">"#DD8452"</span><span class="p">,</span> <span class="s2">"#4C72B0"</span><span class="p">])</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">6</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">":"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"share of empty integer-radius bins"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Empty bins by dimension (dotted: 1/6)"</span><span class="p">)</span>
+<span class="n">sel</span> <span class="o">=</span> <span class="n">exact_n</span><span class="p">[</span><span class="n">exact_n</span> <span class="o">&lt;=</span> <span class="mi">300</span><span class="p">]</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">sel</span><span class="p">),</span> <span class="n">exact_mean</span><span class="p">[:</span><span class="nb">len</span><span class="p">(</span><span class="n">sel</span><span class="p">)],</span> <span class="s2">"."</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#C44E52"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"exact bins n = x^2 + y^2 (gaps)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">18</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">flo_mean</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">18</span><span class="p">],</span> <span class="s2">"-"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#4C72B0"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"bins floor(r) (no gaps)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"radius r"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"mean power"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Radial power spectrum of a 1/f^2 image"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span> <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"../figures/fig_7_3_bins.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">130</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><img alt="Figure 7.3" src="../_images/fig_7_3_bins.png" /></p>
+<p><em>Figure 7.3. Left: share of empty integer squared-radius bins in dimensions 1 to 4 (the dotted line is <span class="math notranslate nohighlight">\(1/6\)</span>). Right: the radially averaged power of a simulated <span class="math notranslate nohighlight">\(1/f^2\)</span> image, using exact squared-radius bins (red points; gaps where <span class="math notranslate nohighlight">\(n\)</span> is not a sum of two squares) and bins of the form <span class="math notranslate nohighlight">\(\lfloor r\rfloor\)</span> (blue line).</em></p>
+<p><strong>Reading the result.</strong> (All numbers are computed.) The descent algorithm of Section 7.3.6 produced a valid representation for each of the <span class="math notranslate nohighlight">\(1{,}229\)</span> primes below <span class="math notranslate nohighlight">\(10^4\)</span>, using at most <span class="math notranslate nohighlight">\(10\)</span> steps counting the start (for <span class="math notranslate nohighlight">\(p = 79\)</span> the multipliers go <span class="math notranslate nohighlight">\(14, 7, 3, 1\)</span>). A direct search confirmed that every <span class="math notranslate nohighlight">\(n \le 10^5\)</span> is a sum of four squares, and that the <span class="math notranslate nohighlight">\(16{,}664\)</span> integers <span class="math notranslate nohighlight">\(n \le 10^5\)</span> that are not sums of three squares (<span class="math notranslate nohighlight">\(7, 15, 23, 28, 31, 39, 47, \dots\)</span>) are exactly the integers of the form <span class="math notranslate nohighlight">\(4^a(8b + 7)\)</span>. Jacobi’s formula matched the direct count for <span class="math notranslate nohighlight">\(n \le 1000\)</span> (for example <span class="math notranslate nohighlight">\(r_4(7) = 64\)</span>, <span class="math notranslate nohighlight">\(r_4(8) = 24\)</span>, <span class="math notranslate nohighlight">\(r_4(28) = 192\)</span>). In the radial-bin experiment, the share of empty integer squared-radius bins was <span class="math notranslate nohighlight">\(0.992\)</span> in dimension <span class="math notranslate nohighlight">\(1\)</span> (only perfect squares occur), <span class="math notranslate nohighlight">\(0.734\)</span> in dimension <span class="math notranslate nohighlight">\(2\)</span> (<span class="math notranslate nohighlight">\(11{,}838\)</span> of <span class="math notranslate nohighlight">\(16{,}129\)</span> bins), <span class="math notranslate nohighlight">\(0.1663\)</span> in dimension <span class="math notranslate nohighlight">\(3\)</span> (<span class="math notranslate nohighlight">\(660\)</span> of <span class="math notranslate nohighlight">\(3{,}969\)</span> bins, which are exactly the integers <span class="math notranslate nohighlight">\(4^a(8b + 7)\)</span>; the density <span class="math notranslate nohighlight">\(1/6 = 0.1667\)</span> is the value for the infinite sequence), and <span class="math notranslate nohighlight">\(0\)</span> in dimension <span class="math notranslate nohighlight">\(4\)</span> (<span class="math notranslate nohighlight">\(0\)</span> of <span class="math notranslate nohighlight">\(225\)</span> bins). For the simulated <span class="math notranslate nohighlight">\(1/f^2\)</span> image, <span class="math notranslate nohighlight">\(11{,}838\)</span> of the exact squared-radius bins were empty, while all <span class="math notranslate nohighlight">\(127\)</span> bins of the form <span class="math notranslate nohighlight">\(\lfloor r\rfloor\)</span> were populated. The exact bins also have very different numbers of pixels (for example <span class="math notranslate nohighlight">\(n = 1\)</span> has <span class="math notranslate nohighlight">\(4\)</span> and <span class="math notranslate nohighlight">\(n = 25\)</span> has <span class="math notranslate nohighlight">\(12\)</span>), which is part of why the red points scatter around the blue curve in Figure 7.3.</p>
+<p><strong>Looking ahead.</strong> Lecture 7.4 asks how many squares are needed if we require every square to be <strong>positive</strong> (nonzero), which pushes the count from four to five for all integers beyond a small threshold.</p>
+</section>
+<section id="exercises">
+<h2>7.3.8 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Write <span class="math notranslate nohighlight">\(7\)</span> as a sum of four squares.</p></li>
+<li><p>Write <span class="math notranslate nohighlight">\(15\)</span> and <span class="math notranslate nohighlight">\(103\)</span> as sums of four squares.</p></li>
+<li><p>Is <span class="math notranslate nohighlight">\(28\)</span> a sum of three squares? Is <span class="math notranslate nohighlight">\(29\)</span>?</p></li>
+<li><p>Which of <span class="math notranslate nohighlight">\(12, 14, 21, 24\)</span> are sums of three squares?</p></li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="5">
+<li><p>Write <span class="math notranslate nohighlight">\(2023\)</span> as a sum of four squares.</p></li>
+<li><p>Use Euler’s identity with <span class="math notranslate nohighlight">\((a, b, c, d) = (1, 1, 1, 1)\)</span> and <span class="math notranslate nohighlight">\((x, y, z, w) = (2, 1, 0, 0)\)</span> to write <span class="math notranslate nohighlight">\(20\)</span> as a sum of four squares, and check it.</p></li>
+<li><p>Run Lemma 7.3.2 by hand for <span class="math notranslate nohighlight">\(p = 13\)</span> and finish the descent to a representation of <span class="math notranslate nohighlight">\(13\)</span>.</p></li>
+<li><p>Find all <span class="math notranslate nohighlight">\(n \le 50\)</span> that are not sums of three squares.</p></li>
+</ol>
+</section>
+<section id="intermediate-practice">
+<h3>Intermediate Practice<a class="headerlink" href="#intermediate-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="9">
+<li><p>Prove that a sum of three squares is never <span class="math notranslate nohighlight">\(\equiv 7 \pmod 8\)</span>.</p></li>
+<li><p>Prove that <span class="math notranslate nohighlight">\(4^a(8b + 7)\)</span> is not a sum of three squares (Theorem 7.3.5, in your own words).</p></li>
+<li><p>Prove the claim in Step 1 of Lemma 7.3.2: the numbers <span class="math notranslate nohighlight">\(x^2\)</span>, <span class="math notranslate nohighlight">\(0 \le x \le (p - 1)/2\)</span>, are pairwise incongruent modulo <span class="math notranslate nohighlight">\(p\)</span>.</p></li>
+<li><p>Prove that every integer of the form <span class="math notranslate nohighlight">\(8b + 7\)</span> needs <em>four positive</em> squares in any representation as a sum of four squares.</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="13">
+<li><p><strong>Valid or invalid?</strong> “<span class="math notranslate nohighlight">\(7\)</span> is not a sum of three squares, so Lagrange’s theorem cannot be improved from four squares to three.” Decide.</p></li>
+<li><p><strong>Is it true?</strong> “If <span class="math notranslate nohighlight">\(m\)</span> and <span class="math notranslate nohighlight">\(n\)</span> are sums of three squares, so is <span class="math notranslate nohighlight">\(mn\)</span>.” Decide.</p></li>
+<li><p><strong>Counterexample or proof?</strong> “Every positive integer is a sum of four squares at least one of which is <span class="math notranslate nohighlight">\(0\)</span>.” Decide.</p></li>
+<li><p><strong>Where is the error?</strong> “Choose <span class="math notranslate nohighlight">\(x, y, z, w \in \{0, \dots, m - 1\}\)</span> congruent to <span class="math notranslate nohighlight">\(a, -b, -c, -d\)</span>; then <span class="math notranslate nohighlight">\(x^2 + y^2 + z^2 + w^2 = km\)</span> with <span class="math notranslate nohighlight">\(k &lt; m\)</span>.” Correct it.</p></li>
+</ol>
+</section>
+<section id="python-practice">
+<h3>Python Practice<a class="headerlink" href="#python-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="17">
+<li><p>Verify Lagrange’s theorem for all <span class="math notranslate nohighlight">\(n \le 10^5\)</span> by search, and report how many <span class="math notranslate nohighlight">\(n\)</span> need all four squares to be nonzero.</p></li>
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">four_squares_prime</span></code> for all primes below <span class="math notranslate nohighlight">\(10^5\)</span> and report the largest number of descent steps.</p></li>
+<li><p>Verify Legendre’s three-square theorem for <span class="math notranslate nohighlight">\(n \le 10^6\)</span>.</p></li>
+<li><p>Verify Jacobi’s formula <span class="math notranslate nohighlight">\(r_4(n) = 8\sum_{d \mid n,\,4 \nmid d} d\)</span> for <span class="math notranslate nohighlight">\(n \le 5{,}000\)</span>.</p></li>
+</ol>
+</section>
+<section id="visualization-practice">
+<h3>Visualization Practice<a class="headerlink" href="#visualization-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="21">
+<li><p>Plot, for <span class="math notranslate nohighlight">\(R = 5, 10, \dots, 100\)</span>, the share of integers <span class="math notranslate nohighlight">\(n \le R^2\)</span> that are sums of <span class="math notranslate nohighlight">\(1\)</span>, <span class="math notranslate nohighlight">\(2\)</span>, <span class="math notranslate nohighlight">\(3\)</span> and <span class="math notranslate nohighlight">\(4\)</span> squares.</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="22">
+<li><p>Prove that infinitely many positive integers need exactly four squares.</p></li>
+<li><p>Prove that if <span class="math notranslate nohighlight">\(n = a^2 + b^2 + c^2 + d^2\)</span> then <span class="math notranslate nohighlight">\(2n\)</span> and <span class="math notranslate nohighlight">\(4n\)</span> are also sums of four squares, and give an explicit representation of each.</p></li>
+</ol>
+</section>
+<section id="hints-and-solutions">
+<h3>Hints and Solutions<a class="headerlink" href="#hints-and-solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(4 + 1 + 1 + 1\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(15 = 9 + 4 + 1 + 1\)</span>; <span class="math notranslate nohighlight">\(103 = 100 + 1 + 1 + 1\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(28 = 4\cdot 7\)</span>: no. <span class="math notranslate nohighlight">\(29 = 25 + 4 + 0\)</span>: yes.</p></li>
+<li><p><span class="math notranslate nohighlight">\(12 = 4 + 4 + 4\)</span> yes; <span class="math notranslate nohighlight">\(14 = 9 + 4 + 1\)</span> yes; <span class="math notranslate nohighlight">\(21 = 16 + 4 + 1\)</span> yes; <span class="math notranslate nohighlight">\(24 = 4\cdot 6\)</span>: <span class="math notranslate nohighlight">\(6 = 4 + 1 + 1\)</span>, so <span class="math notranslate nohighlight">\(24 = 16 + 4 + 4\)</span> yes.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<ol class="arabic simple" start="5">
+<li><p><span class="math notranslate nohighlight">\(2023 = 1849 + 169 + 4 + 1 = 43^2 + 13^2 + 2^2 + 1^2\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(A = 1\)</span>, <span class="math notranslate nohighlight">\(B = 3\)</span>, <span class="math notranslate nohighlight">\(C = 3\)</span>, <span class="math notranslate nohighlight">\(D = 1\)</span> (Example 7.3.4); <span class="math notranslate nohighlight">\(1 + 9 + 9 + 1 = 20 = 4\cdot 5\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(h = 6\)</span>. The numbers <span class="math notranslate nohighlight">\(x^2 \bmod 13\)</span> for <span class="math notranslate nohighlight">\(x = 0, \dots, 6\)</span> are <span class="math notranslate nohighlight">\(0, 1, 4, 9, 3, 12, 10\)</span> and <span class="math notranslate nohighlight">\(-1 - y^2\)</span> for <span class="math notranslate nohighlight">\(y = 0\)</span> is <span class="math notranslate nohighlight">\(12\)</span>, so <span class="math notranslate nohighlight">\(x = 5\)</span>, <span class="math notranslate nohighlight">\(y = 0\)</span>: <span class="math notranslate nohighlight">\(25 + 0 + 1 = 26 = 2\cdot 13\)</span>, <span class="math notranslate nohighlight">\(m = 2\)</span>. Odd entries first: <span class="math notranslate nohighlight">\((5, 1, 0, 0)\)</span>, then <span class="math notranslate nohighlight">\(\left(\frac{5 + 1}2, \frac{5 - 1}2, 0, 0\right) = (3, 2, 0, 0)\)</span> and <span class="math notranslate nohighlight">\(9 + 4 = 13\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(7, 15, 23, 28, 31, 39, 47\)</span> (the list <span class="math notranslate nohighlight">\(4^a(8b + 7) \le 50\)</span>; confirm by running the code).</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Intermediate Practice</p>
+<ol class="arabic simple" start="9">
+<li><p>Squares are <span class="math notranslate nohighlight">\(0, 1, 4 \pmod 8\)</span>; sums of three have the possible residues <span class="math notranslate nohighlight">\(0, 1, 2, 3, 4, 5, 6\)</span> and never <span class="math notranslate nohighlight">\(7\)</span>.</p></li>
+<li><p>See Theorem 7.3.5: for <span class="math notranslate nohighlight">\(a = 0\)</span> use Exercise 9; for <span class="math notranslate nohighlight">\(a \ge 1\)</span> the equation forces all three numbers even and divides through by <span class="math notranslate nohighlight">\(4\)</span>.</p></li>
+<li><p>If <span class="math notranslate nohighlight">\(x^2 \equiv x'^2\)</span> with <span class="math notranslate nohighlight">\(0 \le x &lt; x' \le (p - 1)/2\)</span> then <span class="math notranslate nohighlight">\(p \mid (x' - x)(x' + x)\)</span>; both factors are positive and less than <span class="math notranslate nohighlight">\(p\)</span> (since <span class="math notranslate nohighlight">\(x' + x \le p - 1\)</span>), contradicting that <span class="math notranslate nohighlight">\(p\)</span> is prime.</p></li>
+<li><p>If one of the four squares were <span class="math notranslate nohighlight">\(0\)</span> then <span class="math notranslate nohighlight">\(8b + 7\)</span> would be a sum of three squares, contradicting Exercise 9.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<ol class="arabic simple" start="13">
+<li><p>Valid: <span class="math notranslate nohighlight">\(7 \equiv 7 \pmod 8\)</span>, so it is not a sum of three squares (Exercise 9). One counterexample is enough to show that “three squares always suffice” is false.</p></li>
+<li><p>False: <span class="math notranslate nohighlight">\(3\)</span> and <span class="math notranslate nohighlight">\(5\)</span> are sums of three squares but <span class="math notranslate nohighlight">\(15 = 8 + 7\)</span> is not.</p></li>
+<li><p>False: <span class="math notranslate nohighlight">\(7\)</span> needs four positive squares.</p></li>
+<li><p>Use absolutely least residues <span class="math notranslate nohighlight">\(|x|, |y|, |z|, |w| \le (m - 1)/2\)</span> so that the sum is below <span class="math notranslate nohighlight">\(m^2\)</span> and <span class="math notranslate nohighlight">\(k &lt; m\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Hints for Python, Visualization, and Challenge problems</p>
+<p><strong>17.</strong> Reuse the arrays <code class="docutils literal notranslate"><span class="pre">has4</span></code> and compute a search for representations with all four terms positive.</p>
+<p><strong>18.</strong> Use <code class="docutils literal notranslate"><span class="pre">four_squares_prime(p,</span> <span class="pre">trace=True)</span></code> and take the length of the list of steps.</p>
+<p><strong>19.</strong> Reuse the two-squares-plus-square method of Section 7.3.6.</p>
+<p><strong>20.</strong> Reuse the convolution of counts in Section 7.3.6.</p>
+<p><strong>21.</strong> Use <code class="docutils literal notranslate"><span class="pre">two_square_values</span></code> and the arrays from Section 7.3.6, with thresholds <span class="math notranslate nohighlight">\(R^2\)</span>.</p>
+<p><strong>22.</strong> Use <span class="math notranslate nohighlight">\(8b + 7\)</span> for <span class="math notranslate nohighlight">\(b = 0, 1, 2, \dots\)</span> and Exercise 9.</p>
+<p><strong>23.</strong> Since <span class="math notranslate nohighlight">\((a + b)^2 + (a - b)^2 = 2a^2 + 2b^2\)</span>, we get <span class="math notranslate nohighlight">\(2n = (a + b)^2 + (a - b)^2 + (c + d)^2 + (c - d)^2\)</span>. And <span class="math notranslate nohighlight">\(4n = (2a)^2 + (2b)^2 + (2c)^2 + (2d)^2\)</span>.</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>7.3.9 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>Euler’s identity makes the set of sums of four squares closed under multiplication, so it is enough to treat primes. For an odd prime <span class="math notranslate nohighlight">\(p\)</span>, a pigeonhole argument produces a multiple <span class="math notranslate nohighlight">\(mp\)</span> with <span class="math notranslate nohighlight">\(m &lt; p\)</span> that is a sum of four squares, and a descent (halving when <span class="math notranslate nohighlight">\(m\)</span> is even, Euler’s identity with absolutely least residues when <span class="math notranslate nohighlight">\(m\)</span> is odd) shows that the smallest such <span class="math notranslate nohighlight">\(m\)</span> is <span class="math notranslate nohighlight">\(1\)</span>. Hence <strong>every positive integer is a sum of four squares</strong>. Numbers of the form <span class="math notranslate nohighlight">\(4^a(8b + 7)\)</span> are never sums of three squares (an easy congruence argument), and by Legendre’s theorem (cited) they are the only ones. For data on integer grids this means the integer squared-radius bins are mostly empty in 2-D, about one-sixth empty in 3-D, and never empty in 4-D.</p>
+<div class="note admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>In 60 seconds, explain to a classmate why the descent in the proof of Lagrange’s theorem has to stop at <span class="math notranslate nohighlight">\(m = 1\)</span>, naming the two cases (even <span class="math notranslate nohighlight">\(m\)</span> and odd <span class="math notranslate nohighlight">\(m\)</span>) and what decreases in each.</p>
+</div>
+<p><em>Parallel reading:</em> Burton, <em>Elementary Number Theory</em>, Chapter 13 (Section 13.3 Sums of More Than Two Squares; Section 13.1 Joseph Louis Lagrange for historical background); Rosen, <em>Elementary Number Theory and Its Applications</em>, Chapter 11 (the sections on sums of squares; I could not confirm the section numbers, so check your edition).</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch07"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="02-sums-of-two-squares.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">7.2 Sums of Two Squares</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="04-sums-of-five-squares.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">7.4 Sums of Five Squares</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#euler-s-four-square-identity">7.3.1 Euler’s four-square identity</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lagrange-s-four-square-theorem">7.3.2 Lagrange’s four-square theorem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-four-squares-three-squares-and-the-exceptions">7.3.3 Why four squares? Three squares and the exceptions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">7.3.4 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">7.3.5 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">7.3.6 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">7.3.7 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">7.3.8 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">7.3.9 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

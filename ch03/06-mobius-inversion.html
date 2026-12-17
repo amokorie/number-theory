@@ -1,0 +1,975 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>3.6 Möbius Inversion &#8212; MTSC 317 Number Theory for Data Science</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "Q": "\\mathbb{Q}", "R": "\\mathbb{R}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch03/06-mobius-inversion';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Unit 4: Congruence Classes" href="../ch04/00-overview.html" />
+    <link rel="prev" title="3.5 Euler’s Phi Function" href="05-euler-phi.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">MTSC 317 Number Theory for Data Science</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    MTSC 317 Number Theory for Data Science
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Lecture Notes</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch01/00-overview.html">Unit 1: Divisibility</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/01-gcd-lcm.html">1.1 GCD and LCM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/02-division-algorithm.html">1.2 The Division Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/03-euclidean-algorithm.html">1.3 Euclid’s Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/04-linear-combinations.html">1.4 Linear Combinations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/05-congruences.html">1.5 Congruences</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch02/00-overview.html">Unit 2: Prime Numbers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/01-fundamental-theorem.html">2.1 The Fundamental Theorem of Arithmetic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/02-unique-factorization.html">2.2 Unique Factorization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/03-infinitude-of-primes.html">2.3 The Infinitude of Primes</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview.html">Unit 3: Numerical Functions</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01-sum-of-divisors.html">3.1 The Sum of Divisors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-multiplicative-functions.html">3.2 Multiplicative Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-perfect-numbers.html">3.3 Perfect Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-mersenne-fermat.html">3.4 Mersenne and Fermat Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-euler-phi.html">3.5 Euler’s Phi Function</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">3.6 Möbius Inversion</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch04/00-overview.html">Unit 4: Congruence Classes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/01-linear-recurrences.html">4.1 Congruences and Solving Linear Recurrences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/02-chinese-remainder-theorem.html">4.2 The Chinese Remainder Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/03-fermats-little-theorem.html">4.3 Fermat’s Little Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/04-eulers-theorem.html">4.4 Euler’s Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/05-primality.html">4.5 Primality Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/06-public-key-cryptosystems.html">4.6 Public Key Cryptosystems</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch05/00-overview.html">Unit 5: Congruences of Higher Degree</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/01-polynomial-congruences.html">5.1 Polynomial Congruences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/02-prime-power-moduli.html">5.2 Prime Power Moduli</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/03-quadratic-residues.html">5.3 Quadratic Residues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/04-quadratic-reciprocity.html">5.4 Quadratic Reciprocity</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview.html">Unit 6: Theory over the Reals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/01-rational-and-irrational-numbers.html">6.1 Rational and Irrational Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/02-finite-continued-fractions.html">6.2 Finite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/03-infinite-continued-fractions.html">6.3 Infinite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/04-decimal-representation.html">6.4 Decimal Representation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/05-lagranges-theorem-and-primitive-roots.html">6.5 Lagrange’s Theorem and Primitive Roots</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview.html">Unit 7: Diophantine Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/01-pythagorean-triples.html">7.1 Pythagorean Triples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/02-sums-of-two-squares.html">7.2 Sums of Two Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/03-sums-of-four-squares.html">7.3 Sums of Four Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/04-sums-of-five-squares.html">7.4 Sums of Five Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/05-pells-equation.html">7.5 Pell’s Equation</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/amokorie/number-theory" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/ch03/06-mobius-inversion.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>3.6 Möbius Inversion</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-mobius-function">3.6.1 The Möbius function</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-key-identity">3.6.2 The key identity</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">3.6.3 Möbius inversion</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">3.6.5 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">3.6.6 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">3.6.7 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">3.6.8 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">3.6.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">3.6.10 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="mobius-inversion">
+<h1>3.6 Möbius Inversion<a class="headerlink" href="#mobius-inversion" title="Link to this heading">#</a></h1>
+<p>Lecture 3.5 gave us the identity <span class="math notranslate nohighlight">\(\sum_{d \mid n}\varphi(d) = n\)</span>: if you <em>sum</em> <span class="math notranslate nohighlight">\(\varphi\)</span> over the divisors of <span class="math notranslate nohighlight">\(n\)</span>, you get <span class="math notranslate nohighlight">\(n\)</span>. Can we go backwards and recover <span class="math notranslate nohighlight">\(\varphi\)</span> from this sum? The Möbius function <span class="math notranslate nohighlight">\(\mu\)</span> is exactly the tool that undoes a sum over divisors. In this lecture we define <span class="math notranslate nohighlight">\(\mu\)</span>, prove its key property, prove the Möbius inversion formula in both directions, and then use it to count integers that are relatively prime to a given number without ever scanning them. That gives us a new reason for the constant <span class="math notranslate nohighlight">\(6/\pi^2 \approx 0.6079\)</span> that appeared in Lecture 3.5, and a cautionary tale about a famous conjecture that held up to a very large range of integers and is nonetheless false.</p>
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>3.6.1 The Möbius function</p></li>
+<li><p>3.6.2 The key identity</p></li>
+<li><p>3.6.3 Möbius inversion</p></li>
+<li><p>3.6.4 Consequences: <span class="math notranslate nohighlight">\(\varphi\)</span>, counting coprime integers</p></li>
+<li><p>3.6.5 Do it by hand</p></li>
+<li><p>3.6.6 Counterexamples and flawed proofs</p></li>
+<li><p>3.6.7 Now do it in Python</p></li>
+<li><p>3.6.8 Data science connection</p></li>
+<li><p>3.6.9 Exercises</p></li>
+<li><p>3.6.10 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-lecture admonition">
+<p class="admonition-title">Objectives for this lecture</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>that <span class="math notranslate nohighlight">\(\mu(n)\)</span> records whether <span class="math notranslate nohighlight">\(n\)</span> is squarefree and, if so, whether it has an even or odd number of prime factors;</p></li>
+<li><p>that the sum <span class="math notranslate nohighlight">\(\sum_{d \mid n}\mu(d)\)</span> is 1 when <span class="math notranslate nohighlight">\(n = 1\)</span> and 0 otherwise, and that this single fact is why inversion works;</p></li>
+<li><p>that Möbius inversion exchanges “sum over divisors” with “signed sum over divisors”, just as subtraction undoes addition;</p></li>
+<li><p>that counting the integers up to <span class="math notranslate nohighlight">\(N\)</span> that are coprime to <span class="math notranslate nohighlight">\(m\)</span> is an inclusion–exclusion argument organized by the squarefree divisors of <span class="math notranslate nohighlight">\(m\)</span>;</p></li>
+<li><p>that the share of coprime pairs of integers is close to <span class="math notranslate nohighlight">\(6/\pi^2\)</span>, and that this is a statement supported by computation and by a theorem we state without proof;</p></li>
+<li><p>that a conjecture can hold on every case you can compute and still be false (the Mertens conjecture).</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>state the definition of <span class="math notranslate nohighlight">\(\mu(n)\)</span> and compute it for small <span class="math notranslate nohighlight">\(n\)</span>;</p></li>
+<li><p>prove <span class="math notranslate nohighlight">\(\sum_{d\mid n}\mu(d) = [n = 1]\)</span> and the Möbius inversion formula in both directions;</p></li>
+<li><p>use inversion to derive <span class="math notranslate nohighlight">\(\varphi(n) = \sum_{d\mid n}\mu(d)\,n/d\)</span> and to express <span class="math notranslate nohighlight">\(n\)</span> in terms of <span class="math notranslate nohighlight">\(\sigma\)</span>;</p></li>
+<li><p>count integers up to <span class="math notranslate nohighlight">\(N\)</span> coprime to <span class="math notranslate nohighlight">\(m\)</span> using <span class="math notranslate nohighlight">\(\sum_{d \mid m}\mu(d)\lfloor N/d \rfloor\)</span>, and count coprime pairs in a square grid;</p></li>
+<li><p>identify the error in an argument that treats evidence as proof;</p></li>
+<li><p>compute <span class="math notranslate nohighlight">\(\mu\)</span> and the Mertens function in Python, verify inversion, and estimate the probability that two integers are coprime.</p></li>
+</ul>
+</div>
+<section id="the-mobius-function">
+<h2>3.6.1 The Möbius function<a class="headerlink" href="#the-mobius-function" title="Link to this heading">#</a></h2>
+<div class="admonition-definition-3-6-1-mobius-function admonition">
+<p class="admonition-title">Definition 3.6.1 (Möbius function)</p>
+<p><span class="math notranslate nohighlight">\(\mu(1) = 1\)</span>. For <span class="math notranslate nohighlight">\(n &gt; 1\)</span> with prime factorization <span class="math notranslate nohighlight">\(n = p_1^{e_1}\cdots p_k^{e_k}\)</span>:
+$<span class="math notranslate nohighlight">\(\mu(n) = \begin{cases} 0 &amp; \text{if some } e_i \ge 2 \ (n \text{ is not squarefree}),\\ (-1)^k &amp; \text{if all } e_i = 1 \ (n \text{ is a product of } k \text{ distinct primes}).\end{cases}\)</span>$</p>
+</div>
+<p>The first values are <span class="math notranslate nohighlight">\(\mu(1), \dots, \mu(10) = 1, -1, -1, 0, -1, 1, -1, 0, 0, 1\)</span>. For example <span class="math notranslate nohighlight">\(\mu(6) = (-1)^2 = 1\)</span>, <span class="math notranslate nohighlight">\(\mu(30) = (-1)^3 = -1\)</span>, and <span class="math notranslate nohighlight">\(\mu(12) = 0\)</span> because <span class="math notranslate nohighlight">\(12 = 2^2\cdot 3\)</span> is divisible by the square 4.</p>
+<p>The function <span class="math notranslate nohighlight">\(\mu\)</span> is multiplicative: if <span class="math notranslate nohighlight">\(\gcd(m, n) = 1\)</span>, then <span class="math notranslate nohighlight">\(mn\)</span> is squarefree exactly when both <span class="math notranslate nohighlight">\(m\)</span> and <span class="math notranslate nohighlight">\(n\)</span> are, and then the number of prime factors of <span class="math notranslate nohighlight">\(mn\)</span> is the sum of the numbers for <span class="math notranslate nohighlight">\(m\)</span> and <span class="math notranslate nohighlight">\(n\)</span>, so <span class="math notranslate nohighlight">\((-1)^{k_m + k_n} = (-1)^{k_m}(-1)^{k_n}\)</span>. If either is not squarefree, both sides are 0. Its values on prime powers are <span class="math notranslate nohighlight">\(\mu(p) = -1\)</span> and <span class="math notranslate nohighlight">\(\mu(p^e) = 0\)</span> for <span class="math notranslate nohighlight">\(e \ge 2\)</span>.</p>
+</section>
+<section id="the-key-identity">
+<h2>3.6.2 The key identity<a class="headerlink" href="#the-key-identity" title="Link to this heading">#</a></h2>
+<div class="admonition-theorem-3-6-2 admonition">
+<p class="admonition-title">Theorem 3.6.2</p>
+<p>For every positive integer <span class="math notranslate nohighlight">\(n\)</span>,
+$<span class="math notranslate nohighlight">\(\sum_{d \mid n}\mu(d) = \begin{cases} 1 &amp; n = 1,\\ 0 &amp; n &gt; 1.\end{cases}\)</span>$</p>
+</div>
+<p><em>Proof.</em> Let <span class="math notranslate nohighlight">\(F(n) = \sum_{d \mid n}\mu(d)\)</span>. Since <span class="math notranslate nohighlight">\(\mu\)</span> is multiplicative, <span class="math notranslate nohighlight">\(F\)</span> is multiplicative by Theorem 3.2.4. So it is enough to compute <span class="math notranslate nohighlight">\(F\)</span> on prime powers. For <span class="math notranslate nohighlight">\(e \ge 1\)</span>,
+$<span class="math notranslate nohighlight">\(F(p^e) = \mu(1) + \mu(p) + \mu(p^2) + \cdots + \mu(p^e) = 1 - 1 + 0 + \cdots + 0 = 0.\)</span><span class="math notranslate nohighlight">\(
+Hence \)</span>F(n) = 0<span class="math notranslate nohighlight">\( whenever \)</span>n &gt; 1<span class="math notranslate nohighlight">\( (some prime power divides \)</span>n<span class="math notranslate nohighlight">\(, and \)</span>F<span class="math notranslate nohighlight">\( is a product of its values on the prime powers), and \)</span>F(1) = \mu(1) = 1<span class="math notranslate nohighlight">\(. \)</span>\blacksquare$</p>
+<p><strong>Example 3.6.1.</strong> For <span class="math notranslate nohighlight">\(n = 12\)</span> the divisors are <span class="math notranslate nohighlight">\(1, 2, 3, 4, 6, 12\)</span> with <span class="math notranslate nohighlight">\(\mu\)</span>-values <span class="math notranslate nohighlight">\(1, -1, -1, 0, 1, 0\)</span>, which add to 0. For <span class="math notranslate nohighlight">\(n = 30\)</span>: the eight divisors have values <span class="math notranslate nohighlight">\(1, -1, -1, -1, 1, 1, 1, -1\)</span> (for <span class="math notranslate nohighlight">\(d = 1, 2, 3, 5, 6, 10, 15, 30\)</span>), which also add to 0.</p>
+</section>
+<section id="id1">
+<h2>3.6.3 Möbius inversion<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<div class="admonition-theorem-3-6-3-mobius-inversion-formula admonition">
+<p class="admonition-title">Theorem 3.6.3 (Möbius inversion formula)</p>
+<p>Let <span class="math notranslate nohighlight">\(f\)</span> and <span class="math notranslate nohighlight">\(g\)</span> be numerical functions. Then
+$<span class="math notranslate nohighlight">\(g(n) = \sum_{d \mid n} f(d)\ \text{ for all } n \quad\Longleftrightarrow\quad f(n) = \sum_{d \mid n}\mu(d)\,g\!\left(\frac nd\right)\ \text{ for all } n.\)</span>$</p>
+</div>
+<p><em>Two-column proof (<span class="math notranslate nohighlight">\(\Rightarrow\)</span>).</em> Assume <span class="math notranslate nohighlight">\(g(n) = \sum_{e \mid n} f(e)\)</span> for all <span class="math notranslate nohighlight">\(n\)</span>. Prove <span class="math notranslate nohighlight">\(f(n) = \sum_{d \mid n}\mu(d)g(n/d)\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><span class="math notranslate nohighlight">\(\sum_{d \mid n}\mu(d)g(n/d) = \sum_{d \mid n}\mu(d)\sum_{e \mid n/d} f(e)\)</span></p></td>
+<td><p>Hypothesis applied to <span class="math notranslate nohighlight">\(n/d\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><span class="math notranslate nohighlight">\(= \sum_{e \mid n} f(e)\sum_{d \mid n/e}\mu(d)\)</span></p></td>
+<td><p>Regroup the pairs <span class="math notranslate nohighlight">\((d, e)\)</span> with <span class="math notranslate nohighlight">\(de \mid n\)</span> by <span class="math notranslate nohighlight">\(e\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>The inner sum is <span class="math notranslate nohighlight">\(1\)</span> if <span class="math notranslate nohighlight">\(n/e = 1\)</span> and <span class="math notranslate nohighlight">\(0\)</span> otherwise</p></td>
+<td><p>Theorem 3.6.2</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>Only <span class="math notranslate nohighlight">\(e = n\)</span> survives, so the total is <span class="math notranslate nohighlight">\(f(n)\)</span></p></td>
+<td><p>Steps 2, 3 <span class="math notranslate nohighlight">\(\blacksquare\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Proof (<span class="math notranslate nohighlight">\(\Leftarrow\)</span>).</em> Suppose <span class="math notranslate nohighlight">\(f(n) = \sum_{e \mid n}\mu(e)g(n/e)\)</span>. Then
+$<span class="math notranslate nohighlight">\(\sum_{d \mid n} f(d) = \sum_{d \mid n}\sum_{e \mid d}\mu(e)\,g(d/e) = \sum_{j \mid n} g(j)\sum_{e \mid n/j}\mu(e),\)</span><span class="math notranslate nohighlight">\(
+where we regrouped the pairs \)</span>(e, d)<span class="math notranslate nohighlight">\( by \)</span>j = d/e<span class="math notranslate nohighlight">\(. Again the inner sum is 1 only for \)</span>j = n<span class="math notranslate nohighlight">\(, so the total is \)</span>g(n)<span class="math notranslate nohighlight">\(. \)</span>\blacksquare$</p>
+<p><strong>Example 3.6.2 (<span class="math notranslate nohighlight">\(\sigma\)</span> inverted).</strong> Since <span class="math notranslate nohighlight">\(\sigma(n) = \sum_{d\mid n} d\)</span>, inversion gives <span class="math notranslate nohighlight">\(n = \sum_{d \mid n}\mu(d)\sigma(n/d)\)</span>. For <span class="math notranslate nohighlight">\(n = 6\)</span>: <span class="math notranslate nohighlight">\(\sigma(6) - \sigma(3) - \sigma(2) + \sigma(1) = 12 - 4 - 3 + 1 = 6\)</span>.</p>
+<div class="admonition-theorem-3-6-5-counting-coprime-integers admonition">
+<p class="admonition-title">Theorem 3.6.5 (Counting coprime integers)</p>
+<p>For positive integers <span class="math notranslate nohighlight">\(N\)</span> and <span class="math notranslate nohighlight">\(m\)</span>, the number of integers <span class="math notranslate nohighlight">\(k\)</span> with <span class="math notranslate nohighlight">\(1 \le k \le N\)</span> and <span class="math notranslate nohighlight">\(\gcd(k, m) = 1\)</span> is
+$<span class="math notranslate nohighlight">\(\sum_{d \mid m}\mu(d)\left\lfloor \frac Nd \right\rfloor.\)</span><span class="math notranslate nohighlight">\(
+Similarly, the number of pairs \)</span>(x, y)<span class="math notranslate nohighlight">\( with \)</span>1 \le x, y \le K<span class="math notranslate nohighlight">\( and \)</span>\gcd(x, y) = 1<span class="math notranslate nohighlight">\( is \)</span>\displaystyle\sum_{d = 1}^{K}\mu(d)\left\lfloor\frac Kd\right\rfloor^2$.</p>
+</div>
+<p><em>Proof.</em> By Theorem 3.6.2 applied to <span class="math notranslate nohighlight">\(n = \gcd(k, m)\)</span>, the quantity <span class="math notranslate nohighlight">\(\sum_{d \mid \gcd(k, m)}\mu(d)\)</span> equals 1 if <span class="math notranslate nohighlight">\(\gcd(k, m) = 1\)</span> and 0 otherwise. Adding over <span class="math notranslate nohighlight">\(k = 1, \dots, N\)</span>:
+$<span class="math notranslate nohighlight">\(\#\{k \le N: \gcd(k, m) = 1\} = \sum_{k=1}^{N}\ \sum_{d \mid k,\ d \mid m}\mu(d) = \sum_{d \mid m}\mu(d)\,\#\{k \le N: d \mid k\} = \sum_{d \mid m}\mu(d)\Big\lfloor\frac Nd\Big\rfloor.\)</span><span class="math notranslate nohighlight">\(
+For pairs, use \)</span>\gcd(x, y)<span class="math notranslate nohighlight">\( in place of \)</span>\gcd(k, m)<span class="math notranslate nohighlight">\(: the number of pairs with \)</span>d \mid x<span class="math notranslate nohighlight">\( and \)</span>d \mid y<span class="math notranslate nohighlight">\( is \)</span>\lfloor K/d\rfloor^2<span class="math notranslate nohighlight">\(. \)</span>\blacksquare$</p>
+<p>This is <em>inclusion–exclusion</em>: start with <span class="math notranslate nohighlight">\(N\)</span> integers, subtract those divisible by each prime of <span class="math notranslate nohighlight">\(m\)</span>, add back those divisible by two primes, and so on.</p>
+<p><strong>The density <span class="math notranslate nohighlight">\(6/\pi^2\)</span>.</strong> Dividing the pair count by <span class="math notranslate nohighlight">\(K^2\)</span> gives <span class="math notranslate nohighlight">\(\sum_{d \le K}\mu(d)\lfloor K/d\rfloor^2/K^2 \approx \sum_{d \ge 1}\mu(d)/d^2\)</span>. It is a known result (not proved in this course; it uses Euler’s evaluation <span class="math notranslate nohighlight">\(\sum 1/d^2 = \pi^2/6\)</span>) that this infinite sum equals <span class="math notranslate nohighlight">\(6/\pi^2 \approx 0.6079\)</span>. So the probability that two randomly chosen large integers are relatively prime is about <span class="math notranslate nohighlight">\(0.6079\)</span>. This is the same constant as the mean of <span class="math notranslate nohighlight">\(\varphi(n)/n\)</span> and the share of squarefree integers, which we saw in Lecture 3.5 and will see again below.</p>
+</section>
+<section id="do-it-by-hand">
+<h2>3.6.5 Do it by hand<a class="headerlink" href="#do-it-by-hand" title="Link to this heading">#</a></h2>
+<p><strong>Example 3.6.3.</strong> Use Corollary 3.6.4 to compute <span class="math notranslate nohighlight">\(\varphi(12)\)</span>. Divisors with <span class="math notranslate nohighlight">\(\mu(d) \ne 0\)</span>: <span class="math notranslate nohighlight">\(1, 2, 3, 6\)</span>. So <span class="math notranslate nohighlight">\(\varphi(12) = 12 - 6 - 4 + 2 = 4\)</span>.</p>
+<p><strong>Example 3.6.4.</strong> How many integers from 1 to 100 are coprime to 30? The squarefree divisors of 30 are <span class="math notranslate nohighlight">\(1, 2, 3, 5, 6, 10, 15, 30\)</span> with <span class="math notranslate nohighlight">\(\mu = 1, -1, -1, -1, 1, 1, 1, -1\)</span>:
+$<span class="math notranslate nohighlight">\(100 - 50 - 33 - 20 + 16 + 10 + 6 - 3 = 26.\)</span><span class="math notranslate nohighlight">\(
+Check: in each block of 30 consecutive integers there are \)</span>\varphi(30) = 8$ coprime ones; three blocks (1 to 90) give 24, and 91 and 97 add 2 more.</p>
+<p><strong>Example 3.6.5 (a count of pairs).</strong> The number of pairs <span class="math notranslate nohighlight">\((x, y)\)</span> with <span class="math notranslate nohighlight">\(1 \le x, y \le 10\)</span> and <span class="math notranslate nohighlight">\(\gcd = 1\)</span> is <span class="math notranslate nohighlight">\(100 - 25 - 9 - 4 + 1 - 1 + 1 = 63\)</span> (terms for <span class="math notranslate nohighlight">\(d = 1, 2, 3, 5, 6, 7, 10\)</span>; the other <span class="math notranslate nohighlight">\(d \le 10\)</span> have <span class="math notranslate nohighlight">\(\mu(d) = 0\)</span>).</p>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Using <span class="math notranslate nohighlight">\(\mu(mn) = \mu(m)\mu(n)\)</span> without checking coprimality.</strong> <span class="math notranslate nohighlight">\(\mu(2\cdot 2) = 0\)</span> but <span class="math notranslate nohighlight">\(\mu(2)^2 = 1\)</span>.</p>
+<p><strong>Forgetting that <span class="math notranslate nohighlight">\(\mu(n) = 0\)</span> for non-squarefree <span class="math notranslate nohighlight">\(n\)</span>.</strong> Every divisor with a repeated prime drops out of the sums.</p>
+<p><strong>Mixing up the two directions of inversion.</strong> Starting from <span class="math notranslate nohighlight">\(g = \sum f\)</span>, we recover <span class="math notranslate nohighlight">\(f(n) = \sum_{d \mid n}\mu(d)\,g(n/d)\)</span>, with <span class="math notranslate nohighlight">\(g\)</span> evaluated at <span class="math notranslate nohighlight">\(n/d\)</span>, not at <span class="math notranslate nohighlight">\(d\)</span>.</p>
+<p><strong>Calling <span class="math notranslate nohighlight">\(\sum_{d \mid n}\mu(d) = 0\)</span> true for all <span class="math notranslate nohighlight">\(n\)</span>.</strong> For <span class="math notranslate nohighlight">\(n = 1\)</span> the sum is 1.</p>
+</div>
+<p><strong>Quick Check 1.</strong> Compute <span class="math notranslate nohighlight">\(\mu(30)\)</span>, <span class="math notranslate nohighlight">\(\mu(12)\)</span>, and <span class="math notranslate nohighlight">\(\mu(17)\)</span>.</p>
+<p><strong>Quick Check 2.</strong> Verify that <span class="math notranslate nohighlight">\(\sum_{d \mid 6}\mu(d) = 0\)</span>.</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answers to Quick Checks</p>
+<p><strong>1.</strong> <span class="math notranslate nohighlight">\(\mu(30) = (-1)^3 = -1\)</span>; <span class="math notranslate nohighlight">\(\mu(12) = 0\)</span> (divisible by 4); <span class="math notranslate nohighlight">\(\mu(17) = -1\)</span>.</p>
+<p><strong>2.</strong> The divisors of 6 are 1, 2, 3, 6 with <span class="math notranslate nohighlight">\(\mu = 1, -1, -1, 1\)</span>, which sum to 0.</p>
+</div>
+</section>
+<section id="counterexamples-and-flawed-proofs">
+<h2>3.6.6 Counterexamples and flawed proofs<a class="headerlink" href="#counterexamples-and-flawed-proofs" title="Link to this heading">#</a></h2>
+<div class="admonition-where-is-the-error admonition">
+<p class="admonition-title">Where is the error?</p>
+<p>A student argues: <em>“For <span class="math notranslate nohighlight">\(n = 12\)</span>, <span class="math notranslate nohighlight">\(\sum_{d \mid n}\mu(d) = 0\)</span>. For <span class="math notranslate nohighlight">\(n = 30\)</span> it is also 0. For <span class="math notranslate nohighlight">\(n = 6\)</span> it is 0 too. So <span class="math notranslate nohighlight">\(\sum_{d \mid n}\mu(d) = 0\)</span> for every positive integer <span class="math notranslate nohighlight">\(n\)</span>.”</em></p>
+<p><strong>What is wrong?</strong> The pattern fails for <span class="math notranslate nohighlight">\(n = 1\)</span>: the only divisor is 1 and <span class="math notranslate nohighlight">\(\mu(1) = 1\)</span>. Theorem 3.6.2 has two cases. A proof must handle every <span class="math notranslate nohighlight">\(n\)</span>, including the smallest.</p>
+</div>
+<p><strong>Is it true?</strong> “<span class="math notranslate nohighlight">\(|M(x)| &lt; \sqrt{x}\)</span> for every <span class="math notranslate nohighlight">\(x \ge 2\)</span>,” where <span class="math notranslate nohighlight">\(M(x) = \sum_{n \le x}\mu(n)\)</span> is the <strong>Mertens function</strong>. In Python below we check this for every <span class="math notranslate nohighlight">\(x\)</span> from 2 to 10,000, and it holds. Mertens conjectured it in 1897. It is <strong>false</strong>: Odlyzko and te Riele proved in 1985 that it fails for some (astronomically large) <span class="math notranslate nohighlight">\(x\)</span>, using methods well beyond this course, and no explicit counterexample has been computed. Ten thousand cases, or even billions, are not a proof, and here they were not even correct evidence about the whole infinite range.</p>
+<p><strong>Is it true?</strong> “The probability that two random integers are coprime is <span class="math notranslate nohighlight">\(1/2\)</span>.” Python shows 0.6084 for a <span class="math notranslate nohighlight">\(1000 \times 1000\)</span> grid, which is not close to <span class="math notranslate nohighlight">\(1/2\)</span>.</p>
+</section>
+<section id="now-do-it-in-python">
+<h2>3.6.7 Now do it in Python<a class="headerlink" href="#now-do-it-in-python" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">factor_counts</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="n">f</span><span class="p">,</span> <span class="n">d</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">(),</span> <span class="mi">2</span>
+    <span class="k">while</span> <span class="n">d</span> <span class="o">*</span> <span class="n">d</span> <span class="o">&lt;=</span> <span class="n">n</span><span class="p">:</span>
+        <span class="k">while</span> <span class="n">n</span> <span class="o">%</span> <span class="n">d</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">f</span><span class="p">[</span><span class="n">d</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">n</span> <span class="o">//=</span> <span class="n">d</span>
+        <span class="n">d</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span> <span class="n">f</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">f</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">mu</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="n">f</span> <span class="o">=</span> <span class="n">factor_counts</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="k">return</span> <span class="mi">0</span> <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">e</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">f</span><span class="o">.</span><span class="n">values</span><span class="p">())</span> <span class="k">else</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">**</span> <span class="nb">len</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">divisors</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">d</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="n">d</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">phi</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">prod</span><span class="p">(</span><span class="n">p</span><span class="o">**</span><span class="p">(</span><span class="n">e</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">p</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">factor_counts</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">())</span> <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="mi">1</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"mu(1..30):"</span><span class="p">,</span> <span class="p">[</span><span class="n">mu</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">31</span><span class="p">)])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"sum_{d|n} mu(d) = [n=1] for n &lt;= 1000:"</span><span class="p">,</span>
+      <span class="nb">all</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">mu</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">divisors</span><span class="p">(</span><span class="n">n</span><span class="p">))</span> <span class="o">==</span> <span class="p">(</span><span class="mi">1</span> <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="mi">0</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1001</span><span class="p">)))</span>
+</pre></div>
+</div>
+<p>The first 30 values are <span class="math notranslate nohighlight">\(1, -1, -1, 0, -1, 1, -1, 0, 0, 1, -1, 0, -1, 1, 1, 0, -1, 0, -1, 0, 1, 1, -1, 0, 0, 1, 0, 0, -1, -1\)</span> and Theorem 3.6.2 holds for every <span class="math notranslate nohighlight">\(n \le 1000\)</span> (evidence, on top of the proof).</p>
+<p><strong>Testing inversion on a function we invent.</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">f</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">n</span><span class="p">:</span> <span class="p">(</span><span class="n">n</span> <span class="o">*</span> <span class="n">n</span><span class="p">)</span> <span class="o">%</span> <span class="mi">7</span> <span class="o">+</span> <span class="n">n</span>                       <span class="c1"># an arbitrary function</span>
+<span class="n">g</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">n</span><span class="p">:</span> <span class="nb">sum</span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">divisors</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>        <span class="c1"># its sum over divisors</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"inversion recovers f for n &lt;= 500:"</span><span class="p">,</span>
+      <span class="nb">all</span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">==</span> <span class="nb">sum</span><span class="p">(</span><span class="n">mu</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="o">*</span> <span class="n">g</span><span class="p">(</span><span class="n">n</span> <span class="o">//</span> <span class="n">d</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">divisors</span><span class="p">(</span><span class="n">n</span><span class="p">))</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">501</span><span class="p">)))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"phi(n) = sum mu(d) n/d for n &lt;= 500:"</span><span class="p">,</span>
+      <span class="nb">all</span><span class="p">(</span><span class="n">phi</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">==</span> <span class="nb">sum</span><span class="p">(</span><span class="n">mu</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">n</span> <span class="o">//</span> <span class="n">d</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">divisors</span><span class="p">(</span><span class="n">n</span><span class="p">))</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">501</span><span class="p">)))</span>
+</pre></div>
+</div>
+<p>Both checks print <code class="docutils literal notranslate"><span class="pre">True</span></code>: the inversion formula recovers an arbitrary <span class="math notranslate nohighlight">\(f\)</span> from its divisor sums, and <span class="math notranslate nohighlight">\(\varphi(n) = \sum_{d\mid n}\mu(d)\,n/d\)</span> for all <span class="math notranslate nohighlight">\(n \le 500\)</span>.</p>
+<p><strong>Squarefree numbers and the Mertens function.</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sqf</span> <span class="o">=</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">101</span><span class="p">)</span> <span class="k">if</span> <span class="n">mu</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"squarefree n &lt;= 100:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">sqf</span><span class="p">),</span> <span class="s2">"| first few:"</span><span class="p">,</span> <span class="n">sqf</span><span class="p">[:</span><span class="mi">15</span><span class="p">])</span>
+<span class="n">N</span> <span class="o">=</span> <span class="mi">10</span><span class="o">**</span><span class="mi">5</span>
+<span class="n">share</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">N</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="n">mu</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">/</span> <span class="n">N</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"squarefree share up to 10^5:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">share</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">"| 6/pi^2:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">6</span> <span class="o">/</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+
+<span class="n">M</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">([</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="n">mu</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">10001</span><span class="p">)])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Mertens M(10), M(100), M(1000), M(10000):"</span><span class="p">,</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">M</span><span class="p">[</span><span class="n">x</span><span class="p">])</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">10000</span><span class="p">)])</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">10001</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"max |M(x)|/sqrt(x) for 2 &lt;= x &lt;= 10000:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">M</span><span class="p">[</span><span class="mi">2</span><span class="p">:])</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">x</span><span class="p">))</span><span class="o">.</span><span class="n">max</span><span class="p">()),</span> <span class="mi">3</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>There are 61 squarefree integers up to 100. The squarefree share up to <span class="math notranslate nohighlight">\(10^5\)</span> is 0.6079, which matches <span class="math notranslate nohighlight">\(6/\pi^2 = 0.6079\)</span> (a striking third appearance of that constant). The Mertens function takes the values <span class="math notranslate nohighlight">\(M(10) = -1\)</span>, <span class="math notranslate nohighlight">\(M(100) = 1\)</span>, <span class="math notranslate nohighlight">\(M(1000) = 2\)</span>, <span class="math notranslate nohighlight">\(M(10000) = -23\)</span>, and <span class="math notranslate nohighlight">\(|M(x)|/\sqrt{x}\)</span> never exceeds 0.894 in this range, so the conjecture <span class="math notranslate nohighlight">\(|M(x)| &lt; \sqrt{x}\)</span> holds on all of it. As discussed above, it is nonetheless false for some far larger <span class="math notranslate nohighlight">\(x\)</span>.</p>
+<p><strong>Counting coprime integers.</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">count_coprime</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="n">m</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">mu</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">N</span> <span class="o">//</span> <span class="n">d</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">divisors</span><span class="p">(</span><span class="n">m</span><span class="p">))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"integers &lt;= 100 coprime to 30 (Mobius):"</span><span class="p">,</span> <span class="n">count_coprime</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">30</span><span class="p">),</span>
+      <span class="s2">"| brute:"</span><span class="p">,</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">101</span><span class="p">)</span> <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">gcd</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"integers &lt;= 1000 coprime to 30 (Mobius):"</span><span class="p">,</span> <span class="n">count_coprime</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">30</span><span class="p">),</span>
+      <span class="s2">"| brute:"</span><span class="p">,</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1001</span><span class="p">)</span> <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">gcd</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>The two methods agree: 26 for <span class="math notranslate nohighlight">\(N = 100\)</span> and 266 for <span class="math notranslate nohighlight">\(N = 1000\)</span>.</p>
+</section>
+<section id="data-science-connection">
+<h2>3.6.8 Data science connection<a class="headerlink" href="#data-science-connection" title="Link to this heading">#</a></h2>
+<p><strong>Counting without scanning.</strong> Suppose a dataset has IDs <span class="math notranslate nohighlight">\(1, \dots, N\)</span> and we want to know how many IDs are coprime to a number <span class="math notranslate nohighlight">\(m\)</span> (for example, how many keys would avoid every shard-count factor in a configuration). The direct way scans all <span class="math notranslate nohighlight">\(N\)</span> IDs. Theorem 3.6.5 answers the query using only the squarefree divisors of <span class="math notranslate nohighlight">\(m\)</span>: at most <span class="math notranslate nohighlight">\(2^{\omega(m)}\)</span> terms, where <span class="math notranslate nohighlight">\(\omega(m)\)</span> is the number of distinct primes of <span class="math notranslate nohighlight">\(m\)</span> (Lecture 3.2).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">N</span><span class="p">,</span> <span class="n">m</span> <span class="o">=</span> <span class="mi">10</span><span class="o">**</span><span class="mi">6</span><span class="p">,</span> <span class="mi">2310</span>
+<span class="n">via_mobius</span> <span class="o">=</span> <span class="n">count_coprime</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span>
+<span class="n">ks</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">N</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">via_scan</span> <span class="o">=</span> <span class="nb">int</span><span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">gcd</span><span class="p">(</span><span class="n">ks</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"integers &lt;= 10^6 coprime to 2310: Mobius"</span><span class="p">,</span> <span class="n">via_mobius</span><span class="p">,</span> <span class="s2">"| scan"</span><span class="p">,</span> <span class="n">via_scan</span><span class="p">,</span>
+      <span class="s2">"| N * phi(m)/m ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">N</span> <span class="o">*</span> <span class="n">phi</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="o">/</span> <span class="n">m</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"number of terms in the Mobius sum:"</span><span class="p">,</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">divisors</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="k">if</span> <span class="n">mu</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">),</span>
+      <span class="s2">"(vs 10^6 integers scanned)"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Both methods give 207,792, and <span class="math notranslate nohighlight">\(N\varphi(m)/m = 207{,}792.2\)</span> is close. The Möbius sum has only <span class="math notranslate nohighlight">\(2^5 = 32\)</span> nonzero terms (2310 has five distinct primes) against a million integers scanned. The scan is easy with NumPy at this size, but the Möbius count does not depend on <span class="math notranslate nohighlight">\(N\)</span> at all; it is what you use when <span class="math notranslate nohighlight">\(N\)</span> is <span class="math notranslate nohighlight">\(10^{15}\)</span>.</p>
+<p><strong>Coprime pairs in data.</strong> In the probe-table dataset of Lecture 3.5 each row is a pair (table size, stride). If sizes and strides were uniformly random, the share of pairs with gcd 1 should be near <span class="math notranslate nohighlight">\(6/\pi^2\)</span>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">t</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"../data/probe_tables.csv"</span><span class="p">)</span>
+<span class="n">g</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">gcd</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">table_size</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">t</span><span class="o">.</span><span class="n">stride</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"share of (size, stride) pairs with gcd 1:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">((</span><span class="n">g</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">"| 6/pi^2:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">6</span> <span class="o">/</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">gc</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">g</span><span class="p">)</span><span class="o">.</span><span class="n">value_counts</span><span class="p">(</span><span class="n">normalize</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">sort_index</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"gcd shares for gcd = 1, 2, 3, 4 (%):"</span><span class="p">,</span> <span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">gc</span><span class="o">.</span><span class="n">loc</span><span class="p">[[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]])</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"theory 100 * (6/pi^2)/d^2 for d = 1..4:"</span><span class="p">,</span> <span class="p">[</span><span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="mi">6</span> <span class="o">/</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="n">d</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)])</span>
+</pre></div>
+</div>
+<p>In the data, 62.15% of the pairs are coprime, against 60.79% in theory, and the gcd shares for <span class="math notranslate nohighlight">\(d = 1, 2, 3, 4\)</span> are 62.2%, 14.5%, 7.1%, and 3.4% against 60.8%, 15.2%, 6.8%, and 3.8% from the formula <span class="math notranslate nohighlight">\((6/\pi^2)/d^2\)</span>. The agreement is close but not exact; our table sizes are restricted to 100 to 1000 and the sample has only 2,000 rows, so some difference is expected from chance and from the restricted range.</p>
+<p><strong>The coprime-pair count converges to <span class="math notranslate nohighlight">\(6/\pi^2\)</span>.</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">K</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">500</span><span class="p">,</span> <span class="mi">1000</span><span class="p">):</span>
+    <span class="n">pairs</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">mu</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">K</span> <span class="o">//</span> <span class="n">d</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">K</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"K = </span><span class="si">{</span><span class="n">K</span><span class="si">:</span><span class="s2">4d</span><span class="si">}</span><span class="s2">: coprime pairs </span><span class="si">{</span><span class="n">pairs</span><span class="si">:</span><span class="s2">8d</span><span class="si">}</span><span class="s2">, share </span><span class="si">{</span><span class="n">pairs</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">K</span><span class="o">**</span><span class="mi">2</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">K</span> <span class="o">=</span> <span class="mi">200</span>
+<span class="n">brute</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">K</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">K</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">gcd</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"K = 200 brute-force coprime pairs:"</span><span class="p">,</span> <span class="n">brute</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>For <span class="math notranslate nohighlight">\(K = 10, 50, 100, 500, 1000\)</span> the shares are 0.6300, 0.6188, 0.6087, 0.6089, and 0.6084, settling toward <span class="math notranslate nohighlight">\(0.6079\)</span>. For <span class="math notranslate nohighlight">\(K = 200\)</span> the Möbius count and brute force agree at 24,463 pairs.</p>
+<p><img alt="Figure 3.6" src="../_images/fig_3_6_mobius.png" /></p>
+<p><em>Figure 3.6. Left: the Mertens function <span class="math notranslate nohighlight">\(M(x)\)</span> for <span class="math notranslate nohighlight">\(x \le 10000\)</span> stays well inside the dashed curves <span class="math notranslate nohighlight">\(\pm\sqrt{x}\)</span>. Right: the observed share of table-size/stride pairs with each gcd (bars) compared with <span class="math notranslate nohighlight">\((6/\pi^2)/d^2\)</span> (dots).</em></p>
+<p><strong>Reading the result.</strong> Möbius inversion is a general idea in data work: if you only observe <em>cumulative</em> quantities over divisor structure (like the totals <span class="math notranslate nohighlight">\(g(n)\)</span>), it recovers the per-level quantity <span class="math notranslate nohighlight">\(f(n)\)</span> exactly. And the Mertens example is a reminder for data work too: a clean pattern on all the data you can compute is not a theorem.</p>
+<p><strong>Looking ahead.</strong> Unit 3 is complete. In Unit 4 we use <span class="math notranslate nohighlight">\(\varphi\)</span> and congruences to prove Euler’s theorem, solve systems of congruences, and build the RSA cryptosystem.</p>
+</section>
+<section id="exercises">
+<h2>3.6.9 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Compute <span class="math notranslate nohighlight">\(\mu(1), \dots, \mu(10)\)</span>.</p></li>
+<li><p>Compute <span class="math notranslate nohighlight">\(\mu(30)\)</span> and <span class="math notranslate nohighlight">\(\mu(60)\)</span>.</p></li>
+<li><p>What is <span class="math notranslate nohighlight">\(\sum_{d \mid 12}\mu(d)\)</span>?</p></li>
+<li><p>True or false: <span class="math notranslate nohighlight">\(\mu(mn) = \mu(m)\mu(n)\)</span> for all positive integers <span class="math notranslate nohighlight">\(m, n\)</span>.</p></li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="5">
+<li><p>Use <span class="math notranslate nohighlight">\(\varphi(n) = \sum_{d \mid n}\mu(d)\,n/d\)</span> to compute <span class="math notranslate nohighlight">\(\varphi(12)\)</span> and <span class="math notranslate nohighlight">\(\varphi(30)\)</span>.</p></li>
+<li><p>Count the integers from 1 to 100 coprime to 30 using Theorem 3.6.5, and check with the block argument.</p></li>
+<li><p>Verify <span class="math notranslate nohighlight">\(n = \sum_{d \mid n}\mu(d)\sigma(n/d)\)</span> for <span class="math notranslate nohighlight">\(n = 12\)</span>.</p></li>
+<li><p>Compute the number of coprime pairs <span class="math notranslate nohighlight">\((x, y)\)</span> with <span class="math notranslate nohighlight">\(1 \le x, y \le 6\)</span> by Theorem 3.6.5 and by listing.</p></li>
+</ol>
+</section>
+<section id="intermediate-practice">
+<h3>Intermediate Practice<a class="headerlink" href="#intermediate-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="9">
+<li><p>Prove that <span class="math notranslate nohighlight">\(\mu\)</span> is multiplicative.</p></li>
+<li><p>Prove that <span class="math notranslate nohighlight">\(\sum_{d \mid n}|\mu(d)| = 2^{\omega(n)}\)</span>, where <span class="math notranslate nohighlight">\(\omega(n)\)</span> is the number of distinct prime factors of <span class="math notranslate nohighlight">\(n\)</span>.</p></li>
+<li><p>Prove that <span class="math notranslate nohighlight">\(\sum_{d \mid n}\mu(d)\,\tau(n/d) = 1\)</span> for every <span class="math notranslate nohighlight">\(n\)</span>. (Hint: <span class="math notranslate nohighlight">\(\tau(n) = \sum_{d\mid n} 1\)</span>.)</p></li>
+<li><p>Prove that <span class="math notranslate nohighlight">\(\sum_{d \mid n}\mu(d)\,\sigma(n/d) = n\)</span> for every <span class="math notranslate nohighlight">\(n\)</span>.</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="13">
+<li><p><strong>Valid or invalid?</strong> “<span class="math notranslate nohighlight">\(\mu(mn) = \mu(m)\mu(n)\)</span>, so <span class="math notranslate nohighlight">\(\mu(12) = \mu(2)\mu(6) = (-1)(1) = -1\)</span>.” Find the error.</p></li>
+<li><p><strong>Counterexample or proof?</strong> Decide: “<span class="math notranslate nohighlight">\(\sum_{d \mid n}\mu(d) = 0\)</span> for every positive integer <span class="math notranslate nohighlight">\(n\)</span>.”</p></li>
+<li><p><strong>Is it true?</strong> “<span class="math notranslate nohighlight">\(|M(x)| &lt; \sqrt{x}\)</span> for all <span class="math notranslate nohighlight">\(x \ge 2\)</span>.” What can you conclude from a check up to 10,000, and what can’t you conclude?</p></li>
+<li><p><strong>Is it true?</strong> “Two random integers are coprime with probability <span class="math notranslate nohighlight">\(1/2\)</span>.” Use a <span class="math notranslate nohighlight">\(K \times K\)</span> count to test it.</p></li>
+</ol>
+</section>
+<section id="python-practice">
+<h3>Python Practice<a class="headerlink" href="#python-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="17">
+<li><p>Write a sieve that computes <span class="math notranslate nohighlight">\(\mu(n)\)</span> for all <span class="math notranslate nohighlight">\(n \le 10^6\)</span> and use it to compute <span class="math notranslate nohighlight">\(M(10^6)\)</span> and <span class="math notranslate nohighlight">\(\max_{x \le 10^6}|M(x)|/\sqrt{x}\)</span>.</p></li>
+<li><p>For several choices of <span class="math notranslate nohighlight">\(m\)</span> and <span class="math notranslate nohighlight">\(N\)</span>, verify the count of integers <span class="math notranslate nohighlight">\(\le N\)</span> coprime to <span class="math notranslate nohighlight">\(m\)</span> by the Möbius formula and by brute force with <code class="docutils literal notranslate"><span class="pre">np.gcd</span></code>.</p></li>
+<li><p>Sample <span class="math notranslate nohighlight">\(10^5\)</span> random pairs of integers between 1 and <span class="math notranslate nohighlight">\(10^6\)</span> and estimate the probability that they are coprime. Compare with <span class="math notranslate nohighlight">\(6/\pi^2\)</span>.</p></li>
+</ol>
+</section>
+<section id="visualization-practice">
+<h3>Visualization Practice<a class="headerlink" href="#visualization-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="20">
+<li><p>Plot the Mertens function <span class="math notranslate nohighlight">\(M(x)\)</span> for <span class="math notranslate nohighlight">\(x \le 10^5\)</span> together with <span class="math notranslate nohighlight">\(\pm\sqrt{x}\)</span>. Describe the pattern in one sentence.</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="21">
+<li><p>Prove that every positive integer <span class="math notranslate nohighlight">\(n\)</span> can be written uniquely as <span class="math notranslate nohighlight">\(n = a^2 b\)</span> with <span class="math notranslate nohighlight">\(b\)</span> squarefree, and use it to show that <span class="math notranslate nohighlight">\(\sum_{d^2 \mid n}\mu(d)\)</span> equals 1 if <span class="math notranslate nohighlight">\(n\)</span> is squarefree and 0 otherwise. Deduce that the number of squarefree integers up to <span class="math notranslate nohighlight">\(N\)</span> is <span class="math notranslate nohighlight">\(\sum_{d \le \sqrt N}\mu(d)\lfloor N/d^2\rfloor\)</span>, and compute it for <span class="math notranslate nohighlight">\(N = 100\)</span>.</p></li>
+<li><p>Prove the pair-counting formula in Theorem 3.6.5 and use it to count the coprime pairs in <span class="math notranslate nohighlight">\(\{1,\dots,10\}^2\)</span>.</p></li>
+</ol>
+</section>
+<section id="hints-and-solutions">
+<h3>Hints and Solutions<a class="headerlink" href="#hints-and-solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(1, -1, -1, 0, -1, 1, -1, 0, 0, 1\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\mu(30) = -1\)</span>; <span class="math notranslate nohighlight">\(\mu(60) = 0\)</span> because <span class="math notranslate nohighlight">\(60 = 2^2\cdot 3\cdot 5\)</span>.</p></li>
+<li><ol class="arabic simple" start="0">
+<li></li>
+</ol>
+</li>
+<li><p>False: <span class="math notranslate nohighlight">\(\mu(4) = 0 \ne \mu(2)^2 = 1\)</span>. It holds only for coprime <span class="math notranslate nohighlight">\(m, n\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<ol class="arabic simple" start="5">
+<li><p><span class="math notranslate nohighlight">\(\varphi(12) = 12 - 6 - 4 + 2 = 4\)</span>. <span class="math notranslate nohighlight">\(\varphi(30) = 30 - 15 - 10 - 6 + 5 + 3 + 2 - 1 = 8\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(100 - 50 - 33 - 20 + 16 + 10 + 6 - 3 = 26\)</span>. Block check: 24 from three blocks of 30, plus 91 and 97.</p></li>
+<li><p>The divisors <span class="math notranslate nohighlight">\(d\)</span> of 12 with <span class="math notranslate nohighlight">\(\mu(d) \ne 0\)</span> are <span class="math notranslate nohighlight">\(1, 2, 3, 6\)</span>, so <span class="math notranslate nohighlight">\(\sum_{d\mid 12}\mu(d)\sigma(12/d) = \sigma(12) - \sigma(6) - \sigma(4) + \sigma(2) = 28 - 12 - 7 + 3 = 12\)</span>.</p></li>
+<li><p>Formula: <span class="math notranslate nohighlight">\(36 - 9 - 4 - 1 + 1 = 23\)</span> (terms <span class="math notranslate nohighlight">\(d = 1, 2, 3, 5, 6\)</span> with <span class="math notranslate nohighlight">\(\lfloor 6/d\rfloor^2 = 36, 9, 4, 1, 1\)</span> and signs <span class="math notranslate nohighlight">\(+, -, -, -, +\)</span>). Listing gives 23.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Intermediate Practice</p>
+<ol class="arabic simple" start="9">
+<li><p>See Section 3.6.1: <span class="math notranslate nohighlight">\(mn\)</span> is squarefree iff both are (when coprime), and the prime counts add.</p></li>
+<li><p>A squarefree divisor of <span class="math notranslate nohighlight">\(n\)</span> is a product of a subset of the distinct primes of <span class="math notranslate nohighlight">\(n\)</span>, and there are <span class="math notranslate nohighlight">\(2^{\omega(n)}\)</span> subsets; <span class="math notranslate nohighlight">\(|\mu(d)| = 1\)</span> exactly for squarefree <span class="math notranslate nohighlight">\(d\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\tau(n) = \sum_{d \mid n} 1\)</span>, so inversion gives <span class="math notranslate nohighlight">\(1 = \sum_{d \mid n}\mu(d)\,\tau(n/d)\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\sigma(n) = \sum_{d \mid n} d\)</span>, so inversion gives <span class="math notranslate nohighlight">\(n = \sum_{d \mid n}\mu(d)\,\sigma(n/d)\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<ol class="arabic simple" start="13">
+<li><p>The factors 2 and 6 are not coprime, so multiplicativity does not apply. In fact <span class="math notranslate nohighlight">\(\mu(12) = 0\)</span> since <span class="math notranslate nohighlight">\(12\)</span> is divisible by 4.</p></li>
+<li><p>False for <span class="math notranslate nohighlight">\(n = 1\)</span>, where the sum is <span class="math notranslate nohighlight">\(\mu(1) = 1\)</span>.</p></li>
+<li><p>From a check up to 10,000 you can conclude only that the inequality holds on that range. The statement is false for some very large <span class="math notranslate nohighlight">\(x\)</span> (Odlyzko and te Riele, 1985), so a check, however large, is not a proof.</p></li>
+<li><p>False: the share is about 0.608 for <span class="math notranslate nohighlight">\(K = 1000\)</span> (0.6084).</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Hints for Python, Visualization, and Challenge problems</p>
+<p><strong>17.</strong> Start with an array of ones and an array marking primes; for each prime <span class="math notranslate nohighlight">\(p\)</span> flip signs of multiples of <span class="math notranslate nohighlight">\(p\)</span> and zero the multiples of <span class="math notranslate nohighlight">\(p^2\)</span>. Check against <code class="docutils literal notranslate"><span class="pre">mu</span></code> for <span class="math notranslate nohighlight">\(n \le 1000\)</span>.</p>
+<p><strong>18.</strong> Use <code class="docutils literal notranslate"><span class="pre">np.gcd(np.arange(1,</span> <span class="pre">N</span> <span class="pre">+</span> <span class="pre">1),</span> <span class="pre">m)</span> <span class="pre">==</span> <span class="pre">1</span></code> and sum; compare with <code class="docutils literal notranslate"><span class="pre">count_coprime</span></code>.</p>
+<p><strong>19.</strong> Use <code class="docutils literal notranslate"><span class="pre">rng.integers(1,</span> <span class="pre">10**6</span> <span class="pre">+</span> <span class="pre">1,</span> <span class="pre">size=(10**5,</span> <span class="pre">2))</span></code> and <code class="docutils literal notranslate"><span class="pre">np.gcd</span></code>; the estimate is near 0.608 with a standard error of about 0.0015.</p>
+<p><strong>20.</strong> Use <code class="docutils literal notranslate"><span class="pre">np.cumsum</span></code> of <span class="math notranslate nohighlight">\(\mu\)</span> and <code class="docutils literal notranslate"><span class="pre">plt.plot</span></code> the curves <span class="math notranslate nohighlight">\(\pm\sqrt{x}\)</span> as dashed lines. <span class="math notranslate nohighlight">\(M(x)\)</span> fluctuates irregularly but stays inside the curves for this range.</p>
+<p><strong>21.</strong> Write <span class="math notranslate nohighlight">\(n = \prod p^{e_p}\)</span> and put <span class="math notranslate nohighlight">\(a = \prod p^{\lfloor e_p/2\rfloor}\)</span>, <span class="math notranslate nohighlight">\(b = \prod p^{e_p \bmod 2}\)</span>; uniqueness follows from unique factorization. Then <span class="math notranslate nohighlight">\(d^2 \mid n\)</span> iff <span class="math notranslate nohighlight">\(d \mid a\)</span> (because <span class="math notranslate nohighlight">\(b\)</span> is squarefree), so <span class="math notranslate nohighlight">\(\sum_{d^2 \mid n}\mu(d) = \sum_{d \mid a}\mu(d) = [a = 1] = [n \text{ squarefree}]\)</span>. Summing over <span class="math notranslate nohighlight">\(n \le N\)</span> gives <span class="math notranslate nohighlight">\(\sum_{d}\mu(d)\lfloor N/d^2\rfloor\)</span>. For <span class="math notranslate nohighlight">\(N = 100\)</span>: <span class="math notranslate nohighlight">\(100 - 25 - 11 - 4 + 2 - 2 + 1 = 61\)</span> (terms <span class="math notranslate nohighlight">\(d = 1, 2, 3, 5, 6, 7, 10\)</span>).</p>
+<p><strong>22.</strong> For a pair <span class="math notranslate nohighlight">\((x, y)\)</span> with <span class="math notranslate nohighlight">\(g = \gcd(x, y)\)</span>, <span class="math notranslate nohighlight">\(\sum_{d \mid g}\mu(d)\)</span> equals 1 if <span class="math notranslate nohighlight">\(g = 1\)</span> and 0 otherwise (Theorem 3.6.2). Summing over all pairs and swapping the sums gives <span class="math notranslate nohighlight">\(\sum_d \mu(d)\cdot\#\{(x, y): d \mid x, d \mid y\} = \sum_d\mu(d)\lfloor K/d\rfloor^2\)</span>. For <span class="math notranslate nohighlight">\(K = 10\)</span>: <span class="math notranslate nohighlight">\(100 - 25 - 9 - 4 + 1 - 1 + 1 = 63\)</span>.</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>3.6.10 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>The <strong>Möbius function</strong> <span class="math notranslate nohighlight">\(\mu\)</span> is <span class="math notranslate nohighlight">\(0\)</span> on non-squarefree integers and <span class="math notranslate nohighlight">\((-1)^k\)</span> on a product of <span class="math notranslate nohighlight">\(k\)</span> distinct primes; it is multiplicative, and <span class="math notranslate nohighlight">\(\sum_{d \mid n}\mu(d)\)</span> equals 1 for <span class="math notranslate nohighlight">\(n = 1\)</span> and 0 otherwise. This identity proves the <strong>Möbius inversion formula</strong>: <span class="math notranslate nohighlight">\(g(n) = \sum_{d \mid n} f(d)\)</span> for all <span class="math notranslate nohighlight">\(n\)</span> if and only if <span class="math notranslate nohighlight">\(f(n) = \sum_{d \mid n}\mu(d)\,g(n/d)\)</span>. Applied to Gauss’s identity it gives <span class="math notranslate nohighlight">\(\varphi(n) = \sum_{d\mid n}\mu(d)\,n/d = n\prod_{p \mid n}(1 - 1/p)\)</span>, and the same idea counts integers up to <span class="math notranslate nohighlight">\(N\)</span> coprime to <span class="math notranslate nohighlight">\(m\)</span> by inclusion–exclusion, or coprime pairs in a grid, using only the squarefree divisors. The share of coprime pairs, the mean of <span class="math notranslate nohighlight">\(\varphi(n)/n\)</span>, and the share of squarefree integers all approach <span class="math notranslate nohighlight">\(6/\pi^2 \approx 0.6079\)</span>. In Python, the inversion identities held for all tested <span class="math notranslate nohighlight">\(n\)</span>, the Möbius count of integers up to <span class="math notranslate nohighlight">\(10^6\)</span> coprime to 2310 used 32 terms instead of a million, and the Mertens conjecture held for every <span class="math notranslate nohighlight">\(x \le 10000\)</span> but is false in general, which is a sharp reminder that evidence is not proof.</p>
+<div class="note admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>In 60 seconds, explain to a classmate <em>how Möbius inversion lets you recover <span class="math notranslate nohighlight">\(\varphi\)</span> from the identity <span class="math notranslate nohighlight">\(\sum_{d \mid n}\varphi(d) = n\)</span></em>. Your explanation should include the sentence “the sum of <span class="math notranslate nohighlight">\(\mu\)</span> over the divisors is zero except at <span class="math notranslate nohighlight">\(n = 1\)</span>” and say why that makes the other terms cancel.</p>
+</div>
+<p><em>Parallel reading:</em> Burton, <em>Elementary Number Theory</em>, Section 6.2 (The Möbius Inversion Formula); Rosen, <em>Elementary Number Theory and Its Applications</em>, Section 6.1 (The Euler Phi-function); Rosen introduces the Möbius function and the inversion formula in the end-of-section problems of Section 6.1.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch03"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="05-euler-phi.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">3.5 Euler’s Phi Function</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../ch04/00-overview.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Unit 4: Congruence Classes</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-mobius-function">3.6.1 The Möbius function</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-key-identity">3.6.2 The key identity</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">3.6.3 Möbius inversion</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">3.6.5 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">3.6.6 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">3.6.7 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">3.6.8 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">3.6.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">3.6.10 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

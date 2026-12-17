@@ -1,0 +1,982 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>3.4 Mersenne and Fermat Numbers &#8212; MTSC 317 Number Theory for Data Science</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "Q": "\\mathbb{Q}", "R": "\\mathbb{R}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch03/04-mersenne-fermat';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="3.5 Euler’s Phi Function" href="05-euler-phi.html" />
+    <link rel="prev" title="3.3 Perfect Numbers" href="03-perfect-numbers.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">MTSC 317 Number Theory for Data Science</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    MTSC 317 Number Theory for Data Science
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Lecture Notes</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch01/00-overview.html">Unit 1: Divisibility</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/01-gcd-lcm.html">1.1 GCD and LCM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/02-division-algorithm.html">1.2 The Division Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/03-euclidean-algorithm.html">1.3 Euclid’s Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/04-linear-combinations.html">1.4 Linear Combinations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/05-congruences.html">1.5 Congruences</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch02/00-overview.html">Unit 2: Prime Numbers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/01-fundamental-theorem.html">2.1 The Fundamental Theorem of Arithmetic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/02-unique-factorization.html">2.2 Unique Factorization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/03-infinitude-of-primes.html">2.3 The Infinitude of Primes</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview.html">Unit 3: Numerical Functions</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01-sum-of-divisors.html">3.1 The Sum of Divisors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-multiplicative-functions.html">3.2 Multiplicative Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-perfect-numbers.html">3.3 Perfect Numbers</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">3.4 Mersenne and Fermat Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-euler-phi.html">3.5 Euler’s Phi Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06-mobius-inversion.html">3.6 Möbius Inversion</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch04/00-overview.html">Unit 4: Congruence Classes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/01-linear-recurrences.html">4.1 Congruences and Solving Linear Recurrences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/02-chinese-remainder-theorem.html">4.2 The Chinese Remainder Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/03-fermats-little-theorem.html">4.3 Fermat’s Little Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/04-eulers-theorem.html">4.4 Euler’s Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/05-primality.html">4.5 Primality Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/06-public-key-cryptosystems.html">4.6 Public Key Cryptosystems</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch05/00-overview.html">Unit 5: Congruences of Higher Degree</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/01-polynomial-congruences.html">5.1 Polynomial Congruences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/02-prime-power-moduli.html">5.2 Prime Power Moduli</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/03-quadratic-residues.html">5.3 Quadratic Residues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/04-quadratic-reciprocity.html">5.4 Quadratic Reciprocity</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview.html">Unit 6: Theory over the Reals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/01-rational-and-irrational-numbers.html">6.1 Rational and Irrational Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/02-finite-continued-fractions.html">6.2 Finite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/03-infinite-continued-fractions.html">6.3 Infinite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/04-decimal-representation.html">6.4 Decimal Representation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/05-lagranges-theorem-and-primitive-roots.html">6.5 Lagrange’s Theorem and Primitive Roots</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview.html">Unit 7: Diophantine Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/01-pythagorean-triples.html">7.1 Pythagorean Triples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/02-sums-of-two-squares.html">7.2 Sums of Two Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/03-sums-of-four-squares.html">7.3 Sums of Four Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/04-sums-of-five-squares.html">7.4 Sums of Five Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/05-pells-equation.html">7.5 Pell’s Equation</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/amokorie/number-theory" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/ch03/04-mersenne-fermat.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>3.4 Mersenne and Fermat Numbers</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mersenne-numbers">3.4.1 Mersenne numbers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-test-for-mersenne-primes">3.4.2 A test for Mersenne primes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fermat-numbers">3.4.3 Fermat numbers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">3.4.4 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">3.4.5 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">3.4.6 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">3.4.7 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">3.4.8 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">3.4.9 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="mersenne-and-fermat-numbers">
+<h1>3.4 Mersenne and Fermat Numbers<a class="headerlink" href="#mersenne-and-fermat-numbers" title="Link to this heading">#</a></h1>
+<p>Two families of numbers keep turning up when we look for primes: the <strong>Mersenne numbers</strong> <span class="math notranslate nohighlight">\(2^n - 1\)</span>, which gave us the even perfect numbers, and the <strong>Fermat numbers</strong> <span class="math notranslate nohighlight">\(2^{2^k} + 1\)</span>. Both are easy to write down, both produce primes surprisingly often at first, and both then break the pattern. In this lecture we prove what <em>must</em> be true about the exponents, see the first counterexamples to tempting conjectures, state a fast primality test for Mersenne numbers, and then look at where <span class="math notranslate nohighlight">\(2^{31} - 1\)</span> is used in practice: as the modulus of a classic random number generator.</p>
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>3.4.1 Mersenne numbers</p></li>
+<li><p>3.4.2 A test for Mersenne primes</p></li>
+<li><p>3.4.3 Fermat numbers</p></li>
+<li><p>3.4.4 Do it by hand</p></li>
+<li><p>3.4.5 Counterexamples and flawed proofs</p></li>
+<li><p>3.4.6 Now do it in Python</p></li>
+<li><p>3.4.7 Data science connection</p></li>
+<li><p>3.4.8 Exercises</p></li>
+<li><p>3.4.9 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-lecture admonition">
+<p class="admonition-title">Objectives for this lecture</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>that if <span class="math notranslate nohighlight">\(2^n - 1\)</span> is prime then <span class="math notranslate nohighlight">\(n\)</span> must be prime, because a factorization of <span class="math notranslate nohighlight">\(n\)</span> gives a factorization of <span class="math notranslate nohighlight">\(2^n - 1\)</span>, but that the converse is false;</p></li>
+<li><p>that if <span class="math notranslate nohighlight">\(2^m + 1\)</span> is prime then <span class="math notranslate nohighlight">\(m\)</span> must be a power of 2, by the same kind of factoring argument;</p></li>
+<li><p>that Fermat numbers are pairwise relatively prime, which gives another proof that there are infinitely many primes;</p></li>
+<li><p>that a pattern that holds for the first several cases (Fermat’s numbers <span class="math notranslate nohighlight">\(F_0, \dots, F_4\)</span> are prime; Mersenne numbers <span class="math notranslate nohighlight">\(M_2, M_3, M_5, M_7\)</span> are prime) can fail at the next one, and that Euler found <span class="math notranslate nohighlight">\(F_5 = 641 \cdot 6700417\)</span>;</p></li>
+<li><p>that testing whether <span class="math notranslate nohighlight">\(2^p - 1\)</span> is prime can be done with a short loop of <span class="math notranslate nohighlight">\(p - 2\)</span> squarings (the Lucas–Lehmer test), without trying any divisors, and that the numbers involved are enormous but Python handles them exactly.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>state the definitions of Mersenne and Fermat numbers;</p></li>
+<li><p>prove that <span class="math notranslate nohighlight">\(2^n - 1\)</span> prime implies <span class="math notranslate nohighlight">\(n\)</span> prime, and that <span class="math notranslate nohighlight">\(2^m + 1\)</span> prime implies <span class="math notranslate nohighlight">\(m\)</span> is a power of 2;</p></li>
+<li><p>prove that <span class="math notranslate nohighlight">\(F_k - 2 = F_0F_1\cdots F_{k-1}\)</span> and that the Fermat numbers are pairwise relatively prime;</p></li>
+<li><p>carry out the Lucas–Lehmer test by hand for small exponents;</p></li>
+<li><p>give counterexamples to the conjectures “<span class="math notranslate nohighlight">\(2^p - 1\)</span> is prime for every prime <span class="math notranslate nohighlight">\(p\)</span>” and “every Fermat number is prime”;</p></li>
+<li><p>use Python’s exact integer arithmetic to test and factor these numbers, and implement a random number generator with a Mersenne prime modulus.</p></li>
+</ul>
+</div>
+<section id="mersenne-numbers">
+<h2>3.4.1 Mersenne numbers<a class="headerlink" href="#mersenne-numbers" title="Link to this heading">#</a></h2>
+<div class="admonition-definition-3-4-1-mersenne-number admonition">
+<p class="admonition-title">Definition 3.4.1 (Mersenne number)</p>
+<p>For <span class="math notranslate nohighlight">\(n \ge 1\)</span>, the <span class="math notranslate nohighlight">\(n\)</span>th <strong>Mersenne number</strong> is <span class="math notranslate nohighlight">\(M_n = 2^n - 1\)</span>. A <strong>Mersenne prime</strong> is a Mersenne number that is prime.</p>
+</div>
+<p>The first Mersenne numbers are <span class="math notranslate nohighlight">\(M_1 = 1, M_2 = 3, M_3 = 7, M_4 = 15, M_5 = 31, M_6 = 63, M_7 = 127\)</span>. By Lecture 3.3, each Mersenne prime <span class="math notranslate nohighlight">\(M_p\)</span> gives the even perfect number <span class="math notranslate nohighlight">\(2^{p-1}M_p\)</span>.</p>
+<div class="admonition-theorem-3-4-2 admonition">
+<p class="admonition-title">Theorem 3.4.2</p>
+<p>If <span class="math notranslate nohighlight">\(n &gt; 1\)</span> and <span class="math notranslate nohighlight">\(2^n - 1\)</span> is prime, then <span class="math notranslate nohighlight">\(n\)</span> is prime. Equivalently, if <span class="math notranslate nohighlight">\(n\)</span> is composite, then <span class="math notranslate nohighlight">\(2^n - 1\)</span> is composite.</p>
+</div>
+<p><em>Proof.</em> Suppose <span class="math notranslate nohighlight">\(n = ab\)</span> with <span class="math notranslate nohighlight">\(1 &lt; a, b &lt; n\)</span>. Put <span class="math notranslate nohighlight">\(x = 2^a\)</span>. Then <span class="math notranslate nohighlight">\(2^n - 1 = x^b - 1\)</span>, and the algebraic identity</p>
+<div class="math notranslate nohighlight">
+\[x^b - 1 = (x - 1)(x^{b-1} + x^{b-2} + \cdots + x + 1)\]</div>
+<p>shows that <span class="math notranslate nohighlight">\(2^a - 1 = x - 1\)</span> divides <span class="math notranslate nohighlight">\(2^n - 1\)</span>. Since <span class="math notranslate nohighlight">\(a \ge 2\)</span>, <span class="math notranslate nohighlight">\(2^a - 1 \ge 3 &gt; 1\)</span>, and since <span class="math notranslate nohighlight">\(a &lt; n\)</span>, <span class="math notranslate nohighlight">\(2^a - 1 &lt; 2^n - 1\)</span>. So <span class="math notranslate nohighlight">\(2^n - 1\)</span> has a divisor strictly between 1 and itself, and is composite. <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
+<p>So for <span class="math notranslate nohighlight">\(2^n - 1\)</span> to be prime, <span class="math notranslate nohighlight">\(n\)</span> must be prime. The condition is necessary but <strong>not sufficient</strong>:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p><span class="math notranslate nohighlight">\(n\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(2^n - 1\)</span></p></th>
+<th class="head"><p>Prime?</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>2</p></td>
+<td><p>3</p></td>
+<td><p>yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>3</p></td>
+<td><p>7</p></td>
+<td><p>yes</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>31</p></td>
+<td><p>yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>7</p></td>
+<td><p>127</p></td>
+<td><p>yes</p></td>
+</tr>
+<tr class="row-even"><td><p>11</p></td>
+<td><p>2047</p></td>
+<td><p>no: <span class="math notranslate nohighlight">\(2047 = 23\cdot 89\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>13</p></td>
+<td><p>8191</p></td>
+<td><p>yes</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The exponent 11 is prime, yet <span class="math notranslate nohighlight">\(M_{11}\)</span> is composite. Not every prime exponent works.</p>
+</section>
+<section id="a-test-for-mersenne-primes">
+<h2>3.4.2 A test for Mersenne primes<a class="headerlink" href="#a-test-for-mersenne-primes" title="Link to this heading">#</a></h2>
+<p>Trial division is hopeless for <span class="math notranslate nohighlight">\(2^{1279} - 1\)</span>, which has 386 digits. There is a much faster method designed for exactly this family of numbers.</p>
+<div class="admonition-theorem-3-4-3-lucaslehmer-test-stated-not-proved-here admonition">
+<p class="admonition-title">Theorem 3.4.3 (Lucas–Lehmer test; stated, not proved here)</p>
+<p>Let <span class="math notranslate nohighlight">\(p\)</span> be an odd prime and <span class="math notranslate nohighlight">\(M = 2^p - 1\)</span>. Define <span class="math notranslate nohighlight">\(s_0 = 4\)</span> and <span class="math notranslate nohighlight">\(s_{i+1} = s_i^2 - 2 \pmod{M}\)</span>. Then <span class="math notranslate nohighlight">\(M\)</span> is prime if and only if <span class="math notranslate nohighlight">\(s_{p-2} \equiv 0 \pmod M\)</span>.</p>
+</div>
+<p>The proof uses ideas beyond this course (it is covered in advanced number theory texts), so we state it and use it. The test needs only <span class="math notranslate nohighlight">\(p - 2\)</span> squarings modulo <span class="math notranslate nohighlight">\(M\)</span>.</p>
+<p><strong>Example 3.4.1 (<span class="math notranslate nohighlight">\(p = 5\)</span>, <span class="math notranslate nohighlight">\(M = 31\)</span>).</strong> <span class="math notranslate nohighlight">\(s_0 = 4\)</span>; <span class="math notranslate nohighlight">\(s_1 = 4^2 - 2 = 14\)</span>; <span class="math notranslate nohighlight">\(s_2 = 14^2 - 2 = 194 = 6\cdot 31 + 8\)</span>, so <span class="math notranslate nohighlight">\(s_2 \equiv 8\)</span>; <span class="math notranslate nohighlight">\(s_3 = 8^2 - 2 = 62 = 2\cdot 31\)</span>, so <span class="math notranslate nohighlight">\(s_3 \equiv 0\)</span>. Since <span class="math notranslate nohighlight">\(p - 2 = 3\)</span> and <span class="math notranslate nohighlight">\(s_3 \equiv 0\)</span>, <span class="math notranslate nohighlight">\(31\)</span> is prime.</p>
+<p><strong>Example 3.4.2 (<span class="math notranslate nohighlight">\(p = 7\)</span>, <span class="math notranslate nohighlight">\(M = 127\)</span>).</strong> <span class="math notranslate nohighlight">\(s_1 = 14\)</span>, <span class="math notranslate nohighlight">\(s_2 = 194 \equiv 67\)</span>, <span class="math notranslate nohighlight">\(s_3 = 67^2 - 2 = 4487 \equiv 42\)</span>, <span class="math notranslate nohighlight">\(s_4 = 42^2 - 2 = 1762 \equiv 111\)</span>, <span class="math notranslate nohighlight">\(s_5 = 111^2 - 2 = 12319 = 97\cdot 127 \equiv 0\)</span>. Since <span class="math notranslate nohighlight">\(p - 2 = 5\)</span> and <span class="math notranslate nohighlight">\(s_5 \equiv 0\)</span>, 127 is prime.</p>
+</section>
+<section id="fermat-numbers">
+<h2>3.4.3 Fermat numbers<a class="headerlink" href="#fermat-numbers" title="Link to this heading">#</a></h2>
+<div class="admonition-definition-3-4-4-fermat-number admonition">
+<p class="admonition-title">Definition 3.4.4 (Fermat number)</p>
+<p>For <span class="math notranslate nohighlight">\(k \ge 0\)</span>, the <span class="math notranslate nohighlight">\(k\)</span>th <strong>Fermat number</strong> is <span class="math notranslate nohighlight">\(F_k = 2^{2^k} + 1\)</span>.</p>
+</div>
+<p><span class="math notranslate nohighlight">\(F_0 = 3\)</span>, <span class="math notranslate nohighlight">\(F_1 = 5\)</span>, <span class="math notranslate nohighlight">\(F_2 = 17\)</span>, <span class="math notranslate nohighlight">\(F_3 = 257\)</span>, <span class="math notranslate nohighlight">\(F_4 = 65537\)</span>, and all five are prime. Fermat conjectured that every <span class="math notranslate nohighlight">\(F_k\)</span> is prime. He was wrong, but Euler found the first counterexample about ninety years later.</p>
+<div class="admonition-theorem-3-4-5 admonition">
+<p class="admonition-title">Theorem 3.4.5</p>
+<p>If <span class="math notranslate nohighlight">\(m \ge 1\)</span> and <span class="math notranslate nohighlight">\(2^m + 1\)</span> is prime, then <span class="math notranslate nohighlight">\(m\)</span> is a power of 2.</p>
+</div>
+<p><em>Proof.</em> Suppose <span class="math notranslate nohighlight">\(m = ab\)</span> with <span class="math notranslate nohighlight">\(b &gt; 1\)</span> odd. Put <span class="math notranslate nohighlight">\(x = 2^a\)</span>. For odd <span class="math notranslate nohighlight">\(b\)</span> the identity <span class="math notranslate nohighlight">\(x^b + 1 = (x + 1)(x^{b-1} - x^{b-2} + \cdots - x + 1)\)</span> holds, so <span class="math notranslate nohighlight">\(2^a + 1\)</span> divides <span class="math notranslate nohighlight">\(2^m + 1\)</span>, with <span class="math notranslate nohighlight">\(1 &lt; 2^a + 1 &lt; 2^m + 1\)</span>. So <span class="math notranslate nohighlight">\(2^m + 1\)</span> is composite. Hence a prime <span class="math notranslate nohighlight">\(2^m + 1\)</span> requires <span class="math notranslate nohighlight">\(m\)</span> to have no odd factor larger than 1, that is, <span class="math notranslate nohighlight">\(m = 2^k\)</span>. <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
+<div class="admonition-theorem-3-4-6-euler-1732 admonition">
+<p class="admonition-title">Theorem 3.4.6 (Euler, 1732)</p>
+<p><span class="math notranslate nohighlight">\(F_5 = 2^{32} + 1 = 4294967297 = 641 \cdot 6700417\)</span> is composite.</p>
+</div>
+<p><em>Proof.</em> We use congruence notation from Lecture 1.5. We have <span class="math notranslate nohighlight">\(641 = 5\cdot 2^7 + 1 = 2^4 + 5^4\)</span>. From the first form, <span class="math notranslate nohighlight">\(5\cdot 2^7 \equiv -1 \pmod{641}\)</span>, so raising to the fourth power gives <span class="math notranslate nohighlight">\(5^4 \cdot 2^{28} \equiv 1\)</span>. From the second form, <span class="math notranslate nohighlight">\(2^4 \equiv -5^4\)</span>. Then
+$<span class="math notranslate nohighlight">\(2^{32} = 2^{28}\cdot 2^4 \equiv -5^4\cdot 2^{28} \equiv -1 \pmod{641},\)</span><span class="math notranslate nohighlight">\(
+so \)</span>641 \mid 2^{32} + 1<span class="math notranslate nohighlight">\(. \)</span>\blacksquare$</p>
+<p>No Fermat number beyond <span class="math notranslate nohighlight">\(F_4\)</span> is known to be prime, and a number of them are known to be composite. Whether there are any further Fermat primes is an open question.</p>
+<div class="admonition-theorem-3-4-7-fermat-numbers-are-pairwise-relatively-prime admonition">
+<p class="admonition-title">Theorem 3.4.7 (Fermat numbers are pairwise relatively prime)</p>
+<p>For <span class="math notranslate nohighlight">\(k \ge 1\)</span>, <span class="math notranslate nohighlight">\(F_k - 2 = F_0F_1\cdots F_{k-1}\)</span>. Consequently <span class="math notranslate nohighlight">\(\gcd(F_j, F_k) = 1\)</span> for <span class="math notranslate nohighlight">\(j \ne k\)</span>.</p>
+</div>
+<p><em>Proof.</em> We use induction on <span class="math notranslate nohighlight">\(k\)</span>. For <span class="math notranslate nohighlight">\(k = 1\)</span>: <span class="math notranslate nohighlight">\(F_1 - 2 = 3 = F_0\)</span>. Suppose <span class="math notranslate nohighlight">\(F_{k-1} - 2 = F_0\cdots F_{k-2}\)</span>. Using <span class="math notranslate nohighlight">\(a^2 - 1 = (a - 1)(a + 1)\)</span> with <span class="math notranslate nohighlight">\(a = 2^{2^{k-1}}\)</span>,
+$<span class="math notranslate nohighlight">\(F_k - 2 = 2^{2^k} - 1 = \big(2^{2^{k-1}} - 1\big)\big(2^{2^{k-1}} + 1\big) = (F_{k-1} - 2)\,F_{k-1} = F_0\cdots F_{k-2}\,F_{k-1}.\)</span><span class="math notranslate nohighlight">\(
+Now let \)</span>j &lt; k<span class="math notranslate nohighlight">\( and let \)</span>d<span class="math notranslate nohighlight">\( be a common divisor of \)</span>F_j<span class="math notranslate nohighlight">\( and \)</span>F_k<span class="math notranslate nohighlight">\(. Then \)</span>d \mid F_0\cdots F_{k-1}<span class="math notranslate nohighlight">\( (it contains the factor \)</span>F_j<span class="math notranslate nohighlight">\() and \)</span>d \mid F_k<span class="math notranslate nohighlight">\(, so \)</span>d<span class="math notranslate nohighlight">\( divides \)</span>F_k - F_0\cdots F_{k-1} = 2<span class="math notranslate nohighlight">\(. All Fermat numbers are odd, so \)</span>d = 1<span class="math notranslate nohighlight">\(. \)</span>\blacksquare$</p>
+<p>Since the <span class="math notranslate nohighlight">\(F_k\)</span> are pairwise coprime, each has a prime factor that divides none of the others, so there are infinitely many primes. This is a second proof of Euclid’s theorem.</p>
+</section>
+<section id="do-it-by-hand">
+<h2>3.4.4 Do it by hand<a class="headerlink" href="#do-it-by-hand" title="Link to this heading">#</a></h2>
+<p><strong>Example 3.4.3.</strong> Factor <span class="math notranslate nohighlight">\(2^9 - 1 = 511\)</span>. Since <span class="math notranslate nohighlight">\(9 = 3\cdot 3\)</span>, Theorem 3.4.2’s identity with <span class="math notranslate nohighlight">\(a = 3\)</span> gives <span class="math notranslate nohighlight">\(2^3 - 1 = 7 \mid 511\)</span>. Indeed <span class="math notranslate nohighlight">\(511 = 7\cdot 73\)</span>.</p>
+<p><strong>Example 3.4.4.</strong> Check that <span class="math notranslate nohighlight">\(F_2 - 2 = F_0 F_1\)</span>: <span class="math notranslate nohighlight">\(17 - 2 = 15 = 3\cdot 5\)</span>. And <span class="math notranslate nohighlight">\(F_3 - 2 = 255 = 3\cdot 5\cdot 17\)</span>.</p>
+<p><strong>Example 3.4.5.</strong> Show that 257 is prime. <span class="math notranslate nohighlight">\(\sqrt{257} &lt; 17\)</span>, so test the primes 2, 3, 5, 7, 11, 13: none divides 257 (257 = <span class="math notranslate nohighlight">\(13\cdot 19 + 10\)</span>, <span class="math notranslate nohighlight">\(11 \cdot 23 + 4\)</span>, <span class="math notranslate nohighlight">\(7\cdot 36 + 5\)</span>, <span class="math notranslate nohighlight">\(5 \cdot 51 + 2\)</span>, <span class="math notranslate nohighlight">\(3\cdot 85 + 2\)</span>, odd). So 257 is prime.</p>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Reversing the implication.</strong> “If <span class="math notranslate nohighlight">\(2^n - 1\)</span> is prime then <span class="math notranslate nohighlight">\(n\)</span> is prime” does not give “if <span class="math notranslate nohighlight">\(n\)</span> is prime then <span class="math notranslate nohighlight">\(2^n - 1\)</span> is prime.” The first is a theorem; the second is false for <span class="math notranslate nohighlight">\(n = 11\)</span>.</p>
+<p><strong>Using <span class="math notranslate nohighlight">\(2^n + 1\)</span> with an odd exponent.</strong> For odd <span class="math notranslate nohighlight">\(n &gt; 1\)</span>, <span class="math notranslate nohighlight">\(2^n + 1\)</span> is divisible by 3 (since <span class="math notranslate nohighlight">\(2^n \equiv -1 \pmod 3\)</span>), so it is composite.</p>
+<p><strong>Mixing up <span class="math notranslate nohighlight">\(M_n\)</span> and <span class="math notranslate nohighlight">\(F_k\)</span>.</strong> <span class="math notranslate nohighlight">\(M_n = 2^n - 1\)</span>; <span class="math notranslate nohighlight">\(F_k = 2^{2^k} + 1\)</span> (the exponent is itself a power of 2).</p>
+<p><strong>Running Lucas–Lehmer for the wrong number of steps.</strong> There are exactly <span class="math notranslate nohighlight">\(p - 2\)</span> squaring steps, starting from <span class="math notranslate nohighlight">\(s_0 = 4\)</span>.</p>
+</div>
+<p><strong>Quick Check 1.</strong> Compute <span class="math notranslate nohighlight">\(M_5\)</span> and <span class="math notranslate nohighlight">\(M_7\)</span> and say whether each is prime.</p>
+<p><strong>Quick Check 2.</strong> Is <span class="math notranslate nohighlight">\(2^{12} - 1\)</span> prime? Why or why not?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answers to Quick Checks</p>
+<p><strong>1.</strong> <span class="math notranslate nohighlight">\(M_5 = 31\)</span> and <span class="math notranslate nohighlight">\(M_7 = 127\)</span>, both prime.</p>
+<p><strong>2.</strong> No. The exponent 12 is composite, so <span class="math notranslate nohighlight">\(2^{12} - 1\)</span> is composite by Theorem 3.4.2 (for example, <span class="math notranslate nohighlight">\(2^3 - 1 = 7\)</span> divides it; <span class="math notranslate nohighlight">\(4095 = 7\cdot 585\)</span>).</p>
+</div>
+</section>
+<section id="counterexamples-and-flawed-proofs">
+<h2>3.4.5 Counterexamples and flawed proofs<a class="headerlink" href="#counterexamples-and-flawed-proofs" title="Link to this heading">#</a></h2>
+<div class="admonition-where-is-the-error admonition">
+<p class="admonition-title">Where is the error?</p>
+<p>A student writes: <em>“<span class="math notranslate nohighlight">\(F_0, F_1, F_2, F_3, F_4\)</span> are all prime, so by the pattern <span class="math notranslate nohighlight">\(F_k\)</span> is prime for every <span class="math notranslate nohighlight">\(k\)</span>.”</em></p>
+<p><strong>What is wrong?</strong> Five cases are not a proof for all <span class="math notranslate nohighlight">\(k\)</span>, and the claim is false: <span class="math notranslate nohighlight">\(F_5 = 641\cdot 6700417\)</span> (Theorem 3.4.6). This is exactly the mistake Fermat made, and the first counterexample was found by Euler. A correct statement from the same facts is: “<span class="math notranslate nohighlight">\(F_0, \dots, F_4\)</span> are prime, and <span class="math notranslate nohighlight">\(F_5\)</span> is composite.”</p>
+</div>
+<p><strong>Is it true?</strong> “If <span class="math notranslate nohighlight">\(p\)</span> is prime then <span class="math notranslate nohighlight">\(2^p - 1\)</span> is prime.” False: <span class="math notranslate nohighlight">\(p = 11\)</span>.</p>
+<p><strong>Is it true?</strong> “If <span class="math notranslate nohighlight">\(2^n - 1\)</span> is composite then <span class="math notranslate nohighlight">\(n\)</span> is composite.” False for the same reason: <span class="math notranslate nohighlight">\(2^{11} - 1\)</span> is composite but <span class="math notranslate nohighlight">\(11\)</span> is prime. The <em>true</em> statement is the contrapositive of Theorem 3.4.2.</p>
+</section>
+<section id="now-do-it-in-python">
+<h2>3.4.6 Now do it in Python<a class="headerlink" href="#now-do-it-in-python" title="Link to this heading">#</a></h2>
+<p><strong>A table of Mersenne numbers.</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">is_prime</span><span class="p">(</span><span class="n">m</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">m</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span> <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">if</span> <span class="n">m</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span> <span class="k">return</span> <span class="n">m</span> <span class="o">==</span> <span class="mi">2</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="mi">3</span>
+    <span class="k">while</span> <span class="n">d</span> <span class="o">*</span> <span class="n">d</span> <span class="o">&lt;=</span> <span class="n">m</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">m</span> <span class="o">%</span> <span class="n">d</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span> <span class="k">return</span> <span class="kc">False</span>
+        <span class="n">d</span> <span class="o">+=</span> <span class="mi">2</span>
+    <span class="k">return</span> <span class="kc">True</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">spf</span><span class="p">(</span><span class="n">m</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">m</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span> <span class="k">return</span> <span class="mi">2</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="mi">3</span>
+    <span class="k">while</span> <span class="n">d</span> <span class="o">*</span> <span class="n">d</span> <span class="o">&lt;=</span> <span class="n">m</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">m</span> <span class="o">%</span> <span class="n">d</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span> <span class="k">return</span> <span class="n">d</span>
+        <span class="n">d</span> <span class="o">+=</span> <span class="mi">2</span>
+    <span class="k">return</span> <span class="n">m</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"n, 2^n - 1, prime?, smallest factor:"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">15</span><span class="p">):</span>
+    <span class="n">M</span> <span class="o">=</span> <span class="mi">2</span><span class="o">**</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">n</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">M</span><span class="si">:</span><span class="s2">6d</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">is_prime</span><span class="p">(</span><span class="n">M</span><span class="p">)</span><span class="si">!s:</span><span class="s2">5</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">spf</span><span class="p">(</span><span class="n">M</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Among <span class="math notranslate nohighlight">\(n = 2, \dots, 14\)</span> the Mersenne numbers are prime exactly for <span class="math notranslate nohighlight">\(n = 2, 3, 5, 7, 13\)</span>. Every composite exponent gives a composite number, as Theorem 3.4.2 predicts; and the prime exponent <span class="math notranslate nohighlight">\(n = 11\)</span> gives <span class="math notranslate nohighlight">\(2047 = 23\cdot 89\)</span>.</p>
+<p><strong>The Lucas–Lehmer test.</strong> Python integers have no size limit, so we can square 400-digit numbers exactly:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">lucas_lehmer</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">p</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span> <span class="k">return</span> <span class="kc">True</span>
+    <span class="n">M</span> <span class="o">=</span> <span class="mi">2</span><span class="o">**</span><span class="n">p</span> <span class="o">-</span> <span class="mi">1</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="mi">4</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">p</span> <span class="o">-</span> <span class="mi">2</span><span class="p">):</span>
+        <span class="n">s</span> <span class="o">=</span> <span class="p">(</span><span class="n">s</span> <span class="o">*</span> <span class="n">s</span> <span class="o">-</span> <span class="mi">2</span><span class="p">)</span> <span class="o">%</span> <span class="n">M</span>
+    <span class="k">return</span> <span class="n">s</span> <span class="o">==</span> <span class="mi">0</span>
+
+<span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+<span class="n">ps</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1300</span><span class="p">)</span> <span class="k">if</span> <span class="n">is_prime</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="ow">and</span> <span class="n">lucas_lehmer</span><span class="p">(</span><span class="n">p</span><span class="p">)]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"exponents p &lt; 1300 with 2^p - 1 prime:"</span><span class="p">,</span> <span class="n">ps</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"seconds:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">t0</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"agrees with trial division for p &lt;= 31:"</span><span class="p">,</span>
+      <span class="nb">all</span><span class="p">(</span><span class="n">lucas_lehmer</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="o">==</span> <span class="n">is_prime</span><span class="p">(</span><span class="mi">2</span><span class="o">**</span><span class="n">p</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">32</span><span class="p">)</span> <span class="k">if</span> <span class="n">is_prime</span><span class="p">(</span><span class="n">p</span><span class="p">)))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"digits of 2^1279 - 1:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="mi">2</span><span class="o">**</span><span class="mi">1279</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)))</span>
+</pre></div>
+</div>
+<p>The test finds exactly the 15 exponents <span class="math notranslate nohighlight">\(2, 3, 5, 7, 13, 17, 19, 31, 61, 89, 107, 127, 521, 607, 1279\)</span>, and it agrees with trial division where trial division is feasible (<span class="math notranslate nohighlight">\(p \le 31\)</span>). The last prime, <span class="math notranslate nohighlight">\(2^{1279} - 1\)</span>, has 386 digits. (The running time depends on your computer; here it was a fraction of a second.) Since the Lucas–Lehmer test is a theorem we did not prove, treat this agreement with trial division as a <em>check on our code</em>, not as a proof of the theorem.</p>
+<p><strong>Fermat numbers.</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">F</span> <span class="o">=</span> <span class="p">[</span><span class="mi">2</span><span class="o">**</span><span class="p">(</span><span class="mi">2</span><span class="o">**</span><span class="n">k</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">7</span><span class="p">)]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"F0..F4:"</span><span class="p">,</span> <span class="n">F</span><span class="p">[:</span><span class="mi">5</span><span class="p">],</span> <span class="s2">"| all prime:"</span><span class="p">,</span> <span class="nb">all</span><span class="p">(</span><span class="n">is_prime</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">F</span><span class="p">[:</span><span class="mi">5</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"F5 ="</span><span class="p">,</span> <span class="n">F</span><span class="p">[</span><span class="mi">5</span><span class="p">],</span> <span class="s2">"= 641 *"</span><span class="p">,</span> <span class="n">F</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span> <span class="o">//</span> <span class="mi">641</span><span class="p">,</span> <span class="s2">"| remainder:"</span><span class="p">,</span> <span class="n">F</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span> <span class="o">%</span> <span class="mi">641</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"641 = 5*2^7+1 ="</span><span class="p">,</span> <span class="mi">5</span> <span class="o">*</span> <span class="mi">2</span><span class="o">**</span><span class="mi">7</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"= 2^4+5^4 ="</span><span class="p">,</span> <span class="mi">2</span><span class="o">**</span><span class="mi">4</span> <span class="o">+</span> <span class="mi">5</span><span class="o">**</span><span class="mi">4</span><span class="p">,</span> <span class="s2">"| 2^32 mod 641 ="</span><span class="p">,</span> <span class="nb">pow</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">641</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"F6 divisible by 274177:"</span><span class="p">,</span> <span class="n">F</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span> <span class="o">%</span> <span class="mi">274177</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"F_k - 2 = F_0...F_(k-1) for k = 1..6:"</span><span class="p">,</span> <span class="nb">all</span><span class="p">(</span><span class="n">F</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">==</span> <span class="n">math</span><span class="o">.</span><span class="n">prod</span><span class="p">(</span><span class="n">F</span><span class="p">[:</span><span class="n">k</span><span class="p">])</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">7</span><span class="p">)))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"pairwise gcd of F0..F6 all 1:"</span><span class="p">,</span> <span class="nb">all</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">gcd</span><span class="p">(</span><span class="n">F</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">F</span><span class="p">[</span><span class="n">j</span><span class="p">])</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span><span class="p">)))</span>
+</pre></div>
+</div>
+<p>The first five Fermat numbers 3, 5, 17, 257, 65537 are prime. Euler’s factorization <span class="math notranslate nohighlight">\(F_5 = 4294967297 = 641\cdot 6700417\)</span> checks out, and <span class="math notranslate nohighlight">\(2^{32} \bmod 641 = 640 = -1\)</span>, exactly as in Theorem 3.4.6. We also see that <span class="math notranslate nohighlight">\(F_6\)</span> is divisible by 274177, that <span class="math notranslate nohighlight">\(F_k - 2 = F_0\cdots F_{k-1}\)</span> for <span class="math notranslate nohighlight">\(k \le 6\)</span>, and that all 21 pairs among <span class="math notranslate nohighlight">\(F_0, \dots, F_6\)</span> have gcd 1. As evidence for the identity and the coprimality this is only a check up to <span class="math notranslate nohighlight">\(k = 6\)</span>; Theorem 3.4.7 is the proof.</p>
+</section>
+<section id="data-science-connection">
+<h2>3.4.7 Data science connection<a class="headerlink" href="#data-science-connection" title="Link to this heading">#</a></h2>
+<p><strong>A random number generator with a Mersenne prime modulus.</strong> A <em>linear congruential generator</em> produces a stream of pseudo-random integers by repeating <span class="math notranslate nohighlight">\(x \mapsto a x \bmod m\)</span>. The classic “minimal standard” generator of Park and Miller (1988) uses the Mersenne prime <span class="math notranslate nohighlight">\(m = 2^{31} - 1\)</span> and multiplier <span class="math notranslate nohighlight">\(a = 16807\)</span>. Since <span class="math notranslate nohighlight">\(2^{31} - 1\)</span> is prime (the Lucas–Lehmer test above confirms it), the generator can cycle through every nonzero value; we study when and why in Lectures 4.1 and 6.5. Here we just run it:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">M31</span> <span class="o">=</span> <span class="mi">2</span><span class="o">**</span><span class="mi">31</span> <span class="o">-</span> <span class="mi">1</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"2^31 - 1 prime (Lucas-Lehmer):"</span><span class="p">,</span> <span class="n">lucas_lehmer</span><span class="p">(</span><span class="mi">31</span><span class="p">))</span>
+<span class="n">x</span><span class="p">,</span> <span class="n">out</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">10001</span><span class="p">):</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="p">(</span><span class="mi">16807</span> <span class="o">*</span> <span class="n">x</span><span class="p">)</span> <span class="o">%</span> <span class="n">M31</span>
+    <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;=</span> <span class="mi">5</span> <span class="ow">or</span> <span class="n">i</span> <span class="o">==</span> <span class="mi">10000</span><span class="p">:</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">i</span><span class="p">,</span> <span class="n">x</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Park-Miller (a = 16807, m = 2^31 - 1, seed 1):"</span><span class="p">,</span> <span class="n">out</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The first five values are 16807, 282475249, 1622650073, 984943658, and 1144108930, and the 10,000th is 1043618065, the value that Park and Miller published as a test for implementations (we recomputed it here, which is the check).</p>
+<p><strong>Why a Mersenne modulus is convenient.</strong> Reducing a number modulo <span class="math notranslate nohighlight">\(2^{31} - 1\)</span> does not need a division: since <span class="math notranslate nohighlight">\(2^{31} \equiv 1 \pmod{2^{31} - 1}\)</span>, we can split a number into its low 31 bits and the rest and add them:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="n">big</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="o">**</span><span class="mi">62</span><span class="p">,</span> <span class="mi">100000</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+<span class="n">fast</span> <span class="o">=</span> <span class="p">(</span><span class="n">big</span> <span class="o">&amp;</span> <span class="n">M31</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="n">big</span> <span class="o">&gt;&gt;</span> <span class="mi">31</span><span class="p">)</span>               <span class="c1"># low 31 bits + the rest</span>
+<span class="n">fast</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">fast</span> <span class="o">&gt;=</span> <span class="n">M31</span><span class="p">,</span> <span class="n">fast</span> <span class="o">-</span> <span class="n">M31</span><span class="p">,</span> <span class="n">fast</span><span class="p">)</span>
+<span class="n">fast</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">fast</span> <span class="o">&gt;=</span> <span class="n">M31</span><span class="p">,</span> <span class="n">fast</span> <span class="o">-</span> <span class="n">M31</span><span class="p">,</span> <span class="n">fast</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"shift-and-add equals % (2^31-1) on 100000 random 62-bit numbers:"</span><span class="p">,</span> <span class="nb">bool</span><span class="p">((</span><span class="n">fast</span> <span class="o">==</span> <span class="n">big</span> <span class="o">%</span> <span class="n">M31</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()))</span>
+</pre></div>
+</div>
+<p>The shortcut agrees with <code class="docutils literal notranslate"><span class="pre">%</span></code> on all 100,000 random 62-bit numbers. (Exercise 12 asks you to prove why it works.)</p>
+<p><strong>How does the test scale?</strong> The Lucas–Lehmer test does <span class="math notranslate nohighlight">\(p - 2\)</span> squarings of numbers about <span class="math notranslate nohighlight">\(p\)</span> bits long, so its time grows quickly with <span class="math notranslate nohighlight">\(p\)</span>. We time it:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ps_t</span> <span class="o">=</span> <span class="p">[</span><span class="mi">521</span><span class="p">,</span> <span class="mi">607</span><span class="p">,</span> <span class="mi">1279</span><span class="p">,</span> <span class="mi">2203</span><span class="p">,</span> <span class="mi">2281</span><span class="p">]</span>
+<span class="n">ts</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">ps_t</span><span class="p">:</span>
+    <span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">();</span> <span class="n">lucas_lehmer</span><span class="p">(</span><span class="n">p</span><span class="p">);</span> <span class="n">ts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">t0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"seconds:"</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">ps_t</span><span class="p">,</span> <span class="p">[</span><span class="nb">round</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">ts</span><span class="p">])))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"log-log slope of time against p:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">polyfit</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">ps_t</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">ts</span><span class="p">),</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]),</span> <span class="mi">2</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>In our run the times were between a millisecond and a few hundredths of a second, with a log-log slope between about 2.5 and 2.8 in repeated runs: roughly, doubling <span class="math notranslate nohighlight">\(p\)</span> multiplies the time by 6 to 7. The exact times and slope depend on your computer and on timing noise at these small durations, so treat the slope as a rough indication that the cost grows faster than quadratically.</p>
+<p><img alt="Figure 3.4" src="../_images/fig_3_4_mersenne_fermat.png" /></p>
+<p><em>Figure 3.4. Left: the number of digits of the first 15 Mersenne primes on a log scale; the digit count is roughly <span class="math notranslate nohighlight">\(0.301\,p\)</span> (the horizontal axis counts the Mersenne primes, starting from index 0 for <span class="math notranslate nohighlight">\(2^2 - 1\)</span>). Right: the digits of the Fermat numbers <span class="math notranslate nohighlight">\(F_0, \dots, F_5\)</span> grow roughly like <span class="math notranslate nohighlight">\(0.3\cdot 2^k\)</span>, because the exponent doubles at each step.</em></p>
+<p><strong>Reading the result.</strong> Exact big-integer arithmetic lets us verify claims about numbers with hundreds of digits in a fraction of a second, but the <em>theory</em> (Theorem 3.4.2, Theorem 3.4.7) is what tells us which numbers are worth testing. For instance, we only test prime exponents, which removes most candidates before any computation.</p>
+<p><strong>Looking ahead.</strong> Unit 4 develops congruences systematically. Fermat’s Little Theorem (Lecture 4.3) will show that every prime factor of <span class="math notranslate nohighlight">\(2^p - 1\)</span> has the form <span class="math notranslate nohighlight">\(2kp + 1\)</span>, and a similar argument shows that every prime factor of <span class="math notranslate nohighlight">\(F_5\)</span> has the form <span class="math notranslate nohighlight">\(64k + 1\)</span>; this is how Euler narrowed the search to 641 <span class="math notranslate nohighlight">\(= 64\cdot 10 + 1\)</span>.</p>
+</section>
+<section id="exercises">
+<h2>3.4.8 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Compute <span class="math notranslate nohighlight">\(2^n - 1\)</span> for <span class="math notranslate nohighlight">\(n = 2, 3, 4, 5, 6, 7\)</span> and mark the primes.</p></li>
+<li><p>Is <span class="math notranslate nohighlight">\(2^{12} - 1\)</span> prime? What does Theorem 3.4.2 say?</p></li>
+<li><p>List <span class="math notranslate nohighlight">\(F_0, F_1, F_2\)</span>.</p></li>
+<li><p>True or false: if <span class="math notranslate nohighlight">\(p\)</span> is prime then <span class="math notranslate nohighlight">\(2^p - 1\)</span> is prime.</p></li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="5">
+<li><p>Factor <span class="math notranslate nohighlight">\(2^6 - 1 = 63\)</span> and <span class="math notranslate nohighlight">\(2^9 - 1 = 511\)</span> and explain, using Theorem 3.4.2, why they have the factors you found.</p></li>
+<li><p>Carry out the Lucas–Lehmer test by hand for <span class="math notranslate nohighlight">\(p = 3\)</span> (<span class="math notranslate nohighlight">\(M = 7\)</span>) and for <span class="math notranslate nohighlight">\(p = 5\)</span> (<span class="math notranslate nohighlight">\(M = 31\)</span>).</p></li>
+<li><p>Show that <span class="math notranslate nohighlight">\(F_3 = 257\)</span> is prime, by testing primes up to its square root.</p></li>
+<li><p>Verify <span class="math notranslate nohighlight">\(F_3 - 2 = F_0F_1F_2\)</span>.</p></li>
+</ol>
+</section>
+<section id="intermediate-practice">
+<h3>Intermediate Practice<a class="headerlink" href="#intermediate-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="9">
+<li><p>Prove that <span class="math notranslate nohighlight">\(3 \mid 2^n + 1\)</span> for every odd <span class="math notranslate nohighlight">\(n\)</span>.</p></li>
+<li><p>Prove that for every <span class="math notranslate nohighlight">\(k \ge 2\)</span>, the last digit of <span class="math notranslate nohighlight">\(F_k\)</span> is 7. (Hint: the last digit of <span class="math notranslate nohighlight">\(2^{4j}\)</span> is 6.)</p></li>
+<li><p>Show that <span class="math notranslate nohighlight">\(23 \mid 2^{11} - 1\)</span> by computing <span class="math notranslate nohighlight">\(2^{11} \bmod 23\)</span>.</p></li>
+<li><p>Prove that for every positive integer <span class="math notranslate nohighlight">\(x\)</span>, <span class="math notranslate nohighlight">\(x \equiv (x \bmod 2^{31}) + \lfloor x / 2^{31} \rfloor \pmod{2^{31} - 1}\)</span>. This is why shift-and-add works for the Mersenne modulus.</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="13">
+<li><p><strong>Valid or invalid?</strong> “Theorem 3.4.2 says that if <span class="math notranslate nohighlight">\(n\)</span> is prime, then <span class="math notranslate nohighlight">\(2^n - 1\)</span> is prime.” Is this what the theorem says? Find the correct statement and a counterexample to the wrong one.</p></li>
+<li><p><strong>Counterexample or proof?</strong> Decide: “<span class="math notranslate nohighlight">\(F_k\)</span> is prime for every <span class="math notranslate nohighlight">\(k \ge 0\)</span>.” Prove it or find a counterexample.</p></li>
+<li><p><strong>Is it true?</strong> “If <span class="math notranslate nohighlight">\(m\)</span> is a power of 2, then <span class="math notranslate nohighlight">\(2^m + 1\)</span> is prime.” This is the converse of Theorem 3.4.5. Test it for <span class="math notranslate nohighlight">\(m = 1, 2, 4, 8, 16, 32\)</span> and decide.</p></li>
+<li><p><strong>Is it true?</strong> “Any two distinct Fermat numbers are relatively prime.” Test it for <span class="math notranslate nohighlight">\(F_0, \dots, F_6\)</span> and then prove it.</p></li>
+</ol>
+</section>
+<section id="python-practice">
+<h3>Python Practice<a class="headerlink" href="#python-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="17">
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">lucas_lehmer</span></code> to list all Mersenne prime exponents up to 500. How many are there?</p></li>
+<li><p>Verify the Park–Miller check value, the 10,000th term, from seed 1. Then try seed 2 and compare it with the seed-1 sequence; what do you notice?</p></li>
+<li><p>Time <code class="docutils literal notranslate"><span class="pre">lucas_lehmer</span></code> for <span class="math notranslate nohighlight">\(p = 521, 607, 1279, 2203, 2281, 3217\)</span> and fit a line to <span class="math notranslate nohighlight">\(\log(\text{time})\)</span> against <span class="math notranslate nohighlight">\(\log p\)</span>. Compare your slope with the 2.5 to 2.8 range we saw.</p></li>
+</ol>
+</section>
+<section id="visualization-practice">
+<h3>Visualization Practice<a class="headerlink" href="#visualization-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="20">
+<li><p>Plot the number of digits of <span class="math notranslate nohighlight">\(2^p - 1\)</span> against <span class="math notranslate nohighlight">\(p\)</span> for the 15 Mersenne primes known here, and add the line <span class="math notranslate nohighlight">\(y = p \log_{10} 2\)</span>. Describe what you see.</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="21">
+<li><p>Prove that <span class="math notranslate nohighlight">\(\gcd(2^a - 1, 2^b - 1) = 2^{\gcd(a, b)} - 1\)</span>. (Hint: imitate Euclid’s Algorithm on the exponents: <span class="math notranslate nohighlight">\(2^a - 1 = 2^{a-b}(2^b - 1) + (2^{a-b} - 1)\)</span>.)</p></li>
+<li><p>Show that the number of digits of <span class="math notranslate nohighlight">\(2^p - 1\)</span> is <span class="math notranslate nohighlight">\(\lfloor p \log_{10} 2\rfloor + 1\)</span> and use it to confirm that <span class="math notranslate nohighlight">\(2^{1279} - 1\)</span> has 386 digits.</p></li>
+</ol>
+</section>
+<section id="hints-and-solutions">
+<h3>Hints and Solutions<a class="headerlink" href="#hints-and-solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p>3, 7, 15, 31, 63, 127; the primes are 3, 7, 31, 127.</p></li>
+<li><p>No: 12 is composite, so <span class="math notranslate nohighlight">\(2^{12} - 1\)</span> is composite (for example <span class="math notranslate nohighlight">\(7 \mid 4095\)</span>).</p></li>
+<li><p><span class="math notranslate nohighlight">\(F_0 = 3\)</span>, <span class="math notranslate nohighlight">\(F_1 = 5\)</span>, <span class="math notranslate nohighlight">\(F_2 = 17\)</span>.</p></li>
+<li><p>False: <span class="math notranslate nohighlight">\(p = 11\)</span> gives <span class="math notranslate nohighlight">\(2047 = 23\cdot 89\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<ol class="arabic simple" start="5">
+<li><p><span class="math notranslate nohighlight">\(63 = 3^2\cdot 7\)</span> (the factors <span class="math notranslate nohighlight">\(2^2 - 1 = 3\)</span> and <span class="math notranslate nohighlight">\(2^3 - 1 = 7\)</span> appear because <span class="math notranslate nohighlight">\(2 \mid 6\)</span> and <span class="math notranslate nohighlight">\(3 \mid 6\)</span>); <span class="math notranslate nohighlight">\(511 = 7\cdot 73\)</span> (the factor <span class="math notranslate nohighlight">\(2^3 - 1 = 7\)</span> appears because <span class="math notranslate nohighlight">\(3 \mid 9\)</span>).</p></li>
+<li><p><span class="math notranslate nohighlight">\(p = 3\)</span>: <span class="math notranslate nohighlight">\(s_0 = 4\)</span>, <span class="math notranslate nohighlight">\(s_1 = 14 \equiv 0 \pmod 7\)</span>, so 7 is prime. <span class="math notranslate nohighlight">\(p = 5\)</span>: see Example 3.4.1.</p></li>
+<li><p><span class="math notranslate nohighlight">\(257 = 2\cdot 128 + 1\)</span> is odd; digit sum 14 (not divisible by 3); does not end in 0 or 5; <span class="math notranslate nohighlight">\(257 = 7\cdot 36 + 5\)</span>, <span class="math notranslate nohighlight">\(257 = 11\cdot 23 + 4\)</span>, <span class="math notranslate nohighlight">\(257 = 13\cdot 19 + 10\)</span>. None divides, and <span class="math notranslate nohighlight">\(17^2 = 289 &gt; 257\)</span>, so 257 is prime.</p></li>
+<li><p><span class="math notranslate nohighlight">\(F_3 - 2 = 255 = 3\cdot 5\cdot 17\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Intermediate Practice</p>
+<ol class="arabic simple" start="9">
+<li><p>For odd <span class="math notranslate nohighlight">\(n\)</span>, <span class="math notranslate nohighlight">\(2^n \equiv (-1)^n = -1 \pmod 3\)</span> because <span class="math notranslate nohighlight">\(2 \equiv -1\)</span>. So <span class="math notranslate nohighlight">\(2^n + 1 \equiv 0 \pmod 3\)</span>.</p></li>
+<li><p>For <span class="math notranslate nohighlight">\(k \ge 2\)</span>, <span class="math notranslate nohighlight">\(2^k\)</span> is a multiple of 4, so <span class="math notranslate nohighlight">\(2^{2^k} = 16^{2^{k-2}}\)</span>; every power of 16 ends in 6, so <span class="math notranslate nohighlight">\(F_k\)</span> ends in 7.</p></li>
+<li><p><span class="math notranslate nohighlight">\(2^{11} = 2048 = 89\cdot 23 + 1\)</span>, so <span class="math notranslate nohighlight">\(2^{11} \equiv 1 \pmod{23}\)</span> and <span class="math notranslate nohighlight">\(23 \mid 2^{11} - 1\)</span>.</p></li>
+<li><p>Write <span class="math notranslate nohighlight">\(x = q\cdot 2^{31} + r\)</span> with <span class="math notranslate nohighlight">\(0 \le r &lt; 2^{31}\)</span> (so <span class="math notranslate nohighlight">\(q = \lfloor x/2^{31}\rfloor\)</span> and <span class="math notranslate nohighlight">\(r = x \bmod 2^{31}\)</span>). Since <span class="math notranslate nohighlight">\(2^{31} \equiv 1 \pmod{2^{31} - 1}\)</span>, <span class="math notranslate nohighlight">\(x \equiv q + r\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<ol class="arabic simple" start="13">
+<li><p>No. The theorem says that <span class="math notranslate nohighlight">\(2^n - 1\)</span> prime <em>implies</em> <span class="math notranslate nohighlight">\(n\)</span> prime. The reverse is false: <span class="math notranslate nohighlight">\(n = 11\)</span> is prime but <span class="math notranslate nohighlight">\(2^{11} - 1 = 2047 = 23\cdot 89\)</span>.</p></li>
+<li><p>False: <span class="math notranslate nohighlight">\(F_5 = 641\cdot 6700417\)</span>.</p></li>
+<li><p>False: <span class="math notranslate nohighlight">\(m = 32\)</span> gives <span class="math notranslate nohighlight">\(F_5\)</span>, composite. The converse of Theorem 3.4.5 fails.</p></li>
+<li><p>True (Theorem 3.4.7). The gcds are all 1 for <span class="math notranslate nohighlight">\(F_0, \dots, F_6\)</span>, and the proof shows a common divisor divides 2.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Hints for Python, Visualization, and Challenge problems</p>
+<p><strong>17.</strong> The exponents up to 500 are 2, 3, 5, 7, 13, 17, 19, 31, 61, 89, 107, 127: twelve of them.</p>
+<p><strong>18.</strong> The 10,000th term from seed 1 is 1043618065. From seed 2 the sequence is exactly twice the seed-1 sequence modulo <span class="math notranslate nohighlight">\(2^{31} - 1\)</span> (because <span class="math notranslate nohighlight">\(x \mapsto 16807x\)</span> is linear), so the streams are not independent.</p>
+<p><strong>19.</strong> Use <code class="docutils literal notranslate"><span class="pre">np.polyfit(np.log(p),</span> <span class="pre">np.log(t),</span> <span class="pre">1)[0]</span></code>. The slope for these sizes is between 2 and 3 in our run; timing noise matters at millisecond scales.</p>
+<p><strong>20.</strong> Use <code class="docutils literal notranslate"><span class="pre">np.log10(2)</span> <span class="pre">*</span> <span class="pre">p</span></code> for the line; the points lie just above it, because the digits are <span class="math notranslate nohighlight">\(\lfloor p \log_{10} 2\rfloor + 1\)</span>.</p>
+<p><strong>21.</strong> Let <span class="math notranslate nohighlight">\(d = \gcd(2^a - 1, 2^b - 1)\)</span> with <span class="math notranslate nohighlight">\(a &gt; b\)</span>. From <span class="math notranslate nohighlight">\(2^a - 1 = 2^{a-b}(2^b - 1) + (2^{a-b} - 1)\)</span> we get <span class="math notranslate nohighlight">\(\gcd(2^a - 1, 2^b - 1) = \gcd(2^b - 1, 2^{a-b} - 1)\)</span> (since <span class="math notranslate nohighlight">\(\gcd(u, v) = \gcd(u - kv, v)\)</span>). This mirrors the subtraction step <span class="math notranslate nohighlight">\(\gcd(a, b) = \gcd(b, a - b)\)</span>, so repeated steps end at <span class="math notranslate nohighlight">\(2^{\gcd(a,b)} - 1\)</span>.</p>
+<p><strong>22.</strong> A positive integer <span class="math notranslate nohighlight">\(N\)</span> has <span class="math notranslate nohighlight">\(\lfloor \log_{10} N\rfloor + 1\)</span> digits. The numbers <span class="math notranslate nohighlight">\(2^p - 1\)</span> and <span class="math notranslate nohighlight">\(2^p\)</span> have the same number of digits, because <span class="math notranslate nohighlight">\(2^p\)</span> is never a power of 10 for <span class="math notranslate nohighlight">\(p \ge 1\)</span>. So the digit count is <span class="math notranslate nohighlight">\(\lfloor p\log_{10} 2\rfloor + 1\)</span>. For <span class="math notranslate nohighlight">\(p = 1279\)</span>: <span class="math notranslate nohighlight">\(1279\cdot 0.30103 \approx 385.03\)</span>, so there are <span class="math notranslate nohighlight">\(385 + 1 = 386\)</span> digits.</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>3.4.9 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p><strong>Mersenne numbers</strong> <span class="math notranslate nohighlight">\(M_n = 2^n - 1\)</span> can be prime only when <span class="math notranslate nohighlight">\(n\)</span> is prime (Theorem 3.4.2), but not every prime exponent works (<span class="math notranslate nohighlight">\(M_{11} = 23\cdot 89\)</span>); the exponents below 1300 that do work are 2, 3, 5, 7, 13, 17, 19, 31, 61, 89, 107, 127, 521, 607, and 1279, and the Lucas–Lehmer test (stated, not proved) checks them with <span class="math notranslate nohighlight">\(p - 2\)</span> squarings. <strong>Fermat numbers</strong> <span class="math notranslate nohighlight">\(F_k = 2^{2^k} + 1\)</span> can be prime only when the exponent is a power of 2 (Theorem 3.4.5); <span class="math notranslate nohighlight">\(F_0, \dots, F_4\)</span> are prime but <span class="math notranslate nohighlight">\(F_5 = 641\cdot 6700417\)</span>, and <span class="math notranslate nohighlight">\(F_k - 2 = F_0\cdots F_{k-1}\)</span> makes the Fermat numbers pairwise relatively prime. In both families a pattern that held for the first few cases failed at the next one, a reminder that examples are not proof. In Python, exact big-integer arithmetic ran the Lucas–Lehmer test for exponents up to 1279 in a fraction of a second, and the Mersenne prime <span class="math notranslate nohighlight">\(2^{31} - 1\)</span> served as the modulus of the Park–Miller random number generator.</p>
+<div class="note admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>In 60 seconds, explain to a classmate <em>why <span class="math notranslate nohighlight">\(2^{11} - 1\)</span> is a counterexample to the idea that <span class="math notranslate nohighlight">\(2^p - 1\)</span> is prime for every prime <span class="math notranslate nohighlight">\(p\)</span></em>, and say what Theorem 3.4.2 does guarantee. Use the words “necessary” and “sufficient”.</p>
+</div>
+<p><em>Parallel reading:</em> Burton, <em>Elementary Number Theory</em>, Section 11.3 (Mersenne Primes and Amicable Numbers) and Section 11.4 (Fermat Numbers); Rosen, <em>Elementary Number Theory and Its Applications</em>, Section 2.4 (Factorization Methods and the Fermat Numbers) and Section 6.3 (Perfect Numbers and Mersenne Primes).</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch03"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="03-perfect-numbers.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">3.3 Perfect Numbers</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="05-euler-phi.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">3.5 Euler’s Phi Function</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mersenne-numbers">3.4.1 Mersenne numbers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-test-for-mersenne-primes">3.4.2 A test for Mersenne primes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fermat-numbers">3.4.3 Fermat numbers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">3.4.4 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">3.4.5 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">3.4.6 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">3.4.7 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">3.4.8 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">3.4.9 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

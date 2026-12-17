@@ -1,0 +1,1111 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>1.1 GCD and LCM &#8212; MTSC 317 Number Theory for Data Science</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "Q": "\\mathbb{Q}", "R": "\\mathbb{R}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch01/01-gcd-lcm';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="1.2 The Division Algorithm" href="02-division-algorithm.html" />
+    <link rel="prev" title="Unit 1: Divisibility" href="00-overview.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">MTSC 317 Number Theory for Data Science</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    MTSC 317 Number Theory for Data Science
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Lecture Notes</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview.html">Unit 1: Divisibility</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">1.1 GCD and LCM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-division-algorithm.html">1.2 The Division Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-euclidean-algorithm.html">1.3 Euclid’s Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-linear-combinations.html">1.4 Linear Combinations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-congruences.html">1.5 Congruences</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch02/00-overview.html">Unit 2: Prime Numbers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/01-fundamental-theorem.html">2.1 The Fundamental Theorem of Arithmetic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/02-unique-factorization.html">2.2 Unique Factorization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/03-infinitude-of-primes.html">2.3 The Infinitude of Primes</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch03/00-overview.html">Unit 3: Numerical Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/01-sum-of-divisors.html">3.1 The Sum of Divisors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/02-multiplicative-functions.html">3.2 Multiplicative Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/03-perfect-numbers.html">3.3 Perfect Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/04-mersenne-fermat.html">3.4 Mersenne and Fermat Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/05-euler-phi.html">3.5 Euler’s Phi Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/06-mobius-inversion.html">3.6 Möbius Inversion</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch04/00-overview.html">Unit 4: Congruence Classes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/01-linear-recurrences.html">4.1 Congruences and Solving Linear Recurrences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/02-chinese-remainder-theorem.html">4.2 The Chinese Remainder Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/03-fermats-little-theorem.html">4.3 Fermat’s Little Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/04-eulers-theorem.html">4.4 Euler’s Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/05-primality.html">4.5 Primality Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/06-public-key-cryptosystems.html">4.6 Public Key Cryptosystems</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch05/00-overview.html">Unit 5: Congruences of Higher Degree</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/01-polynomial-congruences.html">5.1 Polynomial Congruences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/02-prime-power-moduli.html">5.2 Prime Power Moduli</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/03-quadratic-residues.html">5.3 Quadratic Residues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/04-quadratic-reciprocity.html">5.4 Quadratic Reciprocity</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview.html">Unit 6: Theory over the Reals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/01-rational-and-irrational-numbers.html">6.1 Rational and Irrational Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/02-finite-continued-fractions.html">6.2 Finite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/03-infinite-continued-fractions.html">6.3 Infinite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/04-decimal-representation.html">6.4 Decimal Representation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/05-lagranges-theorem-and-primitive-roots.html">6.5 Lagrange’s Theorem and Primitive Roots</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview.html">Unit 7: Diophantine Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/01-pythagorean-triples.html">7.1 Pythagorean Triples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/02-sums-of-two-squares.html">7.2 Sums of Two Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/03-sums-of-four-squares.html">7.3 Sums of Four Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/04-sums-of-five-squares.html">7.4 Sums of Five Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/05-pells-equation.html">7.5 Pell’s Equation</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/amokorie/number-theory" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/ch01/01-gcd-lcm.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>1.1 GCD and LCM</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-divisibility">1.1.1 Why divisibility?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#divisibility-definition-and-basic-properties">1.1.2 Divisibility: definition and basic properties</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#greatest-common-divisor">1.1.3 Greatest common divisor</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#least-common-multiple">1.1.4 Least common multiple</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">1.1.5 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">1.1.6 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">1.1.7 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">1.1.8 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">1.1.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">1.1.10 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="gcd-and-lcm">
+<h1>1.1 GCD and LCM<a class="headerlink" href="#gcd-and-lcm" title="Link to this heading">#</a></h1>
+<p>Two pipeline jobs run every 6 and every 8 minutes. When do they next start in the same minute? An image is 1366 × 768 pixels. What is its aspect ratio in lowest terms? Both questions ask about integers that divide other integers, and both are answered by the <strong>greatest common divisor</strong> and the <strong>least common multiple</strong>. In this lecture we define divisibility carefully, prove the facts we need, learn to compute gcds and lcms by hand, and then let Python do it for whole columns of data.</p>
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>1.1.1 Why divisibility?</p></li>
+<li><p>1.1.2 Divisibility: definition and basic properties</p></li>
+<li><p>1.1.3 Greatest common divisor</p></li>
+<li><p>1.1.4 Least common multiple</p></li>
+<li><p>1.1.5 Do it by hand</p></li>
+<li><p>1.1.6 Counterexamples and flawed proofs</p></li>
+<li><p>1.1.7 Now do it in Python</p></li>
+<li><p>1.1.8 Data science connection</p></li>
+<li><p>1.1.9 Exercises</p></li>
+<li><p>1.1.10 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-lecture admonition">
+<p class="admonition-title">Objectives for this lecture</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>that <span class="math notranslate nohighlight">\(a \mid b\)</span> is a statement about whether an integer multiplier exists (<span class="math notranslate nohighlight">\(b = ac\)</span>), not about a fraction;</p></li>
+<li><p>that a nonzero integer has only finitely many divisors, which is why a <em>greatest</em> common divisor always exists;</p></li>
+<li><p>that the gcd and the lcm answer two different questions: the gcd is the largest size that fits evenly into both numbers, and the lcm is the first point where both numbers’ multiples meet. They are linked by <span class="math notranslate nohighlight">\(\gcd(a,b)\cdot\operatorname{lcm}(a,b)=|ab|\)</span>;</p></li>
+<li><p>that one counterexample disproves a claim, while a table of examples, or a computer check, only gives evidence;</p></li>
+<li><p>that reducing a ratio to lowest terms and lining up repeating jobs are both gcd and lcm questions.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>state the definitions of <em>divides</em>, <em>common divisor</em>, <em>gcd</em>, <em>lcm</em>, and <em>relatively prime</em> using correct symbols;</p></li>
+<li><p>list the divisors of an integer and find the gcd and lcm of two small integers by listing and by prime factorization, then check your answer with <span class="math notranslate nohighlight">\(\gcd\cdot\operatorname{lcm}=|ab|\)</span>;</p></li>
+<li><p>prove that divisibility is transitive, that a common divisor divides every linear combination <span class="math notranslate nohighlight">\(bx+cy\)</span>, and that a divisor cannot exceed the number it divides;</p></li>
+<li><p>disprove a false divisibility claim with a counterexample, and point to the exact step where an invalid proof breaks;</p></li>
+<li><p>use <code class="docutils literal notranslate"><span class="pre">math.gcd</span></code>, <code class="docutils literal notranslate"><span class="pre">math.lcm</span></code>, <code class="docutils literal notranslate"><span class="pre">np.gcd</span></code>, and <code class="docutils literal notranslate"><span class="pre">np.lcm</span></code> to reduce every image’s aspect ratio in a DataFrame and to compute a job schedule’s hyperperiod.</p></li>
+</ul>
+</div>
+<section id="why-divisibility">
+<h2>1.1.1 Why divisibility?<a class="headerlink" href="#why-divisibility" title="Link to this heading">#</a></h2>
+<p>Here are three questions that look unrelated.</p>
+<ol class="arabic simple">
+<li><p>A data engineer schedules four jobs with periods of 6, 8, 9, and 10 minutes. After how many minutes do all four start together again?</p></li>
+<li><p>A photo dataset stores <code class="docutils literal notranslate"><span class="pre">width</span></code> and <code class="docutils literal notranslate"><span class="pre">height</span></code> for each image. How can we label each image’s shape (16:9, 4:3, and so on) when the sizes are not exactly standard?</p></li>
+<li><p>A dataset has 1,260 rows. Which numbers of equal-sized batches divide it with nothing left over?</p></li>
+</ol>
+<p>Each one is a question about divisors and multiples. Before we can answer them reliably, we need a precise language, and that language starts with one definition.</p>
+</section>
+<section id="divisibility-definition-and-basic-properties">
+<h2>1.1.2 Divisibility: definition and basic properties<a class="headerlink" href="#divisibility-definition-and-basic-properties" title="Link to this heading">#</a></h2>
+<div class="admonition-definition-1-1-1-divisibility admonition">
+<p class="admonition-title">Definition 1.1.1 (Divisibility)</p>
+<p>Let <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> be integers with <span class="math notranslate nohighlight">\(a \neq 0\)</span>. We say that <strong><span class="math notranslate nohighlight">\(a\)</span> divides <span class="math notranslate nohighlight">\(b\)</span></strong>, and write <span class="math notranslate nohighlight">\(a \mid b\)</span>, if there exists an integer <span class="math notranslate nohighlight">\(c\)</span> such that
+$<span class="math notranslate nohighlight">\(b = ac.\)</span><span class="math notranslate nohighlight">\(
+In that case \)</span>a<span class="math notranslate nohighlight">\( is a **divisor** (or **factor**) of \)</span>b<span class="math notranslate nohighlight">\(, and \)</span>b<span class="math notranslate nohighlight">\( is a **multiple** of \)</span>a<span class="math notranslate nohighlight">\(. If no such integer \)</span>c<span class="math notranslate nohighlight">\( exists, we write \)</span>a \nmid b$.</p>
+</div>
+<p><strong>Example 1.1.1.</strong> <span class="math notranslate nohighlight">\(3 \mid 18\)</span> because <span class="math notranslate nohighlight">\(18 = 3 \cdot 6\)</span>. Also <span class="math notranslate nohighlight">\(-5 \mid 90\)</span> because <span class="math notranslate nohighlight">\(90 = (-5)(-18)\)</span>. And <span class="math notranslate nohighlight">\(7 \mid 0\)</span> because <span class="math notranslate nohighlight">\(0 = 7 \cdot 0\)</span>. But <span class="math notranslate nohighlight">\(5 \nmid 17\)</span>: the multiples of 5 near 17 are 15 and 20, and neither is 17.</p>
+<p><strong>Example 1.1.2.</strong> The positive divisors of 36 are 1, 2, 3, 4, 6, 9, 12, 18, and 36. Every one of them also has a negative partner, so the full set of divisors of 36 is <span class="math notranslate nohighlight">\(\{\pm1, \pm2, \pm3, \pm4, \pm6, \pm9, \pm12, \pm18, \pm36\}\)</span>.</p>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>“<span class="math notranslate nohighlight">\(a \mid b\)</span> means <span class="math notranslate nohighlight">\(a/b\)</span> is a whole number.”</strong> It is the other way round: <span class="math notranslate nohighlight">\(a \mid b\)</span> means <span class="math notranslate nohighlight">\(b/a\)</span> is a whole number. Say it in words: “<span class="math notranslate nohighlight">\(a\)</span> divides <span class="math notranslate nohighlight">\(b\)</span>” means <span class="math notranslate nohighlight">\(a\)</span> goes into <span class="math notranslate nohighlight">\(b\)</span> evenly.</p>
+<p><strong>“Zero divides everything.”</strong> Definition 1.1.1 requires <span class="math notranslate nohighlight">\(a \neq 0\)</span>. The statement <span class="math notranslate nohighlight">\(0 \mid b\)</span> would require <span class="math notranslate nohighlight">\(b = 0 \cdot c = 0\)</span>, so it only makes sense for <span class="math notranslate nohighlight">\(b = 0\)</span>, and we do not use it. The other direction is fine: <strong>every</strong> nonzero integer divides 0.</p>
+<p><strong>“<span class="math notranslate nohighlight">\(a \mid b\)</span> and <span class="math notranslate nohighlight">\(b \mid a\)</span> means <span class="math notranslate nohighlight">\(a = b\)</span>.”</strong> Not quite; see Theorem 1.1.4 below.</p>
+</div>
+<p>We now prove the basic properties. Read each proof slowly: they are our first examples of the <strong>direct proof</strong> method, where we unfold the definition, do some algebra, and fold the definition back up.</p>
+<div class="admonition-theorem-1-1-2-transitivity admonition">
+<p class="admonition-title">Theorem 1.1.2 (Transitivity)</p>
+<p>If <span class="math notranslate nohighlight">\(a \mid b\)</span> and <span class="math notranslate nohighlight">\(b \mid c\)</span>, then <span class="math notranslate nohighlight">\(a \mid c\)</span>.</p>
+</div>
+<p><em>Two-column proof.</em> Assume <span class="math notranslate nohighlight">\(a \mid b\)</span> and <span class="math notranslate nohighlight">\(b \mid c\)</span>. Prove <span class="math notranslate nohighlight">\(a \mid c\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><span class="math notranslate nohighlight">\(a \mid b\)</span></p></td>
+<td><p>Given</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><span class="math notranslate nohighlight">\(b \mid c\)</span></p></td>
+<td><p>Given</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><span class="math notranslate nohighlight">\(b = ae\)</span> for some integer <span class="math notranslate nohighlight">\(e\)</span></p></td>
+<td><p>Step 1, definition of divides</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><span class="math notranslate nohighlight">\(c = bf\)</span> for some integer <span class="math notranslate nohighlight">\(f\)</span></p></td>
+<td><p>Step 2, definition of divides</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p><span class="math notranslate nohighlight">\(c = (ae)f\)</span></p></td>
+<td><p>Substitute Step 3 into Step 4</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p><span class="math notranslate nohighlight">\(c = a(ef)\)</span></p></td>
+<td><p>Associativity of multiplication</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p><span class="math notranslate nohighlight">\(ef\)</span> is an integer</p></td>
+<td><p>Products of integers are integers</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p><span class="math notranslate nohighlight">\(a \mid c\)</span></p></td>
+<td><p>Steps 6 and 7, definition of divides <span class="math notranslate nohighlight">\(\blacksquare\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition-theorem-1-1-3-divisibility-of-linear-combinations admonition">
+<p class="admonition-title">Theorem 1.1.3 (Divisibility of linear combinations)</p>
+<p>If <span class="math notranslate nohighlight">\(a \mid b\)</span> and <span class="math notranslate nohighlight">\(a \mid c\)</span>, then <span class="math notranslate nohighlight">\(a \mid (bx + cy)\)</span> for all integers <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span>.</p>
+</div>
+<p><em>Two-column proof.</em> Assume <span class="math notranslate nohighlight">\(a \mid b\)</span> and <span class="math notranslate nohighlight">\(a \mid c\)</span>. Prove <span class="math notranslate nohighlight">\(a \mid (bx + cy)\)</span> for all integers <span class="math notranslate nohighlight">\(x, y\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><span class="math notranslate nohighlight">\(b = ae\)</span> and <span class="math notranslate nohighlight">\(c = af\)</span> for integers <span class="math notranslate nohighlight">\(e, f\)</span></p></td>
+<td><p>Given, definition of divides</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><span class="math notranslate nohighlight">\(bx + cy = aex + afy\)</span></p></td>
+<td><p>Substitute Step 1</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><span class="math notranslate nohighlight">\(bx + cy = a(ex + fy)\)</span></p></td>
+<td><p>Factor out <span class="math notranslate nohighlight">\(a\)</span> (distributive law)</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><span class="math notranslate nohighlight">\(ex + fy\)</span> is an integer</p></td>
+<td><p>Sums and products of integers are integers</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p><span class="math notranslate nohighlight">\(a \mid (bx + cy)\)</span></p></td>
+<td><p>Steps 3 and 4, definition of divides <span class="math notranslate nohighlight">\(\blacksquare\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>This theorem will return again and again. In words: <em>a common divisor of <span class="math notranslate nohighlight">\(b\)</span> and <span class="math notranslate nohighlight">\(c\)</span> divides every combination of them.</em> For example, <span class="math notranslate nohighlight">\(3 \mid 21\)</span> and <span class="math notranslate nohighlight">\(3 \mid 12\)</span>, so <span class="math notranslate nohighlight">\(3 \mid (5\cdot 21 - 2 \cdot 12) = 81\)</span>.</p>
+<p>Next we prove a fact about size. A divisor cannot be bigger than the number it divides (unless that number is zero).</p>
+<div class="admonition-theorem-1-1-4-divisors-are-not-larger admonition">
+<p class="admonition-title">Theorem 1.1.4 (Divisors are not larger)</p>
+<p>Let <span class="math notranslate nohighlight">\(a, b\)</span> be integers with <span class="math notranslate nohighlight">\(a \mid b\)</span>.</p>
+<ol class="arabic simple">
+<li><p>If <span class="math notranslate nohighlight">\(b \neq 0\)</span>, then <span class="math notranslate nohighlight">\(|a| \le |b|\)</span>.</p></li>
+<li><p>If also <span class="math notranslate nohighlight">\(b \mid a\)</span>, then <span class="math notranslate nohighlight">\(a = \pm b\)</span>.</p></li>
+</ol>
+</div>
+<p><em>Proof.</em> (1) Write <span class="math notranslate nohighlight">\(b = ac\)</span>. Since <span class="math notranslate nohighlight">\(b \neq 0\)</span>, we have <span class="math notranslate nohighlight">\(c \neq 0\)</span>, so <span class="math notranslate nohighlight">\(|c| \ge 1\)</span> because <span class="math notranslate nohighlight">\(c\)</span> is a nonzero integer. Then <span class="math notranslate nohighlight">\(|b| = |a||c| \ge |a|\)</span>.</p>
+<p>(2) Suppose <span class="math notranslate nohighlight">\(a \mid b\)</span> and <span class="math notranslate nohighlight">\(b \mid a\)</span>. Since <span class="math notranslate nohighlight">\(b \mid a\)</span>, Definition 1.1.1 gives <span class="math notranslate nohighlight">\(b \neq 0\)</span>. Write <span class="math notranslate nohighlight">\(b = ac\)</span> and <span class="math notranslate nohighlight">\(a = bd\)</span>. Then <span class="math notranslate nohighlight">\(b = ac = bdc\)</span>, and dividing by <span class="math notranslate nohighlight">\(b \neq 0\)</span> gives <span class="math notranslate nohighlight">\(dc = 1\)</span>. The only integer solutions of <span class="math notranslate nohighlight">\(dc = 1\)</span> are <span class="math notranslate nohighlight">\(d = c = 1\)</span> and <span class="math notranslate nohighlight">\(d = c = -1\)</span>. So <span class="math notranslate nohighlight">\(a = \pm b\)</span>. <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
+<p>Part (1) is what makes the next definition legitimate: a nonzero integer has only <em>finitely many</em> divisors, because every divisor lies between <span class="math notranslate nohighlight">\(-|b|\)</span> and <span class="math notranslate nohighlight">\(|b|\)</span>.</p>
+</section>
+<section id="greatest-common-divisor">
+<h2>1.1.3 Greatest common divisor<a class="headerlink" href="#greatest-common-divisor" title="Link to this heading">#</a></h2>
+<div class="admonition-definition-1-1-5-greatest-common-divisor admonition">
+<p class="admonition-title">Definition 1.1.5 (Greatest common divisor)</p>
+<p>Let <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> be integers, not both zero. The <strong>greatest common divisor</strong> of <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span>, written <span class="math notranslate nohighlight">\(\gcd(a, b)\)</span>, is the largest integer <span class="math notranslate nohighlight">\(d\)</span> such that <span class="math notranslate nohighlight">\(d \mid a\)</span> and <span class="math notranslate nohighlight">\(d \mid b\)</span>.</p>
+</div>
+<p>Why does this definition make sense? A number that divides both <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> is a <strong>common divisor</strong>. The number 1 is always a common divisor, so the set of common divisors is nonempty. By Theorem 1.1.4, if (say) <span class="math notranslate nohighlight">\(a \neq 0\)</span> then every common divisor is at most <span class="math notranslate nohighlight">\(|a|\)</span>. A nonempty set of integers that is bounded above has a largest element, so the gcd exists and <span class="math notranslate nohighlight">\(\gcd(a,b) \ge 1\)</span>.</p>
+<p><strong>Example 1.1.3.</strong> Find <span class="math notranslate nohighlight">\(\gcd(12, 30)\)</span> by listing.</p>
+<ul class="simple">
+<li><p>Positive divisors of 12: 1, 2, 3, 4, 6, 12.</p></li>
+<li><p>Positive divisors of 30: 1, 2, 3, 5, 6, 10, 15, 30.</p></li>
+<li><p>Common divisors: 1, 2, 3, 6. The largest is 6.</p></li>
+</ul>
+<p>So <span class="math notranslate nohighlight">\(\gcd(12, 30) = 6\)</span>.</p>
+<p><strong>Example 1.1.4 (negatives and zero).</strong> Because <span class="math notranslate nohighlight">\(d \mid a\)</span> exactly when <span class="math notranslate nohighlight">\(d \mid -a\)</span>, the signs of <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> do not matter: <span class="math notranslate nohighlight">\(\gcd(-8, 36) = \gcd(8, 36) = 4\)</span>. And since every nonzero integer divides 0, <span class="math notranslate nohighlight">\(\gcd(0, 5) = 5\)</span>. In general
+$<span class="math notranslate nohighlight">\(\gcd(a, b) = \gcd(|a|, |b|), \qquad \gcd(a, 0) = |a| \quad (a \neq 0).\)</span><span class="math notranslate nohighlight">\(
+The symbol \)</span>\gcd(0,0)$ is undefined, because every integer divides 0 and there is no largest one.</p>
+<div class="admonition-definition-1-1-6-relatively-prime admonition">
+<p class="admonition-title">Definition 1.1.6 (Relatively prime)</p>
+<p>Integers <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> are <strong>relatively prime</strong> if <span class="math notranslate nohighlight">\(\gcd(a, b) = 1\)</span>.</p>
+</div>
+<p>For example, <span class="math notranslate nohighlight">\(\gcd(35, 18) = 1\)</span>: the divisors of 35 are 1, 5, 7, 35 and the divisors of 18 are 1, 2, 3, 6, 9, 18, and the only common one is 1. Note that 35 and 18 are relatively prime even though neither is prime. “Relatively prime” is a statement about a <em>pair</em>.</p>
+</section>
+<section id="least-common-multiple">
+<h2>1.1.4 Least common multiple<a class="headerlink" href="#least-common-multiple" title="Link to this heading">#</a></h2>
+<div class="admonition-definition-1-1-7-least-common-multiple admonition">
+<p class="admonition-title">Definition 1.1.7 (Least common multiple)</p>
+<p>Let <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> be nonzero integers. The <strong>least common multiple</strong> of <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span>, written <span class="math notranslate nohighlight">\(\operatorname{lcm}(a, b)\)</span>, is the smallest <strong>positive</strong> integer <span class="math notranslate nohighlight">\(m\)</span> such that <span class="math notranslate nohighlight">\(a \mid m\)</span> and <span class="math notranslate nohighlight">\(b \mid m\)</span>.</p>
+</div>
+<p>This is well defined by the <strong>Well-Ordering Principle</strong> (every nonempty set of positive integers has a smallest element): the positive integer <span class="math notranslate nohighlight">\(|ab|\)</span> is a common multiple of <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span>, so the set of positive common multiples is nonempty, and therefore has a smallest member.</p>
+<p><strong>Example 1.1.5.</strong> Find <span class="math notranslate nohighlight">\(\operatorname{lcm}(12, 30)\)</span>.</p>
+<ul class="simple">
+<li><p>Positive multiples of 30: 30, 60, 90, …</p></li>
+<li><p>Is 30 a multiple of 12? <span class="math notranslate nohighlight">\(30 = 12 \cdot 2.5\)</span>, no. Is 60? <span class="math notranslate nohighlight">\(60 = 12 \cdot 5\)</span>, yes.</p></li>
+</ul>
+<p>So <span class="math notranslate nohighlight">\(\operatorname{lcm}(12, 30) = 60\)</span>.</p>
+<p><strong>A relationship worth noticing.</strong> For these numbers, <span class="math notranslate nohighlight">\(\gcd(12, 30)\cdot\operatorname{lcm}(12, 30) = 6 \cdot 60 = 360 = 12 \cdot 30\)</span>. This is not an accident. The general fact
+$<span class="math notranslate nohighlight">\(\gcd(a, b)\cdot \operatorname{lcm}(a, b) = |ab|\)</span>$
+is true for all nonzero integers, and we will prove it in Lecture 1.4. For now, use it as a way to <strong>check</strong> your work, and see Exercise 15 for a numerical experiment.</p>
+</section>
+<section id="do-it-by-hand">
+<h2>1.1.5 Do it by hand<a class="headerlink" href="#do-it-by-hand" title="Link to this heading">#</a></h2>
+<p>When the numbers are too big to list divisors comfortably, we can use <strong>prime factorization</strong>. (We assume for now that every integer greater than 1 factors into primes; Unit 2 proves this carefully, along with the fact that the factorization is unique.)</p>
+<p><strong>Recipe.</strong> Write each number as a product of prime powers. Then</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\gcd\)</span> takes each prime to the <strong>smaller</strong> of its two exponents;</p></li>
+<li><p><span class="math notranslate nohighlight">\(\operatorname{lcm}\)</span> takes each prime to the <strong>larger</strong> of its two exponents.</p></li>
+</ul>
+<p><strong>Example 1.1.6.</strong> Find <span class="math notranslate nohighlight">\(\gcd(48, 180)\)</span> and <span class="math notranslate nohighlight">\(\operatorname{lcm}(48, 180)\)</span>.</p>
+<p>First factor: <span class="math notranslate nohighlight">\(48 = 2^4 \cdot 3\)</span> and <span class="math notranslate nohighlight">\(180 = 2^2 \cdot 3^2 \cdot 5\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>prime</p></th>
+<th class="head"><p>exponent in 48</p></th>
+<th class="head"><p>exponent in 180</p></th>
+<th class="head"><p>min (gcd)</p></th>
+<th class="head"><p>max (lcm)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>2</p></td>
+<td><p>4</p></td>
+<td><p>2</p></td>
+<td><p>2</p></td>
+<td><p>4</p></td>
+</tr>
+<tr class="row-odd"><td><p>3</p></td>
+<td><p>1</p></td>
+<td><p>2</p></td>
+<td><p>1</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>0</p></td>
+<td><p>1</p></td>
+<td><p>0</p></td>
+<td><p>1</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>So <span class="math notranslate nohighlight">\(\gcd(48,180) = 2^2 \cdot 3 = 12\)</span> and <span class="math notranslate nohighlight">\(\operatorname{lcm}(48,180) = 2^4 \cdot 3^2 \cdot 5 = 720\)</span>.</p>
+<p><em>Check:</em> <span class="math notranslate nohighlight">\(\gcd \cdot \operatorname{lcm} = 12 \cdot 720 = 8640\)</span> and <span class="math notranslate nohighlight">\(48 \cdot 180 = 8640\)</span>. ✓</p>
+<p><strong>Example 1.1.7 (more than two numbers).</strong> The same idea works for three or more numbers. For the job schedule in Section 1.1.1, the periods are 6, 8, 9, 10. Factor: <span class="math notranslate nohighlight">\(6 = 2\cdot 3\)</span>, <span class="math notranslate nohighlight">\(8 = 2^3\)</span>, <span class="math notranslate nohighlight">\(9 = 3^2\)</span>, <span class="math notranslate nohighlight">\(10 = 2 \cdot 5\)</span>. Take the largest exponent of each prime: <span class="math notranslate nohighlight">\(2^3\)</span>, <span class="math notranslate nohighlight">\(3^2\)</span>, <span class="math notranslate nohighlight">\(5^1\)</span>. So
+$<span class="math notranslate nohighlight">\(\operatorname{lcm}(6, 8, 9, 10) = 2^3 \cdot 3^2 \cdot 5 = 360.\)</span>$
+All four jobs start together every 360 minutes, that is, every 6 hours.</p>
+<p><strong>Quick Check 1.</strong> Without writing anything down: is <span class="math notranslate nohighlight">\(\gcd(14, 21) = 7\)</span>? What is <span class="math notranslate nohighlight">\(\operatorname{lcm}(14,21)\)</span>?</p>
+<p><strong>Quick Check 2.</strong> True or false: if <span class="math notranslate nohighlight">\(a \mid b\)</span> (with <span class="math notranslate nohighlight">\(a, b\)</span> positive), then <span class="math notranslate nohighlight">\(\gcd(a, b) = a\)</span>.</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answers to Quick Checks</p>
+<p><strong>1.</strong> Yes: the divisors of 14 are 1, 2, 7, 14 and of 21 are 1, 3, 7, 21; the largest common one is 7. And <span class="math notranslate nohighlight">\(\operatorname{lcm}(14,21) = 14\cdot 21/7 = 42\)</span>.</p>
+<p><strong>2.</strong> True. Every divisor of <span class="math notranslate nohighlight">\(a\)</span> is a common divisor of <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> (by transitivity), and no common divisor can exceed <span class="math notranslate nohighlight">\(a\)</span> itself. So the largest common divisor is <span class="math notranslate nohighlight">\(a\)</span>.</p>
+</div>
+</section>
+<section id="counterexamples-and-flawed-proofs">
+<h2>1.1.6 Counterexamples and flawed proofs<a class="headerlink" href="#counterexamples-and-flawed-proofs" title="Link to this heading">#</a></h2>
+<p>A good mathematician learns to ask: <em>is this statement actually true?</em> There are two ways to test a statement. If you believe it, you prove it. If you doubt it, you look for a <strong>counterexample</strong>: one specific case where the hypotheses hold but the conclusion fails. One counterexample is enough to disprove a statement; no number of examples is enough to prove one.</p>
+<p><strong>Example 1.1.8.</strong> <em>Claim: if <span class="math notranslate nohighlight">\(a \mid bc\)</span>, then <span class="math notranslate nohighlight">\(a \mid b\)</span> or <span class="math notranslate nohighlight">\(a \mid c\)</span>.</em></p>
+<p>This sounds reasonable, and it is true when <span class="math notranslate nohighlight">\(a\)</span> is prime (Unit 2 proves this). But in general it is <strong>false</strong>. Take <span class="math notranslate nohighlight">\(a = 6\)</span>, <span class="math notranslate nohighlight">\(b = 4\)</span>, <span class="math notranslate nohighlight">\(c = 3\)</span>. Then <span class="math notranslate nohighlight">\(bc = 12\)</span> and <span class="math notranslate nohighlight">\(6 \mid 12\)</span>, but <span class="math notranslate nohighlight">\(6 \nmid 4\)</span> and <span class="math notranslate nohighlight">\(6 \nmid 3\)</span>. The claim is disproved.</p>
+<p><strong>Example 1.1.9.</strong> <em>Claim: if <span class="math notranslate nohighlight">\(a \mid c\)</span> and <span class="math notranslate nohighlight">\(b \mid c\)</span>, then <span class="math notranslate nohighlight">\(ab \mid c\)</span>.</em></p>
+<p>Take <span class="math notranslate nohighlight">\(a = 4\)</span>, <span class="math notranslate nohighlight">\(b = 6\)</span>, <span class="math notranslate nohighlight">\(c = 12\)</span>. Then <span class="math notranslate nohighlight">\(4 \mid 12\)</span> and <span class="math notranslate nohighlight">\(6 \mid 12\)</span>, but <span class="math notranslate nohighlight">\(ab = 24\)</span> and <span class="math notranslate nohighlight">\(24 \nmid 12\)</span>. The claim is false. (It becomes true if <span class="math notranslate nohighlight">\(\gcd(a, b) = 1\)</span>; we will see why in Lecture 1.4.)</p>
+<p>Now a different skill: <strong>checking an argument</strong>. Here is a “proof” of the false claim in Example 1.1.9. Find the step that fails.</p>
+<blockquote>
+<div><p><em>Attempted proof.</em> Suppose <span class="math notranslate nohighlight">\(a \mid c\)</span> and <span class="math notranslate nohighlight">\(b \mid c\)</span>. Then <span class="math notranslate nohighlight">\(c = ak\)</span> and <span class="math notranslate nohighlight">\(c = bm\)</span> for integers <span class="math notranslate nohighlight">\(k, m\)</span>. Multiplying the two equations, <span class="math notranslate nohighlight">\(c^2 = ab\,km\)</span>. So <span class="math notranslate nohighlight">\(ab \mid c^2\)</span>. Dividing both sides by <span class="math notranslate nohighlight">\(c\)</span>, we get <span class="math notranslate nohighlight">\(ab \mid c\)</span>.</p>
+</div></blockquote>
+<div class="dropdown admonition">
+<p class="admonition-title">Where is the error?</p>
+<p>The first three steps are correct: <span class="math notranslate nohighlight">\(ab \mid c^2\)</span> is true. The last step is the problem. From <span class="math notranslate nohighlight">\(ab \mid c^2\)</span> we cannot “divide both sides by <span class="math notranslate nohighlight">\(c\)</span>” and conclude <span class="math notranslate nohighlight">\(ab \mid c\)</span>. Check with the counterexample: <span class="math notranslate nohighlight">\(a=4\)</span>, <span class="math notranslate nohighlight">\(b=6\)</span>, <span class="math notranslate nohighlight">\(c=12\)</span> gives <span class="math notranslate nohighlight">\(24 \mid 144\)</span>, which is true, but <span class="math notranslate nohighlight">\(24 \nmid 12\)</span>. Cancelling a common factor from <em>both sides of an equation</em> is allowed; cancelling it from <em>a divisibility statement</em> is not.</p>
+</div>
+</section>
+<section id="now-do-it-in-python">
+<h2>1.1.7 Now do it in Python<a class="headerlink" href="#now-do-it-in-python" title="Link to this heading">#</a></h2>
+<p>We now check our hand computations with Python. First, gcd and lcm written <em>directly from the definitions</em>, so that the code mirrors the mathematics.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">divisors</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">d</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="n">d</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">gcd_by_definition</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Largest common divisor, found by listing (a, b not both 0)."""</span>
+    <span class="k">if</span> <span class="n">a</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">b</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"gcd(0, 0) is undefined"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">a</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span> <span class="k">return</span> <span class="nb">abs</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">b</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span> <span class="k">return</span> <span class="nb">abs</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+    <span class="n">common</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">divisors</span><span class="p">(</span><span class="n">a</span><span class="p">))</span> <span class="o">&amp;</span> <span class="nb">set</span><span class="p">(</span><span class="n">divisors</span><span class="p">(</span><span class="n">b</span><span class="p">))</span>
+    <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="n">common</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">lcm_by_definition</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Smallest positive common multiple, found by searching multiples."""</span>
+    <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="nb">abs</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">a</span>
+    <span class="k">while</span> <span class="n">m</span> <span class="o">%</span> <span class="n">b</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">m</span> <span class="o">+=</span> <span class="n">a</span>
+    <span class="k">return</span> <span class="n">m</span>
+
+<span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">30</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mi">8</span><span class="p">,</span> <span class="mi">36</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="mi">48</span><span class="p">,</span> <span class="mi">180</span><span class="p">),</span> <span class="p">(</span><span class="mi">35</span><span class="p">,</span> <span class="mi">18</span><span class="p">)]:</span>
+    <span class="n">g</span> <span class="o">=</span> <span class="n">gcd_by_definition</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"gcd(</span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="s2">,</span><span class="si">{</span><span class="n">b</span><span class="si">}</span><span class="s2">) = </span><span class="si">{</span><span class="n">g</span><span class="si">}</span><span class="s2">   built-in agrees: </span><span class="si">{</span><span class="n">g</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">math</span><span class="o">.</span><span class="n">gcd</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"lcm(12,30) ="</span><span class="p">,</span> <span class="n">lcm_by_definition</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">30</span><span class="p">),</span> <span class="s2">"  lcm(48,180) ="</span><span class="p">,</span> <span class="n">lcm_by_definition</span><span class="p">(</span><span class="mi">48</span><span class="p">,</span> <span class="mi">180</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>Running this prints</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>gcd(12,30) = 6   built-in agrees: True
+gcd(-8,36) = 4   built-in agrees: True
+gcd(0,5) = 5   built-in agrees: True
+gcd(48,180) = 12   built-in agrees: True
+gcd(35,18) = 1   built-in agrees: True
+lcm(12,30) = 60   lcm(48,180) = 720
+</pre></div>
+</div>
+<p>These match Examples 1.1.3, 1.1.4, 1.1.5, and 1.1.6. In practice, use the built-ins <code class="docutils literal notranslate"><span class="pre">math.gcd</span></code> and <code class="docutils literal notranslate"><span class="pre">math.lcm</span></code>; they are fast and work for very large integers. Our definition-based versions are for understanding, not speed.</p>
+<p><strong>Testing a conjecture.</strong> Python can test the relationship <span class="math notranslate nohighlight">\(\gcd(a,b)\cdot\operatorname{lcm}(a,b) = ab\)</span> on thousands of cases:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">bad</span> <span class="o">=</span> <span class="p">[(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>
+       <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">gcd</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">lcm</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="o">!=</span> <span class="n">a</span> <span class="o">*</span> <span class="n">b</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"counterexamples to gcd*lcm = ab among 1..199:"</span><span class="p">,</span> <span class="n">bad</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The output is <code class="docutils literal notranslate"><span class="pre">[]</span></code>: no counterexamples among 39,601 pairs. This is strong <em>evidence</em>, but it is not a proof.</p>
+<p><strong>Hunting for counterexamples.</strong> The same technique finds counterexamples to false claims:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">found</span> <span class="o">=</span> <span class="p">[(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">13</span><span class="p">)</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">13</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">13</span><span class="p">)</span>
+         <span class="k">if</span> <span class="p">(</span><span class="n">b</span> <span class="o">*</span> <span class="n">c</span><span class="p">)</span> <span class="o">%</span> <span class="n">a</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">b</span> <span class="o">%</span> <span class="n">a</span> <span class="o">!=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">c</span> <span class="o">%</span> <span class="n">a</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"first counterexamples (a, b, c):"</span><span class="p">,</span> <span class="n">found</span><span class="p">[:</span><span class="mi">4</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>This prints <code class="docutils literal notranslate"><span class="pre">[(4,</span> <span class="pre">2,</span> <span class="pre">2),</span> <span class="pre">(4,</span> <span class="pre">2,</span> <span class="pre">6),</span> <span class="pre">(4,</span> <span class="pre">2,</span> <span class="pre">10),</span> <span class="pre">(4,</span> <span class="pre">6,</span> <span class="pre">2)]</span></code>. The first triple is a counterexample to Example 1.1.8’s claim: <span class="math notranslate nohighlight">\(4 \mid 2\cdot 2\)</span>, yet <span class="math notranslate nohighlight">\(4 \nmid 2\)</span>. Code found a counterexample faster than we did, but to <em>explain</em> why such counterexamples exist you still need mathematics.</p>
+</section>
+<section id="data-science-connection">
+<h2>1.1.8 Data science connection<a class="headerlink" href="#data-science-connection" title="Link to this heading">#</a></h2>
+<p>Both of the opening data questions are now answerable. Load the two datasets (both simulated):</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">image_metadata.csv</span></code>: 498 images, with columns <code class="docutils literal notranslate"><span class="pre">image_id</span></code>, <code class="docutils literal notranslate"><span class="pre">width</span></code>, <code class="docutils literal notranslate"><span class="pre">height</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">job_schedule.csv</span></code>: four pipeline jobs, with columns <code class="docutils literal notranslate"><span class="pre">job</span></code>, <code class="docutils literal notranslate"><span class="pre">period_min</span></code>.</p></li>
+</ul>
+<p><strong>Aspect ratios.</strong> An image’s shape is the ratio <span class="math notranslate nohighlight">\(w : h\)</span> reduced to lowest terms, which means dividing both by <span class="math notranslate nohighlight">\(\gcd(w, h)\)</span>. NumPy’s <code class="docutils literal notranslate"><span class="pre">np.gcd</span></code> works on whole columns at once.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">img</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"../data/image_metadata.csv"</span><span class="p">)</span>
+<span class="n">g</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">gcd</span><span class="p">(</span><span class="n">img</span><span class="p">[</span><span class="s2">"width"</span><span class="p">],</span> <span class="n">img</span><span class="p">[</span><span class="s2">"height"</span><span class="p">])</span>
+<span class="n">img</span><span class="p">[</span><span class="s2">"ar_w"</span><span class="p">]</span> <span class="o">=</span> <span class="n">img</span><span class="p">[</span><span class="s2">"width"</span><span class="p">]</span> <span class="o">//</span> <span class="n">g</span>
+<span class="n">img</span><span class="p">[</span><span class="s2">"ar_h"</span><span class="p">]</span> <span class="o">=</span> <span class="n">img</span><span class="p">[</span><span class="s2">"height"</span><span class="p">]</span> <span class="o">//</span> <span class="n">g</span>
+<span class="n">img</span><span class="p">[</span><span class="s2">"aspect"</span><span class="p">]</span> <span class="o">=</span> <span class="n">img</span><span class="p">[</span><span class="s2">"ar_w"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span> <span class="o">+</span> <span class="s2">":"</span> <span class="o">+</span> <span class="n">img</span><span class="p">[</span><span class="s2">"ar_h"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">img</span><span class="p">[</span><span class="s2">"aspect"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">8</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"distinct aspect ratios:"</span><span class="p">,</span> <span class="n">img</span><span class="p">[</span><span class="s2">"aspect"</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">())</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>aspect
+16:9         252
+4:3          145
+3:2           36
+1:1           32
+4:5           24
+1111:625       3
+683:384        3
+1919:1080      3
+Name: count, dtype: int64
+distinct aspect ratios: 8
+</pre></div>
+</div>
+<p>Reading this: five standard shapes cover 489 of the 498 images. The last three rows, such as <span class="math notranslate nohighlight">\(1919 : 1080\)</span>, are images whose sides share almost no common factor. They are “nearly” 16:9 but not exactly, and a data scientist would flag them as images that were cropped or resized inconsistently before feeding them to a model that expects one fixed shape. Notice that the <em>number-theoretic</em> fact (a large reduced numerator means the sides have few common factors) is what makes them stand out.</p>
+<p><strong>Job schedules.</strong> Jobs with periods <span class="math notranslate nohighlight">\(p_1, \dots, p_k\)</span> all start in the same minute again after <span class="math notranslate nohighlight">\(\operatorname{lcm}(p_1, \dots, p_k)\)</span> minutes, called the <strong>hyperperiod</strong>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">jobs</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"../data/job_schedule.csv"</span><span class="p">)</span>
+<span class="n">hyper</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">lcm</span><span class="p">(</span><span class="o">*</span><span class="n">jobs</span><span class="p">[</span><span class="s2">"period_min"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"hyperperiod (minutes):"</span><span class="p">,</span> <span class="n">hyper</span><span class="p">,</span> <span class="s2">"="</span><span class="p">,</span> <span class="n">hyper</span> <span class="o">//</span> <span class="mi">60</span><span class="p">,</span> <span class="s2">"hours"</span><span class="p">)</span>
+
+<span class="n">minutes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1440</span><span class="p">)</span>                      <span class="c1"># one day, in minutes</span>
+<span class="n">runs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([(</span><span class="n">minutes</span> <span class="o">%</span> <span class="n">p</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">jobs</span><span class="p">[</span><span class="s2">"period_min"</span><span class="p">]])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"minutes when ALL four jobs start:"</span><span class="p">,</span> <span class="n">minutes</span><span class="p">[</span><span class="n">runs</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)]</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"minutes when at least two jobs start together:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">((</span><span class="n">runs</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>hyperperiod (minutes): 360 = 6 hours
+minutes when ALL four jobs start: [0, 360, 720, 1080]
+minutes when at least two jobs start together: 168
+</pre></div>
+</div>
+<p>This matches Example 1.1.7: all four jobs collide every 360 minutes, which is four times in a day. Smaller collisions happen too: any two jobs start together at every multiple of their own lcm, for example jobs with periods 6 and 8 at every multiple of 24 minutes. An engineer who wants to spread the load can look for periods whose lcm is large; two periods that are relatively prime have the largest possible lcm, their product.</p>
+<p><img alt="Aspect ratio counts and job start times" src="../_images/fig_1_1_aspect_jobs.png" /></p>
+<p><em>Figure 1.1. Left: the most common reduced aspect ratios in the simulated image dataset. Right: start times of the four jobs over six hours; the dashed line marks the hyperperiod.</em></p>
+<p><strong>Looking ahead.</strong> Computing <span class="math notranslate nohighlight">\(\gcd(a, b)\)</span> by listing all divisors is far too slow for large numbers. In Lecture 1.2 we prove the Division Algorithm, and in Lecture 1.3 we use it to build <strong>Euclid’s Algorithm</strong>, which finds gcds for numbers with hundreds of digits in a fraction of a second.</p>
+</section>
+<section id="exercises">
+<h2>1.1.9 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>List all positive divisors of 36.</p></li>
+<li><p>Is <span class="math notranslate nohighlight">\(-4 \mid 28\)</span>? Is <span class="math notranslate nohighlight">\(4 \mid -28\)</span>?</p></li>
+<li><p>What is <span class="math notranslate nohighlight">\(\gcd(0, -9)\)</span>?</p></li>
+<li><p>True or false: if <span class="math notranslate nohighlight">\(\gcd(a, b) = 1\)</span> then at least one of <span class="math notranslate nohighlight">\(a, b\)</span> is prime.</p></li>
+<li><p>What is <span class="math notranslate nohighlight">\(\operatorname{lcm}(7, 9)\)</span>, and how is it related to 7 and 9?</p></li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="6">
+<li><p>Find <span class="math notranslate nohighlight">\(\gcd(84, 126)\)</span> and <span class="math notranslate nohighlight">\(\operatorname{lcm}(84, 126)\)</span> using prime factorization. Verify with <span class="math notranslate nohighlight">\(\gcd\cdot\operatorname{lcm} = |ab|\)</span>.</p></li>
+<li><p>Find <span class="math notranslate nohighlight">\(\gcd(-45, 75)\)</span> and <span class="math notranslate nohighlight">\(\operatorname{lcm}(-45, 75)\)</span>.</p></li>
+<li><p>Find all positive integers <span class="math notranslate nohighlight">\(d\)</span> such that <span class="math notranslate nohighlight">\(d \mid 24\)</span> and <span class="math notranslate nohighlight">\(d \mid 36\)</span>.</p></li>
+<li><p>Prove: if <span class="math notranslate nohighlight">\(a \mid b\)</span>, then <span class="math notranslate nohighlight">\(a \mid bc\)</span> for every integer <span class="math notranslate nohighlight">\(c\)</span>.</p></li>
+</ol>
+</section>
+<section id="intermediate-practice">
+<h3>Intermediate Practice<a class="headerlink" href="#intermediate-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="10">
+<li><p>Prove: if <span class="math notranslate nohighlight">\(a \mid b\)</span> and <span class="math notranslate nohighlight">\(c \mid d\)</span> (all nonzero), then <span class="math notranslate nohighlight">\(ac \mid bd\)</span>.</p></li>
+<li><p>Prove: if <span class="math notranslate nohighlight">\(a \mid b\)</span> and <span class="math notranslate nohighlight">\(a \mid (b + c)\)</span>, then <span class="math notranslate nohighlight">\(a \mid c\)</span>. (Hint: write <span class="math notranslate nohighlight">\(c\)</span> as a combination of <span class="math notranslate nohighlight">\(b\)</span> and <span class="math notranslate nohighlight">\(b + c\)</span>.)</p></li>
+<li><p>Three jobs run every 4, 6, and 10 minutes. When do they first all start together again?</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="13">
+<li><p><strong>Valid or invalid?</strong> A student writes: “Since <span class="math notranslate nohighlight">\(\gcd(12, 18) = 6\)</span> and <span class="math notranslate nohighlight">\(\gcd(12, 30) = 6\)</span>, we have <span class="math notranslate nohighlight">\(18 = 30\)</span>.” Is the reasoning valid? What is wrong with it? Give two different numbers <span class="math notranslate nohighlight">\(b \neq c\)</span> with <span class="math notranslate nohighlight">\(\gcd(12, b) = \gcd(12, c)\)</span>.</p></li>
+<li><p><strong>Counterexample or proof?</strong> For each claim, either prove it or give a counterexample.</p></li>
+</ol>
+<ul class="simple">
+<li><p>(a) If <span class="math notranslate nohighlight">\(a \mid c\)</span> and <span class="math notranslate nohighlight">\(b \mid c\)</span> and <span class="math notranslate nohighlight">\(\gcd(a,b)=1\)</span>, then <span class="math notranslate nohighlight">\(ab \mid c\)</span>. <em>(Try small cases to decide whether to expect a proof. We prove this in Lecture 1.4; for now, gather evidence only.)</em></p></li>
+<li><p>(b) If <span class="math notranslate nohighlight">\(a \mid b^2\)</span>, then <span class="math notranslate nohighlight">\(a \mid b\)</span>.</p></li>
+<li><p>(c) If <span class="math notranslate nohighlight">\(a \mid b\)</span> and <span class="math notranslate nohighlight">\(a \nmid c\)</span>, then <span class="math notranslate nohighlight">\(a \nmid (b + c)\)</span>.</p></li>
+</ul>
+<ol class="arabic simple" start="15">
+<li><p><strong>Is it true?</strong> State a conjecture about <span class="math notranslate nohighlight">\(\gcd(a, b)\cdot\operatorname{lcm}(a, b)\)</span> and <span class="math notranslate nohighlight">\(ab\)</span>, test it on at least five pairs by hand, and explain in two sentences why a table of examples does not prove it.</p></li>
+</ol>
+</section>
+<section id="python-practice">
+<h3>Python Practice<a class="headerlink" href="#python-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="16">
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">np.gcd</span></code> and <code class="docutils literal notranslate"><span class="pre">np.lcm</span></code> on the <code class="docutils literal notranslate"><span class="pre">width</span></code> and <code class="docutils literal notranslate"><span class="pre">height</span></code> columns of <code class="docutils literal notranslate"><span class="pre">image_metadata.csv</span></code> to find the image with the largest lcm of its two sides. What does that number mean?</p></li>
+<li><p>Add a fifth job with period 7 minutes to <code class="docutils literal notranslate"><span class="pre">job_schedule.csv</span></code> (in your copy). What is the new hyperperiod, and how many times per day do all five jobs start together? Explain why the answer changed by exactly a factor of 7.</p></li>
+<li><p>Write <code class="docutils literal notranslate"><span class="pre">gcd_list(nums)</span></code> that returns the gcd of a list of integers using only <code class="docutils literal notranslate"><span class="pre">math.gcd</span></code> and a loop. Test it on <code class="docutils literal notranslate"><span class="pre">[84,</span> <span class="pre">126,</span> <span class="pre">210]</span></code> and compare with <code class="docutils literal notranslate"><span class="pre">math.gcd(*nums)</span></code>.</p></li>
+</ol>
+</section>
+<section id="visualization-practice">
+<h3>Visualization Practice<a class="headerlink" href="#visualization-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="19">
+<li><p>Make a bar chart of the number of images for each reduced aspect ratio, sorted from most to least common, with the “ugly” ratios (numerator above 40) colored differently. Write one sentence interpreting it.</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="20">
+<li><p>Prove: <span class="math notranslate nohighlight">\(\gcd(a, b) = \gcd(a, b - a)\)</span>. (Hint: show that the pairs <span class="math notranslate nohighlight">\((a, b)\)</span> and <span class="math notranslate nohighlight">\((a, b-a)\)</span> have exactly the same set of common divisors, using Theorem 1.1.3 twice.) Then use it to compute <span class="math notranslate nohighlight">\(\gcd(1071, 462)\)</span> by repeatedly subtracting; this is the idea behind Euclid’s Algorithm.</p></li>
+<li><p>A web client sends a heartbeat every 12 seconds and a second client every 18 seconds, both starting at time 0. Find the first time <span class="math notranslate nohighlight">\(t &gt; 0\)</span> they send together, and the number of joint heartbeats in one hour. Explain your answer using the lcm.</p></li>
+</ol>
+</section>
+<section id="hints-and-solutions">
+<h3>Hints and Solutions<a class="headerlink" href="#hints-and-solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p>1, 2, 3, 4, 6, 9, 12, 18, 36.</p></li>
+<li><p>Yes to both: <span class="math notranslate nohighlight">\(28 = (-4)(-7)\)</span> and <span class="math notranslate nohighlight">\(-28 = 4 \cdot (-7)\)</span>.</p></li>
+<li><ol class="arabic simple" start="9">
+<li></li>
+</ol>
+</li>
+<li><p>False. <span class="math notranslate nohighlight">\(\gcd(8, 15) = 1\)</span> and neither 8 nor 15 is prime.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\operatorname{lcm}(7,9) = 63 = 7 \cdot 9\)</span>, because 7 and 9 are relatively prime.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<p><strong>6.</strong> <span class="math notranslate nohighlight">\(84 = 2^2\cdot 3\cdot 7\)</span> and <span class="math notranslate nohighlight">\(126 = 2\cdot 3^2 \cdot 7\)</span>. So <span class="math notranslate nohighlight">\(\gcd = 2\cdot 3\cdot 7 = 42\)</span> and <span class="math notranslate nohighlight">\(\operatorname{lcm} = 2^2\cdot 3^2\cdot 7 = 252\)</span>. Check: <span class="math notranslate nohighlight">\(42 \cdot 252 = 10584 = 84 \cdot 126\)</span>.</p>
+<p><strong>7.</strong> Signs do not matter for gcd: <span class="math notranslate nohighlight">\(\gcd(-45, 75) = \gcd(45, 75) = 15\)</span> (since <span class="math notranslate nohighlight">\(45 = 3^2\cdot 5\)</span>, <span class="math notranslate nohighlight">\(75 = 3\cdot 5^2\)</span>). The lcm is the smallest <em>positive</em> common multiple: <span class="math notranslate nohighlight">\(3^2 \cdot 5^2 = 225\)</span>.</p>
+<p><strong>8.</strong> These are the common divisors of 24 and 36, which are exactly the positive divisors of <span class="math notranslate nohighlight">\(\gcd(24, 36) = 12\)</span>: 1, 2, 3, 4, 6, 12.</p>
+<p><strong>9.</strong> Since <span class="math notranslate nohighlight">\(a \mid b\)</span>, write <span class="math notranslate nohighlight">\(b = ae\)</span>. Then <span class="math notranslate nohighlight">\(bc = a(ec)\)</span> and <span class="math notranslate nohighlight">\(ec\)</span> is an integer, so <span class="math notranslate nohighlight">\(a \mid bc\)</span>.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Intermediate Practice</p>
+<p><strong>10.</strong> Write <span class="math notranslate nohighlight">\(b = ae\)</span> and <span class="math notranslate nohighlight">\(d = cf\)</span>. Then <span class="math notranslate nohighlight">\(bd = (ae)(cf) = (ac)(ef)\)</span> with <span class="math notranslate nohighlight">\(ef\)</span> an integer, so <span class="math notranslate nohighlight">\(ac \mid bd\)</span>.</p>
+<p><strong>11.</strong> We have <span class="math notranslate nohighlight">\(c = (b + c) - b = (b+c)\cdot 1 + b \cdot (-1)\)</span>. Since <span class="math notranslate nohighlight">\(a\)</span> divides both <span class="math notranslate nohighlight">\(b + c\)</span> and <span class="math notranslate nohighlight">\(b\)</span>, Theorem 1.1.3 says <span class="math notranslate nohighlight">\(a\)</span> divides this combination, so <span class="math notranslate nohighlight">\(a \mid c\)</span>.</p>
+<p><strong>12.</strong> <span class="math notranslate nohighlight">\(4 = 2^2\)</span>, <span class="math notranslate nohighlight">\(6 = 2 \cdot 3\)</span>, <span class="math notranslate nohighlight">\(10 = 2 \cdot 5\)</span>. Largest exponents: <span class="math notranslate nohighlight">\(2^2, 3, 5\)</span>. So <span class="math notranslate nohighlight">\(\operatorname{lcm} = 60\)</span>: they first all start together after 60 minutes.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<p><strong>13.</strong> Invalid. Equal gcds with a third number do not make two numbers equal: <span class="math notranslate nohighlight">\(\gcd(12, 18) = \gcd(12, 30) = 6\)</span> but <span class="math notranslate nohighlight">\(18 \neq 30\)</span>. Another pair: <span class="math notranslate nohighlight">\(\gcd(12, 5) = \gcd(12, 7) = 1\)</span>. The error is treating “has the same gcd with 12” as “is the same number”.</p>
+<p><strong>14.</strong> (a) Evidence: it holds for <span class="math notranslate nohighlight">\((a,b,c) = (4, 9, 36)\)</span>, <span class="math notranslate nohighlight">\((3,5,30)\)</span>. It is true, and we prove it in Lecture 1.4. (b) False: <span class="math notranslate nohighlight">\(a = 4\)</span>, <span class="math notranslate nohighlight">\(b = 2\)</span> gives <span class="math notranslate nohighlight">\(4 \mid 4\)</span> but <span class="math notranslate nohighlight">\(4 \nmid 2\)</span>. (c) True. Proof: suppose <span class="math notranslate nohighlight">\(a \mid (b+c)\)</span>. Since <span class="math notranslate nohighlight">\(a \mid b\)</span>, Theorem 1.1.3 gives <span class="math notranslate nohighlight">\(a \mid (b+c) - b = c\)</span>, contradicting <span class="math notranslate nohighlight">\(a \nmid c\)</span>.</p>
+<p><strong>15.</strong> Conjecture: <span class="math notranslate nohighlight">\(\gcd(a,b)\cdot\operatorname{lcm}(a,b)=|ab|\)</span>. Examples: <span class="math notranslate nohighlight">\((4,6)\)</span>: <span class="math notranslate nohighlight">\(2\cdot 12 = 24\)</span>; <span class="math notranslate nohighlight">\((5,7)\)</span>: <span class="math notranslate nohighlight">\(1\cdot 35\)</span>; <span class="math notranslate nohighlight">\((8,12)\)</span>: <span class="math notranslate nohighlight">\(4 \cdot 24 = 96\)</span>; <span class="math notranslate nohighlight">\((9, 15)\)</span>: <span class="math notranslate nohighlight">\(3\cdot 45 = 135\)</span>; <span class="math notranslate nohighlight">\((10, 25)\)</span>: <span class="math notranslate nohighlight">\(5 \cdot 50 = 250\)</span>. All agree. A table cannot prove it because it covers only finitely many of the infinitely many pairs; a proof has to handle every pair at once.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Hints for Python and Challenge problems</p>
+<p><strong>16.</strong> <code class="docutils literal notranslate"><span class="pre">np.lcm(img[&quot;width&quot;],</span> <span class="pre">img[&quot;height&quot;])</span></code> returns a column; use <code class="docutils literal notranslate"><span class="pre">.idxmax()</span></code> to find the row.</p>
+<p><strong>17.</strong> The new hyperperiod is <span class="math notranslate nohighlight">\(\operatorname{lcm}(6,8,9,10,7)=2520\)</span>; the factor of 7 appears because 7 is relatively prime to 360.</p>
+<p><strong>18.</strong> Start with <code class="docutils literal notranslate"><span class="pre">g</span> <span class="pre">=</span> <span class="pre">0</span></code>, then for each <code class="docutils literal notranslate"><span class="pre">x</span></code> set <code class="docutils literal notranslate"><span class="pre">g</span> <span class="pre">=</span> <span class="pre">math.gcd(g,</span> <span class="pre">x)</span></code> (since <span class="math notranslate nohighlight">\(\gcd(0, x) = |x|\)</span>).</p>
+<p><strong>19.</strong> Use <code class="docutils literal notranslate"><span class="pre">value_counts().sort_values(ascending=False)</span></code> and pass a list of colors to <code class="docutils literal notranslate"><span class="pre">plot.bar</span></code>.</p>
+<p><strong>20.</strong> If <span class="math notranslate nohighlight">\(d \mid a\)</span> and <span class="math notranslate nohighlight">\(d \mid b\)</span>, then <span class="math notranslate nohighlight">\(d \mid (b - a)\)</span> by Theorem 1.1.3. Conversely, if <span class="math notranslate nohighlight">\(d \mid a\)</span> and <span class="math notranslate nohighlight">\(d \mid (b - a)\)</span>, then <span class="math notranslate nohighlight">\(d \mid a + (b - a) = b\)</span>. So both pairs have the same common divisors, hence the same greatest one. Then <span class="math notranslate nohighlight">\(\gcd(1071, 462) = \gcd(462, 609) = \dots = 21\)</span>.</p>
+<p><strong>21.</strong> <span class="math notranslate nohighlight">\(\operatorname{lcm}(12, 18) = 36\)</span> seconds. In 3600 seconds they coincide at <span class="math notranslate nohighlight">\(t = 0, 36, \dots, 3600\)</span>, so <span class="math notranslate nohighlight">\(3600/36 = 100\)</span> times after time 0 (101 including time 0).</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>1.1.10 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>A nonzero integer <span class="math notranslate nohighlight">\(a\)</span> <strong>divides</strong> <span class="math notranslate nohighlight">\(b\)</span> when <span class="math notranslate nohighlight">\(b = ac\)</span> for some integer <span class="math notranslate nohighlight">\(c\)</span>. Divisibility is transitive, and a common divisor of <span class="math notranslate nohighlight">\(b\)</span> and <span class="math notranslate nohighlight">\(c\)</span> divides every combination <span class="math notranslate nohighlight">\(bx + cy\)</span>. A nonzero integer has only finitely many divisors, so the <strong>greatest common divisor</strong> <span class="math notranslate nohighlight">\(\gcd(a,b)\)</span> exists whenever <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> are not both zero, and the <strong>least common multiple</strong> exists by the Well-Ordering Principle. We compute both by listing, or from prime factorizations by taking minimum or maximum exponents, and we check with <span class="math notranslate nohighlight">\(\gcd(a,b)\operatorname{lcm}(a,b) = |ab|\)</span>. A single counterexample disproves a claim, while checking many cases only gives evidence. In Python, <code class="docutils literal notranslate"><span class="pre">math.gcd</span></code>, <code class="docutils literal notranslate"><span class="pre">math.lcm</span></code>, <code class="docutils literal notranslate"><span class="pre">np.gcd</span></code>, and <code class="docutils literal notranslate"><span class="pre">np.lcm</span></code> apply these ideas to single numbers or to entire DataFrame columns, which is how we reduced aspect ratios and found a pipeline’s hyperperiod.</p>
+<div class="note admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>Prepare a 60-second explanation for a classmate: <em>Why is “if <span class="math notranslate nohighlight">\(a \mid bc\)</span> then <span class="math notranslate nohighlight">\(a \mid b\)</span> or <span class="math notranslate nohighlight">\(a \mid c\)</span>” false, and what would you need to assume to make it true?</em> Use the counterexample <span class="math notranslate nohighlight">\(a=6\)</span>, <span class="math notranslate nohighlight">\(b=4\)</span>, <span class="math notranslate nohighlight">\(c=3\)</span>, and practice saying each symbol in words.</p>
+</div>
+<p><em>Parallel reading:</em> Burton, <em>Elementary Number Theory</em>, Section 2.3 (The Greatest Common Divisor) and the start of Section 2.4 (for the lcm); Rosen, <em>Elementary Number Theory and Its Applications</em>, Section 1.2 (Divisibility) and Section 2.1 (Greatest common divisors).</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch01"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="00-overview.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Unit 1: Divisibility</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="02-division-algorithm.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">1.2 The Division Algorithm</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-divisibility">1.1.1 Why divisibility?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#divisibility-definition-and-basic-properties">1.1.2 Divisibility: definition and basic properties</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#greatest-common-divisor">1.1.3 Greatest common divisor</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#least-common-multiple">1.1.4 Least common multiple</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">1.1.5 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">1.1.6 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">1.1.7 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">1.1.8 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">1.1.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">1.1.10 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

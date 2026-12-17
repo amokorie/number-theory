@@ -1,0 +1,1093 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>1.5 Congruences &#8212; MTSC 317 Number Theory for Data Science</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "Q": "\\mathbb{Q}", "R": "\\mathbb{R}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch01/05-congruences';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Unit 2: Prime Numbers" href="../ch02/00-overview.html" />
+    <link rel="prev" title="1.4 Linear Combinations" href="04-linear-combinations.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">MTSC 317 Number Theory for Data Science</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    MTSC 317 Number Theory for Data Science
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Lecture Notes</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview.html">Unit 1: Divisibility</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01-gcd-lcm.html">1.1 GCD and LCM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-division-algorithm.html">1.2 The Division Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-euclidean-algorithm.html">1.3 Euclid’s Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-linear-combinations.html">1.4 Linear Combinations</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">1.5 Congruences</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch02/00-overview.html">Unit 2: Prime Numbers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/01-fundamental-theorem.html">2.1 The Fundamental Theorem of Arithmetic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/02-unique-factorization.html">2.2 Unique Factorization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/03-infinitude-of-primes.html">2.3 The Infinitude of Primes</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch03/00-overview.html">Unit 3: Numerical Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/01-sum-of-divisors.html">3.1 The Sum of Divisors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/02-multiplicative-functions.html">3.2 Multiplicative Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/03-perfect-numbers.html">3.3 Perfect Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/04-mersenne-fermat.html">3.4 Mersenne and Fermat Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/05-euler-phi.html">3.5 Euler’s Phi Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/06-mobius-inversion.html">3.6 Möbius Inversion</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch04/00-overview.html">Unit 4: Congruence Classes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/01-linear-recurrences.html">4.1 Congruences and Solving Linear Recurrences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/02-chinese-remainder-theorem.html">4.2 The Chinese Remainder Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/03-fermats-little-theorem.html">4.3 Fermat’s Little Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/04-eulers-theorem.html">4.4 Euler’s Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/05-primality.html">4.5 Primality Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/06-public-key-cryptosystems.html">4.6 Public Key Cryptosystems</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch05/00-overview.html">Unit 5: Congruences of Higher Degree</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/01-polynomial-congruences.html">5.1 Polynomial Congruences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/02-prime-power-moduli.html">5.2 Prime Power Moduli</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/03-quadratic-residues.html">5.3 Quadratic Residues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/04-quadratic-reciprocity.html">5.4 Quadratic Reciprocity</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview.html">Unit 6: Theory over the Reals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/01-rational-and-irrational-numbers.html">6.1 Rational and Irrational Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/02-finite-continued-fractions.html">6.2 Finite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/03-infinite-continued-fractions.html">6.3 Infinite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/04-decimal-representation.html">6.4 Decimal Representation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/05-lagranges-theorem-and-primitive-roots.html">6.5 Lagrange’s Theorem and Primitive Roots</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview.html">Unit 7: Diophantine Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/01-pythagorean-triples.html">7.1 Pythagorean Triples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/02-sums-of-two-squares.html">7.2 Sums of Two Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/03-sums-of-four-squares.html">7.3 Sums of Four Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/04-sums-of-five-squares.html">7.4 Sums of Five Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/05-pells-equation.html">7.5 Pell’s Equation</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/amokorie/number-theory" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/ch01/05-congruences.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>1.5 Congruences</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-congruences">1.5.1 Why congruences?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#definition-and-first-properties">1.5.2 Definition and first properties</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#arithmetic-with-congruences">1.5.3 Arithmetic with congruences</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">1.5.4 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cancellation-inverses-and-linear-congruences">1.5.5 Cancellation, inverses, and linear congruences</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">1.5.6 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">1.5.7 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">1.5.8 Data science connection</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#check-digits-catching-typos-with-a-congruence">Check digits: catching typos with a congruence</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hashing-why-the-multiplier-must-be-coprime-to-the-number-of-buckets">Hashing: why the multiplier must be coprime to the number of buckets</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cyclic-features-hours-on-a-clock">Cyclic features: hours on a clock</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">1.5.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">1.5.10 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="congruences">
+<h1>1.5 Congruences<a class="headerlink" href="#congruences" title="Link to this heading">#</a></h1>
+<p>A warehouse scans 13-digit product codes, and some scans contain typos. How can a computer notice a typo without looking the code up in a database? A web service spreads user ids over a handful of servers using a formula like <span class="math notranslate nohighlight">\(3k \bmod 10\)</span>. Why does that formula use every server, while <span class="math notranslate nohighlight">\(4k \bmod 10\)</span> leaves half of them empty? Both questions are answered by <strong>congruences</strong>: a way of treating two integers as “the same” when they leave the same remainder. In this lecture we define congruence, prove that it behaves like equality in the ways we need, find out where it does <em>not</em> (cancellation), and use the gcd to decide exactly when division is possible.</p>
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>1.5.1 Why congruences?</p></li>
+<li><p>1.5.2 Definition and first properties</p></li>
+<li><p>1.5.3 Arithmetic with congruences</p></li>
+<li><p>1.5.4 Do it by hand</p></li>
+<li><p>1.5.5 Cancellation, inverses, and linear congruences</p></li>
+<li><p>1.5.6 Counterexamples and flawed proofs</p></li>
+<li><p>1.5.7 Now do it in Python</p></li>
+<li><p>1.5.8 Data science connection</p></li>
+<li><p>1.5.9 Exercises</p></li>
+<li><p>1.5.10 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-lecture admonition">
+<p class="admonition-title">Objectives for this lecture</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>that <span class="math notranslate nohighlight">\(a \equiv b \pmod n\)</span> means <span class="math notranslate nohighlight">\(n \mid (a - b)\)</span>, and that this is the same as saying <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> leave the same remainder on division by <span class="math notranslate nohighlight">\(n\)</span>;</p></li>
+<li><p>that congruence is an <em>equivalence relation</em>, which is why it splits the integers into exactly <span class="math notranslate nohighlight">\(n\)</span> classes;</p></li>
+<li><p>that you may add, subtract, and multiply congruent numbers and keep the congruence, but that you may <strong>not</strong> always divide;</p></li>
+<li><p>that division by <span class="math notranslate nohighlight">\(c\)</span> modulo <span class="math notranslate nohighlight">\(n\)</span> works exactly when <span class="math notranslate nohighlight">\(\gcd(c, n) = 1\)</span>, and that the extended Euclidean Algorithm from Lecture 1.4 is what finds the inverse;</p></li>
+<li><p>that a check digit works because a weighted sum is forced to be congruent to 0, and that the weights must be relatively prime to the modulus to catch every single-digit error.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>decide whether <span class="math notranslate nohighlight">\(a \equiv b \pmod n\)</span> by hand, in two ways (divisibility of <span class="math notranslate nohighlight">\(a - b\)</span>, and comparing remainders);</p></li>
+<li><p>prove that congruence is reflexive, symmetric, and transitive, and that it respects addition and multiplication;</p></li>
+<li><p>compute large powers modulo <span class="math notranslate nohighlight">\(n\)</span> by repeated squaring, and find last digits;</p></li>
+<li><p>find the inverse of <span class="math notranslate nohighlight">\(c\)</span> modulo <span class="math notranslate nohighlight">\(n\)</span> when it exists, and solve <span class="math notranslate nohighlight">\(cx \equiv b \pmod n\)</span>, including the number of solutions;</p></li>
+<li><p>show by example why cancellation can fail, and give the corrected rule;</p></li>
+<li><p>use <code class="docutils literal notranslate"><span class="pre">%</span></code>, <code class="docutils literal notranslate"><span class="pre">pow(a,</span> <span class="pre">-1,</span> <span class="pre">n)</span></code>, and <code class="docutils literal notranslate"><span class="pre">np.bincount</span></code> to compute check digits, test codes, and measure hash-bucket balance.</p></li>
+</ul>
+</div>
+<section id="why-congruences">
+<h2>1.5.1 Why congruences?<a class="headerlink" href="#why-congruences" title="Link to this heading">#</a></h2>
+<p>A clock shows 3 o’clock whether 3, 15, or 27 hours have passed since noon: the clock ignores multiples of 12. In Lecture 1.2 we sorted integers by their remainders. Congruence gives us a language and a set of rules for <em>computing with remainders</em> without ever writing down the large numbers behind them.</p>
+</section>
+<section id="definition-and-first-properties">
+<h2>1.5.2 Definition and first properties<a class="headerlink" href="#definition-and-first-properties" title="Link to this heading">#</a></h2>
+<div class="admonition-definition-1-5-1-congruence admonition">
+<p class="admonition-title">Definition 1.5.1 (Congruence)</p>
+<p>Let <span class="math notranslate nohighlight">\(n\)</span> be a positive integer. We say that <span class="math notranslate nohighlight">\(a\)</span> is <strong>congruent to <span class="math notranslate nohighlight">\(b\)</span> modulo <span class="math notranslate nohighlight">\(n\)</span></strong>, and write
+$<span class="math notranslate nohighlight">\(a \equiv b \pmod n,\)</span><span class="math notranslate nohighlight">\(
+if \)</span>n \mid (a - b)<span class="math notranslate nohighlight">\(. If \)</span>n \nmid (a - b)<span class="math notranslate nohighlight">\(, we write \)</span>a \not\equiv b \pmod n<span class="math notranslate nohighlight">\(. The number \)</span>n$ is called the <strong>modulus</strong>.</p>
+</div>
+<p><strong>Example 1.5.1.</strong> <span class="math notranslate nohighlight">\(17 \equiv 5 \pmod 6\)</span>, because <span class="math notranslate nohighlight">\(17 - 5 = 12 = 6\cdot 2\)</span>. Also <span class="math notranslate nohighlight">\(-3 \equiv 11 \pmod 7\)</span>, because <span class="math notranslate nohighlight">\(-3 - 11 = -14 = 7\cdot(-2)\)</span>. But <span class="math notranslate nohighlight">\(20 \not\equiv 7 \pmod 6\)</span>, because <span class="math notranslate nohighlight">\(20 - 7 = 13\)</span> is not a multiple of 6.</p>
+<div class="admonition-theorem-1-5-2-same-remainder admonition">
+<p class="admonition-title">Theorem 1.5.2 (Same remainder)</p>
+<p><span class="math notranslate nohighlight">\(a \equiv b \pmod n\)</span> if and only if <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> leave the same remainder when divided by <span class="math notranslate nohighlight">\(n\)</span>.</p>
+</div>
+<p><em>Proof.</em> By the Division Algorithm write <span class="math notranslate nohighlight">\(a = q_1 n + r_1\)</span> and <span class="math notranslate nohighlight">\(b = q_2 n + r_2\)</span> with <span class="math notranslate nohighlight">\(0 \le r_1, r_2 &lt; n\)</span>. Then <span class="math notranslate nohighlight">\(a - b = (q_1 - q_2)n + (r_1 - r_2)\)</span>. If <span class="math notranslate nohighlight">\(r_1 = r_2\)</span>, then <span class="math notranslate nohighlight">\(a - b = (q_1 - q_2)n\)</span> is a multiple of <span class="math notranslate nohighlight">\(n\)</span>. Conversely, if <span class="math notranslate nohighlight">\(n \mid (a - b)\)</span>, then <span class="math notranslate nohighlight">\(n \mid (r_1 - r_2)\)</span> (Theorem 1.1.3). But <span class="math notranslate nohighlight">\(-n &lt; r_1 - r_2 &lt; n\)</span>, and the only multiple of <span class="math notranslate nohighlight">\(n\)</span> strictly between <span class="math notranslate nohighlight">\(-n\)</span> and <span class="math notranslate nohighlight">\(n\)</span> is 0. So <span class="math notranslate nohighlight">\(r_1 = r_2\)</span>. <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
+<p><strong>Notation warning.</strong> The expression <span class="math notranslate nohighlight">\(a \bmod n\)</span> (the remainder) is a <em>number</em>; the expression <span class="math notranslate nohighlight">\(a \equiv b \pmod n\)</span> is a <em>statement about two numbers</em>. Theorem 1.5.2 connects them: <span class="math notranslate nohighlight">\(a \equiv b \pmod n\)</span> exactly when <span class="math notranslate nohighlight">\(a \bmod n = b \bmod n\)</span>. In Python, <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">%</span> <span class="pre">n</span></code> is the number and <code class="docutils literal notranslate"><span class="pre">(a</span> <span class="pre">-</span> <span class="pre">b)</span> <span class="pre">%</span> <span class="pre">n</span> <span class="pre">==</span> <span class="pre">0</span></code> tests the statement.</p>
+<div class="admonition-theorem-1-5-3-congruence-is-an-equivalence-relation admonition">
+<p class="admonition-title">Theorem 1.5.3 (Congruence is an equivalence relation)</p>
+<p>For a fixed modulus <span class="math notranslate nohighlight">\(n\)</span> and all integers <span class="math notranslate nohighlight">\(a, b, c\)</span>:</p>
+<ol class="arabic simple">
+<li><p>(<strong>Reflexive</strong>) <span class="math notranslate nohighlight">\(a \equiv a \pmod n\)</span>.</p></li>
+<li><p>(<strong>Symmetric</strong>) If <span class="math notranslate nohighlight">\(a \equiv b\)</span>, then <span class="math notranslate nohighlight">\(b \equiv a\)</span>.</p></li>
+<li><p>(<strong>Transitive</strong>) If <span class="math notranslate nohighlight">\(a \equiv b\)</span> and <span class="math notranslate nohighlight">\(b \equiv c\)</span>, then <span class="math notranslate nohighlight">\(a \equiv c\)</span>.</p></li>
+</ol>
+</div>
+<p><em>Proof.</em> (1) <span class="math notranslate nohighlight">\(a - a = 0 = n\cdot 0\)</span>. (2) If <span class="math notranslate nohighlight">\(n \mid (a - b)\)</span>, then <span class="math notranslate nohighlight">\(n \mid -(a - b) = b - a\)</span>. (3) If <span class="math notranslate nohighlight">\(n \mid (a - b)\)</span> and <span class="math notranslate nohighlight">\(n \mid (b - c)\)</span>, then <span class="math notranslate nohighlight">\(n\)</span> divides the sum <span class="math notranslate nohighlight">\((a - b) + (b - c) = a - c\)</span> (Theorem 1.1.3). <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
+<p>Because of these three properties, congruence sorts the integers into exactly <span class="math notranslate nohighlight">\(n\)</span> <strong>residue classes</strong>: all numbers with remainder <span class="math notranslate nohighlight">\(0\)</span>, all with remainder <span class="math notranslate nohighlight">\(1\)</span>, and so on up to remainder <span class="math notranslate nohighlight">\(n - 1\)</span>. Any list of <span class="math notranslate nohighlight">\(n\)</span> integers, one from each class, is called a <strong>complete residue system</strong>; the usual one is <span class="math notranslate nohighlight">\(\{0, 1, \dots, n - 1\}\)</span>.</p>
+</section>
+<section id="arithmetic-with-congruences">
+<h2>1.5.3 Arithmetic with congruences<a class="headerlink" href="#arithmetic-with-congruences" title="Link to this heading">#</a></h2>
+<div class="admonition-theorem-1-5-4-sums-and-products admonition">
+<p class="admonition-title">Theorem 1.5.4 (Sums and products)</p>
+<p>If <span class="math notranslate nohighlight">\(a \equiv b \pmod n\)</span> and <span class="math notranslate nohighlight">\(c \equiv d \pmod n\)</span>, then</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(a + c \equiv b + d \pmod n\)</span>,</p></li>
+<li><p><span class="math notranslate nohighlight">\(a - c \equiv b - d \pmod n\)</span>,</p></li>
+<li><p><span class="math notranslate nohighlight">\(ac \equiv bd \pmod n\)</span>.</p></li>
+</ol>
+</div>
+<p><em>Two-column proof (parts 1 and 3).</em> Assume <span class="math notranslate nohighlight">\(a \equiv b\)</span> and <span class="math notranslate nohighlight">\(c \equiv d \pmod n\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><span class="math notranslate nohighlight">\(a - b = nk\)</span> and <span class="math notranslate nohighlight">\(c - d = nm\)</span> for integers <span class="math notranslate nohighlight">\(k, m\)</span></p></td>
+<td><p>Given, definition of congruence</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><span class="math notranslate nohighlight">\((a + c) - (b + d) = n(k + m)\)</span></p></td>
+<td><p>Add the equations in Step 1</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><span class="math notranslate nohighlight">\(a + c \equiv b + d \pmod n\)</span></p></td>
+<td><p>Step 2 (part 1; part 2 is the same with subtraction)</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><span class="math notranslate nohighlight">\(a = b + nk\)</span> and <span class="math notranslate nohighlight">\(c = d + nm\)</span></p></td>
+<td><p>Rearrange Step 1</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p><span class="math notranslate nohighlight">\(ac = bd + n(bm + dk + nkm)\)</span></p></td>
+<td><p>Multiply and expand Step 4</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p><span class="math notranslate nohighlight">\(ac - bd = n(bm + dk + nkm)\)</span>, and <span class="math notranslate nohighlight">\(bm + dk + nkm \in \mathbb{Z}\)</span></p></td>
+<td><p>Step 5</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p><span class="math notranslate nohighlight">\(ac \equiv bd \pmod n\)</span></p></td>
+<td><p>Step 6 (part 3) <span class="math notranslate nohighlight">\(\blacksquare\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>This is a powerful tool: <strong>you may replace any number in a sum or product by a congruent one.</strong> In particular, repeated application gives <span class="math notranslate nohighlight">\(a \equiv b \Rightarrow a^k \equiv b^k \pmod n\)</span> for every positive integer <span class="math notranslate nohighlight">\(k\)</span>.</p>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Adding the remainders and forgetting to reduce.</strong> <span class="math notranslate nohighlight">\((a + b) \bmod n\)</span> is <em>not</em> <span class="math notranslate nohighlight">\((a \bmod n) + (b \bmod n)\)</span> in general; the sum may be <span class="math notranslate nohighlight">\(n\)</span> or more (as in Example 1.2.8). The correct statement is <span class="math notranslate nohighlight">\(a + b \equiv (a \bmod n) + (b \bmod n) \pmod n\)</span>, and you must reduce again at the end.</p>
+<p><strong>Using the rules on exponents.</strong> You may reduce the <em>base</em> of <span class="math notranslate nohighlight">\(a^k\)</span> modulo <span class="math notranslate nohighlight">\(n\)</span>, but you may <strong>not</strong> reduce the <em>exponent</em> modulo <span class="math notranslate nohighlight">\(n\)</span>. For example, <span class="math notranslate nohighlight">\(2^5 = 32 \equiv 2 \pmod 5\)</span>, but reducing the exponent <span class="math notranslate nohighlight">\(5 \bmod 5 = 0\)</span> would wrongly give <span class="math notranslate nohighlight">\(2^0 = 1\)</span>.</p>
+<p><strong>Cancelling.</strong> From <span class="math notranslate nohighlight">\(ac \equiv bc\)</span> you cannot always conclude <span class="math notranslate nohighlight">\(a \equiv b\)</span>. We deal with this below.</p>
+</div>
+</section>
+<section id="do-it-by-hand">
+<h2>1.5.4 Do it by hand<a class="headerlink" href="#do-it-by-hand" title="Link to this heading">#</a></h2>
+<p><strong>Example 1.5.2 (reduce, then compute).</strong> Find the remainder of <span class="math notranslate nohighlight">\(123 \cdot 457 + 2024\)</span> when divided by 9. First reduce each number: <span class="math notranslate nohighlight">\(123 = 13\cdot 9 + 6\)</span>, <span class="math notranslate nohighlight">\(457 = 50\cdot 9 + 7\)</span>, and <span class="math notranslate nohighlight">\(2024 = 224\cdot 9 + 8\)</span>, so <span class="math notranslate nohighlight">\(123 \equiv 6\)</span>, <span class="math notranslate nohighlight">\(457 \equiv 7\)</span>, and <span class="math notranslate nohighlight">\(2024 \equiv 8 \pmod 9\)</span>. Then
+$<span class="math notranslate nohighlight">\(123\cdot 457 + 2024 \equiv 6\cdot 7 + 8 = 50 \equiv 5 \pmod 9.\)</span>$
+The remainder is 5.</p>
+<p><strong>Example 1.5.3 (last digits).</strong> What is the last digit of <span class="math notranslate nohighlight">\(3^{2025}\)</span>? The last digit of a number is its remainder modulo 10. Compute powers of 3 modulo 10: <span class="math notranslate nohighlight">\(3^1 = 3\)</span>, <span class="math notranslate nohighlight">\(3^2 = 9\)</span>, <span class="math notranslate nohighlight">\(3^3 = 27 \equiv 7\)</span>, <span class="math notranslate nohighlight">\(3^4 = 81 \equiv 1\)</span>. Since <span class="math notranslate nohighlight">\(3^4 \equiv 1\)</span>, we get <span class="math notranslate nohighlight">\(3^{2025} = 3^{4\cdot 506 + 1} = (3^4)^{506}\cdot 3 \equiv 1^{506} \cdot 3 = 3 \pmod{10}\)</span>. The last digit is 3.</p>
+<p><strong>Example 1.5.4 (repeated squaring).</strong> Find <span class="math notranslate nohighlight">\(7^{100} \bmod 13\)</span>. Square repeatedly: <span class="math notranslate nohighlight">\(7^2 = 49 \equiv 10\)</span>, <span class="math notranslate nohighlight">\(7^4 \equiv 10^2 = 100 \equiv 9\)</span>, <span class="math notranslate nohighlight">\(7^8 \equiv 9^2 = 81 \equiv 3\)</span>, <span class="math notranslate nohighlight">\(7^{16} \equiv 3^2 = 9\)</span>, <span class="math notranslate nohighlight">\(7^{32} \equiv 81 \equiv 3\)</span>, <span class="math notranslate nohighlight">\(7^{64} \equiv 9\)</span>. Since <span class="math notranslate nohighlight">\(100 = 64 + 32 + 4\)</span>,
+$<span class="math notranslate nohighlight">\(7^{100} = 7^{64}\cdot 7^{32}\cdot 7^{4} \equiv 9\cdot 3\cdot 9 = 243 = 18\cdot 13 + 9 \equiv 9 \pmod{13}.\)</span>$
+Only six squarings were needed instead of 99 multiplications.</p>
+<p><strong>Example 1.5.5 (divisibility by 9).</strong> The number <span class="math notranslate nohighlight">\(N = 7623\)</span> equals <span class="math notranslate nohighlight">\(7\cdot 1000 + 6\cdot 100 + 2\cdot 10 + 3\)</span>. Since <span class="math notranslate nohighlight">\(10 \equiv 1 \pmod 9\)</span>, we have <span class="math notranslate nohighlight">\(10^k \equiv 1\)</span> for all <span class="math notranslate nohighlight">\(k\)</span>, so <span class="math notranslate nohighlight">\(N \equiv 7 + 6 + 2 + 3 = 18 \equiv 0 \pmod 9\)</span>. So <span class="math notranslate nohighlight">\(9 \mid 7623\)</span> (indeed <span class="math notranslate nohighlight">\(7623 = 9\cdot 847\)</span>). In general, <strong>a number is congruent to its digit sum modulo 9</strong> (and modulo 3).</p>
+<p><strong>Quick Check 1.</strong> Is <span class="math notranslate nohighlight">\(38 \equiv 14 \pmod 8\)</span>? Is <span class="math notranslate nohighlight">\(-7 \equiv 3 \pmod 5\)</span>?</p>
+<p><strong>Quick Check 2.</strong> What is <span class="math notranslate nohighlight">\(2^{10} \bmod 11\)</span>?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answers to Quick Checks</p>
+<p><strong>1.</strong> <span class="math notranslate nohighlight">\(38 - 14 = 24 = 8\cdot 3\)</span>, so yes. <span class="math notranslate nohighlight">\(-7 - 3 = -10 = 5\cdot(-2)\)</span>, so yes.</p>
+<p><strong>2.</strong> <span class="math notranslate nohighlight">\(2^5 = 32 \equiv 10 \equiv -1 \pmod{11}\)</span>, so <span class="math notranslate nohighlight">\(2^{10} \equiv (-1)^2 = 1\)</span>. The answer is 1 (and indeed <span class="math notranslate nohighlight">\(1024 = 93\cdot 11 + 1\)</span>).</p>
+</div>
+</section>
+<section id="cancellation-inverses-and-linear-congruences">
+<h2>1.5.5 Cancellation, inverses, and linear congruences<a class="headerlink" href="#cancellation-inverses-and-linear-congruences" title="Link to this heading">#</a></h2>
+<p>Can we divide in a congruence? Not always. Notice that <span class="math notranslate nohighlight">\(6\cdot 2 = 12 \equiv 30 = 6\cdot 5 \pmod{18}\)</span> (because <span class="math notranslate nohighlight">\(30 - 12 = 18\)</span>), but <span class="math notranslate nohighlight">\(2 \not\equiv 5 \pmod{18}\)</span>. The factor 6 cannot be cancelled. The problem is that 6 and the modulus 18 share a factor. The next theorem says that this is the only thing that can go wrong.</p>
+<div class="admonition-theorem-1-5-5-cancellation admonition">
+<p class="admonition-title">Theorem 1.5.5 (Cancellation)</p>
+<p>If <span class="math notranslate nohighlight">\(ac \equiv bc \pmod n\)</span> and <span class="math notranslate nohighlight">\(\gcd(c, n) = 1\)</span>, then <span class="math notranslate nohighlight">\(a \equiv b \pmod n\)</span>.</p>
+</div>
+<p><em>Two-column proof.</em> Assume <span class="math notranslate nohighlight">\(ac \equiv bc \pmod n\)</span> and <span class="math notranslate nohighlight">\(\gcd(n, c) = 1\)</span>. Prove <span class="math notranslate nohighlight">\(a \equiv b \pmod n\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><span class="math notranslate nohighlight">\(n \mid (ac - bc)\)</span></p></td>
+<td><p>Given, definition of congruence</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><span class="math notranslate nohighlight">\(n \mid c(a - b)\)</span></p></td>
+<td><p>Factor Step 1</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><span class="math notranslate nohighlight">\(\gcd(n, c) = 1\)</span></p></td>
+<td><p>Given</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><span class="math notranslate nohighlight">\(n \mid (a - b)\)</span></p></td>
+<td><p>Steps 2, 3, Euclid’s Lemma (Theorem 1.4.3)</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p><span class="math notranslate nohighlight">\(a \equiv b \pmod n\)</span></p></td>
+<td><p>Step 4 <span class="math notranslate nohighlight">\(\blacksquare\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>More generally, if <span class="math notranslate nohighlight">\(ac \equiv bc \pmod n\)</span> and <span class="math notranslate nohighlight">\(d = \gcd(c, n)\)</span>, then <span class="math notranslate nohighlight">\(a \equiv b \pmod{n/d}\)</span>. (In the example, <span class="math notranslate nohighlight">\(d = 6\)</span> and <span class="math notranslate nohighlight">\(a \equiv b \pmod 3\)</span>: indeed <span class="math notranslate nohighlight">\(2 \equiv 5 \pmod 3\)</span>.)</p>
+<p><strong>Inverses.</strong> When <span class="math notranslate nohighlight">\(\gcd(c, n) = 1\)</span>, Theorem 1.4.1 gives integers <span class="math notranslate nohighlight">\(x, y\)</span> with <span class="math notranslate nohighlight">\(cx + ny = 1\)</span>, that is, <span class="math notranslate nohighlight">\(cx \equiv 1 \pmod n\)</span>. Such an <span class="math notranslate nohighlight">\(x\)</span> is an <strong>inverse of <span class="math notranslate nohighlight">\(c\)</span> modulo <span class="math notranslate nohighlight">\(n\)</span></strong>, and it is unique modulo <span class="math notranslate nohighlight">\(n\)</span>.</p>
+<div class="admonition-theorem-1-5-6-inverses admonition">
+<p class="admonition-title">Theorem 1.5.6 (Inverses)</p>
+<p>An integer <span class="math notranslate nohighlight">\(c\)</span> has an inverse modulo <span class="math notranslate nohighlight">\(n\)</span> if and only if <span class="math notranslate nohighlight">\(\gcd(c, n) = 1\)</span>.</p>
+</div>
+<p><em>Proof.</em> If <span class="math notranslate nohighlight">\(\gcd(c,n) = 1\)</span>, the extended Euclidean Algorithm produces <span class="math notranslate nohighlight">\(x\)</span> with <span class="math notranslate nohighlight">\(cx \equiv 1\)</span>. Conversely, if <span class="math notranslate nohighlight">\(cx \equiv 1 \pmod n\)</span>, then <span class="math notranslate nohighlight">\(cx - 1 = nk\)</span> for some integer <span class="math notranslate nohighlight">\(k\)</span>, so <span class="math notranslate nohighlight">\(cx - nk = 1\)</span>, and Theorem 1.4.2 gives <span class="math notranslate nohighlight">\(\gcd(c, n) = 1\)</span>. <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
+<p><strong>Example 1.5.6.</strong> Find the inverse of 7 modulo 26. Run Euclid: <span class="math notranslate nohighlight">\(26 = 3\cdot 7 + 5\)</span>, <span class="math notranslate nohighlight">\(7 = 1\cdot 5 + 2\)</span>, <span class="math notranslate nohighlight">\(5 = 2\cdot 2 + 1\)</span>. Back: <span class="math notranslate nohighlight">\(1 = 5 - 2\cdot 2 = 5 - 2(7 - 5) = 3\cdot 5 - 2\cdot 7 = 3(26 - 3\cdot 7) - 2\cdot 7 = 3\cdot 26 - 11\cdot 7\)</span>. So <span class="math notranslate nohighlight">\(7\cdot(-11) \equiv 1 \pmod{26}\)</span>, and <span class="math notranslate nohighlight">\(-11 \equiv 15\)</span>. The inverse of 7 is 15. <em>Check:</em> <span class="math notranslate nohighlight">\(7 \cdot 15 = 105 = 4\cdot 26 + 1\)</span> ✓.</p>
+<p><strong>Example 1.5.7.</strong> Find the inverse of 4 modulo 10. Since <span class="math notranslate nohighlight">\(\gcd(4, 10) = 2 \ne 1\)</span>, <strong>there is none.</strong> Check: <span class="math notranslate nohighlight">\(4x\)</span> is always even and <span class="math notranslate nohighlight">\(10k + 1\)</span> is always odd.</p>
+<p><strong>Solving <span class="math notranslate nohighlight">\(cx \equiv b \pmod n\)</span>.</strong> If <span class="math notranslate nohighlight">\(\gcd(c, n) = 1\)</span>, multiply both sides by the inverse of <span class="math notranslate nohighlight">\(c\)</span>. For example, to solve <span class="math notranslate nohighlight">\(7x \equiv 3 \pmod{11}\)</span>: since <span class="math notranslate nohighlight">\(7\cdot 8 = 56 = 5\cdot 11 + 1\)</span>, the inverse of 7 modulo 11 is 8, so <span class="math notranslate nohighlight">\(x \equiv 8\cdot 3 = 24 \equiv 2 \pmod{11}\)</span>. <em>Check:</em> <span class="math notranslate nohighlight">\(7\cdot 2 = 14 \equiv 3\)</span> ✓.</p>
+<div class="admonition-theorem-1-5-7-linear-congruences admonition">
+<p class="admonition-title">Theorem 1.5.7 (Linear congruences)</p>
+<p>Let <span class="math notranslate nohighlight">\(d = \gcd(c, n)\)</span>. The congruence <span class="math notranslate nohighlight">\(cx \equiv b \pmod n\)</span> has a solution if and only if <span class="math notranslate nohighlight">\(d \mid b\)</span>. When it does, it has exactly <span class="math notranslate nohighlight">\(d\)</span> solutions modulo <span class="math notranslate nohighlight">\(n\)</span>.</p>
+</div>
+<p><em>Proof sketch.</em> The congruence says <span class="math notranslate nohighlight">\(cx - b = ny\)</span> for some integer <span class="math notranslate nohighlight">\(y\)</span>, that is, <span class="math notranslate nohighlight">\(cx - ny = b\)</span>, which is the equation of Lecture 1.4 with unknowns <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(-y\)</span>. By Theorem 1.4.6 it has a solution exactly when <span class="math notranslate nohighlight">\(d \mid b\)</span>, and then its solutions for <span class="math notranslate nohighlight">\(x\)</span> are <span class="math notranslate nohighlight">\(x_0 + \tfrac{n}{d}t\)</span> for <span class="math notranslate nohighlight">\(t \in \mathbb{Z}\)</span>. Among these, the values <span class="math notranslate nohighlight">\(t = 0, 1, \dots, d - 1\)</span> give <span class="math notranslate nohighlight">\(d\)</span> different residues modulo <span class="math notranslate nohighlight">\(n\)</span>, and <span class="math notranslate nohighlight">\(t = d\)</span> returns to <span class="math notranslate nohighlight">\(x_0 + n \equiv x_0\)</span>. <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
+<p><strong>Example 1.5.8.</strong> <span class="math notranslate nohighlight">\(6x \equiv 4 \pmod{10}\)</span>: here <span class="math notranslate nohighlight">\(d = \gcd(6, 10) = 2\)</span> divides 4, so there are 2 solutions modulo 10. Trying <span class="math notranslate nohighlight">\(x = 4\)</span> (<span class="math notranslate nohighlight">\(24 \equiv 4\)</span> ✓), the other is <span class="math notranslate nohighlight">\(4 + 10/2 = 9\)</span> (<span class="math notranslate nohighlight">\(54 \equiv 4\)</span> ✓). By contrast, <span class="math notranslate nohighlight">\(6x \equiv 3 \pmod{10}\)</span> has no solution, since <span class="math notranslate nohighlight">\(2 \nmid 3\)</span>.</p>
+</section>
+<section id="counterexamples-and-flawed-proofs">
+<h2>1.5.6 Counterexamples and flawed proofs<a class="headerlink" href="#counterexamples-and-flawed-proofs" title="Link to this heading">#</a></h2>
+<p><strong>Example 1.5.9.</strong> <em>Claim: if <span class="math notranslate nohighlight">\(a^2 \equiv b^2 \pmod n\)</span>, then <span class="math notranslate nohighlight">\(a \equiv b \pmod n\)</span>.</em> False. Take <span class="math notranslate nohighlight">\(n = 7\)</span>, <span class="math notranslate nohighlight">\(a = 3\)</span>, <span class="math notranslate nohighlight">\(b = 4\)</span>: <span class="math notranslate nohighlight">\(9 \equiv 2\)</span> and <span class="math notranslate nohighlight">\(16 \equiv 2 \pmod 7\)</span>, so <span class="math notranslate nohighlight">\(a^2 \equiv b^2\)</span>, but <span class="math notranslate nohighlight">\(3 - 4 = -1\)</span> is not a multiple of 7. (In fact <span class="math notranslate nohighlight">\(4 \equiv -3 \pmod 7\)</span>, so the squares agree because <span class="math notranslate nohighlight">\((-3)^2 = 3^2\)</span>.)</p>
+<p><strong>Example 1.5.10.</strong> <em>Claim: if <span class="math notranslate nohighlight">\(a \equiv b \pmod n\)</span> and <span class="math notranslate nohighlight">\(a \equiv b \pmod m\)</span>, then <span class="math notranslate nohighlight">\(a \equiv b \pmod{nm}\)</span>.</em> False. Take <span class="math notranslate nohighlight">\(n = m = 2\)</span>, <span class="math notranslate nohighlight">\(a = 0\)</span>, <span class="math notranslate nohighlight">\(b = 2\)</span>: both congruences hold, but <span class="math notranslate nohighlight">\(2 \not\equiv 0 \pmod 4\)</span>. (It becomes true when <span class="math notranslate nohighlight">\(\gcd(n, m) = 1\)</span>, by Theorem 1.4.4.)</p>
+<p>An argument to examine:</p>
+<blockquote>
+<div><p><em>Claim:</em> <span class="math notranslate nohighlight">\(2^{n} \equiv 2^{n \bmod 5} \pmod 5\)</span> for all <span class="math notranslate nohighlight">\(n \ge 0\)</span>. <em>“Proof”:</em> Since <span class="math notranslate nohighlight">\(n \equiv n \bmod 5 \pmod 5\)</span>, and <span class="math notranslate nohighlight">\(2^a \equiv 2^b\)</span> whenever <span class="math notranslate nohighlight">\(a \equiv b\)</span>, the claim follows.</p>
+</div></blockquote>
+<div class="dropdown admonition">
+<p class="admonition-title">Where is the error?</p>
+<p>The step “<span class="math notranslate nohighlight">\(2^a \equiv 2^b\)</span> whenever <span class="math notranslate nohighlight">\(a \equiv b\)</span>” is not Theorem 1.5.4. That theorem lets you replace the <strong>base</strong> by a congruent number, not the <strong>exponent</strong>. The claim is false: <span class="math notranslate nohighlight">\(n = 5\)</span> gives <span class="math notranslate nohighlight">\(2^5 = 32 \equiv 2 \pmod 5\)</span>, but <span class="math notranslate nohighlight">\(2^{5 \bmod 5} = 2^0 = 1\)</span>. (The true periodicity is in the exponent modulo the <em>order</em> of 2, which here is 4: <span class="math notranslate nohighlight">\(2^4 = 16 \equiv 1 \pmod 5\)</span>.)</p>
+</div>
+</section>
+<section id="now-do-it-in-python">
+<h2>1.5.7 Now do it in Python<a class="headerlink" href="#now-do-it-in-python" title="Link to this heading">#</a></h2>
+<p><strong>Testing congruence two ways.</strong> We code the definition (<span class="math notranslate nohighlight">\(n\)</span> divides the difference) and check that it always agrees with the same-remainder criterion of Theorem 1.5.2.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">congruent</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""a ≡ b (mod n) means n divides a - b."""</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">a</span> <span class="o">-</span> <span class="n">b</span><span class="p">)</span> <span class="o">%</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">0</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"17 ≡ 5 (mod 6):"</span><span class="p">,</span> <span class="n">congruent</span><span class="p">(</span><span class="mi">17</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="s2">"| -3 ≡ 11 (mod 7):"</span><span class="p">,</span> <span class="n">congruent</span><span class="p">(</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">7</span><span class="p">),</span>
+      <span class="s2">"| 20 ≡ 7 (mod 6):"</span><span class="p">,</span> <span class="n">congruent</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+
+<span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="n">congruent</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="n">a</span> <span class="o">%</span> <span class="n">n</span> <span class="o">==</span> <span class="n">b</span> <span class="o">%</span> <span class="n">n</span><span class="p">)</span>
+           <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">15</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="o">-</span><span class="mi">40</span><span class="p">,</span> <span class="mi">41</span><span class="p">)</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="o">-</span><span class="mi">40</span><span class="p">,</span> <span class="mi">41</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"same-remainder criterion verified on"</span><span class="p">,</span> <span class="mi">14</span> <span class="o">*</span> <span class="mi">81</span> <span class="o">*</span> <span class="mi">81</span><span class="p">,</span> <span class="s2">"cases"</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>17 ≡ 5 (mod 6): True | -3 ≡ 11 (mod 7): True | 20 ≡ 7 (mod 6): False
+same-remainder criterion verified on 91854 cases
+</pre></div>
+</div>
+<p>These match Example 1.5.1.</p>
+<p><strong>Arithmetic and powers.</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"7^100 mod 13 ="</span><span class="p">,</span> <span class="nb">pow</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">13</span><span class="p">),</span> <span class="s2">"| last digit of 3^2025 ="</span><span class="p">,</span> <span class="nb">pow</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2025</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"6*2 ≡ 6*5 (mod 18):"</span><span class="p">,</span> <span class="n">congruent</span><span class="p">(</span><span class="mi">6</span><span class="o">*</span><span class="mi">2</span><span class="p">,</span> <span class="mi">6</span><span class="o">*</span><span class="mi">5</span><span class="p">,</span> <span class="mi">18</span><span class="p">),</span> <span class="s2">"| but 2 ≡ 5 (mod 18):"</span><span class="p">,</span> <span class="n">congruent</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">18</span><span class="p">))</span>
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>7^100 mod 13 = 9 | last digit of 3^2025 = 3
+6*2 ≡ 6*5 (mod 18): True | but 2 ≡ 5 (mod 18): False
+</pre></div>
+</div>
+<p>Python’s three-argument <code class="docutils literal notranslate"><span class="pre">pow(base,</span> <span class="pre">exponent,</span> <span class="pre">modulus)</span></code> uses repeated squaring and agrees with Examples 1.5.3, 1.5.4, and the cancellation failure.</p>
+<p><strong>Cancellation works exactly when <span class="math notranslate nohighlight">\(\gcd(c, n) = 1\)</span>.</strong> For modulus 12 we test every <span class="math notranslate nohighlight">\(a\)</span>, <span class="math notranslate nohighlight">\(b\)</span>, and <span class="math notranslate nohighlight">\(c\)</span>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="n">ok</span> <span class="o">=</span> <span class="nb">all</span><span class="p">(</span><span class="n">congruent</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span>
+         <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">gcd</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">congruent</span><span class="p">(</span><span class="n">a</span><span class="o">*</span><span class="n">c</span><span class="p">,</span> <span class="n">b</span><span class="o">*</span><span class="n">c</span><span class="p">,</span> <span class="mi">12</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"cancellation always works when gcd(c, 12) = 1:"</span><span class="p">,</span> <span class="n">ok</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The output is <code class="docutils literal notranslate"><span class="pre">True</span></code>. (Evidence only; Theorem 1.5.5 is the proof.)</p>
+<p><strong>Inverses and linear congruences.</strong> We reuse <code class="docutils literal notranslate"><span class="pre">ext_gcd</span></code> from Lecture 1.4.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">ext_gcd</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+    <span class="n">x0</span><span class="p">,</span> <span class="n">y0</span><span class="p">,</span> <span class="n">x1</span><span class="p">,</span> <span class="n">y1</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span>
+    <span class="k">while</span> <span class="n">b</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">q</span><span class="p">,</span> <span class="n">r</span> <span class="o">=</span> <span class="nb">divmod</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+        <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">b</span><span class="p">,</span> <span class="n">r</span>
+        <span class="n">x0</span><span class="p">,</span> <span class="n">x1</span> <span class="o">=</span> <span class="n">x1</span><span class="p">,</span> <span class="n">x0</span> <span class="o">-</span> <span class="n">q</span> <span class="o">*</span> <span class="n">x1</span>
+        <span class="n">y0</span><span class="p">,</span> <span class="n">y1</span> <span class="o">=</span> <span class="n">y1</span><span class="p">,</span> <span class="n">y0</span> <span class="o">-</span> <span class="n">q</span> <span class="o">*</span> <span class="n">y1</span>
+    <span class="k">return</span> <span class="n">a</span><span class="p">,</span> <span class="n">x0</span><span class="p">,</span> <span class="n">y0</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">inverse_mod</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+    <span class="n">g</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">ext_gcd</span><span class="p">(</span><span class="n">a</span> <span class="o">%</span> <span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+    <span class="k">return</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">g</span> <span class="o">!=</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">x</span> <span class="o">%</span> <span class="n">n</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"inverse of 7 mod 26:"</span><span class="p">,</span> <span class="n">inverse_mod</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">26</span><span class="p">),</span> <span class="s2">"| built-in:"</span><span class="p">,</span> <span class="nb">pow</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">26</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"inverse of 4 mod 10:"</span><span class="p">,</span> <span class="n">inverse_mod</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"residues mod 12 with an inverse:"</span><span class="p">,</span> <span class="p">[</span><span class="n">a</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span> <span class="k">if</span> <span class="n">inverse_mod</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">])</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">solve_linear_congruence</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""All x in 0..n-1 with a*x ≡ b (mod n)."""</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">if</span> <span class="p">(</span><span class="n">a</span> <span class="o">*</span> <span class="n">x</span> <span class="o">-</span> <span class="n">b</span><span class="p">)</span> <span class="o">%</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"6x ≡ 4 (mod 10):"</span><span class="p">,</span> <span class="n">solve_linear_congruence</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="s2">"| 6x ≡ 3 (mod 10):"</span><span class="p">,</span>
+      <span class="n">solve_linear_congruence</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>inverse of 7 mod 26: 15 | built-in: 15
+inverse of 4 mod 10: None
+residues mod 12 with an inverse: [1, 5, 7, 11]
+6x ≡ 4 (mod 10): [4, 9] | 6x ≡ 3 (mod 10): []
+</pre></div>
+</div>
+<p>These are Examples 1.5.6, 1.5.7, and 1.5.8. Notice that the residues modulo 12 with an inverse are exactly 1, 5, 7, 11, the numbers relatively prime to 12, as Theorem 1.5.6 predicts.</p>
+</section>
+<section id="data-science-connection">
+<h2>1.5.8 Data science connection<a class="headerlink" href="#data-science-connection" title="Link to this heading">#</a></h2>
+<section id="check-digits-catching-typos-with-a-congruence">
+<h3>Check digits: catching typos with a congruence<a class="headerlink" href="#check-digits-catching-typos-with-a-congruence" title="Link to this heading">#</a></h3>
+<p>Product codes in stores use the EAN-13 rule: a code has 13 digits <span class="math notranslate nohighlight">\(d_1 d_2 \dots d_{13}\)</span>, and it is valid exactly when
+$<span class="math notranslate nohighlight">\(d_1 + 3d_2 + d_3 + 3d_4 + \cdots + d_{13} \equiv 0 \pmod{10}.\)</span><span class="math notranslate nohighlight">\(
+The last digit \)</span>d_{13}$ is the <strong>check digit</strong>, chosen to make the sum work. The file <code class="docutils literal notranslate"><span class="pre">product_codes.csv</span></code> has 1,000 simulated codes (random numbers; none correspond to real products), together with a copy of each code where one digit has been changed (<code class="docutils literal notranslate"><span class="pre">code_one_digit_error</span></code>) and a copy where two adjacent digits have been swapped (<code class="docutils literal notranslate"><span class="pre">code_swap_error</span></code>).</p>
+<p><strong>By hand.</strong> For the 12-digit body <span class="math notranslate nohighlight">\(123456789012\)</span>, the weighted sum is <span class="math notranslate nohighlight">\(1 + 6 + 3 + 12 + 5 + 18 + 7 + 24 + 9 + 0 + 1 + 6 = 92\)</span>. We need a check digit <span class="math notranslate nohighlight">\(c\)</span> with <span class="math notranslate nohighlight">\(92 + c \equiv 0 \pmod{10}\)</span>, so <span class="math notranslate nohighlight">\(c = 8\)</span> and the full code is <span class="math notranslate nohighlight">\(1234567890128\)</span>.</p>
+<p><strong>Why one-digit errors are always caught.</strong> If one digit changes by <span class="math notranslate nohighlight">\(\delta\)</span> (with <span class="math notranslate nohighlight">\(1 \le |\delta| \le 9\)</span>) in a position with weight <span class="math notranslate nohighlight">\(w \in \{1, 3\}\)</span>, the sum changes by <span class="math notranslate nohighlight">\(w\delta\)</span>. Since <span class="math notranslate nohighlight">\(\gcd(w, 10) = 1\)</span>, Euclid’s Lemma says <span class="math notranslate nohighlight">\(10 \mid w\delta\)</span> would force <span class="math notranslate nohighlight">\(10 \mid \delta\)</span>, which is impossible for <span class="math notranslate nohighlight">\(1 \le |\delta| \le 9\)</span>. So the new sum is <em>not</em> congruent to 0, and the error is detected. This is where relative primality matters: a weight like 2 would let a change of <span class="math notranslate nohighlight">\(\delta = 5\)</span> slip through, since <span class="math notranslate nohighlight">\(2 \cdot 5 = 10 \equiv 0\)</span>.</p>
+<p><strong>Why some swaps are missed.</strong> Swapping adjacent digits <span class="math notranslate nohighlight">\(x, y\)</span> in positions with weights <span class="math notranslate nohighlight">\(1\)</span> and <span class="math notranslate nohighlight">\(3\)</span> changes the sum by <span class="math notranslate nohighlight">\((1 - 3)(y - x) = -2(y - x)\)</span>. This is <span class="math notranslate nohighlight">\(\equiv 0 \pmod{10}\)</span> exactly when <span class="math notranslate nohighlight">\(5 \mid (y - x)\)</span>, that is, when the two digits differ by 5 (0 and 5, 1 and 6, and so on). For example, <span class="math notranslate nohighlight">\(1234507890126\)</span> is a valid code, and swapping its adjacent digits 5 and 0 gives <span class="math notranslate nohighlight">\(1234057890126\)</span>, which is <em>also</em> valid.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">codes</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"../data/product_codes.csv"</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">str</span><span class="p">)</span>   <span class="c1"># keep leading zeros!</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">is_valid</span><span class="p">(</span><span class="n">code</span><span class="p">):</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="k">if</span> <span class="n">i</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="mi">3</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">code</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">s</span> <span class="o">%</span> <span class="mi">10</span> <span class="o">==</span> <span class="mi">0</span>          <span class="c1"># sum of weighted digits ≡ 0 (mod 10)</span>
+
+<span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"code"</span><span class="p">,</span> <span class="s2">"code_one_digit_error"</span><span class="p">,</span> <span class="s2">"code_swap_error"</span><span class="p">]:</span>
+    <span class="n">valid</span> <span class="o">=</span> <span class="n">codes</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">is_valid</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">col</span><span class="si">:</span><span class="s2">22s</span><span class="si">}</span><span class="s2"> passes the check: </span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">valid</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="si">:</span><span class="s2">4d</span><span class="si">}</span><span class="s2"> of </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">codes</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>code                   passes the check: 1000 of 1000
+code_one_digit_error   passes the check:    0 of 1000
+code_swap_error        passes the check:  103 of 1000
+</pre></div>
+</div>
+<p>Reading the result: all 1,000 genuine codes pass, none of the 1,000 one-digit errors pass (as the proof predicts), and 103 of the 1,000 swaps slip through. The theory says a swap of two different digits goes undetected when the digits differ by 5. Among ordered pairs of different digits, 10 of the 90 pairs differ by 5, so we expect about <span class="math notranslate nohighlight">\(10/90 \approx 11.1\%\)</span> undetected; we observed <span class="math notranslate nohighlight">\(10.3\%\)</span>, close to the theory. We can confirm that every undetected swap involves digits differing by exactly 5:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">undetected</span> <span class="o">=</span> <span class="n">codes</span><span class="p">[</span><span class="n">codes</span><span class="p">[</span><span class="s2">"code_swap_error"</span><span class="p">]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">is_valid</span><span class="p">)]</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">swapped_pair_diff</span><span class="p">(</span><span class="n">row</span><span class="p">):</span>
+    <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">"code"</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s2">"code_swap_error"</span><span class="p">]</span>
+    <span class="n">i</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">13</span><span class="p">)</span> <span class="k">if</span> <span class="n">a</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">!=</span> <span class="n">b</span><span class="p">[</span><span class="n">k</span><span class="p">])</span>
+    <span class="k">return</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="o">-</span> <span class="nb">int</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"digit differences for undetected swaps:"</span><span class="p">,</span>
+      <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">undetected</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">swapped_pair_diff</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))))</span>
+</pre></div>
+</div>
+<p>The output is <code class="docutils literal notranslate"><span class="pre">[5]</span></code>: every missed swap had a digit difference of exactly 5.</p>
+</section>
+<section id="hashing-why-the-multiplier-must-be-coprime-to-the-number-of-buckets">
+<h3>Hashing: why the multiplier must be coprime to the number of buckets<a class="headerlink" href="#hashing-why-the-multiplier-must-be-coprime-to-the-number-of-buckets" title="Link to this heading">#</a></h3>
+<p>A hash function <span class="math notranslate nohighlight">\(h(k) = ak \bmod m\)</span> sends each key <span class="math notranslate nohighlight">\(k\)</span> to one of <span class="math notranslate nohighlight">\(m\)</span> buckets. If <span class="math notranslate nohighlight">\(\gcd(a, m) = 1\)</span>, this map visits every bucket evenly: if <span class="math notranslate nohighlight">\(ak \equiv ak' \pmod m\)</span>, then by cancellation (Theorem 1.5.5) <span class="math notranslate nohighlight">\(k \equiv k' \pmod m\)</span>, so different keys in the same block of <span class="math notranslate nohighlight">\(m\)</span> never collide. If <span class="math notranslate nohighlight">\(\gcd(a, m) = d &gt; 1\)</span>, then <span class="math notranslate nohighlight">\(ak \bmod m\)</span> is always a multiple of <span class="math notranslate nohighlight">\(d\)</span>, so only <span class="math notranslate nohighlight">\(m/d\)</span> buckets are ever used. Let us test this on the unique user ids from <code class="docutils literal notranslate"><span class="pre">server_log.csv</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="n">log</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"../data/server_log.csv"</span><span class="p">)</span>
+<span class="n">ids</span> <span class="o">=</span> <span class="n">log</span><span class="p">[</span><span class="s2">"user_id"</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">m</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">12</span><span class="p">)]:</span>
+    <span class="n">buckets</span> <span class="o">=</span> <span class="p">(</span><span class="n">a</span> <span class="o">*</span> <span class="n">ids</span><span class="p">)</span> <span class="o">%</span> <span class="n">m</span>
+    <span class="n">counts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">buckets</span><span class="p">,</span> <span class="n">minlength</span><span class="o">=</span><span class="n">m</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"h(k) = </span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="s2">k mod </span><span class="si">{</span><span class="n">m</span><span class="si">}</span><span class="s2">: gcd = </span><span class="si">{</span><span class="n">math</span><span class="o">.</span><span class="n">gcd</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">)</span><span class="si">}</span><span class="s2">, buckets used = </span><span class="si">{</span><span class="p">(</span><span class="n">counts</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2"> of </span><span class="si">{</span><span class="n">m</span><span class="si">}</span><span class="s2">, max load = </span><span class="si">{</span><span class="n">counts</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>h(k) = 3k mod 10: gcd = 1, buckets used = 10 of 10, max load = 40
+h(k) = 4k mod 10: gcd = 2, buckets used = 5 of 10, max load = 80
+h(k) = 7k mod 12: gcd = 1, buckets used = 12 of 12, max load = 34
+h(k) = 8k mod 12: gcd = 4, buckets used = 3 of 12, max load = 134
+</pre></div>
+</div>
+<p>With <span class="math notranslate nohighlight">\(\gcd(a, m) = 1\)</span> every bucket is used and the busiest bucket holds a fair share (40 and 34 of 400 ids). With <span class="math notranslate nohighlight">\(\gcd = 2\)</span> only half the buckets are used and the busiest holds twice as many ids; with <span class="math notranslate nohighlight">\(\gcd = 4\)</span> only a quarter of the buckets are used (3 of 12) and the busiest holds 134. The number of buckets used equals <span class="math notranslate nohighlight">\(m/\gcd(a, m)\)</span> in every row. This is the same phenomenon we saw in Lecture 1.2 when all user ids were even and we used 8 shards.</p>
+<p><img alt="Hash bucket loads and check-digit pass rates" src="../_images/fig_1_5_checkdigits_hash.png" /></p>
+<p><em>Figure 1.5. Left: bucket loads for <span class="math notranslate nohighlight">\(3k \bmod 10\)</span> (all 10 buckets used) and <span class="math notranslate nohighlight">\(4k \bmod 10\)</span> (only 5 used). Right: share of codes that pass the check digit: all valid codes pass, no one-digit errors pass, about one in ten swaps pass.</em></p>
+</section>
+<section id="cyclic-features-hours-on-a-clock">
+<h3>Cyclic features: hours on a clock<a class="headerlink" href="#cyclic-features-hours-on-a-clock" title="Link to this heading">#</a></h3>
+<p>A model that sees hours as the numbers <span class="math notranslate nohighlight">\(0, \dots, 23\)</span> thinks 23:00 and 01:00 are 22 apart, though they are two hours apart on the clock. Congruence modulo 24 fixes this: the distance between hours <span class="math notranslate nohighlight">\(h_1\)</span> and <span class="math notranslate nohighlight">\(h_2\)</span> is <span class="math notranslate nohighlight">\(\min\big((h_1 - h_2) \bmod 24,\ (h_2 - h_1) \bmod 24\big)\)</span>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">circ_dist</span><span class="p">(</span><span class="n">h1</span><span class="p">,</span> <span class="n">h2</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">24</span><span class="p">):</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="p">(</span><span class="n">h1</span> <span class="o">-</span> <span class="n">h2</span><span class="p">)</span> <span class="o">%</span> <span class="n">n</span>
+    <span class="k">return</span> <span class="nb">min</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">n</span> <span class="o">-</span> <span class="n">d</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"distance 23:00 to 01:00 ="</span><span class="p">,</span> <span class="n">circ_dist</span><span class="p">(</span><span class="mi">23</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"| plain difference ="</span><span class="p">,</span> <span class="nb">abs</span><span class="p">(</span><span class="mi">23</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>The output is <code class="docutils literal notranslate"><span class="pre">distance</span> <span class="pre">23:00</span> <span class="pre">to</span> <span class="pre">01:00</span> <span class="pre">=</span> <span class="pre">2</span> <span class="pre">|</span> <span class="pre">plain</span> <span class="pre">difference</span> <span class="pre">=</span> <span class="pre">22</span></code>.</p>
+<p><strong>Looking ahead.</strong> Unit 2 develops the prime numbers and unique factorization, which sharpen several results of this unit. Unit 4 returns to congruences to solve systems of them and to build public-key cryptography.</p>
+</section>
+</section>
+<section id="exercises">
+<h2>1.5.9 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Is <span class="math notranslate nohighlight">\(52 \equiv 17 \pmod 7\)</span>? Is <span class="math notranslate nohighlight">\(100 \equiv 7 \pmod 9\)</span>?</p></li>
+<li><p>What is <span class="math notranslate nohighlight">\(-7 \bmod 5\)</span>?</p></li>
+<li><p>What is <span class="math notranslate nohighlight">\(100 \bmod 7\)</span>?</p></li>
+<li><p>Does 6 have an inverse modulo 15? Does 7?</p></li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="5">
+<li><p>Find the last digit of <span class="math notranslate nohighlight">\(7^{2024}\)</span>.</p></li>
+<li><p>Find the inverse of 5 modulo 12 and the inverse of 7 modulo 15. Check by multiplying.</p></li>
+<li><p>Solve <span class="math notranslate nohighlight">\(7x \equiv 3 \pmod{11}\)</span>.</p></li>
+<li><p>Solve <span class="math notranslate nohighlight">\(9x \equiv 6 \pmod{12}\)</span>. How many solutions are there modulo 12, and why?</p></li>
+</ol>
+</section>
+<section id="intermediate-practice">
+<h3>Intermediate Practice<a class="headerlink" href="#intermediate-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="9">
+<li><p>Prove that <span class="math notranslate nohighlight">\(a \equiv b \pmod n\)</span> and <span class="math notranslate nohighlight">\(b \equiv c \pmod n\)</span> imply <span class="math notranslate nohighlight">\(a \equiv c \pmod n\)</span> using only the definition.</p></li>
+<li><p>Prove that if <span class="math notranslate nohighlight">\(a \equiv b\)</span> and <span class="math notranslate nohighlight">\(c \equiv d \pmod n\)</span>, then <span class="math notranslate nohighlight">\(a - c \equiv b - d\)</span> and <span class="math notranslate nohighlight">\(ac \equiv bd \pmod n\)</span>.</p></li>
+<li><p>Prove that a positive integer is divisible by 3 if and only if its digit sum is. (Hint: <span class="math notranslate nohighlight">\(10 \equiv 1 \pmod 3\)</span>.)</p></li>
+<li><p>Prove that if <span class="math notranslate nohighlight">\(\gcd(c, n) = 1\)</span> and <span class="math notranslate nohighlight">\(ac \equiv bc \pmod n\)</span>, then <span class="math notranslate nohighlight">\(a \equiv b \pmod n\)</span>.</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="13">
+<li><p><strong>Valid or invalid?</strong> A student argues: “<span class="math notranslate nohighlight">\(3^2 \equiv 4^2 \pmod 7\)</span>, so <span class="math notranslate nohighlight">\(3 \equiv 4 \pmod 7\)</span>.” Is the reasoning valid? Explain what went wrong, using the word “cancellation.”</p></li>
+<li><p><strong>Counterexample or proof?</strong> For each claim, prove it or find a counterexample.</p>
+<ul class="simple">
+<li><p>(a) If <span class="math notranslate nohighlight">\(a \equiv b \pmod n\)</span> and <span class="math notranslate nohighlight">\(a \equiv b \pmod m\)</span>, then <span class="math notranslate nohighlight">\(a \equiv b \pmod{nm}\)</span>.</p></li>
+<li><p>(b) Same as (a), assuming <span class="math notranslate nohighlight">\(\gcd(n, m) = 1\)</span>.</p></li>
+<li><p>(c) If <span class="math notranslate nohighlight">\(ab \equiv 0 \pmod n\)</span>, then <span class="math notranslate nohighlight">\(a \equiv 0\)</span> or <span class="math notranslate nohighlight">\(b \equiv 0 \pmod n\)</span>.</p></li>
+</ul>
+</li>
+<li><p><strong>Is it true?</strong> Make a conjecture about the possible last digits of a perfect square. Test it for <span class="math notranslate nohighlight">\(n = 0, 1, \dots, 9\)</span>, and explain why this ten-case table is in fact a proof for all integers (what reduction makes it a proof?).</p></li>
+</ol>
+</section>
+<section id="python-practice">
+<h3>Python Practice<a class="headerlink" href="#python-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="16">
+<li><p>Write <code class="docutils literal notranslate"><span class="pre">check_digit(body12)</span></code> that returns the check digit for a 12-digit string, and verify that appending it to each of 100 random bodies yields a valid code.</p></li>
+<li><p>Using <code class="docutils literal notranslate"><span class="pre">product_codes.csv</span></code>, find the fraction of one-digit errors detected if the weights were <span class="math notranslate nohighlight">\((1, 2, 1, 2, \dots)\)</span> instead of <span class="math notranslate nohighlight">\((1, 3, 1, 3, \dots)\)</span>. (Generate the new codes yourself by recomputing check digits.) Explain the result.</p></li>
+<li><p>For <span class="math notranslate nohighlight">\(m = 12\)</span> and every <span class="math notranslate nohighlight">\(a\)</span> from 1 to 11, count how many buckets <span class="math notranslate nohighlight">\(a k \bmod m\)</span> uses on the user ids, and compare with <span class="math notranslate nohighlight">\(m/\gcd(a, m)\)</span>.</p></li>
+</ol>
+</section>
+<section id="visualization-practice">
+<h3>Visualization Practice<a class="headerlink" href="#visualization-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="19">
+<li><p>Make a heat map of the multiplication table modulo 12 (<span class="math notranslate nohighlight">\(i \cdot j \bmod 12\)</span> for <span class="math notranslate nohighlight">\(0 \le i, j \le 11\)</span>). Mark the rows that contain a 1. Which rows are they, and what do they have in common?</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="20">
+<li><p>Prove that in the EAN-13 check, any error in a single digit is detected. State exactly where <span class="math notranslate nohighlight">\(\gcd(w, 10) = 1\)</span> is used.</p></li>
+<li><p>Prove that the EAN-13 check misses an adjacent swap of digits <span class="math notranslate nohighlight">\(x \ne y\)</span> exactly when <span class="math notranslate nohighlight">\(|x - y| = 5\)</span>. Then compute the exact fraction of ordered pairs <span class="math notranslate nohighlight">\((x, y)\)</span> of different digits for which the swap is missed, and compare it with the 10.3% observed in the data.</p></li>
+</ol>
+</section>
+<section id="hints-and-solutions">
+<h3>Hints and Solutions<a class="headerlink" href="#hints-and-solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(52 - 17 = 35 = 7\cdot 5\)</span>, so yes. <span class="math notranslate nohighlight">\(100 - 7 = 93\)</span> is not a multiple of 9 (<span class="math notranslate nohighlight">\(93 = 10\cdot 9 + 3\)</span>), so no.</p></li>
+<li><p><span class="math notranslate nohighlight">\(-7 = (-2)\cdot 5 + 3\)</span>, so <span class="math notranslate nohighlight">\(-7 \bmod 5 = 3\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(100 = 14\cdot 7 + 2\)</span>, so <span class="math notranslate nohighlight">\(100 \bmod 7 = 2\)</span>.</p></li>
+<li><p>No for 6: <span class="math notranslate nohighlight">\(\gcd(6, 15) = 3\)</span>. Yes for 7: <span class="math notranslate nohighlight">\(\gcd(7, 15) = 1\)</span>, and the inverse is 13 because <span class="math notranslate nohighlight">\(7\cdot 13 = 91 = 6\cdot 15 + 1\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<p><strong>5.</strong> Powers of 7 modulo 10: <span class="math notranslate nohighlight">\(7, 9, 3, 1, \dots\)</span> with period 4. Since <span class="math notranslate nohighlight">\(2024 = 4 \cdot 506\)</span>, <span class="math notranslate nohighlight">\(7^{2024} \equiv 1 \pmod{10}\)</span>. The last digit is 1.</p>
+<p><strong>6.</strong> <span class="math notranslate nohighlight">\(5 \cdot 5 = 25 = 2\cdot 12 + 1\)</span>, so the inverse of 5 modulo 12 is 5. <span class="math notranslate nohighlight">\(7\cdot 13 = 91 = 6 \cdot 15 + 1\)</span>, so the inverse of 7 modulo 15 is 13.</p>
+<p><strong>7.</strong> <span class="math notranslate nohighlight">\(x \equiv 2 \pmod{11}\)</span> (see Section 1.5.5).</p>
+<p><strong>8.</strong> <span class="math notranslate nohighlight">\(\gcd(9, 12) = 3\)</span> and <span class="math notranslate nohighlight">\(3 \mid 6\)</span>, so there are 3 solutions modulo 12. Dividing everything by 3 gives <span class="math notranslate nohighlight">\(3x \equiv 2 \pmod 4\)</span>, with solution <span class="math notranslate nohighlight">\(x \equiv 2 \pmod 4\)</span>. So <span class="math notranslate nohighlight">\(x \equiv 2, 6, 10 \pmod{12}\)</span>. Check: <span class="math notranslate nohighlight">\(9\cdot 2 = 18 \equiv 6\)</span> ✓, <span class="math notranslate nohighlight">\(9\cdot 6 = 54 \equiv 6\)</span> ✓, <span class="math notranslate nohighlight">\(9\cdot 10 = 90 \equiv 6\)</span> ✓.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Intermediate Practice</p>
+<p><strong>9.</strong> See Theorem 1.5.3 (3): <span class="math notranslate nohighlight">\(a - c = (a - b) + (b - c)\)</span> is a sum of two multiples of <span class="math notranslate nohighlight">\(n\)</span>.</p>
+<p><strong>10.</strong> See Theorem 1.5.4.</p>
+<p><strong>11.</strong> Write <span class="math notranslate nohighlight">\(N = a_k 10^k + \cdots + a_1 10 + a_0\)</span>. Since <span class="math notranslate nohighlight">\(10 \equiv 1 \pmod 3\)</span>, <span class="math notranslate nohighlight">\(10^j \equiv 1\)</span> for every <span class="math notranslate nohighlight">\(j\)</span>, so <span class="math notranslate nohighlight">\(N \equiv a_k + \cdots + a_0 \pmod 3\)</span>. Hence <span class="math notranslate nohighlight">\(3 \mid N\)</span> exactly when <span class="math notranslate nohighlight">\(3\)</span> divides the digit sum.</p>
+<p><strong>12.</strong> See Theorem 1.5.5.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<p><strong>13.</strong> Invalid. <span class="math notranslate nohighlight">\(3^2 = 9 \equiv 2 \equiv 16 = 4^2 \pmod 7\)</span> is true, but squares cannot be “uncancelled”: <span class="math notranslate nohighlight">\(a^2 \equiv b^2\)</span> only gives <span class="math notranslate nohighlight">\(n \mid (a - b)(a + b)\)</span>. Here <span class="math notranslate nohighlight">\(4 \equiv -3 \pmod 7\)</span>, so <span class="math notranslate nohighlight">\(3^2 \equiv (-3)^2\)</span>, and <span class="math notranslate nohighlight">\(3 \not\equiv 4\)</span>. Cancellation of a factor requires it to be relatively prime to the modulus, and “taking square roots” is not even a cancellation.</p>
+<p><strong>14.</strong> (a) False: <span class="math notranslate nohighlight">\(n = m = 2\)</span>, <span class="math notranslate nohighlight">\(a = 0\)</span>, <span class="math notranslate nohighlight">\(b = 2\)</span>. (b) True: <span class="math notranslate nohighlight">\(n \mid (a - b)\)</span>, <span class="math notranslate nohighlight">\(m \mid (a - b)\)</span>, and <span class="math notranslate nohighlight">\(\gcd(n, m) = 1\)</span> imply <span class="math notranslate nohighlight">\(nm \mid (a - b)\)</span> by Theorem 1.4.4. (c) False: take <span class="math notranslate nohighlight">\(a = 4\)</span>, <span class="math notranslate nohighlight">\(b = 5\)</span>, <span class="math notranslate nohighlight">\(n = 10\)</span>. Then <span class="math notranslate nohighlight">\(ab = 20 \equiv 0 \pmod{10}\)</span>, but <span class="math notranslate nohighlight">\(4 \not\equiv 0\)</span> and <span class="math notranslate nohighlight">\(5 \not\equiv 0 \pmod{10}\)</span>. (It becomes true when <span class="math notranslate nohighlight">\(n\)</span> is prime; Unit 2 proves this.)</p>
+<p><strong>15.</strong> The last digit of <span class="math notranslate nohighlight">\(n^2\)</span> depends only on the last digit of <span class="math notranslate nohighlight">\(n\)</span>, because <span class="math notranslate nohighlight">\(n \equiv r \pmod{10}\)</span> implies <span class="math notranslate nohighlight">\(n^2 \equiv r^2\)</span> (Theorem 1.5.4). So checking <span class="math notranslate nohighlight">\(r = 0, \dots, 9\)</span> covers <em>all</em> integers: the squares are <span class="math notranslate nohighlight">\(0, 1, 4, 9, 16, 25, 36, 49, 64, 81\)</span>, with last digits <span class="math notranslate nohighlight">\(0, 1, 4, 9, 6, 5, 6, 9, 4, 1\)</span>. So the last digit of a square is one of <span class="math notranslate nohighlight">\(0, 1, 4, 5, 6, 9\)</span>. This table is a proof because congruence reduces infinitely many cases to ten.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Hints for Python, Visualization, and Challenge problems</p>
+<p><strong>16.</strong> <code class="docutils literal notranslate"><span class="pre">s</span> <span class="pre">=</span> <span class="pre">sum(int(d)</span> <span class="pre">*</span> <span class="pre">(1</span> <span class="pre">if</span> <span class="pre">i</span> <span class="pre">%</span> <span class="pre">2</span> <span class="pre">==</span> <span class="pre">0</span> <span class="pre">else</span> <span class="pre">3)</span> <span class="pre">for</span> <span class="pre">i,</span> <span class="pre">d</span> <span class="pre">in</span> <span class="pre">enumerate(body12))</span></code>, then <code class="docutils literal notranslate"><span class="pre">(10</span> <span class="pre">-</span> <span class="pre">s</span> <span class="pre">%</span> <span class="pre">10)</span> <span class="pre">%</span> <span class="pre">10</span></code>.</p>
+<p><strong>17.</strong> With weights <span class="math notranslate nohighlight">\(1, 2\)</span>: changing a digit with weight 2 by 5 changes the sum by <span class="math notranslate nohighlight">\(10 \equiv 0\)</span>, so that error is not detected. Expect a detection rate below 100%. Roughly 5% of one-digit errors should slip through: 6 of the 13 positions have weight 2, and in each of them exactly one of the 9 possible replacement digits changes the sum by <span class="math notranslate nohighlight">\(2\cdot 5 = 10 \equiv 0\)</span>.</p>
+<p><strong>18.</strong> <code class="docutils literal notranslate"><span class="pre">len(set((a</span> <span class="pre">*</span> <span class="pre">ids)</span> <span class="pre">%</span> <span class="pre">12))</span></code> versus <code class="docutils literal notranslate"><span class="pre">12</span> <span class="pre">//</span> <span class="pre">math.gcd(a,</span> <span class="pre">12)</span></code>.</p>
+<p><strong>19.</strong> Use <code class="docutils literal notranslate"><span class="pre">plt.imshow</span></code> on the table; the rows with a 1 are <span class="math notranslate nohighlight">\(i = 1, 5, 7, 11\)</span>, the numbers relatively prime to 12.</p>
+<p><strong>20.</strong> A change <span class="math notranslate nohighlight">\(\delta\)</span> in a position with weight <span class="math notranslate nohighlight">\(w \in \{1,3\}\)</span> changes the sum by <span class="math notranslate nohighlight">\(w\delta\)</span>. If it were <span class="math notranslate nohighlight">\(\equiv 0 \pmod{10}\)</span>, then <span class="math notranslate nohighlight">\(10 \mid w\delta\)</span>, and since <span class="math notranslate nohighlight">\(\gcd(w, 10) = 1\)</span>, Euclid’s Lemma gives <span class="math notranslate nohighlight">\(10 \mid \delta\)</span>, impossible for <span class="math notranslate nohighlight">\(0 &lt; |\delta| &lt; 10\)</span>.</p>
+<p><strong>21.</strong> Adjacent weights are <span class="math notranslate nohighlight">\(1\)</span> and <span class="math notranslate nohighlight">\(3\)</span> in either order, so a swap changes the sum by <span class="math notranslate nohighlight">\(\pm 2(y - x)\)</span>. This is <span class="math notranslate nohighlight">\(\equiv 0 \pmod{10}\)</span> iff <span class="math notranslate nohighlight">\(5 \mid (y - x)\)</span>, iff <span class="math notranslate nohighlight">\(|y - x| = 5\)</span> (since <span class="math notranslate nohighlight">\(0 &lt; |y - x| \le 9\)</span>). The ordered pairs with <span class="math notranslate nohighlight">\(|x - y| = 5\)</span> are <span class="math notranslate nohighlight">\((0,5), (5,0), (1,6), (6,1), (2,7), (7,2), (3,8), (8,3), (4,9), (9,4)\)</span>: 10 of the 90 ordered pairs of different digits, a fraction <span class="math notranslate nohighlight">\(1/9 \approx 11.1\%\)</span>.</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>1.5.10 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>We write <span class="math notranslate nohighlight">\(a \equiv b \pmod n\)</span> when <span class="math notranslate nohighlight">\(n \mid (a - b)\)</span>, which is the same as saying <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> leave the same remainder modulo <span class="math notranslate nohighlight">\(n\)</span>. Congruence is reflexive, symmetric, and transitive, so it splits the integers into <span class="math notranslate nohighlight">\(n\)</span> residue classes, and it respects addition, subtraction, and multiplication, so we can reduce numbers early and often: this is how we find last digits and compute large powers by repeated squaring. Division is the delicate operation: <span class="math notranslate nohighlight">\(c\)</span> can be cancelled, or inverted, modulo <span class="math notranslate nohighlight">\(n\)</span> exactly when <span class="math notranslate nohighlight">\(\gcd(c, n) = 1\)</span>, and the extended Euclidean Algorithm finds the inverse. The congruence <span class="math notranslate nohighlight">\(cx \equiv b \pmod n\)</span> has a solution when <span class="math notranslate nohighlight">\(\gcd(c, n) \mid b\)</span>, and then it has <span class="math notranslate nohighlight">\(\gcd(c, n)\)</span> solutions modulo <span class="math notranslate nohighlight">\(n\)</span>. In Python we tested congruences, computed inverses, and solved linear congruences. On data, a weighted check-digit sum modulo 10 detected every one-digit error but missed the roughly 11% of adjacent swaps whose digits differ by 5, and hash multipliers that share a factor with the number of buckets left buckets empty.</p>
+<div class="note admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>In 60 seconds, explain to a classmate <em>why <span class="math notranslate nohighlight">\(4k \bmod 10\)</span> is a bad hash function but <span class="math notranslate nohighlight">\(3k \bmod 10\)</span> is a good one</em>. Use the words “relatively prime” and “common factor,” and give the number of buckets each one uses.</p>
+</div>
+<p><em>Parallel reading:</em> Burton, <em>Elementary Number Theory</em>, Section 4.2 (Basic Properties of Congruence) and Section 4.4 (Linear Congruences); Rosen, <em>Elementary Number Theory and Its Applications</em>, Section 3.1 (Introduction to congruences), Section 3.2 (Linear congruences), and Section 4.4 (hashing functions).</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch01"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="04-linear-combinations.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">1.4 Linear Combinations</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../ch02/00-overview.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Unit 2: Prime Numbers</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-congruences">1.5.1 Why congruences?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#definition-and-first-properties">1.5.2 Definition and first properties</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#arithmetic-with-congruences">1.5.3 Arithmetic with congruences</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">1.5.4 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cancellation-inverses-and-linear-congruences">1.5.5 Cancellation, inverses, and linear congruences</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">1.5.6 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">1.5.7 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">1.5.8 Data science connection</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#check-digits-catching-typos-with-a-congruence">Check digits: catching typos with a congruence</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hashing-why-the-multiplier-must-be-coprime-to-the-number-of-buckets">Hashing: why the multiplier must be coprime to the number of buckets</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cyclic-features-hours-on-a-clock">Cyclic features: hours on a clock</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">1.5.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">1.5.10 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

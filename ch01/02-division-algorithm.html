@@ -1,0 +1,1012 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>1.2 The Division Algorithm &#8212; MTSC 317 Number Theory for Data Science</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "Q": "\\mathbb{Q}", "R": "\\mathbb{R}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch01/02-division-algorithm';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="1.3 Euclid’s Algorithm" href="03-euclidean-algorithm.html" />
+    <link rel="prev" title="1.1 GCD and LCM" href="01-gcd-lcm.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">MTSC 317 Number Theory for Data Science</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    MTSC 317 Number Theory for Data Science
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Lecture Notes</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview.html">Unit 1: Divisibility</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01-gcd-lcm.html">1.1 GCD and LCM</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">1.2 The Division Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-euclidean-algorithm.html">1.3 Euclid’s Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-linear-combinations.html">1.4 Linear Combinations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-congruences.html">1.5 Congruences</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch02/00-overview.html">Unit 2: Prime Numbers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/01-fundamental-theorem.html">2.1 The Fundamental Theorem of Arithmetic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/02-unique-factorization.html">2.2 Unique Factorization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/03-infinitude-of-primes.html">2.3 The Infinitude of Primes</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch03/00-overview.html">Unit 3: Numerical Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/01-sum-of-divisors.html">3.1 The Sum of Divisors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/02-multiplicative-functions.html">3.2 Multiplicative Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/03-perfect-numbers.html">3.3 Perfect Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/04-mersenne-fermat.html">3.4 Mersenne and Fermat Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/05-euler-phi.html">3.5 Euler’s Phi Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/06-mobius-inversion.html">3.6 Möbius Inversion</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch04/00-overview.html">Unit 4: Congruence Classes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/01-linear-recurrences.html">4.1 Congruences and Solving Linear Recurrences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/02-chinese-remainder-theorem.html">4.2 The Chinese Remainder Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/03-fermats-little-theorem.html">4.3 Fermat’s Little Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/04-eulers-theorem.html">4.4 Euler’s Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/05-primality.html">4.5 Primality Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/06-public-key-cryptosystems.html">4.6 Public Key Cryptosystems</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch05/00-overview.html">Unit 5: Congruences of Higher Degree</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/01-polynomial-congruences.html">5.1 Polynomial Congruences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/02-prime-power-moduli.html">5.2 Prime Power Moduli</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/03-quadratic-residues.html">5.3 Quadratic Residues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/04-quadratic-reciprocity.html">5.4 Quadratic Reciprocity</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview.html">Unit 6: Theory over the Reals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/01-rational-and-irrational-numbers.html">6.1 Rational and Irrational Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/02-finite-continued-fractions.html">6.2 Finite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/03-infinite-continued-fractions.html">6.3 Infinite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/04-decimal-representation.html">6.4 Decimal Representation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/05-lagranges-theorem-and-primitive-roots.html">6.5 Lagrange’s Theorem and Primitive Roots</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview.html">Unit 7: Diophantine Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/01-pythagorean-triples.html">7.1 Pythagorean Triples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/02-sums-of-two-squares.html">7.2 Sums of Two Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/03-sums-of-four-squares.html">7.3 Sums of Four Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/04-sums-of-five-squares.html">7.4 Sums of Five Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/05-pells-equation.html">7.5 Pell’s Equation</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/amokorie/number-theory" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/ch01/02-division-algorithm.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>1.2 The Division Algorithm</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-remainders">1.2.1 Why remainders?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">1.2.2 The Division Algorithm</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">1.2.3 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sorting-integers-by-remainder">1.2.4 Sorting integers by remainder</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">1.2.5 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">1.2.6 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">1.2.7 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">1.2.8 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">1.2.9 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="the-division-algorithm">
+<h1>1.2 The Division Algorithm<a class="headerlink" href="#the-division-algorithm" title="Link to this heading">#</a></h1>
+<p>A web server records the moment of every request as a single number: the count of seconds since midnight on January 1, 1970. How do we recover the <em>hour of the day</em> from that number? How do we split two thousand rows into five equal folds for cross-validation, or send each user to one of eight servers? All three tasks use one fact about whole numbers: when you divide an integer by a positive integer, you get a quotient and a remainder, and both are uniquely determined. This lecture states that fact precisely, proves it, and puts it to work.</p>
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>1.2.1 Why remainders?</p></li>
+<li><p>1.2.2 The Division Algorithm</p></li>
+<li><p>1.2.3 Do it by hand</p></li>
+<li><p>1.2.4 Sorting integers by remainder</p></li>
+<li><p>1.2.5 Counterexamples and flawed proofs</p></li>
+<li><p>1.2.6 Now do it in Python</p></li>
+<li><p>1.2.7 Data science connection</p></li>
+<li><p>1.2.8 Exercises</p></li>
+<li><p>1.2.9 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-lecture admonition">
+<p class="admonition-title">Objectives for this lecture</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>that dividing <span class="math notranslate nohighlight">\(a\)</span> by <span class="math notranslate nohighlight">\(b\)</span> always produces exactly one quotient <span class="math notranslate nohighlight">\(q\)</span> and exactly one remainder <span class="math notranslate nohighlight">\(r\)</span> with <span class="math notranslate nohighlight">\(0 \le r &lt; |b|\)</span>, and that “exactly one” is a theorem that needs a proof;</p></li>
+<li><p>that the proof works by looking at the <em>smallest</em> nonnegative value in a list, which is how the Well-Ordering Principle is used;</p></li>
+<li><p>that remainders sort the integers into <span class="math notranslate nohighlight">\(b\)</span> groups, and that facts about each group (for example, squares leave remainder 0 or 1 when divided by 3) can be proved by checking a few cases;</p></li>
+<li><p>that the quotient and remainder you get from Python’s built-in <code class="docutils literal notranslate"><span class="pre">divmod</span></code> can disagree with the theorem when the divisor is negative;</p></li>
+<li><p>that a remainder feature is only as balanced as the data and the divisor allow.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>state the Division Algorithm and find <span class="math notranslate nohighlight">\(q\)</span> and <span class="math notranslate nohighlight">\(r\)</span> by hand for positive and negative <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span>;</p></li>
+<li><p>write the proof of existence (Well-Ordering) and of uniqueness;</p></li>
+<li><p>prove a statement about all integers by splitting them into remainder classes;</p></li>
+<li><p>find a counterexample to a false claim about quotients or remainders, and locate the error in an invalid proof;</p></li>
+<li><p>use <code class="docutils literal notranslate"><span class="pre">//</span></code>, <code class="docutils literal notranslate"><span class="pre">%</span></code>, and <code class="docutils literal notranslate"><span class="pre">np.divmod</span></code> to build hour-of-day, weekday, shard, and fold columns, and check them against a trusted library.</p></li>
+</ul>
+</div>
+<section id="why-remainders">
+<h2>1.2.1 Why remainders?<a class="headerlink" href="#why-remainders" title="Link to this heading">#</a></h2>
+<p>Think about a clock. Starting from 10 o’clock, five hours later it is 3 o’clock, not 15. The clock keeps only the <em>remainder</em> after dividing by 12. Calendars, hash tables, round-robin schedules, and cross-validation folds all do the same thing: they keep a remainder and discard the rest. Before we use remainders, we need to be sure they are well defined, and that is the job of the Division Algorithm.</p>
+</section>
+<section id="id1">
+<h2>1.2.2 The Division Algorithm<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<div class="admonition-theorem-1-2-1-division-algorithm admonition">
+<p class="admonition-title">Theorem 1.2.1 (Division Algorithm)</p>
+<p>Let <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> be integers with <span class="math notranslate nohighlight">\(b &gt; 0\)</span>. Then there exist <strong>unique</strong> integers <span class="math notranslate nohighlight">\(q\)</span> and <span class="math notranslate nohighlight">\(r\)</span> such that
+$<span class="math notranslate nohighlight">\(a = qb + r \quad \text{and} \quad 0 \le r &lt; b.\)</span><span class="math notranslate nohighlight">\(
+We call \)</span>q<span class="math notranslate nohighlight">\( the **quotient** and \)</span>r$ the <strong>remainder</strong>.</p>
+</div>
+<p>The word <em>unique</em> matters. It says that the answer exists, and that nobody can get a different answer by a cleverer method. Let us prove both halves.</p>
+<p><em>Two-column proof of existence.</em> Let <span class="math notranslate nohighlight">\(b &gt; 0\)</span>. Prove there are integers <span class="math notranslate nohighlight">\(q, r\)</span> with <span class="math notranslate nohighlight">\(a = qb + r\)</span>, <span class="math notranslate nohighlight">\(0 \le r &lt; b\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Let <span class="math notranslate nohighlight">\(S = \{a - xb : x \in \mathbb{Z},\ a - xb \ge 0\}\)</span></p></td>
+<td><p>Definition of <span class="math notranslate nohighlight">\(S\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>$a - (-</p></td>
+<td><p>a</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><span class="math notranslate nohighlight">\(S\)</span> has a smallest element <span class="math notranslate nohighlight">\(r = a - qb\)</span></p></td>
+<td><p>Well-Ordering Principle</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><span class="math notranslate nohighlight">\(a = qb + r\)</span> and <span class="math notranslate nohighlight">\(r \ge 0\)</span></p></td>
+<td><p>Rearrange Step 3; <span class="math notranslate nohighlight">\(r \in S\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>Suppose <span class="math notranslate nohighlight">\(r \ge b\)</span></p></td>
+<td><p>Assumption for contradiction</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p><span class="math notranslate nohighlight">\(r - b = a - (q+1)b \ge 0\)</span>, so <span class="math notranslate nohighlight">\(r - b \in S\)</span></p></td>
+<td><p>Step 5 and definition of <span class="math notranslate nohighlight">\(S\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p><span class="math notranslate nohighlight">\(r - b &lt; r\)</span>, contradicting minimality of <span class="math notranslate nohighlight">\(r\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(b &gt; 0\)</span> and Step 3</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p>Hence <span class="math notranslate nohighlight">\(0 \le r &lt; b\)</span></p></td>
+<td><p>Step 5 is impossible <span class="math notranslate nohighlight">\(\blacksquare\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Two-column proof of uniqueness.</em> Suppose <span class="math notranslate nohighlight">\(a = qb + r = q'b + r'\)</span> with <span class="math notranslate nohighlight">\(0 \le r, r' &lt; b\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><span class="math notranslate nohighlight">\((q - q')b = r' - r\)</span></p></td>
+<td><p>Subtract the two equations</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><span class="math notranslate nohighlight">\(-b &lt; r' - r &lt; b\)</span></p></td>
+<td><p>Both remainders lie in <span class="math notranslate nohighlight">\([0, b)\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><span class="math notranslate nohighlight">\((q - q')b\)</span> is a multiple of <span class="math notranslate nohighlight">\(b\)</span> in <span class="math notranslate nohighlight">\((-b, b)\)</span>, so it equals <span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p>The only such multiple is <span class="math notranslate nohighlight">\(0\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><span class="math notranslate nohighlight">\(r' = r\)</span></p></td>
+<td><p>Steps 1 and 3</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p><span class="math notranslate nohighlight">\(q = q'\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\((q - q')b = 0\)</span> and <span class="math notranslate nohighlight">\(b \ne 0\)</span> <span class="math notranslate nohighlight">\(\blacksquare\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Allowing negative divisors.</strong> The same statement holds for any nonzero <span class="math notranslate nohighlight">\(b\)</span> if we require <span class="math notranslate nohighlight">\(0 \le r &lt; |b|\)</span>.</p>
+<div class="admonition-corollary-1-2-2 admonition">
+<p class="admonition-title">Corollary 1.2.2</p>
+<p>Let <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> be integers with <span class="math notranslate nohighlight">\(b \ne 0\)</span>. Then there exist unique integers <span class="math notranslate nohighlight">\(q\)</span> and <span class="math notranslate nohighlight">\(r\)</span> with <span class="math notranslate nohighlight">\(a = qb + r\)</span> and <span class="math notranslate nohighlight">\(0 \le r &lt; |b|\)</span>.</p>
+</div>
+<p><em>Proof.</em> If <span class="math notranslate nohighlight">\(b &gt; 0\)</span> this is Theorem 1.2.1. If <span class="math notranslate nohighlight">\(b &lt; 0\)</span>, then <span class="math notranslate nohighlight">\(|b| &gt; 0\)</span>, so Theorem 1.2.1 gives unique <span class="math notranslate nohighlight">\(q'\)</span> and <span class="math notranslate nohighlight">\(r\)</span> with <span class="math notranslate nohighlight">\(a = q'|b| + r\)</span> and <span class="math notranslate nohighlight">\(0 \le r &lt; |b|\)</span>. Since <span class="math notranslate nohighlight">\(|b| = -b\)</span>, we get <span class="math notranslate nohighlight">\(a = (-q')b + r\)</span>, so take <span class="math notranslate nohighlight">\(q = -q'\)</span>. <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
+<p><strong>A useful connection to Lecture 1.1.</strong> Notice that <span class="math notranslate nohighlight">\(a\)</span> is divisible by <span class="math notranslate nohighlight">\(b\)</span> exactly when the remainder is zero: <span class="math notranslate nohighlight">\(b \mid a \iff r = 0\)</span>. Every question about divisibility is a question about a remainder.</p>
+<p><strong>A formula for <span class="math notranslate nohighlight">\(q\)</span>.</strong> For <span class="math notranslate nohighlight">\(b &gt; 0\)</span>, the quotient is <span class="math notranslate nohighlight">\(q = \lfloor a/b \rfloor\)</span>, the greatest integer not exceeding <span class="math notranslate nohighlight">\(a/b\)</span>, and <span class="math notranslate nohighlight">\(r = a - b\lfloor a/b \rfloor\)</span>. This is how most programming languages compute <code class="docutils literal notranslate"><span class="pre">//</span></code> and <code class="docutils literal notranslate"><span class="pre">%</span></code>, but see Section 1.2.6 for a trap when <span class="math notranslate nohighlight">\(b &lt; 0\)</span>.</p>
+</section>
+<section id="do-it-by-hand">
+<h2>1.2.3 Do it by hand<a class="headerlink" href="#do-it-by-hand" title="Link to this heading">#</a></h2>
+<p><strong>Recipe.</strong> To find <span class="math notranslate nohighlight">\(q\)</span> and <span class="math notranslate nohighlight">\(r\)</span> for <span class="math notranslate nohighlight">\(a = qb + r\)</span>:</p>
+<ol class="arabic simple">
+<li><p>Find the largest multiple of <span class="math notranslate nohighlight">\(|b|\)</span> that does <strong>not exceed</strong> <span class="math notranslate nohighlight">\(a\)</span>. That multiple is <span class="math notranslate nohighlight">\(q|b|\)</span> (for <span class="math notranslate nohighlight">\(b&gt;0\)</span>, it is <span class="math notranslate nohighlight">\(qb\)</span>).</p></li>
+<li><p>The remainder is <span class="math notranslate nohighlight">\(r = a - qb\)</span>. Check that <span class="math notranslate nohighlight">\(0 \le r &lt; |b|\)</span>.</p></li>
+</ol>
+<p><strong>Example 1.2.1.</strong> Divide <span class="math notranslate nohighlight">\(a = 95\)</span> by <span class="math notranslate nohighlight">\(b = 12\)</span>. The multiples of 12 are 12, 24, 36, 48, 60, 72, 84, 96. The largest one not exceeding 95 is <span class="math notranslate nohighlight">\(84 = 7 \cdot 12\)</span>. So <span class="math notranslate nohighlight">\(q = 7\)</span> and <span class="math notranslate nohighlight">\(r = 95 - 84 = 11\)</span>:
+$<span class="math notranslate nohighlight">\(95 = 7\cdot 12 + 11.\)</span>$</p>
+<p><strong>Example 1.2.2 (negative <span class="math notranslate nohighlight">\(a\)</span>).</strong> Divide <span class="math notranslate nohighlight">\(a = -95\)</span> by <span class="math notranslate nohighlight">\(b = 12\)</span>. The multiples of 12 around <span class="math notranslate nohighlight">\(-95\)</span> are <span class="math notranslate nohighlight">\(\dots, -108, -96, -84, \dots\)</span>. The largest multiple that does <strong>not exceed</strong> <span class="math notranslate nohighlight">\(-95\)</span> is <span class="math notranslate nohighlight">\(-96 = (-8)\cdot 12\)</span>, so <span class="math notranslate nohighlight">\(q = -8\)</span> and <span class="math notranslate nohighlight">\(r = -95 - (-96) = 1\)</span>:
+$<span class="math notranslate nohighlight">\(-95 = (-8)\cdot 12 + 1.\)</span><span class="math notranslate nohighlight">\(
+Note that \)</span>q = -7<span class="math notranslate nohighlight">\( would give \)</span>r = -95 + 84 = -11$, which is negative and not allowed.</p>
+<p><strong>Example 1.2.3 (negative divisor).</strong> Divide <span class="math notranslate nohighlight">\(a = 100\)</span> by <span class="math notranslate nohighlight">\(b = -7\)</span>. Work with <span class="math notranslate nohighlight">\(|b| = 7\)</span>: the largest multiple of 7 not exceeding 100 is <span class="math notranslate nohighlight">\(98 = 14\cdot 7\)</span>, with remainder <span class="math notranslate nohighlight">\(2\)</span>. Because <span class="math notranslate nohighlight">\(b = -7\)</span>, the quotient is <span class="math notranslate nohighlight">\(q = -14\)</span>:
+$<span class="math notranslate nohighlight">\(100 = (-14)(-7) + 2.\)</span>$</p>
+<p><strong>Example 1.2.4 (both negative).</strong> Divide <span class="math notranslate nohighlight">\(a = -41\)</span> by <span class="math notranslate nohighlight">\(b = -6\)</span>. The largest multiple of 6 not exceeding <span class="math notranslate nohighlight">\(-41\)</span> is <span class="math notranslate nohighlight">\(-42\)</span>, with remainder <span class="math notranslate nohighlight">\(1\)</span>. In terms of <span class="math notranslate nohighlight">\(b = -6\)</span>, <span class="math notranslate nohighlight">\(-42 = 7\cdot(-6)\)</span>, so
+$<span class="math notranslate nohighlight">\(-41 = 7\cdot(-6) + 1.\)</span>$</p>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Negative remainders.</strong> The remainder is never negative. If a calculator gives <span class="math notranslate nohighlight">\(-95 \div 12 \approx -7.92\)</span> and you write <span class="math notranslate nohighlight">\(q = -7\)</span>, you get a remainder of <span class="math notranslate nohighlight">\(-11\)</span>. Always round the quotient <em>down</em> (toward <span class="math notranslate nohighlight">\(-\infty\)</span>) when <span class="math notranslate nohighlight">\(b &gt; 0\)</span>.</p>
+<p><strong>“Remainder is always smaller than the quotient.”</strong> No. For <span class="math notranslate nohighlight">\(95 = 7\cdot 12 + 11\)</span>, the remainder 11 is bigger than the quotient 7. The only requirement is <span class="math notranslate nohighlight">\(0 \le r &lt; |b|\)</span>.</p>
+<p><strong>Dividing by zero.</strong> The Division Algorithm requires <span class="math notranslate nohighlight">\(b \neq 0\)</span>. There is no <span class="math notranslate nohighlight">\(q\)</span> and <span class="math notranslate nohighlight">\(r\)</span> with <span class="math notranslate nohighlight">\(5 = q\cdot 0 + r\)</span> and <span class="math notranslate nohighlight">\(0 \le r &lt; 0\)</span>.</p>
+</div>
+<p><strong>Quick Check 1.</strong> Find <span class="math notranslate nohighlight">\(q\)</span> and <span class="math notranslate nohighlight">\(r\)</span> for <span class="math notranslate nohighlight">\(a = 59\)</span>, <span class="math notranslate nohighlight">\(b = 8\)</span> and for <span class="math notranslate nohighlight">\(a = -59\)</span>, <span class="math notranslate nohighlight">\(b = 8\)</span>.</p>
+<p><strong>Quick Check 2.</strong> List five integers (some negative) that leave remainder 3 when divided by 7.</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answers to Quick Checks</p>
+<p><strong>1.</strong> <span class="math notranslate nohighlight">\(59 = 7\cdot 8 + 3\)</span>, so <span class="math notranslate nohighlight">\(q = 7\)</span>, <span class="math notranslate nohighlight">\(r = 3\)</span>. For <span class="math notranslate nohighlight">\(-59\)</span>: the largest multiple of 8 not exceeding <span class="math notranslate nohighlight">\(-59\)</span> is <span class="math notranslate nohighlight">\(-64 = (-8)\cdot 8\)</span>, so <span class="math notranslate nohighlight">\(-59 = (-8)\cdot 8 + 5\)</span>: <span class="math notranslate nohighlight">\(q = -8\)</span>, <span class="math notranslate nohighlight">\(r = 5\)</span>.</p>
+<p><strong>2.</strong> Numbers of the form <span class="math notranslate nohighlight">\(7q + 3\)</span>, for example <span class="math notranslate nohighlight">\(-11, -4, 3, 10, 17\)</span>.</p>
+</div>
+</section>
+<section id="sorting-integers-by-remainder">
+<h2>1.2.4 Sorting integers by remainder<a class="headerlink" href="#sorting-integers-by-remainder" title="Link to this heading">#</a></h2>
+<p>Divide any integer by <span class="math notranslate nohighlight">\(b = 2\)</span>: the remainder is 0 or 1. So every integer has the form <span class="math notranslate nohighlight">\(2k\)</span> (even) or <span class="math notranslate nohighlight">\(2k + 1\)</span> (odd). Divide by 3: every integer has exactly one of the forms <span class="math notranslate nohighlight">\(3k\)</span>, <span class="math notranslate nohighlight">\(3k+1\)</span>, <span class="math notranslate nohighlight">\(3k+2\)</span>. In general, every integer falls into exactly one of <span class="math notranslate nohighlight">\(b\)</span> <strong>remainder classes</strong>. This is the engine of <strong>proof by cases</strong>: to prove something about <em>every</em> integer, prove it for each remainder class.</p>
+<div class="admonition-theorem-1-2-3-squares-modulo-3 admonition">
+<p class="admonition-title">Theorem 1.2.3 (Squares modulo 3)</p>
+<p>For every integer <span class="math notranslate nohighlight">\(n\)</span>, the number <span class="math notranslate nohighlight">\(n^2\)</span> has the form <span class="math notranslate nohighlight">\(3k\)</span> or <span class="math notranslate nohighlight">\(3k + 1\)</span>. In particular, no perfect square has the form <span class="math notranslate nohighlight">\(3k + 2\)</span>.</p>
+</div>
+<p><em>Proof.</em> By the Division Algorithm, <span class="math notranslate nohighlight">\(n\)</span> has one of three forms.</p>
+<ul class="simple">
+<li><p>If <span class="math notranslate nohighlight">\(n = 3m\)</span>, then <span class="math notranslate nohighlight">\(n^2 = 9m^2 = 3(3m^2)\)</span>, which has the form <span class="math notranslate nohighlight">\(3k\)</span>.</p></li>
+<li><p>If <span class="math notranslate nohighlight">\(n = 3m + 1\)</span>, then <span class="math notranslate nohighlight">\(n^2 = 9m^2 + 6m + 1 = 3(3m^2 + 2m) + 1\)</span>, which has the form <span class="math notranslate nohighlight">\(3k + 1\)</span>.</p></li>
+<li><p>If <span class="math notranslate nohighlight">\(n = 3m + 2\)</span>, then <span class="math notranslate nohighlight">\(n^2 = 9m^2 + 12m + 4 = 3(3m^2 + 4m + 1) + 1\)</span>, which has the form <span class="math notranslate nohighlight">\(3k+1\)</span>.</p></li>
+</ul>
+<p>In every case <span class="math notranslate nohighlight">\(n^2\)</span> is <span class="math notranslate nohighlight">\(3k\)</span> or <span class="math notranslate nohighlight">\(3k+1\)</span>. <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
+<p><strong>Example 1.2.5.</strong> Show that the number <span class="math notranslate nohighlight">\(3n^2 - 1\)</span> is never a perfect square. If <span class="math notranslate nohighlight">\(n\)</span> is any integer, then <span class="math notranslate nohighlight">\(3n^2 - 1 = 3(n^2 - 1) + 2\)</span> has the form <span class="math notranslate nohighlight">\(3k + 2\)</span>. By Theorem 1.2.3, no perfect square has that form. So <span class="math notranslate nohighlight">\(3n^2-1\)</span> is never a square.</p>
+<p><strong>Example 1.2.6.</strong> Show that the product of two consecutive integers is even. Let the integers be <span class="math notranslate nohighlight">\(n\)</span> and <span class="math notranslate nohighlight">\(n+1\)</span>. If <span class="math notranslate nohighlight">\(n\)</span> is even, then <span class="math notranslate nohighlight">\(2 \mid n\)</span>, so <span class="math notranslate nohighlight">\(2 \mid n(n+1)\)</span>. If <span class="math notranslate nohighlight">\(n\)</span> is odd, then <span class="math notranslate nohighlight">\(n + 1\)</span> is even, so <span class="math notranslate nohighlight">\(2 \mid n(n+1)\)</span>. Either way the product is even.</p>
+</section>
+<section id="counterexamples-and-flawed-proofs">
+<h2>1.2.5 Counterexamples and flawed proofs<a class="headerlink" href="#counterexamples-and-flawed-proofs" title="Link to this heading">#</a></h2>
+<p><strong>Example 1.2.7.</strong> <em>Claim: the quotient <span class="math notranslate nohighlight">\(q\)</span> is the number <span class="math notranslate nohighlight">\(a/b\)</span> rounded to the nearest integer.</em> This is false. Take <span class="math notranslate nohighlight">\(a = 2\)</span>, <span class="math notranslate nohighlight">\(b = 3\)</span>. Then <span class="math notranslate nohighlight">\(2 = 0\cdot 3 + 2\)</span>, so <span class="math notranslate nohighlight">\(q = 0\)</span>, but <span class="math notranslate nohighlight">\(2/3 \approx 0.67\)</span> rounds to 1. The quotient comes from rounding <em>down</em>, not to the nearest integer.</p>
+<p><strong>Example 1.2.8.</strong> <em>Claim: the remainder of <span class="math notranslate nohighlight">\(a + b\)</span> divided by <span class="math notranslate nohighlight">\(n\)</span> is the sum of the remainders of <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span>.</em> This is false. Take <span class="math notranslate nohighlight">\(n = 7\)</span>, <span class="math notranslate nohighlight">\(a = 1\)</span>, <span class="math notranslate nohighlight">\(b = 6\)</span>. The remainders are 1 and 6, which sum to 7, but <span class="math notranslate nohighlight">\(a + b = 7 = 1\cdot 7 + 0\)</span> has remainder 0, and 7 is not a legal remainder for <span class="math notranslate nohighlight">\(n = 7\)</span>. (The correct statement is that the remainder of <span class="math notranslate nohighlight">\(a+b\)</span> equals the remainder of the <em>sum of the remainders</em>; we prove this properly in Lecture 1.5.)</p>
+<p>Now an argument to check. Here is a proof of the uniqueness part of Theorem 1.2.1, written by a student. Find the flaw.</p>
+<blockquote>
+<div><p>Suppose <span class="math notranslate nohighlight">\(a = qb + r = q'b + r'\)</span> with <span class="math notranslate nohighlight">\(0 \le r, r' &lt; b\)</span>. Subtracting, <span class="math notranslate nohighlight">\((q-q')b = r' - r\)</span>. Since <span class="math notranslate nohighlight">\(0 \le r, r' &lt; b\)</span>, the difference <span class="math notranslate nohighlight">\(r' - r\)</span> is between <span class="math notranslate nohighlight">\(0\)</span> and <span class="math notranslate nohighlight">\(b\)</span>. A multiple of <span class="math notranslate nohighlight">\(b\)</span> between <span class="math notranslate nohighlight">\(0\)</span> and <span class="math notranslate nohighlight">\(b\)</span> must be <span class="math notranslate nohighlight">\(0\)</span>. So <span class="math notranslate nohighlight">\(r' = r\)</span> and <span class="math notranslate nohighlight">\(q' = q\)</span>.</p>
+</div></blockquote>
+<div class="dropdown admonition">
+<p class="admonition-title">Where is the error?</p>
+<p>The claim “<span class="math notranslate nohighlight">\(r' - r\)</span> is between 0 and <span class="math notranslate nohighlight">\(b\)</span>” is wrong: if <span class="math notranslate nohighlight">\(r' &lt; r\)</span>, then <span class="math notranslate nohighlight">\(r' - r\)</span> is <em>negative</em>. The correct statement is that <span class="math notranslate nohighlight">\(r' - r\)</span> lies strictly between <span class="math notranslate nohighlight">\(-b\)</span> and <span class="math notranslate nohighlight">\(b\)</span>. The conclusion of the proof is still true, but the written argument skips the negative case, so it is incomplete as a proof.</p>
+</div>
+</section>
+<section id="now-do-it-in-python">
+<h2>1.2.6 Now do it in Python<a class="headerlink" href="#now-do-it-in-python" title="Link to this heading">#</a></h2>
+<p>The code below follows the proof: the remainder is the smallest nonnegative value of <span class="math notranslate nohighlight">\(a - xb\)</span>, and the quotient is whatever <span class="math notranslate nohighlight">\(x\)</span> produced it.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">division_algorithm</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return (q, r) with a = q*b + r and 0 &lt;= r &lt; |b|  (b != 0)."""</span>
+    <span class="k">if</span> <span class="n">b</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"b must be nonzero"</span><span class="p">)</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">a</span> <span class="o">%</span> <span class="nb">abs</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>          <span class="c1"># Python's % with a positive modulus gives 0 &lt;= r &lt; modulus</span>
+    <span class="n">q</span> <span class="o">=</span> <span class="p">(</span><span class="n">a</span> <span class="o">-</span> <span class="n">r</span><span class="p">)</span> <span class="o">//</span> <span class="n">b</span>        <span class="c1"># exact division</span>
+    <span class="k">return</span> <span class="n">q</span><span class="p">,</span> <span class="n">r</span>
+
+<span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">95</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mi">95</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span> <span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="o">-</span><span class="mi">7</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mi">41</span><span class="p">,</span> <span class="o">-</span><span class="mi">6</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">9</span><span class="p">)]:</span>
+    <span class="n">q</span><span class="p">,</span> <span class="n">r</span> <span class="o">=</span> <span class="n">division_algorithm</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">a</span><span class="si">:</span><span class="s2">&gt;5</span><span class="si">}</span><span class="s2"> = (</span><span class="si">{</span><span class="n">q</span><span class="si">}</span><span class="s2">)(</span><span class="si">{</span><span class="n">b</span><span class="si">}</span><span class="s2">) + </span><span class="si">{</span><span class="n">r</span><span class="si">}</span><span class="s2">   valid: </span><span class="si">{</span><span class="n">q</span><span class="o">*</span><span class="n">b</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nb">abs</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>   95 = (7)(12) + 11   valid: True
+  -95 = (-8)(12) + 1   valid: True
+  100 = (-14)(-7) + 2   valid: True
+  -41 = (7)(-6) + 1   valid: True
+    0 = (0)(9) + 0   valid: True
+</pre></div>
+</div>
+<p>These match Examples 1.2.1 to 1.2.4.</p>
+<p><strong>A trap.</strong> Python has a built-in <code class="docutils literal notranslate"><span class="pre">divmod</span></code>. It matches the theorem when <span class="math notranslate nohighlight">\(b &gt; 0\)</span>, but not when <span class="math notranslate nohighlight">\(b &lt; 0\)</span>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"divmod(100, -7) ="</span><span class="p">,</span> <span class="nb">divmod</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="o">-</span><span class="mi">7</span><span class="p">),</span> <span class="s2">"  division_algorithm(100, -7) ="</span><span class="p">,</span> <span class="n">division_algorithm</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="o">-</span><span class="mi">7</span><span class="p">))</span>
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>divmod(100, -7) = (-15, -5)   division_algorithm(100, -7) = (-14, 2)
+</pre></div>
+</div>
+<p>Python’s <code class="docutils literal notranslate"><span class="pre">%</span></code> gives a result with the <em>same sign as the divisor</em>, so <span class="math notranslate nohighlight">\(100 = (-15)(-7) + (-5)\)</span> has a negative remainder. That is a perfectly good equation, but it does not satisfy <span class="math notranslate nohighlight">\(0 \le r &lt; |b|\)</span>, and so it is not the Division Algorithm. In data science work the divisor is almost always positive, so <code class="docutils literal notranslate"><span class="pre">%</span></code> is safe, but you should know the difference.</p>
+<p><strong>Checking existence and uniqueness by brute force.</strong> For every <span class="math notranslate nohighlight">\(a\)</span> from <span class="math notranslate nohighlight">\(-100\)</span> to <span class="math notranslate nohighlight">\(100\)</span> and every nonzero <span class="math notranslate nohighlight">\(b\)</span> from <span class="math notranslate nohighlight">\(-12\)</span> to <span class="math notranslate nohighlight">\(12\)</span>, we count the pairs <span class="math notranslate nohighlight">\((q, r)\)</span> with <span class="math notranslate nohighlight">\(a = qb + r\)</span> and <span class="math notranslate nohighlight">\(0 \le r &lt; |b|\)</span>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="o">-</span><span class="mi">100</span><span class="p">,</span> <span class="mi">101</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="p">[</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="o">-</span><span class="mi">12</span><span class="p">,</span> <span class="mi">13</span><span class="p">)</span> <span class="k">if</span> <span class="n">x</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">]:</span>
+        <span class="n">pairs</span> <span class="o">=</span> <span class="p">[(</span><span class="n">q</span><span class="p">,</span> <span class="n">r</span><span class="p">)</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="o">-</span><span class="mi">120</span><span class="p">,</span> <span class="mi">121</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">b</span><span class="p">))</span> <span class="k">if</span> <span class="n">q</span><span class="o">*</span><span class="n">b</span> <span class="o">+</span> <span class="n">r</span> <span class="o">==</span> <span class="n">a</span><span class="p">]</span>
+        <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">pairs</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span>
+        <span class="n">count</span> <span class="o">+=</span> <span class="mi">1</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"pairs (a, b) checked:"</span><span class="p">,</span> <span class="n">count</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The output is <code class="docutils literal notranslate"><span class="pre">pairs</span> <span class="pre">(a,</span> <span class="pre">b)</span> <span class="pre">checked:</span> <span class="pre">4824</span></code>: every case had exactly one answer. As always, this is evidence and not a proof; the proof is above.</p>
+<p><strong>Hunting for counterexamples.</strong> The false claims from Section 1.2.5 are easy to refute by search:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">bad</span> <span class="o">=</span> <span class="p">[(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+       <span class="k">if</span> <span class="n">division_algorithm</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="nb">round</span><span class="p">(</span><span class="n">a</span> <span class="o">/</span> <span class="n">b</span><span class="p">)]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"rounding claim fails, e.g.:"</span><span class="p">,</span> <span class="n">bad</span><span class="p">[:</span><span class="mi">3</span><span class="p">])</span>
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>rounding claim fails, e.g.: [(2, 3), (3, 2), (3, 4)]
+</pre></div>
+</div>
+<p>The first pair, <span class="math notranslate nohighlight">\((a, b) = (2, 3)\)</span>, is the one we found by hand.</p>
+<p><strong>Squares modulo 3, by experiment.</strong> Theorem 1.2.3 predicts that <span class="math notranslate nohighlight">\(n^2 \bmod 3 \in \{0, 1\}\)</span>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"squares mod 3:"</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">({(</span><span class="n">n</span><span class="o">*</span><span class="n">n</span><span class="p">)</span> <span class="o">%</span> <span class="mi">3</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="o">-</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">1001</span><span class="p">)}))</span>
+</pre></div>
+</div>
+<p>The output <code class="docutils literal notranslate"><span class="pre">squares</span> <span class="pre">mod</span> <span class="pre">3:</span> <span class="pre">[0,</span> <span class="pre">1]</span></code> agrees with the theorem.</p>
+</section>
+<section id="data-science-connection">
+<h2>1.2.7 Data science connection<a class="headerlink" href="#data-science-connection" title="Link to this heading">#</a></h2>
+<p>Load the simulated server log <code class="docutils literal notranslate"><span class="pre">server_log.csv</span></code> (2,000 requests over 14 days, with columns <code class="docutils literal notranslate"><span class="pre">request_id</span></code>, <code class="docutils literal notranslate"><span class="pre">user_id</span></code>, <code class="docutils literal notranslate"><span class="pre">timestamp</span></code> in Unix seconds, and <code class="docutils literal notranslate"><span class="pre">bytes_sent</span></code>).</p>
+<p><strong>Time features from a single number.</strong> A Unix timestamp counts seconds. There are <span class="math notranslate nohighlight">\(86400 = 24 \cdot 3600\)</span> seconds in a day, so dividing by 86400 splits the timestamp into the <em>day number</em> (the quotient) and <em>seconds into the day</em> (the remainder). Dividing that remainder by 3600 gives the hour. Unix day 0 (1 January 1970) was a Thursday, so with Monday <span class="math notranslate nohighlight">\(= 0\)</span> the weekday is <span class="math notranslate nohighlight">\((\text{day} + 3) \bmod 7\)</span>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">log</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"../data/server_log.csv"</span><span class="p">)</span>
+<span class="n">days</span><span class="p">,</span> <span class="n">secs_in_day</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">divmod</span><span class="p">(</span><span class="n">log</span><span class="p">[</span><span class="s2">"timestamp"</span><span class="p">],</span> <span class="mi">86400</span><span class="p">)</span>
+<span class="n">log</span><span class="p">[</span><span class="s2">"hour"</span><span class="p">]</span> <span class="o">=</span> <span class="n">secs_in_day</span> <span class="o">//</span> <span class="mi">3600</span>
+<span class="n">log</span><span class="p">[</span><span class="s2">"weekday"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">days</span> <span class="o">+</span> <span class="mi">3</span><span class="p">)</span> <span class="o">%</span> <span class="mi">7</span>            <span class="c1"># Unix day 0 was a Thursday; Monday = 0</span>
+
+<span class="n">check</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">log</span><span class="p">[</span><span class="s2">"timestamp"</span><span class="p">],</span> <span class="n">unit</span><span class="o">=</span><span class="s2">"s"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"hour matches pandas:   "</span><span class="p">,</span> <span class="nb">bool</span><span class="p">((</span><span class="n">log</span><span class="p">[</span><span class="s2">"hour"</span><span class="p">]</span> <span class="o">==</span> <span class="n">check</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">hour</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"weekday matches pandas:"</span><span class="p">,</span> <span class="nb">bool</span><span class="p">((</span><span class="n">log</span><span class="p">[</span><span class="s2">"weekday"</span><span class="p">]</span> <span class="o">==</span> <span class="n">check</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">weekday</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()))</span>
+</pre></div>
+</div>
+<p>Both lines print <code class="docutils literal notranslate"><span class="pre">True</span></code>. We rebuilt the calendar features from nothing but division with remainder, and <code class="docutils literal notranslate"><span class="pre">pandas</span></code>’ calendar agrees on all 2,000 rows.</p>
+<p><strong>Shards and folds.</strong> To spread users across 8 servers, assign user <span class="math notranslate nohighlight">\(u\)</span> to shard <span class="math notranslate nohighlight">\(u \bmod 8\)</span>. To make 5 cross-validation folds, assign row <span class="math notranslate nohighlight">\(i\)</span> to fold <span class="math notranslate nohighlight">\(i \bmod 5\)</span>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">log</span><span class="p">[</span><span class="s2">"shard"</span><span class="p">]</span> <span class="o">=</span> <span class="n">log</span><span class="p">[</span><span class="s2">"user_id"</span><span class="p">]</span> <span class="o">%</span> <span class="mi">8</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"requests per shard:"</span><span class="p">,</span> <span class="n">log</span><span class="p">[</span><span class="s2">"shard"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">sort_index</span><span class="p">()</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+<span class="n">log</span><span class="p">[</span><span class="s2">"fold"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">log</span><span class="p">))</span> <span class="o">%</span> <span class="mi">5</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"rows per fold:"</span><span class="p">,</span> <span class="n">log</span><span class="p">[</span><span class="s2">"fold"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">sort_index</span><span class="p">()</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>requests per shard: [239, 264, 257, 263, 216, 244, 253, 264]
+rows per fold: [400, 400, 400, 400, 400]
+</pre></div>
+</div>
+<p>The folds are perfectly balanced: <span class="math notranslate nohighlight">\(2000 = 400\cdot 5 + 0\)</span>, so each remainder class <span class="math notranslate nohighlight">\(0, 1, 2, 3, 4\)</span> gets exactly 400 rows. The shards are only roughly balanced (216 to 264), because the load depends on how many requests each user makes, which the remainder cannot control.</p>
+<p><img alt="Requests by hour and by shard" src="../_images/fig_1_2_hours_shards.png" /></p>
+<p><em>Figure 1.2. Left: requests by hour of day, computed from timestamps with division and remainder. Right: requests per shard, using the shard rule <span class="math notranslate nohighlight">\(u \bmod 8\)</span>.</em></p>
+<p><strong>When the divisor interacts with the data.</strong> Suppose, for some reason, that only users with <em>even</em> ids are present. Then every id is <span class="math notranslate nohighlight">\(2m\)</span>, and its remainder mod 8 is even, so only shards 0, 2, 4, 6 would ever be used:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">even</span> <span class="o">=</span> <span class="n">log</span><span class="p">[</span><span class="n">log</span><span class="p">[</span><span class="s2">"user_id"</span><span class="p">]</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"even-id requests per shard (mod 8):"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">even</span><span class="p">[</span><span class="s2">"user_id"</span><span class="p">]</span> <span class="o">%</span> <span class="mi">8</span><span class="p">,</span> <span class="n">minlength</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"even-id requests per shard (mod 7):"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">even</span><span class="p">[</span><span class="s2">"user_id"</span><span class="p">]</span> <span class="o">%</span> <span class="mi">7</span><span class="p">,</span> <span class="n">minlength</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>even-id requests per shard (mod 8): [239, 0, 257, 0, 216, 0, 253, 0]
+even-id requests per shard (mod 7): [135, 143, 125, 144, 136, 149, 133]
+</pre></div>
+</div>
+<p>Half the servers sit idle with modulus 8, while modulus 7 spreads the same ids across all seven. The reason is that 8 and the ids share the common divisor 2; in Lecture 1.5 we will see that choosing a divisor <em>relatively prime</em> to the structure of the data fixes this.</p>
+<p><strong>Looking ahead.</strong> In Lecture 1.3 we use the Division Algorithm repeatedly to compute gcds quickly. In Lecture 1.5, we study what remainders <em>do</em> under addition and multiplication.</p>
+</section>
+<section id="exercises">
+<h2>1.2.8 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Find <span class="math notranslate nohighlight">\(q\)</span> and <span class="math notranslate nohighlight">\(r\)</span> for <span class="math notranslate nohighlight">\(a = 200\)</span>, <span class="math notranslate nohighlight">\(b = 13\)</span>.</p></li>
+<li><p>What are the possible remainders when an integer is divided by 9?</p></li>
+<li><p>True or false: for <span class="math notranslate nohighlight">\(a = -17\)</span> and <span class="math notranslate nohighlight">\(b = 5\)</span>, we have <span class="math notranslate nohighlight">\(q = -3\)</span> and <span class="math notranslate nohighlight">\(r = -2\)</span>.</p></li>
+<li><p>If <span class="math notranslate nohighlight">\(b \mid a\)</span>, what is the remainder when <span class="math notranslate nohighlight">\(a\)</span> is divided by <span class="math notranslate nohighlight">\(b\)</span>?</p></li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="5">
+<li><p>Find <span class="math notranslate nohighlight">\(q\)</span> and <span class="math notranslate nohighlight">\(r\)</span> for each pair <span class="math notranslate nohighlight">\((a, b)\)</span>: <span class="math notranslate nohighlight">\((-17, 5)\)</span>, <span class="math notranslate nohighlight">\((-1000, -9)\)</span>, <span class="math notranslate nohighlight">\((0, 7)\)</span>, <span class="math notranslate nohighlight">\((2024, 100)\)</span>.</p></li>
+<li><p>The timestamp <span class="math notranslate nohighlight">\(t = 1704110400\)</span> is given in Unix seconds. Find the day number, the hour, minute, and second of the day, and the weekday (<span class="math notranslate nohighlight">\(0\)</span> = Monday).</p></li>
+<li><p>Write every integer in the form <span class="math notranslate nohighlight">\(4k\)</span>, <span class="math notranslate nohighlight">\(4k+1\)</span>, <span class="math notranslate nohighlight">\(4k+2\)</span>, or <span class="math notranslate nohighlight">\(4k+3\)</span>: which form does <span class="math notranslate nohighlight">\(-13\)</span> have? Which form does <span class="math notranslate nohighlight">\(2024\)</span> have?</p></li>
+<li><p>Prove that the product of any three consecutive integers is divisible by 3.</p></li>
+</ol>
+</section>
+<section id="intermediate-practice">
+<h3>Intermediate Practice<a class="headerlink" href="#intermediate-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="9">
+<li><p>Prove that the square of every integer has the form <span class="math notranslate nohighlight">\(4k\)</span> or <span class="math notranslate nohighlight">\(4k + 1\)</span>.</p></li>
+<li><p>Prove that <span class="math notranslate nohighlight">\(n^3 - n\)</span> is divisible by 6 for every integer <span class="math notranslate nohighlight">\(n\)</span>. (Hint: write <span class="math notranslate nohighlight">\(n = 6k + r\)</span> for <span class="math notranslate nohighlight">\(r = 0, 1, \dots, 5\)</span> and factor <span class="math notranslate nohighlight">\(n^3 - n = (n-1)n(n+1)\)</span>.)</p></li>
+<li><p>Use Exercise 9 to show that <span class="math notranslate nohighlight">\(n^2 + 2\)</span> is never a perfect square when <span class="math notranslate nohighlight">\(n\)</span> is an odd integer.</p></li>
+<li><p>Show that if <span class="math notranslate nohighlight">\(a\)</span> leaves remainder 3 and <span class="math notranslate nohighlight">\(b\)</span> leaves remainder 5 when divided by 7, then <span class="math notranslate nohighlight">\(a + b\)</span> leaves remainder 1 when divided by 7.</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="13">
+<li><p><strong>Valid or invalid?</strong> A student claims: “the remainder of <span class="math notranslate nohighlight">\(a\)</span> divided by <span class="math notranslate nohighlight">\(b\)</span> is always less than <span class="math notranslate nohighlight">\(b/2\)</span>.” Is that true? Give a counterexample or a proof.</p></li>
+<li><p><strong>Why is the remainder required to be at least 0?</strong> Show that if we allowed <em>any</em> remainder with <span class="math notranslate nohighlight">\(|r| &lt; b\)</span>, the quotient and remainder would not be unique. (Give an example with a specific <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span>.)</p></li>
+<li><p><strong>Is it true?</strong> Make a conjecture about the possible remainders of a perfect square when divided by 8. Test it on at least eight values of <span class="math notranslate nohighlight">\(n\)</span> by hand, and then explain why your table is evidence and not a proof.</p></li>
+</ol>
+</section>
+<section id="python-practice">
+<h3>Python Practice<a class="headerlink" href="#python-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="16">
+<li><p>Write <code class="docutils literal notranslate"><span class="pre">da(a,</span> <span class="pre">b)</span></code> that returns <span class="math notranslate nohighlight">\((q, r)\)</span> for any nonzero <span class="math notranslate nohighlight">\(b\)</span> using only <code class="docutils literal notranslate"><span class="pre">//</span></code> and <code class="docutils literal notranslate"><span class="pre">%</span></code> (and an <code class="docutils literal notranslate"><span class="pre">if</span></code> for the sign of <span class="math notranslate nohighlight">\(b\)</span>). Test it against <code class="docutils literal notranslate"><span class="pre">division_algorithm</span></code> on 1,000 random pairs.</p></li>
+<li><p>Using <code class="docutils literal notranslate"><span class="pre">server_log.csv</span></code>, find which weekday had the most requests and which hour had the most. How do you know your weekday numbers are correct? (Compare with <code class="docutils literal notranslate"><span class="pre">pandas</span></code>.)</p></li>
+<li><p>Using the user ids, compute the number of requests handled by each shard for the moduli <span class="math notranslate nohighlight">\(m = 6, 7, 8, 9, 10\)</span>. Which modulus gives the smallest ratio of busiest-shard load to quietest-shard load?</p></li>
+</ol>
+</section>
+<section id="visualization-practice">
+<h3>Visualization Practice<a class="headerlink" href="#visualization-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="19">
+<li><p>Plot the remainder <span class="math notranslate nohighlight">\(a \bmod 7\)</span> for <span class="math notranslate nohighlight">\(a = -20, \dots, 20\)</span> as a line chart. Describe the pattern and explain why it repeats. On the same axes, plot Python’s <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">%</span> <span class="pre">-7</span></code>. What do you notice?</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="20">
+<li><p>Suppose all user ids in a dataset are multiples of 4. With <span class="math notranslate nohighlight">\(m = 8\)</span> shards using the rule <span class="math notranslate nohighlight">\(u \bmod 8\)</span>, how many shards can ever be used, and why? Prove your answer with the Division Algorithm. Then find a modulus near 8 that uses all of its shards.</p></li>
+<li><p>Prove that among any <span class="math notranslate nohighlight">\(b\)</span> consecutive integers exactly one is divisible by <span class="math notranslate nohighlight">\(b\)</span>. Use this to explain why a column of <span class="math notranslate nohighlight">\(n\)</span> consecutive row numbers, split into <span class="math notranslate nohighlight">\(b\)</span> folds by <span class="math notranslate nohighlight">\(i \bmod b\)</span>, has fold sizes that differ by at most 1.</p></li>
+</ol>
+</section>
+<section id="hints-and-solutions">
+<h3>Hints and Solutions<a class="headerlink" href="#hints-and-solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(200 = 15\cdot 13 + 5\)</span>, so <span class="math notranslate nohighlight">\(q = 15\)</span>, <span class="math notranslate nohighlight">\(r = 5\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(0, 1, 2, 3, 4, 5, 6, 7, 8\)</span>.</p></li>
+<li><p>False. <span class="math notranslate nohighlight">\(-17 = (-3)(5) - 2\)</span> has a negative remainder. The correct answer is <span class="math notranslate nohighlight">\(-17 = (-4)(5) + 3\)</span>, so <span class="math notranslate nohighlight">\(q = -4\)</span>, <span class="math notranslate nohighlight">\(r = 3\)</span>.</p></li>
+<li><p>The remainder is 0.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<p><strong>5.</strong> <span class="math notranslate nohighlight">\((-17, 5)\)</span>: <span class="math notranslate nohighlight">\(q=-4, r=3\)</span>. <span class="math notranslate nohighlight">\((-1000,-9)\)</span>: <span class="math notranslate nohighlight">\(q = 112\)</span>, <span class="math notranslate nohighlight">\(r = 8\)</span> (check: <span class="math notranslate nohighlight">\(112\cdot(-9) = -1008\)</span>, and <span class="math notranslate nohighlight">\(-1008 + 8 = -1000\)</span>). <span class="math notranslate nohighlight">\((0,7)\)</span>: <span class="math notranslate nohighlight">\(q=0, r=0\)</span>. <span class="math notranslate nohighlight">\((2024,100)\)</span>: <span class="math notranslate nohighlight">\(q=20, r=24\)</span>.</p>
+<p><strong>6.</strong> Day number <span class="math notranslate nohighlight">\(19723\)</span>; seconds into the day <span class="math notranslate nohighlight">\(= 43200\)</span>, so <span class="math notranslate nohighlight">\(12{:}00{:}00\)</span>; weekday <span class="math notranslate nohighlight">\(= (19723 + 3) \bmod 7 = 0\)</span>, Monday. This is 1 January 2024 at noon UTC.</p>
+<p><strong>7.</strong> <span class="math notranslate nohighlight">\(-13 = 4(-4) + 3\)</span>, so <span class="math notranslate nohighlight">\(-13\)</span> has the form <span class="math notranslate nohighlight">\(4k+3\)</span>. <span class="math notranslate nohighlight">\(2024 = 4\cdot 506\)</span>, so it has the form <span class="math notranslate nohighlight">\(4k\)</span>.</p>
+<p><strong>8.</strong> Let the integers be <span class="math notranslate nohighlight">\(n, n+1, n+2\)</span>. By the Division Algorithm <span class="math notranslate nohighlight">\(n = 3m\)</span>, <span class="math notranslate nohighlight">\(3m+1\)</span>, or <span class="math notranslate nohighlight">\(3m+2\)</span>. If <span class="math notranslate nohighlight">\(n = 3m\)</span>, then <span class="math notranslate nohighlight">\(3 \mid n\)</span>. If <span class="math notranslate nohighlight">\(n = 3m+2\)</span>, then <span class="math notranslate nohighlight">\(n + 1 = 3(m+1)\)</span>. If <span class="math notranslate nohighlight">\(n = 3m + 1\)</span>, then <span class="math notranslate nohighlight">\(n + 2 = 3(m+1)\)</span>. In every case one factor is a multiple of 3, so the product is.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Intermediate Practice</p>
+<p><strong>9.</strong> Write <span class="math notranslate nohighlight">\(n = 2m\)</span> or <span class="math notranslate nohighlight">\(n = 2m+1\)</span>. Then <span class="math notranslate nohighlight">\(n^2 = 4m^2\)</span> or <span class="math notranslate nohighlight">\(n^2 = 4m^2 + 4m + 1 = 4(m^2 + m) + 1\)</span>.</p>
+<p><strong>10.</strong> <span class="math notranslate nohighlight">\(n^3 - n = (n-1)n(n+1)\)</span>. With <span class="math notranslate nohighlight">\(n = 6k + r\)</span>: if <span class="math notranslate nohighlight">\(r = 0\)</span>, <span class="math notranslate nohighlight">\(n = 6k\)</span>. If <span class="math notranslate nohighlight">\(r = 1\)</span>, <span class="math notranslate nohighlight">\(n - 1 = 6k\)</span>. If <span class="math notranslate nohighlight">\(r = 2\)</span>, then <span class="math notranslate nohighlight">\(n = 2(3k+1)\)</span> and <span class="math notranslate nohighlight">\(n + 1 = 3(2k+1)\)</span>. If <span class="math notranslate nohighlight">\(r = 3\)</span>, then <span class="math notranslate nohighlight">\(n = 3(2k+1)\)</span> and <span class="math notranslate nohighlight">\(n - 1 = 2(3k+1)\)</span>. If <span class="math notranslate nohighlight">\(r = 4\)</span>, then <span class="math notranslate nohighlight">\(n - 1 = 3(2k+1)\)</span> and <span class="math notranslate nohighlight">\(n = 2(3k+2)\)</span>. If <span class="math notranslate nohighlight">\(r = 5\)</span>, then <span class="math notranslate nohighlight">\(n + 1 = 6(k+1)\)</span>. In each case the product has a factor of 6, or a factor of 2 and a factor of 3 in different terms, so <span class="math notranslate nohighlight">\(6 \mid n^3 - n\)</span>.</p>
+<p><strong>11.</strong> If <span class="math notranslate nohighlight">\(n\)</span> is odd, <span class="math notranslate nohighlight">\(n^2 = 4k + 1\)</span> by Exercise 9, so <span class="math notranslate nohighlight">\(n^2 + 2 = 4k + 3\)</span>. Squares have the form <span class="math notranslate nohighlight">\(4k\)</span> or <span class="math notranslate nohighlight">\(4k + 1\)</span>, so <span class="math notranslate nohighlight">\(4k + 3\)</span> is not a square.</p>
+<p><strong>12.</strong> Write <span class="math notranslate nohighlight">\(a = 7s + 3\)</span> and <span class="math notranslate nohighlight">\(b = 7t + 5\)</span>. Then <span class="math notranslate nohighlight">\(a + b = 7(s + t) + 8 = 7(s + t + 1) + 1\)</span>, and <span class="math notranslate nohighlight">\(0 \le 1 &lt; 7\)</span>.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<p><strong>13.</strong> False. <span class="math notranslate nohighlight">\(a = 11\)</span>, <span class="math notranslate nohighlight">\(b = 12\)</span> gives <span class="math notranslate nohighlight">\(r = 11\)</span>, which is more than <span class="math notranslate nohighlight">\(b/2 = 6\)</span>.</p>
+<p><strong>14.</strong> Let <span class="math notranslate nohighlight">\(a = 7\)</span>, <span class="math notranslate nohighlight">\(b = 5\)</span>. Then <span class="math notranslate nohighlight">\(7 = 1\cdot 5 + 2\)</span> and also <span class="math notranslate nohighlight">\(7 = 2\cdot 5 + (-3)\)</span>, both with <span class="math notranslate nohighlight">\(|r| &lt; 5\)</span>. Without <span class="math notranslate nohighlight">\(r \ge 0\)</span> the pair is not unique.</p>
+<p><strong>15.</strong> Conjecture: a square leaves remainder 0, 1, or 4 when divided by 8. Check <span class="math notranslate nohighlight">\(n=0,\dots,7\)</span>: squares <span class="math notranslate nohighlight">\(0,1,4,9,16,25,36,49\)</span> with remainders <span class="math notranslate nohighlight">\(0,1,4,1,0,1,4,1\)</span>. A table of eight cases shows the pattern but does not prove it for all integers; a proof splits <span class="math notranslate nohighlight">\(n\)</span> into the classes <span class="math notranslate nohighlight">\(n = 8k + r\)</span> for <span class="math notranslate nohighlight">\(r = 0, \dots, 7\)</span>.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Hints for Python, Visualization, and Challenge problems</p>
+<p><strong>16.</strong> For <span class="math notranslate nohighlight">\(b &lt; 0\)</span> use <code class="docutils literal notranslate"><span class="pre">r</span> <span class="pre">=</span> <span class="pre">a</span> <span class="pre">%</span> <span class="pre">(-b)</span></code> and <code class="docutils literal notranslate"><span class="pre">q</span> <span class="pre">=</span> <span class="pre">(a</span> <span class="pre">-</span> <span class="pre">r)</span> <span class="pre">//</span> <span class="pre">b</span></code>.</p>
+<p><strong>17.</strong> Count with <code class="docutils literal notranslate"><span class="pre">log[&quot;weekday&quot;].value_counts()</span></code> and <code class="docutils literal notranslate"><span class="pre">log[&quot;hour&quot;].value_counts()</span></code>; compare with <code class="docutils literal notranslate"><span class="pre">check.dt.weekday</span></code>. (In the simulated data every weekday has roughly the same count; the busiest hour is 15.)</p>
+<p><strong>18.</strong> Use <code class="docutils literal notranslate"><span class="pre">np.bincount(log[&quot;user_id&quot;]</span> <span class="pre">%</span> <span class="pre">m)</span></code> and compute <code class="docutils literal notranslate"><span class="pre">max/min</span></code>.</p>
+<p><strong>19.</strong> Python’s <code class="docutils literal notranslate"><span class="pre">%</span></code> with a negative divisor gives values in <span class="math notranslate nohighlight">\((-7, 0]\)</span>, so the second curve is the first shifted down by 7 wherever it is nonzero.</p>
+<p><strong>20.</strong> Write <span class="math notranslate nohighlight">\(u = 4m\)</span>. Then <span class="math notranslate nohighlight">\(u \bmod 8\)</span> is <span class="math notranslate nohighlight">\(0\)</span> (if <span class="math notranslate nohighlight">\(m\)</span> is even) or <span class="math notranslate nohighlight">\(4\)</span> (if <span class="math notranslate nohighlight">\(m\)</span> is odd), so only two shards are used. A modulus coprime to 4, such as 7 or 9, uses all of its shards.</p>
+<p><strong>21.</strong> Among <span class="math notranslate nohighlight">\(n, n+1, \dots, n + b - 1\)</span> the remainders of <span class="math notranslate nohighlight">\(n, n+1, \dots\)</span> are consecutive residues that cover each class <span class="math notranslate nohighlight">\(0, \dots, b-1\)</span> exactly once, so exactly one is <span class="math notranslate nohighlight">\(0\)</span>. For the folds, the sizes are <span class="math notranslate nohighlight">\(\lfloor n/b \rfloor\)</span> or <span class="math notranslate nohighlight">\(\lceil n/b \rceil\)</span>.</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>1.2.9 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>The <strong>Division Algorithm</strong> says that for integers <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b \neq 0\)</span> there is exactly one pair <span class="math notranslate nohighlight">\((q, r)\)</span> with <span class="math notranslate nohighlight">\(a = qb + r\)</span> and <span class="math notranslate nohighlight">\(0 \le r &lt; |b|\)</span>. We proved existence with the Well-Ordering Principle, by taking the smallest nonnegative value of <span class="math notranslate nohighlight">\(a - xb\)</span>, and uniqueness by showing that two representations differ by a multiple of <span class="math notranslate nohighlight">\(b\)</span> smaller than <span class="math notranslate nohighlight">\(b\)</span> in size. Divisibility is the special case <span class="math notranslate nohighlight">\(r = 0\)</span>. Splitting the integers into remainder classes gives a method of proof by cases, which we used to show that squares leave remainder 0 or 1 modulo 3. In Python, <code class="docutils literal notranslate"><span class="pre">//</span></code> and <code class="docutils literal notranslate"><span class="pre">%</span></code> implement the algorithm for positive divisors, but <code class="docutils literal notranslate"><span class="pre">divmod</span></code> can return a negative remainder when the divisor is negative. We used remainders to build hour-of-day and weekday columns from raw timestamps and to assign rows to folds and shards, and we saw that a shard rule can leave servers idle when the divisor shares a factor with the data.</p>
+<div class="note admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>In 60 seconds, explain to a classmate <em>why the remainder in the Division Algorithm has to be nonnegative and less than <span class="math notranslate nohighlight">\(|b|\)</span></em>, using <span class="math notranslate nohighlight">\(a = 7\)</span>, <span class="math notranslate nohighlight">\(b = 5\)</span> to show what goes wrong if we drop either condition. Practice saying “<span class="math notranslate nohighlight">\(a\)</span> equals <span class="math notranslate nohighlight">\(q\)</span> times <span class="math notranslate nohighlight">\(b\)</span> plus <span class="math notranslate nohighlight">\(r\)</span>, where <span class="math notranslate nohighlight">\(r\)</span> is at least zero and less than the absolute value of <span class="math notranslate nohighlight">\(b\)</span>.”</p>
+</div>
+<p><em>Parallel reading:</em> Burton, <em>Elementary Number Theory</em>, Section 2.2 (The Division Algorithm); Rosen, <em>Elementary Number Theory and Its Applications</em>, Section 1.2 (Divisibility) and Section 4.4 (Computer file storage and hashing functions) for the sharding example.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch01"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="01-gcd-lcm.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">1.1 GCD and LCM</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="03-euclidean-algorithm.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">1.3 Euclid’s Algorithm</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-remainders">1.2.1 Why remainders?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">1.2.2 The Division Algorithm</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">1.2.3 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sorting-integers-by-remainder">1.2.4 Sorting integers by remainder</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">1.2.5 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">1.2.6 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">1.2.7 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">1.2.8 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">1.2.9 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

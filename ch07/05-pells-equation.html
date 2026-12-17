@@ -1,0 +1,1211 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>7.5 Pell’s Equation &#8212; MTSC 317 Number Theory for Data Science</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "Q": "\\mathbb{Q}", "R": "\\mathbb{R}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch07/05-pells-equation';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="prev" title="7.4 Sums of Five Squares" href="04-sums-of-five-squares.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">MTSC 317 Number Theory for Data Science</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    MTSC 317 Number Theory for Data Science
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Lecture Notes</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch01/00-overview.html">Unit 1: Divisibility</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/01-gcd-lcm.html">1.1 GCD and LCM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/02-division-algorithm.html">1.2 The Division Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/03-euclidean-algorithm.html">1.3 Euclid’s Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/04-linear-combinations.html">1.4 Linear Combinations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/05-congruences.html">1.5 Congruences</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch02/00-overview.html">Unit 2: Prime Numbers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/01-fundamental-theorem.html">2.1 The Fundamental Theorem of Arithmetic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/02-unique-factorization.html">2.2 Unique Factorization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/03-infinitude-of-primes.html">2.3 The Infinitude of Primes</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch03/00-overview.html">Unit 3: Numerical Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/01-sum-of-divisors.html">3.1 The Sum of Divisors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/02-multiplicative-functions.html">3.2 Multiplicative Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/03-perfect-numbers.html">3.3 Perfect Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/04-mersenne-fermat.html">3.4 Mersenne and Fermat Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/05-euler-phi.html">3.5 Euler’s Phi Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/06-mobius-inversion.html">3.6 Möbius Inversion</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch04/00-overview.html">Unit 4: Congruence Classes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/01-linear-recurrences.html">4.1 Congruences and Solving Linear Recurrences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/02-chinese-remainder-theorem.html">4.2 The Chinese Remainder Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/03-fermats-little-theorem.html">4.3 Fermat’s Little Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/04-eulers-theorem.html">4.4 Euler’s Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/05-primality.html">4.5 Primality Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/06-public-key-cryptosystems.html">4.6 Public Key Cryptosystems</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch05/00-overview.html">Unit 5: Congruences of Higher Degree</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/01-polynomial-congruences.html">5.1 Polynomial Congruences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/02-prime-power-moduli.html">5.2 Prime Power Moduli</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/03-quadratic-residues.html">5.3 Quadratic Residues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/04-quadratic-reciprocity.html">5.4 Quadratic Reciprocity</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview.html">Unit 6: Theory over the Reals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/01-rational-and-irrational-numbers.html">6.1 Rational and Irrational Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/02-finite-continued-fractions.html">6.2 Finite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/03-infinite-continued-fractions.html">6.3 Infinite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/04-decimal-representation.html">6.4 Decimal Representation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/05-lagranges-theorem-and-primitive-roots.html">6.5 Lagrange’s Theorem and Primitive Roots</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview.html">Unit 7: Diophantine Equations</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01-pythagorean-triples.html">7.1 Pythagorean Triples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-sums-of-two-squares.html">7.2 Sums of Two Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-sums-of-four-squares.html">7.3 Sums of Four Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-sums-of-five-squares.html">7.4 Sums of Five Squares</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">7.5 Pell’s Equation</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/amokorie/number-theory" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/ch07/05-pells-equation.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>7.5 Pell’s Equation</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pell-s-equation-and-the-trivial-cases">7.5.1 Pell’s equation and the trivial cases</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-structure-of-the-solutions">7.5.2 The structure of the solutions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-the-smallest-solution-with-continued-fractions">7.5.3 Finding the smallest solution with continued fractions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-equation-x-2-dy-2-1">7.5.4 The equation <span class="math notranslate nohighlight">\(x^2 - dy^2 = -1\)</span></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">7.5.5 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">7.5.6 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">7.5.7 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">7.5.8 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">7.5.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">7.5.10 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="pell-s-equation">
+<h1>7.5 Pell’s Equation<a class="headerlink" href="#pell-s-equation" title="Link to this heading">#</a></h1>
+<p>The equation <span class="math notranslate nohighlight">\(x^2 - dy^2 = 1\)</span>, with <span class="math notranslate nohighlight">\(d\)</span> a positive integer that is not a perfect square, is called <strong>Pell’s equation</strong>. (The name is a historical mistake: Euler attributed to John Pell a method that belongs to others, and the equation was studied in India and in Greece long before. I am quoting this history from memory and cannot confirm the details.) Its integer solutions <span class="math notranslate nohighlight">\((x, y)\)</span> are the lattice points on a hyperbola, and they are tied to two earlier ideas: the continued fraction of <span class="math notranslate nohighlight">\(\sqrt d\)</span> (Lecture 6.3), because <span class="math notranslate nohighlight">\(x/y\)</span> is a very good rational approximation of <span class="math notranslate nohighlight">\(\sqrt d\)</span>, and the multiplicative structure of numbers <span class="math notranslate nohighlight">\(x + y\sqrt d\)</span>, which is like the multiplication of complex numbers in Lecture 7.3. This lecture proves that <strong>once one nontrivial solution exists, all of them are the powers of the smallest one</strong>, that the equation has <strong>no</strong> nontrivial solutions when <span class="math notranslate nohighlight">\(d\)</span> is a perfect square, and that its sibling <span class="math notranslate nohighlight">\(x^2 - dy^2 = -1\)</span> is sometimes solvable and sometimes not (with a congruence argument that returns to Lecture 7.2). We <strong>cite</strong> (without proof) Lagrange’s theorem that the continued fraction of <span class="math notranslate nohighlight">\(\sqrt d\)</span> is periodic and the resulting description of the smallest solution, and we verify it by computer. The data application is a warning about numerical computing: the smallest solution can be astronomically large (for <span class="math notranslate nohighlight">\(d = 61\)</span> it has <span class="math notranslate nohighlight">\(y = 226{,}153{,}980\)</span>), so brute-force search fails, 64-bit integers overflow, and floating-point arithmetic checks the equation wrongly.</p>
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>7.5.1 Pell’s equation and the trivial cases</p></li>
+<li><p>7.5.2 The structure of the solutions</p></li>
+<li><p>7.5.3 Finding the smallest solution with continued fractions</p></li>
+<li><p>7.5.4 The equation <span class="math notranslate nohighlight">\(x^2 - dy^2 = -1\)</span></p></li>
+<li><p>7.5.5 Do it by hand</p></li>
+<li><p>7.5.6 Counterexamples and flawed proofs</p></li>
+<li><p>7.5.7 Now do it in Python</p></li>
+<li><p>7.5.8 Data science connection</p></li>
+<li><p>7.5.9 Exercises</p></li>
+<li><p>7.5.10 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-lecture admonition">
+<p class="admonition-title">Objectives for this lecture</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>why Pell’s equation has only the trivial solutions <span class="math notranslate nohighlight">\((\pm 1, 0)\)</span> when <span class="math notranslate nohighlight">\(d\)</span> is a perfect square;</p></li>
+<li><p>why every solution is a power of one fundamental solution, and how the product rule <span class="math notranslate nohighlight">\((x + y\sqrt d)(u + v\sqrt d)\)</span> makes the solutions into a growing sequence;</p></li>
+<li><p>how the continued fraction of <span class="math notranslate nohighlight">\(\sqrt d\)</span> produces the fundamental solution (cited theorem, verified by computer);</p></li>
+<li><p>why <span class="math notranslate nohighlight">\(x^2 - dy^2 = -1\)</span> has no solutions when <span class="math notranslate nohighlight">\(d\)</span> has a prime factor <span class="math notranslate nohighlight">\(\equiv 3 \pmod 4\)</span> or <span class="math notranslate nohighlight">\(4 \mid d\)</span>, and why these conditions are necessary but not sufficient;</p></li>
+<li><p>why solution sizes explode and what this means for integer overflow and floating point.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>find the fundamental solution of <span class="math notranslate nohighlight">\(x^2 - dy^2 = 1\)</span> for small <span class="math notranslate nohighlight">\(d\)</span> from the convergents of <span class="math notranslate nohighlight">\(\sqrt d\)</span>, and generate further solutions by the recurrence;</p></li>
+<li><p>write two-column proofs of the structure theorem and of the non-solvability criteria;</p></li>
+<li><p>decide whether <span class="math notranslate nohighlight">\(x^2 - dy^2 = -1\)</span> can be solvable, and find a solution when it is;</p></li>
+<li><p>compute fundamental solutions in Python with exact integers and show how floating-point and 64-bit checks fail.</p></li>
+</ul>
+</div>
+<section id="pell-s-equation-and-the-trivial-cases">
+<h2>7.5.1 Pell’s equation and the trivial cases<a class="headerlink" href="#pell-s-equation-and-the-trivial-cases" title="Link to this heading">#</a></h2>
+<div class="admonition-definition-7-5-1-pell-s-equation admonition">
+<p class="admonition-title">Definition 7.5.1 (Pell’s equation)</p>
+<p>Let <span class="math notranslate nohighlight">\(d\)</span> be a positive integer. <strong>Pell’s equation</strong> is <span class="math notranslate nohighlight">\(x^2 - dy^2 = 1\)</span> in integers <span class="math notranslate nohighlight">\(x, y\)</span>. A solution is <strong>trivial</strong> if <span class="math notranslate nohighlight">\(y = 0\)</span> (then <span class="math notranslate nohighlight">\(x = \pm 1\)</span>). A <strong>positive solution</strong> has <span class="math notranslate nohighlight">\(x, y \ge 1\)</span>. For <span class="math notranslate nohighlight">\(a, b\)</span> integers write <span class="math notranslate nohighlight">\(N(a + b\sqrt d) = a^2 - db^2\)</span> (the <strong>norm</strong>).</p>
+</div>
+<p>For <span class="math notranslate nohighlight">\(d = 2\)</span>: <span class="math notranslate nohighlight">\((3, 2)\)</span> is a solution (<span class="math notranslate nohighlight">\(9 - 8 = 1\)</span>) and so is <span class="math notranslate nohighlight">\((17, 12)\)</span> (<span class="math notranslate nohighlight">\(289 - 288 = 1\)</span>). Notice that the norm is <strong>multiplicative</strong>: if <span class="math notranslate nohighlight">\(\alpha = a + b\sqrt d\)</span> and <span class="math notranslate nohighlight">\(\beta = c + e\sqrt d\)</span> then <span class="math notranslate nohighlight">\(\alpha\beta = (ac + dbe) + (ae + bc)\sqrt d\)</span> and <span class="math notranslate nohighlight">\(N(\alpha\beta) = N(\alpha)N(\beta)\)</span>. This is the whole idea behind the structure of the solutions.</p>
+<div class="admonition-lemma-7-5-2-the-norm-is-multiplicative admonition">
+<p class="admonition-title">Lemma 7.5.2 (The norm is multiplicative)</p>
+<p>For integers <span class="math notranslate nohighlight">\(a, b, c, e\)</span> and <span class="math notranslate nohighlight">\(d \ge 1\)</span>:
+$<span class="math notranslate nohighlight">\((a^2 - db^2)(c^2 - de^2) = (ac + dbe)^2 - d(ae + bc)^2.\)</span>$</p>
+</div>
+<p><em>Two-column proof.</em></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><span class="math notranslate nohighlight">\((ac + dbe)^2 = a^2c^2 + 2dabce + d^2b^2e^2\)</span></p></td>
+<td><p>Expand</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><span class="math notranslate nohighlight">\(d(ae + bc)^2 = da^2e^2 + 2dabce + db^2c^2\)</span></p></td>
+<td><p>Expand</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>Subtract: the middle terms <span class="math notranslate nohighlight">\(2dabce\)</span> cancel, leaving <span class="math notranslate nohighlight">\(a^2c^2 + d^2b^2e^2 - da^2e^2 - db^2c^2\)</span></p></td>
+<td><p>Steps 1, 2</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>That equals <span class="math notranslate nohighlight">\((a^2 - db^2)(c^2 - de^2) = a^2c^2 - da^2e^2 - db^2c^2 + d^2b^2e^2\)</span></p></td>
+<td><p>Expand the product</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition-theorem-7-5-3-perfect-squares admonition">
+<p class="admonition-title">Theorem 7.5.3 (Perfect squares)</p>
+<p>If <span class="math notranslate nohighlight">\(d = e^2\)</span> is a perfect square, then <span class="math notranslate nohighlight">\(x^2 - dy^2 = 1\)</span> has only the trivial solutions <span class="math notranslate nohighlight">\((\pm 1, 0)\)</span>.</p>
+</div>
+<p><em>Two-column proof.</em></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><span class="math notranslate nohighlight">\(x^2 - e^2y^2 = (x - ey)(x + ey) = 1\)</span></p></td>
+<td><p>Factor the difference of squares</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><span class="math notranslate nohighlight">\(x - ey\)</span> and <span class="math notranslate nohighlight">\(x + ey\)</span> are integers whose product is <span class="math notranslate nohighlight">\(1\)</span>, so both are <span class="math notranslate nohighlight">\(1\)</span> or both are <span class="math notranslate nohighlight">\(-1\)</span></p></td>
+<td><p>The only integer divisors of <span class="math notranslate nohighlight">\(1\)</span> are <span class="math notranslate nohighlight">\(\pm 1\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>In either case <span class="math notranslate nohighlight">\(x - ey = x + ey\)</span>, so <span class="math notranslate nohighlight">\(2ey = 0\)</span> and <span class="math notranslate nohighlight">\(y = 0\)</span></p></td>
+<td><p>Subtract</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>Then <span class="math notranslate nohighlight">\(x^2 = 1\)</span>, so <span class="math notranslate nohighlight">\(x = \pm 1\)</span></p></td>
+<td><p>Step 3</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>From now on <strong><span class="math notranslate nohighlight">\(d\)</span> is not a perfect square</strong>.</p>
+</section>
+<section id="the-structure-of-the-solutions">
+<h2>7.5.2 The structure of the solutions<a class="headerlink" href="#the-structure-of-the-solutions" title="Link to this heading">#</a></h2>
+<p>We assume (cited below, Theorem 7.5.6) that a positive solution exists, and describe all of them.</p>
+<div class="admonition-definition-7-5-4-fundamental-solution admonition">
+<p class="admonition-title">Definition 7.5.4 (Fundamental solution)</p>
+<p>The <strong>fundamental solution</strong> <span class="math notranslate nohighlight">\((x_1, y_1)\)</span> of <span class="math notranslate nohighlight">\(x^2 - dy^2 = 1\)</span> is the positive solution with the smallest <span class="math notranslate nohighlight">\(y\)</span>. (It also has the smallest <span class="math notranslate nohighlight">\(x\)</span> and the smallest value of <span class="math notranslate nohighlight">\(x + y\sqrt d\)</span>, because <span class="math notranslate nohighlight">\(x^2 = 1 + dy^2\)</span> increases with <span class="math notranslate nohighlight">\(y\)</span>.)</p>
+</div>
+<div class="admonition-theorem-7-5-5-all-solutions-are-powers-of-the-fundamental-solution admonition">
+<p class="admonition-title">Theorem 7.5.5 (All solutions are powers of the fundamental solution)</p>
+<p>Let <span class="math notranslate nohighlight">\((x_1, y_1)\)</span> be the fundamental solution of <span class="math notranslate nohighlight">\(x^2 - dy^2 = 1\)</span>, <span class="math notranslate nohighlight">\(d\)</span> not a perfect square. Define integers <span class="math notranslate nohighlight">\(x_n, y_n\)</span> by <span class="math notranslate nohighlight">\(x_n + y_n\sqrt d = (x_1 + y_1\sqrt d)^n\)</span> for <span class="math notranslate nohighlight">\(n = 1, 2, 3, \dots\)</span>. Then:
+(a) every <span class="math notranslate nohighlight">\((x_n, y_n)\)</span> is a positive solution, and the solutions are distinct (so there are infinitely many);
+(b) every positive solution is some <span class="math notranslate nohighlight">\((x_n, y_n)\)</span>;
+(c) the sequence satisfies <span class="math notranslate nohighlight">\(x_{n+1} = x_1x_n + dy_1y_n\)</span> and <span class="math notranslate nohighlight">\(y_{n+1} = x_1y_n + y_1x_n\)</span>.</p>
+</div>
+<p><em>Two-column proof of (a) and (c).</em></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><span class="math notranslate nohighlight">\(x_{n+1} + y_{n+1}\sqrt d = (x_1 + y_1\sqrt d)(x_n + y_n\sqrt d) = (x_1x_n + dy_1y_n) + (x_1y_n + y_1x_n)\sqrt d\)</span></p></td>
+<td><p>Definition of the powers; multiply out (Lemma 7.5.2 notation)</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>Since <span class="math notranslate nohighlight">\(\sqrt d\)</span> is irrational, equal expressions <span class="math notranslate nohighlight">\(a + b\sqrt d = a' + b'\sqrt d\)</span> with integers have <span class="math notranslate nohighlight">\(a = a'\)</span> and <span class="math notranslate nohighlight">\(b = b'\)</span></p></td>
+<td><p>Lecture 6.1 (<span class="math notranslate nohighlight">\(\sqrt d\)</span> is irrational for non-square <span class="math notranslate nohighlight">\(d\)</span>)</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>So <span class="math notranslate nohighlight">\(x_{n+1} = x_1x_n + dy_1y_n\)</span> and <span class="math notranslate nohighlight">\(y_{n+1} = x_1y_n + y_1x_n\)</span>, which proves (c)</p></td>
+<td><p>Steps 1, 2</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>By induction all <span class="math notranslate nohighlight">\(x_n, y_n\)</span> are positive integers</p></td>
+<td><p><span class="math notranslate nohighlight">\(x_1, y_1 \ge 1\)</span> and Step 3</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p><span class="math notranslate nohighlight">\(x_n^2 - dy_n^2 = (x_1^2 - dy_1^2)^n = 1\)</span></p></td>
+<td><p>Lemma 7.5.2 applied <span class="math notranslate nohighlight">\(n\)</span> times</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p><span class="math notranslate nohighlight">\(x_n + y_n\sqrt d = (x_1 + y_1\sqrt d)^n\)</span> is strictly increasing in <span class="math notranslate nohighlight">\(n\)</span> because <span class="math notranslate nohighlight">\(x_1 + y_1\sqrt d &gt; 1\)</span></p></td>
+<td><p>Powers of a number greater than <span class="math notranslate nohighlight">\(1\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>So the solutions <span class="math notranslate nohighlight">\((x_n, y_n)\)</span> are pairwise distinct</p></td>
+<td><p>Step 6</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Two-column proof of (b).</em> Let <span class="math notranslate nohighlight">\((x, y)\)</span> be a positive solution, <span class="math notranslate nohighlight">\(\alpha = x + y\sqrt d\)</span> and <span class="math notranslate nohighlight">\(\varepsilon = x_1 + y_1\sqrt d\)</span>. Then <span class="math notranslate nohighlight">\(\alpha \ge \varepsilon &gt; 1\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>There is an integer <span class="math notranslate nohighlight">\(n \ge 1\)</span> with <span class="math notranslate nohighlight">\(\varepsilon^n \le \alpha &lt; \varepsilon^{n+1}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\varepsilon &gt; 1\)</span>, so powers of <span class="math notranslate nohighlight">\(\varepsilon\)</span> increase without bound</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><span class="math notranslate nohighlight">\(\varepsilon^{-1} = x_1 - y_1\sqrt d\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\((x_1 + y_1\sqrt d)(x_1 - y_1\sqrt d) = 1\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><span class="math notranslate nohighlight">\(\beta := \alpha\varepsilon^{-n} = (x + y\sqrt d)(x_1 - y_1\sqrt d)^n = u + v\sqrt d\)</span> with <span class="math notranslate nohighlight">\(u, v\)</span> integers</p></td>
+<td><p>Expand; the coefficients of the powers are integers</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><span class="math notranslate nohighlight">\(u^2 - dv^2 = N(\alpha)\,N(x_1 - y_1\sqrt d)^n = 1\)</span></p></td>
+<td><p>Lemma 7.5.2</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p><span class="math notranslate nohighlight">\(1 \le \beta &lt; \varepsilon\)</span></p></td>
+<td><p>Step 1 divided by <span class="math notranslate nohighlight">\(\varepsilon^n\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p><span class="math notranslate nohighlight">\(u - v\sqrt d = 1/\beta \in (\varepsilon^{-1}, 1]\)</span> is positive</p></td>
+<td><p><span class="math notranslate nohighlight">\((u + v\sqrt d)(u - v\sqrt d) = 1\)</span> and Step 5</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p><span class="math notranslate nohighlight">\(u = \tfrac12\left(\beta + \tfrac1\beta\right) &gt; 0\)</span> and <span class="math notranslate nohighlight">\(v = \dfrac{1}{2\sqrt d}\left(\beta - \dfrac1\beta\right) \ge 0\)</span></p></td>
+<td><p>Add and subtract <span class="math notranslate nohighlight">\(u \pm v\sqrt d\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p>If <span class="math notranslate nohighlight">\(v \ge 1\)</span> then <span class="math notranslate nohighlight">\((u, v)\)</span> is a positive solution with <span class="math notranslate nohighlight">\(u + v\sqrt d &lt; \varepsilon\)</span>, contradicting that <span class="math notranslate nohighlight">\(\varepsilon\)</span> is the smallest</p></td>
+<td><p>Definition 7.5.4</p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p>So <span class="math notranslate nohighlight">\(v = 0\)</span>, hence <span class="math notranslate nohighlight">\(u^2 = 1\)</span>, <span class="math notranslate nohighlight">\(u = 1\)</span>, <span class="math notranslate nohighlight">\(\beta = 1\)</span> and <span class="math notranslate nohighlight">\(\alpha = \varepsilon^n\)</span>, i.e., <span class="math notranslate nohighlight">\((x, y) = (x_n, y_n)\)</span></p></td>
+<td><p>Steps 4, 7, 8</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Example 7.5.1 (powers).</strong> For <span class="math notranslate nohighlight">\(d = 2\)</span>, <span class="math notranslate nohighlight">\((x_1, y_1) = (3, 2)\)</span>. Then <span class="math notranslate nohighlight">\((3 + 2\sqrt 2)^2 = 9 + 8 + 12\sqrt 2 = 17 + 12\sqrt 2\)</span> and <span class="math notranslate nohighlight">\((3 + 2\sqrt 2)^3 = (3 + 2\sqrt 2)(17 + 12\sqrt 2) = 51 + 48 + (36 + 34)\sqrt 2 = 99 + 70\sqrt 2\)</span>. So <span class="math notranslate nohighlight">\((17, 12)\)</span> and <span class="math notranslate nohighlight">\((99, 70)\)</span> are the next solutions, and <span class="math notranslate nohighlight">\(99^2 - 2\cdot 70^2 = 9801 - 9800 = 1\)</span>.</p>
+</section>
+<section id="finding-the-smallest-solution-with-continued-fractions">
+<h2>7.5.3 Finding the smallest solution with continued fractions<a class="headerlink" href="#finding-the-smallest-solution-with-continued-fractions" title="Link to this heading">#</a></h2>
+<p>Theorem 7.5.5 describes all solutions but assumes that one exists and that we know the smallest. Both facts come from the continued fraction of <span class="math notranslate nohighlight">\(\sqrt d\)</span>.</p>
+<div class="admonition-lemma-7-5-6-solutions-are-convergents admonition">
+<p class="admonition-title">Lemma 7.5.6 (Solutions are convergents)</p>
+<p>Let <span class="math notranslate nohighlight">\(d \ge 2\)</span> be a non-square integer and <span class="math notranslate nohighlight">\(x, y \ge 1\)</span> with <span class="math notranslate nohighlight">\(x^2 - dy^2 = \pm 1\)</span>. Then <span class="math notranslate nohighlight">\(x/y\)</span> is a convergent of <span class="math notranslate nohighlight">\(\sqrt d\)</span>.</p>
+</div>
+<p><em>Two-column proof.</em> We use <strong>Legendre’s theorem</strong> (cited in Lecture 6.3): if <span class="math notranslate nohighlight">\(|\alpha - p/q| &lt; 1/(2q^2)\)</span> then <span class="math notranslate nohighlight">\(p/q\)</span> is a convergent of <span class="math notranslate nohighlight">\(\alpha\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>$\left</p></td>
+<td><p>\dfrac xy - \sqrt d\right</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><strong>Case <span class="math notranslate nohighlight">\(+1\)</span>:</strong> <span class="math notranslate nohighlight">\(x &gt; y\sqrt d\)</span>, so <span class="math notranslate nohighlight">\(x + y\sqrt d &gt; 2y\sqrt d &gt; 2y\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(d \ge 2\)</span> so <span class="math notranslate nohighlight">\(\sqrt d &gt; 1\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><strong>Case <span class="math notranslate nohighlight">\(-1\)</span>:</strong> <span class="math notranslate nohighlight">\(x^2 = dy^2 - 1 \ge 2y^2 - 1 \ge y^2\)</span>, so <span class="math notranslate nohighlight">\(x \ge y\)</span>, and <span class="math notranslate nohighlight">\(x + y\sqrt d \ge y + \sqrt 2\,y &gt; 2y\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(d \ge 2\)</span>, <span class="math notranslate nohighlight">\(y \ge 1\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>In both cases $\left</p></td>
+<td><p>\dfrac xy - \sqrt d\right</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>By Legendre’s theorem, <span class="math notranslate nohighlight">\(x/y\)</span> is a convergent of <span class="math notranslate nohighlight">\(\sqrt d\)</span></p></td>
+<td><p>Step 4</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition-theorem-7-5-7-lagrange-cited-not-proved-here admonition">
+<p class="admonition-title">Theorem 7.5.7 (Lagrange; cited, not proved here)</p>
+<p>Let <span class="math notranslate nohighlight">\(d\)</span> be a positive non-square integer. Then:
+(a) <span class="math notranslate nohighlight">\(\sqrt d = [a_0;\, \overline{a_1, a_2, \dots, a_{r-1}, 2a_0}]\)</span> is periodic from the first partial quotient on, with <span class="math notranslate nohighlight">\(r\)</span> the length of the shortest period, so that <span class="math notranslate nohighlight">\(a_r = 2a_0\)</span> (Lecture 6.3, Lagrange’s theorem on periodic continued fractions).
+(b) Let <span class="math notranslate nohighlight">\(p_k/q_k\)</span> be the convergents of <span class="math notranslate nohighlight">\(\sqrt d\)</span>. If <span class="math notranslate nohighlight">\(r\)</span> is <strong>even</strong>, the fundamental solution of <span class="math notranslate nohighlight">\(x^2 - dy^2 = 1\)</span> is <span class="math notranslate nohighlight">\((p_{r-1}, q_{r-1})\)</span> and <span class="math notranslate nohighlight">\(x^2 - dy^2 = -1\)</span> has <strong>no</strong> integer solution. If <span class="math notranslate nohighlight">\(r\)</span> is <strong>odd</strong>, <span class="math notranslate nohighlight">\(x^2 - dy^2 = -1\)</span> has the solution <span class="math notranslate nohighlight">\((p_{r-1}, q_{r-1})\)</span> (its smallest), and the fundamental solution of <span class="math notranslate nohighlight">\(x^2 - dy^2 = 1\)</span> is <span class="math notranslate nohighlight">\((p_{2r-1}, q_{2r-1})\)</span>.</p>
+</div>
+<p>This is the theorem found in Burton, Section 15.4. Lemma 7.5.6 shows that the fundamental solution <em>must</em> be a convergent; what the cited theorem adds is <em>which</em> convergent and that one exists. <strong>We verify the theorem by computer for every non-square <span class="math notranslate nohighlight">\(d \le 10{,}000\)</span></strong> (Section 7.5.7): the first convergent satisfying <span class="math notranslate nohighlight">\(x^2 - dy^2 = 1\)</span> is at index <span class="math notranslate nohighlight">\(r - 1\)</span> if <span class="math notranslate nohighlight">\(r\)</span> is even and <span class="math notranslate nohighlight">\(2r - 1\)</span> if <span class="math notranslate nohighlight">\(r\)</span> is odd, and a convergent with norm <span class="math notranslate nohighlight">\(-1\)</span> appears exactly when <span class="math notranslate nohighlight">\(r\)</span> is odd.</p>
+<p><strong>The algorithm.</strong> To get the convergents we use the recurrence for the partial quotients of <span class="math notranslate nohighlight">\(\sqrt d\)</span> with integers only: <span class="math notranslate nohighlight">\(m_0 = 0\)</span>, <span class="math notranslate nohighlight">\(q_0 = 1\)</span>, <span class="math notranslate nohighlight">\(a_0 = \lfloor\sqrt d\rfloor\)</span>, and <span class="math notranslate nohighlight">\(m_{k+1} = q_ka_k - m_k\)</span>, <span class="math notranslate nohighlight">\(q_{k+1} = (d - m_{k+1}^2)/q_k\)</span>, <span class="math notranslate nohighlight">\(a_{k+1} = \lfloor(a_0 + m_{k+1})/q_{k+1}\rfloor\)</span>. Then <span class="math notranslate nohighlight">\(p_k = a_kp_{k-1} + p_{k-2}\)</span> and <span class="math notranslate nohighlight">\(q_k\)</span> similarly (with <span class="math notranslate nohighlight">\(p_{-1} = 1\)</span>, <span class="math notranslate nohighlight">\(p_0 = a_0\)</span> and the denominators <span class="math notranslate nohighlight">\(0\)</span> and <span class="math notranslate nohighlight">\(1\)</span>). We use this recurrence without proof here (its correctness is the content of the theory of continued fractions in Lecture 6.3).</p>
+</section>
+<section id="the-equation-x-2-dy-2-1">
+<h2>7.5.4 The equation <span class="math notranslate nohighlight">\(x^2 - dy^2 = -1\)</span><a class="headerlink" href="#the-equation-x-2-dy-2-1" title="Link to this heading">#</a></h2>
+<div class="admonition-theorem-7-5-8-necessary-conditions-for-x-2-dy-2-1 admonition">
+<p class="admonition-title">Theorem 7.5.8 (Necessary conditions for <span class="math notranslate nohighlight">\(x^2 - dy^2 = -1\)</span>)</p>
+<p>If <span class="math notranslate nohighlight">\(x^2 - dy^2 = -1\)</span> has an integer solution, then <span class="math notranslate nohighlight">\(4 \nmid d\)</span> and no prime <span class="math notranslate nohighlight">\(q \equiv 3 \pmod 4\)</span> divides <span class="math notranslate nohighlight">\(d\)</span>. In particular, <span class="math notranslate nohighlight">\(d \equiv 3 \pmod 4\)</span> and <span class="math notranslate nohighlight">\(d = 6, 7, 11, \dots\)</span> (anything divisible by <span class="math notranslate nohighlight">\(3\)</span> or <span class="math notranslate nohighlight">\(7\)</span> or <span class="math notranslate nohighlight">\(11\)</span>) give no solutions.</p>
+</div>
+<p><em>Two-column proof.</em></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Suppose <span class="math notranslate nohighlight">\(x^2 - dy^2 = -1\)</span></p></td>
+<td><p>Assumption</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><strong>If <span class="math notranslate nohighlight">\(4 \mid d\)</span>:</strong> reducing modulo <span class="math notranslate nohighlight">\(4\)</span> gives <span class="math notranslate nohighlight">\(x^2 \equiv -1 \equiv 3 \pmod 4\)</span></p></td>
+<td><p>Step 1 with <span class="math notranslate nohighlight">\(d \equiv 0\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>But squares are <span class="math notranslate nohighlight">\(0\)</span> or <span class="math notranslate nohighlight">\(1 \pmod 4\)</span>, a contradiction</p></td>
+<td><p>Check <span class="math notranslate nohighlight">\(x \bmod 4\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><strong>If a prime <span class="math notranslate nohighlight">\(q \equiv 3 \pmod 4\)</span> divides <span class="math notranslate nohighlight">\(d\)</span>:</strong> reducing modulo <span class="math notranslate nohighlight">\(q\)</span> gives <span class="math notranslate nohighlight">\(x^2 \equiv -1 \pmod q\)</span></p></td>
+<td><p>Step 1 with <span class="math notranslate nohighlight">\(d \equiv 0 \pmod q\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>So <span class="math notranslate nohighlight">\(-1\)</span> is a quadratic residue modulo <span class="math notranslate nohighlight">\(q\)</span></p></td>
+<td><p>Step 4</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>But <span class="math notranslate nohighlight">\(\left(\tfrac{-1}{q}\right) = (-1)^{(q-1)/2} = -1\)</span> for <span class="math notranslate nohighlight">\(q \equiv 3 \pmod 4\)</span></p></td>
+<td><p>Euler’s criterion (Lecture 5.3), as in Lemma 7.2.3</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>Steps 5 and 6 contradict, so no such <span class="math notranslate nohighlight">\(q\)</span> divides <span class="math notranslate nohighlight">\(d\)</span></p></td>
+<td><p>Contradiction</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>The conditions are not sufficient.</strong> <span class="math notranslate nohighlight">\(d = 34 = 2\cdot 17\)</span> is not divisible by <span class="math notranslate nohighlight">\(4\)</span> and has no prime factor <span class="math notranslate nohighlight">\(\equiv 3 \pmod 4\)</span>, yet <span class="math notranslate nohighlight">\(x^2 - 34y^2 = -1\)</span> has no solution (period of <span class="math notranslate nohighlight">\(\sqrt{34}\)</span> is <span class="math notranslate nohighlight">\(4\)</span>, even; checked by computer). This is a good example to remember when a necessary condition is mistaken for an “if and only if”.</p>
+<div class="admonition-proposition-7-5-9-from-1-to-1 admonition">
+<p class="admonition-title">Proposition 7.5.9 (From <span class="math notranslate nohighlight">\(-1\)</span> to <span class="math notranslate nohighlight">\(+1\)</span>)</p>
+<p>If <span class="math notranslate nohighlight">\((x, y)\)</span> is a solution of <span class="math notranslate nohighlight">\(x^2 - dy^2 = -1\)</span>, then <span class="math notranslate nohighlight">\((x^2 + dy^2,\ 2xy)\)</span> is a solution of <span class="math notranslate nohighlight">\(x^2 - dy^2 = 1\)</span>.</p>
+</div>
+<p><em>Proof.</em> <span class="math notranslate nohighlight">\((x + y\sqrt d)^2 = (x^2 + dy^2) + 2xy\sqrt d\)</span> and by Lemma 7.5.2 its norm is <span class="math notranslate nohighlight">\((-1)^2 = 1\)</span>. <span class="math notranslate nohighlight">\(\blacksquare\)</span> For <span class="math notranslate nohighlight">\(d = 2\)</span>: <span class="math notranslate nohighlight">\((1, 1)\)</span> solves <span class="math notranslate nohighlight">\(-1\)</span>, and <span class="math notranslate nohighlight">\((1 + 2, 2) = (3, 2)\)</span> solves <span class="math notranslate nohighlight">\(+1\)</span>, the fundamental solution. This is the “odd period” case of Theorem 7.5.7: the fundamental <span class="math notranslate nohighlight">\(+1\)</span> solution is the square of the <span class="math notranslate nohighlight">\(-1\)</span> solution.</p>
+</section>
+<section id="do-it-by-hand">
+<h2>7.5.5 Do it by hand<a class="headerlink" href="#do-it-by-hand" title="Link to this heading">#</a></h2>
+<p><strong>Example 7.5.2 (<span class="math notranslate nohighlight">\(d = 2\)</span>).</strong> <span class="math notranslate nohighlight">\(\sqrt 2 = [1; 2, 2, 2, \dots]\)</span>, period <span class="math notranslate nohighlight">\(r = 1\)</span> (odd). Convergents: <span class="math notranslate nohighlight">\(1/1\)</span> (<span class="math notranslate nohighlight">\(1 - 2 = -1\)</span>) and <span class="math notranslate nohighlight">\(3/2\)</span> (<span class="math notranslate nohighlight">\(9 - 8 = 1\)</span>). So <span class="math notranslate nohighlight">\((1, 1)\)</span> solves the <span class="math notranslate nohighlight">\(-1\)</span> equation, and the fundamental solution of the <span class="math notranslate nohighlight">\(+1\)</span> equation is <span class="math notranslate nohighlight">\((3, 2) = (p_{2r-1}, q_{2r-1}) = (p_1, q_1)\)</span>.</p>
+<p><strong>Example 7.5.3 (<span class="math notranslate nohighlight">\(d = 3\)</span>).</strong> <span class="math notranslate nohighlight">\(\sqrt 3 = [1; 1, 2, 1, 2, \dots]\)</span>, period <span class="math notranslate nohighlight">\(r = 2\)</span> (even). Convergents: <span class="math notranslate nohighlight">\(1/1\)</span> (<span class="math notranslate nohighlight">\(1 - 3 = -2\)</span>), <span class="math notranslate nohighlight">\(2/1\)</span> (<span class="math notranslate nohighlight">\(4 - 3 = 1\)</span>). Fundamental solution <span class="math notranslate nohighlight">\((2, 1)\)</span>; no solution of <span class="math notranslate nohighlight">\(-1\)</span> (also <span class="math notranslate nohighlight">\(3 \equiv 3 \pmod 4\)</span>).</p>
+<p><strong>Example 7.5.4 (<span class="math notranslate nohighlight">\(d = 5\)</span>).</strong> <span class="math notranslate nohighlight">\(\sqrt 5 = [2; 4, 4, \dots]\)</span>, <span class="math notranslate nohighlight">\(r = 1\)</span>. Convergents <span class="math notranslate nohighlight">\(2/1\)</span> (<span class="math notranslate nohighlight">\(4 - 5 = -1\)</span>) and <span class="math notranslate nohighlight">\(9/4\)</span> (<span class="math notranslate nohighlight">\(81 - 80 = 1\)</span>). So <span class="math notranslate nohighlight">\((2, 1)\)</span> solves <span class="math notranslate nohighlight">\(-1\)</span> and <span class="math notranslate nohighlight">\((9, 4)\)</span> is fundamental for <span class="math notranslate nohighlight">\(+1\)</span>.</p>
+<p><strong>Example 7.5.5 (<span class="math notranslate nohighlight">\(d = 7\)</span>).</strong> <span class="math notranslate nohighlight">\(\sqrt 7 = [2; 1, 1, 1, 4, 1, 1, 1, 4, \dots]\)</span>, <span class="math notranslate nohighlight">\(r = 4\)</span>. Convergents: <span class="math notranslate nohighlight">\(2/1, 3/1, 5/2, 8/3\)</span>. <span class="math notranslate nohighlight">\(64 - 63 = 1\)</span>: the fundamental solution is <span class="math notranslate nohighlight">\((8, 3)\)</span>; next <span class="math notranslate nohighlight">\((8 + 3\sqrt 7)^2 = 64 + 63 + 48\sqrt 7 = 127 + 48\sqrt 7\)</span>: <span class="math notranslate nohighlight">\((127, 48)\)</span>, with <span class="math notranslate nohighlight">\(127^2 - 7\cdot 48^2 = 16129 - 16128 = 1\)</span>.</p>
+<p><strong>Example 7.5.6 (<span class="math notranslate nohighlight">\(d = 13\)</span>).</strong> <span class="math notranslate nohighlight">\(\sqrt{13} = [3; 1, 1, 1, 1, 6, \dots]\)</span>, <span class="math notranslate nohighlight">\(r = 5\)</span> (odd). Convergents: <span class="math notranslate nohighlight">\(3, 4, 7/2, 11/3, 18/5\)</span>. The last is <span class="math notranslate nohighlight">\((p_4, q_4) = (18, 5)\)</span>: <span class="math notranslate nohighlight">\(324 - 13\cdot 25 = 324 - 325 = -1\)</span>. So <span class="math notranslate nohighlight">\(-1\)</span> is solvable, and the <span class="math notranslate nohighlight">\(+1\)</span> fundamental solution is <span class="math notranslate nohighlight">\((18 + 13\cdot 5, 2\cdot 18\cdot 5) = (649, 180)\)</span> by Proposition 7.5.9: <span class="math notranslate nohighlight">\(649^2 = 421201\)</span> and <span class="math notranslate nohighlight">\(13\cdot 180^2 = 421200\)</span>.</p>
+<p><strong>Example 7.5.7 (<span class="math notranslate nohighlight">\(d = 6\)</span> and <span class="math notranslate nohighlight">\(d = 14\)</span>).</strong> <span class="math notranslate nohighlight">\(\sqrt 6 = [2; 2, 4, 2, 4, \dots]\)</span>, <span class="math notranslate nohighlight">\(r = 2\)</span>; convergents <span class="math notranslate nohighlight">\(2/1\)</span> (<span class="math notranslate nohighlight">\(4 - 6 = -2\)</span>), <span class="math notranslate nohighlight">\(5/2\)</span> (<span class="math notranslate nohighlight">\(25 - 24 = 1\)</span>): fundamental <span class="math notranslate nohighlight">\((5, 2)\)</span>. <span class="math notranslate nohighlight">\(\sqrt{14} = [3; 1, 2, 1, 6, \dots]\)</span>, <span class="math notranslate nohighlight">\(r = 4\)</span>; convergents <span class="math notranslate nohighlight">\(3/1, 4/1, 11/3, 15/4\)</span>; <span class="math notranslate nohighlight">\(225 - 224 = 1\)</span>: fundamental <span class="math notranslate nohighlight">\((15, 4)\)</span>.</p>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Expecting Pell’s equation to have solutions for every <span class="math notranslate nohighlight">\(d\)</span>.</strong> For a perfect square <span class="math notranslate nohighlight">\(d\)</span> only the trivial solutions exist (Theorem 7.5.3).</p>
+<p><strong>Expecting the smallest solution to be small.</strong> For <span class="math notranslate nohighlight">\(d = 61\)</span> the fundamental solution is <span class="math notranslate nohighlight">\((1766319049, 226153980)\)</span>.</p>
+<p><strong>Believing that the sequence <span class="math notranslate nohighlight">\((x_n, y_n)\)</span> is obtained by adding a constant.</strong> The solutions grow geometrically: <span class="math notranslate nohighlight">\(x_n + y_n\sqrt d = \varepsilon^n\)</span>.</p>
+<p><strong>Believing <span class="math notranslate nohighlight">\(x^2 - dy^2 = -1\)</span> is solvable whenever <span class="math notranslate nohighlight">\(d\)</span> looks harmless.</strong> <span class="math notranslate nohighlight">\(d = 34\)</span> passes the necessary conditions of Theorem 7.5.8 but has no solution.</p>
+<p><strong>Treating <span class="math notranslate nohighlight">\(-1\)</span> and <span class="math notranslate nohighlight">\(+1\)</span> as the same problem.</strong> If <span class="math notranslate nohighlight">\(-1\)</span> is solvable, the fundamental <span class="math notranslate nohighlight">\(+1\)</span> solution is the <em>square</em> of the fundamental <span class="math notranslate nohighlight">\(-1\)</span> solution, so it is larger.</p>
+</div>
+<p><strong>Quick Check 1.</strong> Is <span class="math notranslate nohighlight">\((7, 5)\)</span> a solution of <span class="math notranslate nohighlight">\(x^2 - 2y^2 = -1\)</span>?</p>
+<p><strong>Quick Check 2.</strong> What is the fundamental solution of <span class="math notranslate nohighlight">\(x^2 - 3y^2 = 1\)</span>?</p>
+<p><strong>Quick Check 3.</strong> Does <span class="math notranslate nohighlight">\(x^2 - 9y^2 = 1\)</span> have a positive solution?</p>
+<p><strong>Quick Check 4.</strong> Can <span class="math notranslate nohighlight">\(x^2 - 12y^2 = -1\)</span> have solutions?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answers to Quick Checks</p>
+<p><strong>1.</strong> Yes: <span class="math notranslate nohighlight">\(49 - 50 = -1\)</span>.</p>
+<p><strong>2.</strong> <span class="math notranslate nohighlight">\((2, 1)\)</span>, since <span class="math notranslate nohighlight">\(4 - 3 = 1\)</span>.</p>
+<p><strong>3.</strong> No: <span class="math notranslate nohighlight">\(d = 9 = 3^2\)</span> is a perfect square, so only <span class="math notranslate nohighlight">\((\pm 1, 0)\)</span> (Theorem 7.5.3).</p>
+<p><strong>4.</strong> No: <span class="math notranslate nohighlight">\(4 \mid 12\)</span> and also <span class="math notranslate nohighlight">\(3 \mid 12\)</span> with <span class="math notranslate nohighlight">\(3 \equiv 3 \pmod 4\)</span> (Theorem 7.5.8).</p>
+</div>
+</section>
+<section id="counterexamples-and-flawed-proofs">
+<h2>7.5.6 Counterexamples and flawed proofs<a class="headerlink" href="#counterexamples-and-flawed-proofs" title="Link to this heading">#</a></h2>
+<div class="admonition-where-is-the-error admonition">
+<p class="admonition-title">Where is the error?</p>
+<p>A student searches <span class="math notranslate nohighlight">\(y = 1, 2, \dots, 10^6\)</span> for a solution of <span class="math notranslate nohighlight">\(x^2 - 61y^2 = 1\)</span>, finds none, and concludes: <em>“Pell’s equation for <span class="math notranslate nohighlight">\(d = 61\)</span> has no solutions.”</em></p>
+<p><strong>What is wrong?</strong> The conclusion contradicts Theorem 7.5.7: a non-square <span class="math notranslate nohighlight">\(d\)</span> always has a nontrivial solution. The smallest solution of <span class="math notranslate nohighlight">\(x^2 - 61y^2 = 1\)</span> is <span class="math notranslate nohighlight">\((1766319049, 226153980)\)</span>, and <span class="math notranslate nohighlight">\(y = 226{,}153{,}980\)</span> is far beyond the search limit of <span class="math notranslate nohighlight">\(10^6\)</span>. A finite search can show that a solution exists (by finding one), but it can never show that none exists.</p>
+</div>
+<p><strong>Is it true?</strong> “Every positive solution of <span class="math notranslate nohighlight">\(x^2 - dy^2 = 1\)</span> with <span class="math notranslate nohighlight">\(d\)</span> non-square has <span class="math notranslate nohighlight">\(x/y\)</span> as a convergent of <span class="math notranslate nohighlight">\(\sqrt d\)</span>.” True (Lemma 7.5.6).</p>
+<p><strong>Is it true?</strong> “If <span class="math notranslate nohighlight">\(d \equiv 1 \pmod 4\)</span> then <span class="math notranslate nohighlight">\(x^2 - dy^2 = -1\)</span> is solvable.” False: <span class="math notranslate nohighlight">\(d = 21 = 3\cdot 7\)</span> and <span class="math notranslate nohighlight">\(d = 33 = 3\cdot 11\)</span> are <span class="math notranslate nohighlight">\(\equiv 1 \pmod 4\)</span> but are divisible by the prime <span class="math notranslate nohighlight">\(3 \equiv 3 \pmod 4\)</span>, so Theorem 7.5.8 rules them out. The condition <span class="math notranslate nohighlight">\(d \equiv 1 \pmod 4\)</span> is not the right test.</p>
+</section>
+<section id="now-do-it-in-python">
+<h2>7.5.7 Now do it in Python<a class="headerlink" href="#now-do-it-in-python" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">is_square</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">isqrt</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">==</span> <span class="n">n</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">period</span><span class="p">(</span><span class="n">d</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Length r of the period of the continued fraction of sqrt(d): the first k &gt;= 1 with a_k = 2 a_0."""</span>
+    <span class="n">a0</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">isqrt</span><span class="p">(</span><span class="n">d</span><span class="p">);</span> <span class="n">m</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">a0</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">m</span> <span class="o">=</span> <span class="n">q</span> <span class="o">*</span> <span class="n">a</span> <span class="o">-</span> <span class="n">m</span><span class="p">;</span> <span class="n">q</span> <span class="o">=</span> <span class="p">(</span><span class="n">d</span> <span class="o">-</span> <span class="n">m</span> <span class="o">*</span> <span class="n">m</span><span class="p">)</span> <span class="o">//</span> <span class="n">q</span><span class="p">;</span> <span class="n">a</span> <span class="o">=</span> <span class="p">(</span><span class="n">a0</span> <span class="o">+</span> <span class="n">m</span><span class="p">)</span> <span class="o">//</span> <span class="n">q</span><span class="p">;</span> <span class="n">k</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">if</span> <span class="n">a</span> <span class="o">==</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">a0</span><span class="p">:</span> <span class="k">return</span> <span class="n">k</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">pell_cf</span><span class="p">(</span><span class="n">d</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""First convergent with x^2 - d y^2 = 1, and the first with = -1 if it comes earlier (Theorem 7.5.7)."""</span>
+    <span class="n">a0</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">isqrt</span><span class="p">(</span><span class="n">d</span><span class="p">);</span> <span class="n">m</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">a0</span>
+    <span class="n">p_prev</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">q_prev</span><span class="p">,</span> <span class="n">qq</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">a0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span>
+    <span class="n">neg</span> <span class="o">=</span> <span class="kc">None</span><span class="p">;</span> <span class="n">k</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">val</span> <span class="o">=</span> <span class="n">p</span> <span class="o">*</span> <span class="n">p</span> <span class="o">-</span> <span class="n">d</span> <span class="o">*</span> <span class="n">qq</span> <span class="o">*</span> <span class="n">qq</span>
+        <span class="k">if</span> <span class="n">val</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span> <span class="ow">and</span> <span class="n">neg</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span> <span class="n">neg</span> <span class="o">=</span> <span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">qq</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">val</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span> <span class="k">return</span> <span class="n">p</span><span class="p">,</span> <span class="n">qq</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">neg</span>
+        <span class="n">m</span> <span class="o">=</span> <span class="n">q</span> <span class="o">*</span> <span class="n">a</span> <span class="o">-</span> <span class="n">m</span><span class="p">;</span> <span class="n">q</span> <span class="o">=</span> <span class="p">(</span><span class="n">d</span> <span class="o">-</span> <span class="n">m</span> <span class="o">*</span> <span class="n">m</span><span class="p">)</span> <span class="o">//</span> <span class="n">q</span><span class="p">;</span> <span class="n">a</span> <span class="o">=</span> <span class="p">(</span><span class="n">a0</span> <span class="o">+</span> <span class="n">m</span><span class="p">)</span> <span class="o">//</span> <span class="n">q</span>
+        <span class="n">p_prev</span><span class="p">,</span> <span class="n">p</span> <span class="o">=</span> <span class="n">p</span><span class="p">,</span> <span class="n">a</span> <span class="o">*</span> <span class="n">p</span> <span class="o">+</span> <span class="n">p_prev</span>
+        <span class="n">q_prev</span><span class="p">,</span> <span class="n">qq</span> <span class="o">=</span> <span class="n">qq</span><span class="p">,</span> <span class="n">a</span> <span class="o">*</span> <span class="n">qq</span> <span class="o">+</span> <span class="n">q_prev</span>
+        <span class="n">k</span> <span class="o">+=</span> <span class="mi">1</span>
+
+<span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">13</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">61</span><span class="p">):</span>
+    <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">neg</span> <span class="o">=</span> <span class="n">pell_cf</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"d=</span><span class="si">{</span><span class="n">d</span><span class="si">:</span><span class="s2">&gt;3</span><span class="si">}</span><span class="s2">: r=</span><span class="si">{</span><span class="n">period</span><span class="p">(</span><span class="n">d</span><span class="p">)</span><span class="si">}</span><span class="s2">, fundamental (x, y)=(</span><span class="si">{</span><span class="n">x</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">y</span><span class="si">}</span><span class="s2">) at index </span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">, check x^2-dy^2=</span><span class="si">{</span><span class="n">x</span><span class="o">*</span><span class="n">x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">d</span><span class="o">*</span><span class="n">y</span><span class="o">*</span><span class="n">y</span><span class="si">}</span><span class="s2">, x^2-dy^2=-1 solution: </span><span class="si">{</span><span class="n">neg</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">neg</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="kc">None</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># Theorem 7.5.7 (b), non-square d &lt;= 10^4: index and solvability pattern</span>
+<span class="n">nonsq</span> <span class="o">=</span> <span class="p">[</span><span class="n">d</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">10_001</span><span class="p">)</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">is_square</span><span class="p">(</span><span class="n">d</span><span class="p">)]</span>
+<span class="n">bad</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">nonsq</span><span class="p">:</span>
+    <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">neg</span> <span class="o">=</span> <span class="n">pell_cf</span><span class="p">(</span><span class="n">d</span><span class="p">);</span> <span class="n">r</span> <span class="o">=</span> <span class="n">period</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+    <span class="n">ok</span> <span class="o">=</span> <span class="p">(</span><span class="n">k</span> <span class="o">==</span> <span class="n">r</span> <span class="o">-</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">neg</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span> <span class="k">if</span> <span class="n">r</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="p">(</span><span class="n">k</span> <span class="o">==</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">r</span> <span class="o">-</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">neg</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">neg</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">==</span> <span class="n">r</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">ok</span><span class="p">:</span> <span class="n">bad</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"non-square d &lt;= 10^4:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">nonsq</span><span class="p">),</span> <span class="s2">"| violations of Theorem 7.5.7(b):"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">bad</span><span class="p">))</span>
+
+<span class="c1"># minimality by brute force for d &lt;= 60 (y &lt;= 10^6) and all solutions for d = 2, 3, 5, 6, 7 (y &lt;= 3*10^5)</span>
+<span class="n">ys</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="o">**</span><span class="mi">6</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+<span class="n">mism</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="p">[</span><span class="n">d</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">61</span><span class="p">)</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">is_square</span><span class="p">(</span><span class="n">d</span><span class="p">)]:</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">d</span> <span class="o">*</span> <span class="n">ys</span> <span class="o">*</span> <span class="n">ys</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="n">r_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">rint</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+    <span class="n">hit</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">r_</span> <span class="o">*</span> <span class="n">r_</span> <span class="o">==</span> <span class="n">t</span><span class="p">)</span>
+    <span class="n">xb</span><span class="p">,</span> <span class="n">yb</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">r_</span><span class="p">[</span><span class="n">hit</span><span class="p">[</span><span class="mi">0</span><span class="p">]]),</span> <span class="nb">int</span><span class="p">(</span><span class="n">ys</span><span class="p">[</span><span class="n">hit</span><span class="p">[</span><span class="mi">0</span><span class="p">]])</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">xb</span><span class="p">,</span> <span class="n">yb</span><span class="p">)</span> <span class="o">!=</span> <span class="n">pell_cf</span><span class="p">(</span><span class="n">d</span><span class="p">)[:</span><span class="mi">2</span><span class="p">]:</span> <span class="n">mism</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"d &lt;= 60: brute-force fundamental solution equals the continued-fraction one for all d:"</span><span class="p">,</span> <span class="ow">not</span> <span class="n">mism</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">powers</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">ymax</span><span class="p">):</span>
+    <span class="n">x1</span><span class="p">,</span> <span class="n">y1</span><span class="p">,</span> <span class="o">*</span><span class="n">_</span> <span class="o">=</span> <span class="n">pell_cf</span><span class="p">(</span><span class="n">d</span><span class="p">);</span> <span class="n">out</span> <span class="o">=</span> <span class="p">[];</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">x1</span><span class="p">,</span> <span class="n">y1</span>
+    <span class="k">while</span> <span class="n">y</span> <span class="o">&lt;=</span> <span class="n">ymax</span><span class="p">:</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">));</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">x1</span> <span class="o">*</span> <span class="n">x</span> <span class="o">+</span> <span class="n">d</span> <span class="o">*</span> <span class="n">y1</span> <span class="o">*</span> <span class="n">y</span><span class="p">,</span> <span class="n">x1</span> <span class="o">*</span> <span class="n">y</span> <span class="o">+</span> <span class="n">y1</span> <span class="o">*</span> <span class="n">x</span>
+    <span class="k">return</span> <span class="n">out</span>
+<span class="n">ys2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">300_001</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+<span class="n">allsol</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">):</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">d</span> <span class="o">*</span> <span class="n">ys2</span> <span class="o">*</span> <span class="n">ys2</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="n">r_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">rint</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+    <span class="n">hit</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">r_</span> <span class="o">*</span> <span class="n">r_</span> <span class="o">==</span> <span class="n">t</span><span class="p">)</span>
+    <span class="n">allsol</span><span class="p">[</span><span class="n">d</span><span class="p">]</span> <span class="o">=</span> <span class="p">[(</span><span class="nb">int</span><span class="p">(</span><span class="n">r_</span><span class="p">[</span><span class="n">h</span><span class="p">]),</span> <span class="nb">int</span><span class="p">(</span><span class="n">ys2</span><span class="p">[</span><span class="n">h</span><span class="p">]))</span> <span class="k">for</span> <span class="n">h</span> <span class="ow">in</span> <span class="n">hit</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"all solutions with y &lt;= 3*10^5 equal the powers of the fundamental solution (Theorem 7.5.5):"</span><span class="p">,</span>
+      <span class="nb">all</span><span class="p">(</span><span class="n">allsol</span><span class="p">[</span><span class="n">d</span><span class="p">]</span> <span class="o">==</span> <span class="n">powers</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="mi">300_000</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">allsol</span><span class="p">),</span> <span class="s2">"| counts:"</span><span class="p">,</span> <span class="p">{</span><span class="n">d</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">allsol</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"d = 2: first five solutions:"</span><span class="p">,</span> <span class="n">powers</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">10</span><span class="o">**</span><span class="mi">4</span><span class="p">)[:</span><span class="mi">5</span><span class="p">])</span>
+
+<span class="c1"># necessary conditions for x^2 - d y^2 = -1 (Theorem 7.5.8) versus actual solvability, d &lt;= 1000</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">small_factors</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="n">f</span><span class="p">,</span> <span class="n">q</span> <span class="o">=</span> <span class="p">[],</span> <span class="mi">2</span>
+    <span class="k">while</span> <span class="n">q</span> <span class="o">*</span> <span class="n">q</span> <span class="o">&lt;=</span> <span class="n">n</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="n">q</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">f</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">q</span><span class="p">)</span>
+            <span class="k">while</span> <span class="n">n</span> <span class="o">%</span> <span class="n">q</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span> <span class="n">n</span> <span class="o">//=</span> <span class="n">q</span>
+        <span class="n">q</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span> <span class="n">f</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">f</span>
+<span class="n">nonsq1000</span> <span class="o">=</span> <span class="p">[</span><span class="n">d</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1001</span><span class="p">)</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">is_square</span><span class="p">(</span><span class="n">d</span><span class="p">)]</span>
+<span class="n">solv</span> <span class="o">=</span> <span class="p">{</span><span class="n">d</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">nonsq1000</span> <span class="k">if</span> <span class="n">pell_cf</span><span class="p">(</span><span class="n">d</span><span class="p">)[</span><span class="mi">3</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">}</span>
+<span class="n">cond</span> <span class="o">=</span> <span class="p">{</span><span class="n">d</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">nonsq1000</span> <span class="k">if</span> <span class="n">d</span> <span class="o">%</span> <span class="mi">4</span> <span class="o">!=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="nb">all</span><span class="p">(</span><span class="n">q</span> <span class="o">%</span> <span class="mi">4</span> <span class="o">!=</span> <span class="mi">3</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">small_factors</span><span class="p">(</span><span class="n">d</span><span class="p">))}</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"non-square d &lt;= 1000:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">nonsq1000</span><span class="p">),</span> <span class="s2">"| -1 solvable:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">solv</span><span class="p">),</span> <span class="s2">"| pass the necessary conditions:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">cond</span><span class="p">),</span>
+      <span class="s2">"| solvable but fail conditions:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">solv</span> <span class="o">-</span> <span class="n">cond</span><span class="p">),</span> <span class="s2">"| pass but unsolvable (first ten):"</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">cond</span> <span class="o">-</span> <span class="n">solv</span><span class="p">)[:</span><span class="mi">10</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>The code confirms Theorem 7.5.7 for every non-square <span class="math notranslate nohighlight">\(d \le 10^4\)</span>, the structure theorem on its test range, and the minimality of the continued-fraction solution against a brute-force search for <span class="math notranslate nohighlight">\(d \le 60\)</span>. It also confirms the necessary conditions of Theorem 7.5.8 (no solvable <span class="math notranslate nohighlight">\(d\)</span> violates them) and that they are not sufficient.</p>
+</section>
+<section id="data-science-connection">
+<h2>7.5.8 Data science connection<a class="headerlink" href="#data-science-connection" title="Link to this heading">#</a></h2>
+<p><strong>How big can a “small” equation’s answer be?</strong> The numbers <span class="math notranslate nohighlight">\(x_1, y_1\)</span> are determined by a tiny input (one integer <span class="math notranslate nohighlight">\(d\)</span>), but they can have dozens of digits. Anyone who searches for solutions with a loop over <span class="math notranslate nohighlight">\(y\)</span>, stores them in 64-bit integers, or checks them with floating-point arithmetic will get wrong answers. This is a clean worked example of three standard failure modes of numerical computing: <strong>search cost</strong> (brute force is exponential in the number of digits of <span class="math notranslate nohighlight">\(y_1\)</span>), <strong>integer overflow</strong> (a 64-bit signed integer holds numbers below <span class="math notranslate nohighlight">\(2^{63} \approx 9.2\times 10^{18}\)</span>; NumPy <code class="docutils literal notranslate"><span class="pre">int64</span></code> silently wraps around), and <strong>loss of precision</strong> (a 64-bit float has a 53-bit significand, so integers above <span class="math notranslate nohighlight">\(2^{53} \approx 9.0\times 10^{15}\)</span> are not all representable and <span class="math notranslate nohighlight">\(x^2 - dy^2\)</span> is computed with rounding errors much larger than <span class="math notranslate nohighlight">\(1\)</span>).</p>
+<p>We compute (exact Python integers, all non-square <span class="math notranslate nohighlight">\(d \le 1000\)</span>): <strong>(1)</strong> the number of digits of <span class="math notranslate nohighlight">\(x_1\)</span> for every <span class="math notranslate nohighlight">\(d\)</span>, the largest one, and how many <span class="math notranslate nohighlight">\(d\)</span> have <span class="math notranslate nohighlight">\(x_1\)</span> above <span class="math notranslate nohighlight">\(2^{53}\)</span> or <span class="math notranslate nohighlight">\(2^{63}\)</span> or <span class="math notranslate nohighlight">\(y_1\)</span> above <span class="math notranslate nohighlight">\(10^7\)</span> (a rough limit for a brute-force loop); <strong>(2)</strong> whether the equation is verified correctly by a float computation and by an <code class="docutils literal notranslate"><span class="pre">int64</span></code> computation (and what a “pass” in <code class="docutils literal notranslate"><span class="pre">int64</span></code> really proves, since overflow wraps around modulo <span class="math notranslate nohighlight">\(2^{64}\)</span>); <strong>(3)</strong> the relation between the period length <span class="math notranslate nohighlight">\(r\)</span> of <span class="math notranslate nohighlight">\(\sqrt d\)</span> and the size of the solution.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">nonsq1000</span><span class="p">:</span>
+    <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">neg</span> <span class="o">=</span> <span class="n">pell_cf</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+    <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">d</span><span class="p">,</span> <span class="n">period</span><span class="p">(</span><span class="n">d</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">x</span><span class="p">)),</span> <span class="n">math</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">))</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"d"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">,</span> <span class="s2">"digits_x1"</span><span class="p">,</span> <span class="s2">"log10_x1"</span><span class="p">,</span> <span class="s2">"x1"</span><span class="p">,</span> <span class="s2">"y1"</span><span class="p">])</span>
+<span class="n">big</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">df</span><span class="o">.</span><span class="n">digits_x1</span><span class="o">.</span><span class="n">idxmax</span><span class="p">()]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"largest fundamental solution for d &lt;= 1000: d ="</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">big</span><span class="o">.</span><span class="n">d</span><span class="p">),</span> <span class="s2">"| digits of x1:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">big</span><span class="o">.</span><span class="n">digits_x1</span><span class="p">),</span> <span class="s2">"| period r ="</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">big</span><span class="o">.</span><span class="n">r</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"median digits of x1:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">digits_x1</span><span class="o">.</span><span class="n">median</span><span class="p">()),</span> <span class="s2">"| d with x1 &gt;= 2^53:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">((</span><span class="n">df</span><span class="o">.</span><span class="n">x1</span> <span class="o">&gt;=</span> <span class="mi">2</span><span class="o">**</span><span class="mi">53</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span>
+      <span class="s2">"| x1 &gt;= 2^63:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">((</span><span class="n">df</span><span class="o">.</span><span class="n">x1</span> <span class="o">&gt;=</span> <span class="mi">2</span><span class="o">**</span><span class="mi">63</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">"| y1 &gt; 10^7:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">((</span><span class="n">df</span><span class="o">.</span><span class="n">y1</span> <span class="o">&gt;</span> <span class="mi">10</span><span class="o">**</span><span class="mi">7</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">"of"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">))</span>
+
+<span class="c1"># (2) checking the equation in float64 and in int64</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">float_check</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">d</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">-</span> <span class="n">d</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">y</span><span class="p">)</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">y</span><span class="p">)</span> <span class="o">==</span> <span class="mf">1.0</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">int64_check</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">d</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">x</span> <span class="o">&gt;=</span> <span class="mi">2</span><span class="o">**</span><span class="mi">63</span> <span class="ow">or</span> <span class="n">y</span> <span class="o">&gt;=</span> <span class="mi">2</span><span class="o">**</span><span class="mi">63</span><span class="p">:</span> <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">over</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">(</span><span class="n">y</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">(</span><span class="n">y</span><span class="p">))</span> <span class="o">==</span> <span class="mi">1</span>
+<span class="n">fc</span> <span class="o">=</span> <span class="p">[</span><span class="n">float_check</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">d</span><span class="p">,</span> <span class="n">df</span><span class="o">.</span><span class="n">x1</span><span class="p">,</span> <span class="n">df</span><span class="o">.</span><span class="n">y1</span><span class="p">)]</span>
+<span class="n">ic</span> <span class="o">=</span> <span class="p">[</span><span class="n">int64_check</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">d</span><span class="p">,</span> <span class="n">df</span><span class="o">.</span><span class="n">x1</span><span class="p">,</span> <span class="n">df</span><span class="o">.</span><span class="n">y1</span><span class="p">)]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"float64 verifies the (true) fundamental solution for"</span><span class="p">,</span> <span class="nb">sum</span><span class="p">(</span><span class="n">fc</span><span class="p">),</span> <span class="s2">"of"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">fc</span><span class="p">),</span> <span class="s2">"values of d"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"int64 verifies it for"</span><span class="p">,</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">ic</span> <span class="k">if</span> <span class="n">v</span><span class="p">),</span> <span class="s2">"of"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">ic</span><span class="p">),</span> <span class="s2">"| int64 could not even store x1 for"</span><span class="p">,</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">ic</span> <span class="k">if</span> <span class="n">v</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">))</span>
+<span class="n">d61</span> <span class="o">=</span> <span class="n">pell_cf</span><span class="p">(</span><span class="mi">61</span><span class="p">)[:</span><span class="mi">2</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"d = 61:"</span><span class="p">,</span> <span class="n">d61</span><span class="p">,</span> <span class="s2">"| exact check:"</span><span class="p">,</span> <span class="n">d61</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">-</span> <span class="mi">61</span> <span class="o">*</span> <span class="n">d61</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"| float64 check gives:"</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">d61</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">-</span> <span class="mi">61</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">d61</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+<span class="n">wrapped</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">ok</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">x1</span><span class="p">,</span> <span class="n">ic</span><span class="p">)</span> <span class="k">if</span> <span class="n">ok</span> <span class="ow">and</span> <span class="n">x</span> <span class="o">*</span> <span class="n">x</span> <span class="o">&gt;=</span> <span class="mi">2</span><span class="o">**</span><span class="mi">63</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"int64 'passes' although x1^2 itself overflowed int64 for"</span><span class="p">,</span> <span class="n">wrapped</span><span class="p">,</span> <span class="s2">"values of d (wraparound is arithmetic mod 2^64)"</span><span class="p">)</span>
+<span class="n">xf</span><span class="p">,</span> <span class="n">yf</span> <span class="o">=</span> <span class="mi">3</span> <span class="o">+</span> <span class="mi">2</span><span class="o">**</span><span class="mi">63</span><span class="p">,</span> <span class="mi">2</span>                                        <span class="c1"># NOT a solution of x^2 - 2 y^2 = 1</span>
+<span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">over</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">):</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">uint64</span><span class="p">(</span><span class="n">xf</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">uint64</span><span class="p">(</span><span class="n">xf</span><span class="p">)</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">uint64</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">uint64</span><span class="p">(</span><span class="n">yf</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">uint64</span><span class="p">(</span><span class="n">yf</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"false positive in 64-bit unsigned arithmetic: wrapped value"</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="s2">"| true value equals 1:"</span><span class="p">,</span> <span class="n">xf</span> <span class="o">*</span> <span class="n">xf</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">yf</span> <span class="o">*</span> <span class="n">yf</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"correlation between log10(x1) and the period r:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">corrcoef</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">r</span><span class="p">,</span> <span class="n">df</span><span class="o">.</span><span class="n">log10_x1</span><span class="p">)[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]),</span> <span class="mi">3</span><span class="p">))</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">))</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">d</span><span class="p">,</span> <span class="n">df</span><span class="o">.</span><span class="n">log10_x1</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#4C72B0"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="mi">2</span><span class="o">**</span><span class="mi">53</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#DD8452"</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"2^53 (float64 exact integers)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="mi">2</span><span class="o">**</span><span class="mi">63</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#C44E52"</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"2^63 (int64 overflow)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"d"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"log10 of the fundamental x1"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Size of the smallest solution"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">r</span><span class="p">,</span> <span class="n">df</span><span class="o">.</span><span class="n">log10_x1</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#C44E52"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"period length r of the continued fraction of sqrt(d)"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"log10 of x1"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Longer period, larger solution"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span> <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"../figures/fig_7_5_pell.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">130</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><img alt="Figure 7.5" src="../_images/fig_7_5_pell.png" /></p>
+<p><em>Figure 7.5. Left: the base-10 logarithm of the fundamental solution <span class="math notranslate nohighlight">\(x_1\)</span> for each non-square <span class="math notranslate nohighlight">\(d \le 1000\)</span>, with the largest integer a float64 stores exactly (<span class="math notranslate nohighlight">\(2^{53}\)</span>) and the largest int64 (<span class="math notranslate nohighlight">\(2^{63}\)</span>). Right: the same quantity against the period length of the continued fraction of <span class="math notranslate nohighlight">\(\sqrt d\)</span>.</em></p>
+<p><strong>Reading the result.</strong> (All numbers are computed with exact integers.) The continued-fraction method agreed with Theorem 7.5.7(b) for all <span class="math notranslate nohighlight">\(9{,}900\)</span> non-square <span class="math notranslate nohighlight">\(d \le 10^4\)</span>, with brute-force minimality for every non-square <span class="math notranslate nohighlight">\(d \le 60\)</span>, and with the powers of the fundamental solution for <span class="math notranslate nohighlight">\(d = 2, 3, 5, 6, 7\)</span> (for example <span class="math notranslate nohighlight">\(d = 2\)</span> gives <span class="math notranslate nohighlight">\((3, 2), (17, 12), (99, 70), (577, 408), (3363, 2378)\)</span>; with <span class="math notranslate nohighlight">\(y \le 3\times 10^5\)</span> there are <span class="math notranslate nohighlight">\(7, 10, 4, 6, 5\)</span> solutions for <span class="math notranslate nohighlight">\(d = 2, 3, 5, 6, 7\)</span> and the lists coincide). For <span class="math notranslate nohighlight">\(d = 61\)</span> the period is <span class="math notranslate nohighlight">\(r = 11\)</span> (odd), <span class="math notranslate nohighlight">\(x^2 - 61y^2 = -1\)</span> has the solution <span class="math notranslate nohighlight">\((29718, 3805)\)</span>, and the fundamental <span class="math notranslate nohighlight">\(+1\)</span> solution is <span class="math notranslate nohighlight">\((1766319049, 226153980)\)</span>. Among the <span class="math notranslate nohighlight">\(969\)</span> non-square <span class="math notranslate nohighlight">\(d \le 1000\)</span> the equation <span class="math notranslate nohighlight">\(x^2 - dy^2 = -1\)</span> is solvable for <span class="math notranslate nohighlight">\(152\)</span>; <span class="math notranslate nohighlight">\(182\)</span> values pass the necessary conditions of Theorem 7.5.8, none of the solvable values violates them, and <span class="math notranslate nohighlight">\(30\)</span> values pass but are unsolvable (the first are <span class="math notranslate nohighlight">\(34, 146, 178, 194, 205, 221, 305, 377, 386, 410\)</span>). The largest fundamental solution for <span class="math notranslate nohighlight">\(d \le 1000\)</span> is at <span class="math notranslate nohighlight">\(d = 661\)</span>, with <span class="math notranslate nohighlight">\(38\)</span> digits and period <span class="math notranslate nohighlight">\(39\)</span>; the median has <span class="math notranslate nohighlight">\(5\)</span> digits. For <span class="math notranslate nohighlight">\(71\)</span> values of <span class="math notranslate nohighlight">\(d\)</span> the number <span class="math notranslate nohighlight">\(x_1\)</span> exceeds <span class="math notranslate nohighlight">\(2^{53}\)</span>, for <span class="math notranslate nohighlight">\(46\)</span> it exceeds <span class="math notranslate nohighlight">\(2^{63}\)</span>, and for <span class="math notranslate nohighlight">\(209\)</span> of the <span class="math notranslate nohighlight">\(969\)</span> values <span class="math notranslate nohighlight">\(y_1\)</span> exceeds <span class="math notranslate nohighlight">\(10^7\)</span>, so a brute-force loop over <span class="math notranslate nohighlight">\(y\)</span> up to <span class="math notranslate nohighlight">\(10^7\)</span> misses about <span class="math notranslate nohighlight">\(21.6\%\)</span> of the cases. A float64 check of the true fundamental solution succeeded for only <span class="math notranslate nohighlight">\(740\)</span> of the <span class="math notranslate nohighlight">\(969\)</span> values (for <span class="math notranslate nohighlight">\(d = 61\)</span> the float expression returns <span class="math notranslate nohighlight">\(0.0\)</span> instead of <span class="math notranslate nohighlight">\(1\)</span>). The <code class="docutils literal notranslate"><span class="pre">int64</span></code> check “passed” for <span class="math notranslate nohighlight">\(923\)</span> values and could not store <span class="math notranslate nohighlight">\(x_1\)</span> for <span class="math notranslate nohighlight">\(46\)</span>; but for <span class="math notranslate nohighlight">\(132\)</span> of the passing values <span class="math notranslate nohighlight">\(x_1^2\)</span> itself overflowed, so the pass only certifies the congruence <span class="math notranslate nohighlight">\(x^2 - dy^2 \equiv 1 \pmod{2^{64}}\)</span>: the pair <span class="math notranslate nohighlight">\((3 + 2^{63}, 2)\)</span>, which is <strong>not</strong> a solution of <span class="math notranslate nohighlight">\(x^2 - 2y^2 = 1\)</span>, also gives the value <span class="math notranslate nohighlight">\(1\)</span> in 64-bit unsigned arithmetic. Finally the correlation between <span class="math notranslate nohighlight">\(\log_{10}x_1\)</span> and the period length <span class="math notranslate nohighlight">\(r\)</span> is <span class="math notranslate nohighlight">\(0.878\)</span> in this range, so long periods tend to mean large solutions (an observation, not a theorem here).</p>
+<p><strong>Looking ahead.</strong> This closes the syllabus topics of Unit 7. The in-class activities will use these lectures as their base.</p>
+</section>
+<section id="exercises">
+<h2>7.5.9 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Is <span class="math notranslate nohighlight">\((7, 5)\)</span> a solution of <span class="math notranslate nohighlight">\(x^2 - 2y^2 = -1\)</span>?</p></li>
+<li><p>Find the fundamental solution of <span class="math notranslate nohighlight">\(x^2 - 3y^2 = 1\)</span>.</p></li>
+<li><p>Does <span class="math notranslate nohighlight">\(x^2 - 9y^2 = 1\)</span> have a positive solution?</p></li>
+<li><p>Can <span class="math notranslate nohighlight">\(x^2 - 12y^2 = -1\)</span> have solutions?</p></li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="5">
+<li><p>Find the next two solutions of <span class="math notranslate nohighlight">\(x^2 - 2y^2 = 1\)</span> after <span class="math notranslate nohighlight">\((3, 2)\)</span>.</p></li>
+<li><p>Find the fundamental solution of <span class="math notranslate nohighlight">\(x^2 - 6y^2 = 1\)</span> and the next solution.</p></li>
+<li><p>Find the fundamental solution of <span class="math notranslate nohighlight">\(x^2 - 7y^2 = 1\)</span> and the next solution.</p></li>
+<li><p>Use the continued fraction of <span class="math notranslate nohighlight">\(\sqrt{13}\)</span> to find solutions of <span class="math notranslate nohighlight">\(x^2 - 13y^2 = -1\)</span> and <span class="math notranslate nohighlight">\(x^2 - 13y^2 = 1\)</span>.</p></li>
+</ol>
+</section>
+<section id="intermediate-practice">
+<h3>Intermediate Practice<a class="headerlink" href="#intermediate-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="9">
+<li><p>Prove the recurrences <span class="math notranslate nohighlight">\(x_{n+1} = x_1x_n + dy_1y_n\)</span> and <span class="math notranslate nohighlight">\(y_{n+1} = x_1y_n + y_1x_n\)</span>.</p></li>
+<li><p>Prove Lemma 7.5.2 again in the complex-number style: <span class="math notranslate nohighlight">\(N(\alpha) = \alpha\bar\alpha\)</span> with <span class="math notranslate nohighlight">\(\bar\alpha = a - b\sqrt d\)</span>, and <span class="math notranslate nohighlight">\(\overline{\alpha\beta} = \bar\alpha\bar\beta\)</span>.</p></li>
+<li><p>Prove that if <span class="math notranslate nohighlight">\(4 \mid d\)</span> then <span class="math notranslate nohighlight">\(x^2 - dy^2 = -1\)</span> has no solution, and find a non-square <span class="math notranslate nohighlight">\(d \equiv 2 \pmod 4\)</span> with no solution to <span class="math notranslate nohighlight">\(x^2 - dy^2 = -1\)</span> that is not excluded by Theorem 7.5.8.</p></li>
+<li><p>Prove Proposition 7.5.9 and use it to produce the fundamental <span class="math notranslate nohighlight">\(+1\)</span> solution for <span class="math notranslate nohighlight">\(d = 5\)</span> from <span class="math notranslate nohighlight">\((2, 1)\)</span>.</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="13">
+<li><p><strong>Valid or invalid?</strong> “Pell’s equation has infinitely many solutions for every positive integer <span class="math notranslate nohighlight">\(d\)</span>.” Decide.</p></li>
+<li><p><strong>Is it true?</strong> “<span class="math notranslate nohighlight">\(x^2 - dy^2 = -1\)</span> is solvable for every non-square <span class="math notranslate nohighlight">\(d\)</span>.” Decide.</p></li>
+<li><p><strong>Counterexample or proof?</strong> “If <span class="math notranslate nohighlight">\(d \equiv 1 \pmod 4\)</span> then <span class="math notranslate nohighlight">\(x^2 - dy^2 = -1\)</span> is solvable.” Decide.</p></li>
+<li><p><strong>Where is the error?</strong> “A search to <span class="math notranslate nohighlight">\(y = 10^6\)</span> found no solution of <span class="math notranslate nohighlight">\(x^2 - 61y^2 = 1\)</span>, so none exist.” Correct it.</p></li>
+</ol>
+</section>
+<section id="python-practice">
+<h3>Python Practice<a class="headerlink" href="#python-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="17">
+<li><p>Verify by brute force that <code class="docutils literal notranslate"><span class="pre">pell_cf(d)</span></code> returns the smallest solution for every non-square <span class="math notranslate nohighlight">\(d \le 100\)</span> whose smallest <span class="math notranslate nohighlight">\(y_1\)</span> is at most <span class="math notranslate nohighlight">\(10^7\)</span>, and list the exceptions.</p></li>
+<li><p>For non-square <span class="math notranslate nohighlight">\(d \le 10^4\)</span>, find the <span class="math notranslate nohighlight">\(d\)</span> with the largest fundamental solution and report its number of digits.</p></li>
+<li><p>Verify Theorem 7.5.7(b) for <span class="math notranslate nohighlight">\(d \le 10^4\)</span> and count how many <span class="math notranslate nohighlight">\(d\)</span> have an odd period.</p></li>
+<li><p>Find all <span class="math notranslate nohighlight">\(d \le 200\)</span> for which <span class="math notranslate nohighlight">\(x^2 - dy^2 = -1\)</span> is solvable, and compare with the necessary conditions of Theorem 7.5.8.</p></li>
+</ol>
+</section>
+<section id="visualization-practice">
+<h3>Visualization Practice<a class="headerlink" href="#visualization-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="21">
+<li><p>Plot <span class="math notranslate nohighlight">\(\log_{10} y_1\)</span> against <span class="math notranslate nohighlight">\(d\)</span> for non-square <span class="math notranslate nohighlight">\(d \le 500\)</span> and annotate the five largest.</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="22">
+<li><p>For <span class="math notranslate nohighlight">\(d = n^2 + 1\)</span> (<span class="math notranslate nohighlight">\(n \ge 1\)</span>) prove that <span class="math notranslate nohighlight">\((n, 1)\)</span> solves <span class="math notranslate nohighlight">\(x^2 - dy^2 = -1\)</span> and <span class="math notranslate nohighlight">\((2n^2 + 1, 2n)\)</span> solves <span class="math notranslate nohighlight">\(x^2 - dy^2 = 1\)</span>, and that the latter is the fundamental solution.</p></li>
+<li><p>For <span class="math notranslate nohighlight">\(d = n^2 - 1\)</span> (<span class="math notranslate nohighlight">\(n \ge 2\)</span>; note <span class="math notranslate nohighlight">\(d\)</span> is not a perfect square because <span class="math notranslate nohighlight">\((n - 1)^2 &lt; d &lt; n^2\)</span>) prove that <span class="math notranslate nohighlight">\((n, 1)\)</span> is the fundamental solution of <span class="math notranslate nohighlight">\(x^2 - dy^2 = 1\)</span>.</p></li>
+</ol>
+</section>
+<section id="hints-and-solutions">
+<h3>Hints and Solutions<a class="headerlink" href="#hints-and-solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p>Yes: <span class="math notranslate nohighlight">\(49 - 50 = -1\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\((2, 1)\)</span>.</p></li>
+<li><p>No: <span class="math notranslate nohighlight">\(d = 9\)</span> is a perfect square, so only <span class="math notranslate nohighlight">\((\pm 1, 0)\)</span>.</p></li>
+<li><p>No: <span class="math notranslate nohighlight">\(4 \mid 12\)</span> (and <span class="math notranslate nohighlight">\(3 \mid 12\)</span>).</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<ol class="arabic simple" start="5">
+<li><p><span class="math notranslate nohighlight">\((17, 12)\)</span> and <span class="math notranslate nohighlight">\((99, 70)\)</span> (Example 7.5.1).</p></li>
+<li><p>Fundamental <span class="math notranslate nohighlight">\((5, 2)\)</span> (<span class="math notranslate nohighlight">\(25 - 24 = 1\)</span>); next <span class="math notranslate nohighlight">\((5 + 2\sqrt 6)^2 = 49 + 20\sqrt 6\)</span>: <span class="math notranslate nohighlight">\((49, 20)\)</span>, <span class="math notranslate nohighlight">\(2401 - 6\cdot 400 = 1\)</span>.</p></li>
+<li><p>Fundamental <span class="math notranslate nohighlight">\((8, 3)\)</span>; next <span class="math notranslate nohighlight">\((127, 48)\)</span> (Example 7.5.5).</p></li>
+<li><p><span class="math notranslate nohighlight">\((18, 5)\)</span> solves <span class="math notranslate nohighlight">\(-1\)</span> (<span class="math notranslate nohighlight">\(324 - 325\)</span>); <span class="math notranslate nohighlight">\((649, 180)\)</span> solves <span class="math notranslate nohighlight">\(+1\)</span> (Example 7.5.6).</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Intermediate Practice</p>
+<ol class="arabic simple" start="9">
+<li><p>See Steps 1 to 3 of the proof of Theorem 7.5.5(a),(c).</p></li>
+<li><p><span class="math notranslate nohighlight">\(N(\alpha\beta) = \alpha\beta\overline{\alpha\beta} = \alpha\bar\alpha\beta\bar\beta = N(\alpha)N(\beta)\)</span>.</p></li>
+<li><p>If <span class="math notranslate nohighlight">\(4 \mid d\)</span> then <span class="math notranslate nohighlight">\(x^2 \equiv -1 \pmod 4\)</span>, impossible. For example <span class="math notranslate nohighlight">\(d = 34\)</span> (see Section 7.5.4; the period of <span class="math notranslate nohighlight">\(\sqrt{34}\)</span> is even, so <span class="math notranslate nohighlight">\(-1\)</span> is not solvable).</p></li>
+<li><p><span class="math notranslate nohighlight">\((x + y\sqrt d)^2\)</span> has norm <span class="math notranslate nohighlight">\((-1)^2 = 1\)</span>. For <span class="math notranslate nohighlight">\(d = 5\)</span>: <span class="math notranslate nohighlight">\((2 + \sqrt 5)^2 = 9 + 4\sqrt 5\)</span>, so <span class="math notranslate nohighlight">\((9, 4)\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<ol class="arabic simple" start="13">
+<li><p>Invalid for perfect squares (Theorem 7.5.3): <span class="math notranslate nohighlight">\(d = 4\)</span> gives only <span class="math notranslate nohighlight">\((\pm 1, 0)\)</span>. It is valid for every non-square <span class="math notranslate nohighlight">\(d\)</span> (Theorem 7.5.7, cited).</p></li>
+<li><p>False: <span class="math notranslate nohighlight">\(d = 3\)</span>.</p></li>
+<li><p>False: <span class="math notranslate nohighlight">\(d = 21\)</span> (<span class="math notranslate nohighlight">\(3 \mid 21\)</span>, <span class="math notranslate nohighlight">\(3 \equiv 3 \pmod 4\)</span>).</p></li>
+<li><p>A finite search can find a solution but cannot show that there is none. The fundamental solution for <span class="math notranslate nohighlight">\(d = 61\)</span> has <span class="math notranslate nohighlight">\(y = 226{,}153{,}980\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Hints for Python, Visualization, and Challenge problems</p>
+<p><strong>17.</strong> Reuse the brute-force code of Section 7.5.7. For non-square <span class="math notranslate nohighlight">\(d \le 100\)</span> only <span class="math notranslate nohighlight">\(d = 61\)</span> has <span class="math notranslate nohighlight">\(y_1 &gt; 10^7\)</span> (the case <span class="math notranslate nohighlight">\(d = 97\)</span> needs <span class="math notranslate nohighlight">\(y\)</span> up to <span class="math notranslate nohighlight">\(6{,}377{,}352\)</span>, so raise the search limit for it), so <span class="math notranslate nohighlight">\(61\)</span> is the only exception.</p>
+<p><strong>18.</strong> Reuse <code class="docutils literal notranslate"><span class="pre">pell_cf</span></code> and <code class="docutils literal notranslate"><span class="pre">len(str(x))</span></code>.</p>
+<p><strong>19.</strong> Reuse the loop of Section 7.5.7 with <code class="docutils literal notranslate"><span class="pre">period(d)</span> <span class="pre">%</span> <span class="pre">2</span></code>.</p>
+<p><strong>20.</strong> Reuse <code class="docutils literal notranslate"><span class="pre">solv</span></code> and <code class="docutils literal notranslate"><span class="pre">cond</span></code> of Section 7.5.7.</p>
+<p><strong>21.</strong> Use the data frame <code class="docutils literal notranslate"><span class="pre">df</span></code> of Section 7.5.8 with <code class="docutils literal notranslate"><span class="pre">np.log10(df.y1.astype(float))</span></code>.</p>
+<p><strong>22.</strong> <span class="math notranslate nohighlight">\(n^2 - (n^2 + 1) = -1\)</span> and <span class="math notranslate nohighlight">\((2n^2 + 1)^2 - (n^2 + 1)(2n)^2 = 4n^4 + 4n^2 + 1 - 4n^4 - 4n^2 = 1\)</span>. For “fundamental”: with <span class="math notranslate nohighlight">\(\alpha = \sqrt{n^2 + 1}\)</span> we have <span class="math notranslate nohighlight">\(\alpha = n + (\alpha - n)\)</span> and <span class="math notranslate nohighlight">\(\dfrac{1}{\alpha - n} = \alpha + n = 2n + (\alpha - n)\)</span>, so <span class="math notranslate nohighlight">\(\sqrt{n^2 + 1} = [n; \overline{2n}]\)</span> (period <span class="math notranslate nohighlight">\(1\)</span>). Its convergents are <span class="math notranslate nohighlight">\(p_0/q_0 = n/1\)</span> (norm <span class="math notranslate nohighlight">\(-1\)</span>) and <span class="math notranslate nohighlight">\(p_1/q_1 = (2n\cdot n + 1)/(2n)\)</span> (norm <span class="math notranslate nohighlight">\(+1\)</span>). By Lemma 7.5.6 every solution of <span class="math notranslate nohighlight">\(x^2 - dy^2 = 1\)</span> is a convergent, the convergents have increasing denominators <span class="math notranslate nohighlight">\(1, 2n, \dots\)</span>, and the one with denominator <span class="math notranslate nohighlight">\(1\)</span> has norm <span class="math notranslate nohighlight">\(-1\)</span>, so the smallest <span class="math notranslate nohighlight">\(+1\)</span> solution is <span class="math notranslate nohighlight">\((2n^2 + 1, 2n)\)</span>.</p>
+<p><strong>23.</strong> <span class="math notranslate nohighlight">\(y = 1\)</span> gives <span class="math notranslate nohighlight">\(x^2 = d + 1 = n^2\)</span>, so <span class="math notranslate nohighlight">\((n, 1)\)</span> is a solution, and <span class="math notranslate nohighlight">\(y = 1\)</span> is the smallest possible positive value of <span class="math notranslate nohighlight">\(y\)</span>.</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>7.5.10 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>For a non-square <span class="math notranslate nohighlight">\(d\)</span>, Pell’s equation <span class="math notranslate nohighlight">\(x^2 - dy^2 = 1\)</span> has infinitely many solutions, all powers of one fundamental solution <span class="math notranslate nohighlight">\(x_1 + y_1\sqrt d\)</span> (Theorem 7.5.5, proved from the multiplicativity of the norm), generated by <span class="math notranslate nohighlight">\(x_{n+1} = x_1x_n + dy_1y_n\)</span> and <span class="math notranslate nohighlight">\(y_{n+1} = x_1y_n + y_1x_n\)</span>. For a perfect square <span class="math notranslate nohighlight">\(d\)</span> there are only trivial solutions. Every solution of <span class="math notranslate nohighlight">\(x^2 - dy^2 = \pm 1\)</span> is a convergent of <span class="math notranslate nohighlight">\(\sqrt d\)</span> (Lemma 7.5.6), and by Lagrange’s theorem (cited, verified by computer for <span class="math notranslate nohighlight">\(d \le 10^4\)</span>) the fundamental solution sits at index <span class="math notranslate nohighlight">\(r - 1\)</span> or <span class="math notranslate nohighlight">\(2r - 1\)</span> in the period-<span class="math notranslate nohighlight">\(r\)</span> expansion, and <span class="math notranslate nohighlight">\(x^2 - dy^2 = -1\)</span> is solvable exactly when <span class="math notranslate nohighlight">\(r\)</span> is odd. A congruence argument shows that <span class="math notranslate nohighlight">\(4 \mid d\)</span> or a prime <span class="math notranslate nohighlight">\(q \equiv 3 \pmod 4\)</span> dividing <span class="math notranslate nohighlight">\(d\)</span> rules out <span class="math notranslate nohighlight">\(-1\)</span>, but these conditions are not sufficient. The solutions can be astronomically large, so brute-force search, <code class="docutils literal notranslate"><span class="pre">int64</span></code> arithmetic and floating point all fail, and exact integer arithmetic with the continued fraction method is the right tool.</p>
+<div class="note admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>In 60 seconds, explain to a classmate why multiplying two solutions of Pell’s equation gives another solution, and how that explains why the solutions form an infinite sequence generated by one smallest solution.</p>
+</div>
+<p><em>Parallel reading:</em> Burton, <em>Elementary Number Theory</em>, Chapter 15 (Section 15.4 Pell’s Equation); Rosen, <em>Elementary Number Theory and Its Applications</em>, Chapter 11 (the section on Pell’s equation, which I could not confirm by number, and Section 10.4 Periodic Continued Fractions).</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch07"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="04-sums-of-five-squares.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">7.4 Sums of Five Squares</p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pell-s-equation-and-the-trivial-cases">7.5.1 Pell’s equation and the trivial cases</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-structure-of-the-solutions">7.5.2 The structure of the solutions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-the-smallest-solution-with-continued-fractions">7.5.3 Finding the smallest solution with continued fractions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-equation-x-2-dy-2-1">7.5.4 The equation <span class="math notranslate nohighlight">\(x^2 - dy^2 = -1\)</span></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">7.5.5 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">7.5.6 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">7.5.7 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">7.5.8 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">7.5.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">7.5.10 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

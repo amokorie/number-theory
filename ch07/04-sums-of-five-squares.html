@@ -1,0 +1,971 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>7.4 Sums of Five Squares &#8212; MTSC 317 Number Theory for Data Science</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "Q": "\\mathbb{Q}", "R": "\\mathbb{R}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch07/04-sums-of-five-squares';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="7.5 Pell’s Equation" href="05-pells-equation.html" />
+    <link rel="prev" title="7.3 Sums of Four Squares" href="03-sums-of-four-squares.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">MTSC 317 Number Theory for Data Science</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    MTSC 317 Number Theory for Data Science
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Lecture Notes</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch01/00-overview.html">Unit 1: Divisibility</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/01-gcd-lcm.html">1.1 GCD and LCM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/02-division-algorithm.html">1.2 The Division Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/03-euclidean-algorithm.html">1.3 Euclid’s Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/04-linear-combinations.html">1.4 Linear Combinations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/05-congruences.html">1.5 Congruences</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch02/00-overview.html">Unit 2: Prime Numbers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/01-fundamental-theorem.html">2.1 The Fundamental Theorem of Arithmetic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/02-unique-factorization.html">2.2 Unique Factorization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/03-infinitude-of-primes.html">2.3 The Infinitude of Primes</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch03/00-overview.html">Unit 3: Numerical Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/01-sum-of-divisors.html">3.1 The Sum of Divisors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/02-multiplicative-functions.html">3.2 Multiplicative Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/03-perfect-numbers.html">3.3 Perfect Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/04-mersenne-fermat.html">3.4 Mersenne and Fermat Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/05-euler-phi.html">3.5 Euler’s Phi Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/06-mobius-inversion.html">3.6 Möbius Inversion</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch04/00-overview.html">Unit 4: Congruence Classes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/01-linear-recurrences.html">4.1 Congruences and Solving Linear Recurrences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/02-chinese-remainder-theorem.html">4.2 The Chinese Remainder Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/03-fermats-little-theorem.html">4.3 Fermat’s Little Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/04-eulers-theorem.html">4.4 Euler’s Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/05-primality.html">4.5 Primality Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/06-public-key-cryptosystems.html">4.6 Public Key Cryptosystems</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch05/00-overview.html">Unit 5: Congruences of Higher Degree</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/01-polynomial-congruences.html">5.1 Polynomial Congruences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/02-prime-power-moduli.html">5.2 Prime Power Moduli</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/03-quadratic-residues.html">5.3 Quadratic Residues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/04-quadratic-reciprocity.html">5.4 Quadratic Reciprocity</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview.html">Unit 6: Theory over the Reals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/01-rational-and-irrational-numbers.html">6.1 Rational and Irrational Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/02-finite-continued-fractions.html">6.2 Finite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/03-infinite-continued-fractions.html">6.3 Infinite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/04-decimal-representation.html">6.4 Decimal Representation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/05-lagranges-theorem-and-primitive-roots.html">6.5 Lagrange’s Theorem and Primitive Roots</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview.html">Unit 7: Diophantine Equations</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01-pythagorean-triples.html">7.1 Pythagorean Triples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-sums-of-two-squares.html">7.2 Sums of Two Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-sums-of-four-squares.html">7.3 Sums of Four Squares</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">7.4 Sums of Five Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-pells-equation.html">7.5 Pell’s Equation</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/amokorie/number-theory" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/ch07/04-sums-of-five-squares.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>7.4 Sums of Five Squares</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zeros-allowed-or-not">7.4.1 Zeros allowed or not?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-five-positive-squares-theorem">7.4.2 The five positive squares theorem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-sharp-is-it-four-positive-squares-and-the-exceptions">7.4.3 How sharp is it? Four positive squares and the exceptions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">7.4.4 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">7.4.5 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">7.4.6 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">7.4.7 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">7.4.8 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">7.4.9 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="sums-of-five-squares">
+<h1>7.4 Sums of Five Squares<a class="headerlink" href="#sums-of-five-squares" title="Link to this heading">#</a></h1>
+<p>Lecture 7.3 proved that four squares always suffice if zeros are allowed. So <em>five</em> squares with zeros allowed is no news: add a <span class="math notranslate nohighlight">\(0^2\)</span>. The interesting question is the one the syllabus topic is usually taken to mean: <strong>which integers are sums of five <em>positive</em> squares?</strong> Now zeros are forbidden, every one of the five terms must contribute at least <span class="math notranslate nohighlight">\(1\)</span>, and the smallest possible sum is <span class="math notranslate nohighlight">\(5\)</span>. This lecture shows that the answer is surprisingly clean: <strong>every integer larger than <span class="math notranslate nohighlight">\(33\)</span> is a sum of five positive squares</strong>, and the twelve integers <span class="math notranslate nohighlight">\(1, 2, 3, 4, 6, 7, 9, 10, 12, 15, 18, 33\)</span> are the only ones that are not. The proof for <span class="math notranslate nohighlight">\(n \ge 170\)</span> is a short, clever use of Lagrange’s four-square theorem together with the single number <span class="math notranslate nohighlight">\(169 = 13^2\)</span>; the finite range <span class="math notranslate nohighlight">\(34 \le n \le 169\)</span> is checked by computer. The data application is a dynamic-programming problem: “change-making” with square-valued coins, where Lagrange’s theorem says that four coins always suffice, and the five-positive-squares theorem tells us exactly when a total can be split into <em>exactly five non-empty</em> square-sized parts.</p>
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>7.4.1 Zeros allowed or not?</p></li>
+<li><p>7.4.2 The five positive squares theorem</p></li>
+<li><p>7.4.3 How sharp is it? Four positive squares and the exceptions</p></li>
+<li><p>7.4.4 Do it by hand</p></li>
+<li><p>7.4.5 Counterexamples and flawed proofs</p></li>
+<li><p>7.4.6 Now do it in Python</p></li>
+<li><p>7.4.7 Data science connection</p></li>
+<li><p>7.4.8 Exercises</p></li>
+<li><p>7.4.9 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-lecture admonition">
+<p class="admonition-title">Objectives for this lecture</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>the difference between “a sum of five squares” (zeros allowed, always true) and “a sum of five <em>positive</em> squares” (true exactly for <span class="math notranslate nohighlight">\(n &gt; 33\)</span> and a few smaller <span class="math notranslate nohighlight">\(n\)</span>);</p></li>
+<li><p>how Lagrange’s four-square theorem, applied to <span class="math notranslate nohighlight">\(n - 169\)</span>, together with the four decompositions <span class="math notranslate nohighlight">\(169 = 13^2 = 12^2 + 5^2 = 12^2 + 4^2 + 3^2 = 10^2 + 7^2 + 4^2 + 2^2\)</span>, proves the statement for all <span class="math notranslate nohighlight">\(n \ge 170\)</span>;</p></li>
+<li><p>why a finite check by computer is a legitimate part of a proof, and what exactly it covers;</p></li>
+<li><p>that the analogous statement for four positive squares has infinitely many exceptions.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>write a given integer as a sum of five positive squares by hand, following the proof;</p></li>
+<li><p>explain why <span class="math notranslate nohighlight">\(33\)</span> is not a sum of five positive squares, with a congruence argument;</p></li>
+<li><p>write a two-column proof of the theorem for <span class="math notranslate nohighlight">\(n \ge 170\)</span>;</p></li>
+<li><p>decide which integers are sums of exactly <span class="math notranslate nohighlight">\(k\)</span> positive squares for small <span class="math notranslate nohighlight">\(k\)</span> using dynamic programming in Python;</p></li>
+<li><p>distinguish a proved statement from a computer-verified one.</p></li>
+</ul>
+</div>
+<section id="zeros-allowed-or-not">
+<h2>7.4.1 Zeros allowed or not?<a class="headerlink" href="#zeros-allowed-or-not" title="Link to this heading">#</a></h2>
+<p><strong>Convention.</strong> In this lecture “a sum of <span class="math notranslate nohighlight">\(k\)</span> squares” means <span class="math notranslate nohighlight">\(n = x_1^2 + \cdots + x_k^2\)</span> with integers <span class="math notranslate nohighlight">\(x_i\)</span> that may be <span class="math notranslate nohighlight">\(0\)</span>, and “a sum of <span class="math notranslate nohighlight">\(k\)</span> <strong>positive</strong> squares” means all <span class="math notranslate nohighlight">\(x_i \ge 1\)</span>. Lagrange’s theorem (Lecture 7.3) gives, immediately, that every positive integer is a sum of five squares (use the four squares plus <span class="math notranslate nohighlight">\(0^2\)</span>). This is true but dull; the sharper question is the second one. (If the syllabus intends the first meaning, that part is Lecture 7.3, Theorem 7.3.4; the content of this lecture is the positive version.)</p>
+<p>Two easy observations frame the problem:</p>
+<ul class="simple">
+<li><p>A sum of five positive squares is at least <span class="math notranslate nohighlight">\(1 + 1 + 1 + 1 + 1 = 5\)</span>, so <span class="math notranslate nohighlight">\(1, 2, 3, 4\)</span> are not sums of five positive squares.</p></li>
+<li><p>If <span class="math notranslate nohighlight">\(n\)</span> is a sum of <span class="math notranslate nohighlight">\(k\)</span> positive squares and <span class="math notranslate nohighlight">\(n \ge\)</span> something, we can often <em>split</em> a square: <span class="math notranslate nohighlight">\(4 = 2^2 = 1 + 1 + 1 + 1\)</span> turns one square into four, and <span class="math notranslate nohighlight">\(25 = 5^2 = 3^2 + 4^2\)</span> turns one square into two. Increasing the number of terms is easy for some sizes and impossible for others, which is what the exceptions record.</p></li>
+</ul>
+</section>
+<section id="the-five-positive-squares-theorem">
+<h2>7.4.2 The five positive squares theorem<a class="headerlink" href="#the-five-positive-squares-theorem" title="Link to this heading">#</a></h2>
+<div class="admonition-lemma-7-4-1-four-decompositions-of-169 admonition">
+<p class="admonition-title">Lemma 7.4.1 (Four decompositions of 169)</p>
+<p>The integer <span class="math notranslate nohighlight">\(169 = 13^2\)</span> is a sum of <span class="math notranslate nohighlight">\(j\)</span> positive squares for each <span class="math notranslate nohighlight">\(j = 1, 2, 3, 4\)</span>:
+$<span class="math notranslate nohighlight">\(169 = 13^2 = 12^2 + 5^2 = 12^2 + 4^2 + 3^2 = 10^2 + 7^2 + 4^2 + 2^2.\)</span>$</p>
+</div>
+<p><em>Proof.</em> <span class="math notranslate nohighlight">\(169\)</span>; <span class="math notranslate nohighlight">\(144 + 25 = 169\)</span>; <span class="math notranslate nohighlight">\(144 + 16 + 9 = 169\)</span>; <span class="math notranslate nohighlight">\(100 + 49 + 16 + 4 = 169\)</span>. <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
+<div class="admonition-theorem-7-4-2-five-positive-squares admonition">
+<p class="admonition-title">Theorem 7.4.2 (Five positive squares)</p>
+<p>(a) Every integer <span class="math notranslate nohighlight">\(n \ge 170\)</span> is a sum of five positive squares.
+(b) Every integer <span class="math notranslate nohighlight">\(n\)</span> with <span class="math notranslate nohighlight">\(34 \le n \le 169\)</span> is a sum of five positive squares. <em>(Verified by computer, Section 7.4.6; no hand proof is given here.)</em>
+(c) The integers <span class="math notranslate nohighlight">\(1, 2, 3, 4, 6, 7, 9, 10, 12, 15, 18, 33\)</span> are <strong>not</strong> sums of five positive squares. <em>(Part of this is verified by computer; Exercise 22 gives a hand proof for <span class="math notranslate nohighlight">\(33\)</span>.)</em>
+Hence the sums of five positive squares are exactly the integers <span class="math notranslate nohighlight">\(n \ge 5\)</span> other than those twelve.</p>
+</div>
+<p><em>Two-column proof of (a).</em> Let <span class="math notranslate nohighlight">\(n \ge 170\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><span class="math notranslate nohighlight">\(m = n - 169 \ge 1\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(n \ge 170\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><span class="math notranslate nohighlight">\(m = a^2 + b^2 + c^2 + d^2\)</span> for some integers <span class="math notranslate nohighlight">\(a, b, c, d \ge 0\)</span></p></td>
+<td><p>Lagrange’s four-square theorem (Theorem 7.3.4)</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>Let <span class="math notranslate nohighlight">\(k\)</span> be the number of <strong>nonzero</strong> terms among <span class="math notranslate nohighlight">\(a, b, c, d\)</span>. Then <span class="math notranslate nohighlight">\(1 \le k \le 4\)</span>, and <span class="math notranslate nohighlight">\(m\)</span> is a sum of <span class="math notranslate nohighlight">\(k\)</span> positive squares</p></td>
+<td><p><span class="math notranslate nohighlight">\(m \ge 1\)</span> so not all four are zero</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><span class="math notranslate nohighlight">\(169\)</span> is a sum of <span class="math notranslate nohighlight">\(5 - k\)</span> positive squares (with <span class="math notranslate nohighlight">\(5 - k \in \{1, 2, 3, 4\}\)</span>)</p></td>
+<td><p>Lemma 7.4.1</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>Add the representations: <span class="math notranslate nohighlight">\(n = m + 169\)</span> is a sum of <span class="math notranslate nohighlight">\(k + (5 - k) = 5\)</span> positive squares</p></td>
+<td><p>Steps 3 and 4</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The recipe, in words: write <span class="math notranslate nohighlight">\(n - 169\)</span> as a sum of four squares, delete the zeros, and then pad with a decomposition of <span class="math notranslate nohighlight">\(169\)</span> into exactly as many positive squares as it takes to reach five terms. <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
+<p><em>Why <span class="math notranslate nohighlight">\(169\)</span>?</em> We need a number <span class="math notranslate nohighlight">\(c\)</span> that is <em>simultaneously</em> a sum of one, two, three and four positive squares. Perfect squares <span class="math notranslate nohighlight">\(c = t^2\)</span> are the candidates (for <span class="math notranslate nohighlight">\(k = 1\)</span>), and one checks that <span class="math notranslate nohighlight">\(t = 13\)</span> is the smallest that works for the other three (Exercise 12 asks you to check that <span class="math notranslate nohighlight">\(25\)</span> fails). The threshold <span class="math notranslate nohighlight">\(170 = 169 + 1\)</span> in (a) is therefore a property of this proof, not of the problem; the true threshold is <span class="math notranslate nohighlight">\(34\)</span>.</p>
+<p><em>Part (b) and (c): a finite, computer-assisted check.</em> There are <span class="math notranslate nohighlight">\(136\)</span> integers from <span class="math notranslate nohighlight">\(34\)</span> to <span class="math notranslate nohighlight">\(169\)</span> and <span class="math notranslate nohighlight">\(12\)</span> integers in the list in (c). For each integer <span class="math notranslate nohighlight">\(n\)</span> in these ranges, an exhaustive search over the squares <span class="math notranslate nohighlight">\(1, 4, 9, \dots, \lfloor\sqrt n\rfloor^2\)</span> either finds five positive squares adding to <span class="math notranslate nohighlight">\(n\)</span> or proves that none exist. This is a <strong>finite</strong> verification: its correctness depends on the code (Section 7.4.6, which also reports the complete list of integers up to <span class="math notranslate nohighlight">\(10^6\)</span> that are <em>not</em> sums of five positive squares). A finite computation like this is an accepted part of a proof when the code is open to inspection, but it is not a human-readable argument; for the single number <span class="math notranslate nohighlight">\(33\)</span> we give one in Exercise 22.</p>
+</section>
+<section id="how-sharp-is-it-four-positive-squares-and-the-exceptions">
+<h2>7.4.3 How sharp is it? Four positive squares and the exceptions<a class="headerlink" href="#how-sharp-is-it-four-positive-squares-and-the-exceptions" title="Link to this heading">#</a></h2>
+<p>For <em>four</em> positive squares the story is different: there are <strong>infinitely many</strong> exceptions.</p>
+<p><strong>Fact (classical, cited, not proved here).</strong> The positive integers that are <em>not</em> sums of four positive squares are <span class="math notranslate nohighlight">\(1, 2, 3, 5, 6, 8, 9, 11, 14, 17, 29, 41\)</span> together with the numbers <span class="math notranslate nohighlight">\(2\cdot 4^k\)</span>, <span class="math notranslate nohighlight">\(6\cdot 4^k\)</span> and <span class="math notranslate nohighlight">\(14\cdot 4^k\)</span> for <span class="math notranslate nohighlight">\(k \ge 0\)</span>.</p>
+<p>We verify by computer that this description is <em>exactly</em> right for all <span class="math notranslate nohighlight">\(n \le 10^6\)</span> (Section 7.4.6). The infinite families explain why “four positive squares” has no finite exception list: if <span class="math notranslate nohighlight">\(n\)</span> is such an exception, so is <span class="math notranslate nohighlight">\(4n\)</span> for these particular families. In contrast, with five squares the extra freedom is enough to leave only the finitely many exceptions of Theorem 7.4.2.</p>
+<p><strong>A simple consequence for more squares.</strong> If <span class="math notranslate nohighlight">\(n\)</span> is a sum of five positive squares, then adding <span class="math notranslate nohighlight">\(1^2\)</span> shows that <span class="math notranslate nohighlight">\(n + 1\)</span> is a sum of <em>six</em> positive squares. Repeating, for every <span class="math notranslate nohighlight">\(k \ge 5\)</span> every integer <span class="math notranslate nohighlight">\(n \ge k + 29\)</span> is a sum of <span class="math notranslate nohighlight">\(k\)</span> positive squares (Exercise 11).</p>
+</section>
+<section id="do-it-by-hand">
+<h2>7.4.4 Do it by hand<a class="headerlink" href="#do-it-by-hand" title="Link to this heading">#</a></h2>
+<p><strong>Example 7.4.1 (<span class="math notranslate nohighlight">\(n = 170\)</span>).</strong> <span class="math notranslate nohighlight">\(m = 170 - 169 = 1 = 1^2\)</span> (one nonzero square, <span class="math notranslate nohighlight">\(k = 1\)</span>), so we need <span class="math notranslate nohighlight">\(169\)</span> as <span class="math notranslate nohighlight">\(4\)</span> positive squares: <span class="math notranslate nohighlight">\(10^2 + 7^2 + 4^2 + 2^2\)</span>. Thus <span class="math notranslate nohighlight">\(170 = 10^2 + 7^2 + 4^2 + 2^2 + 1^2 = 100 + 49 + 16 + 4 + 1\)</span>.</p>
+<p><strong>Example 7.4.2 (<span class="math notranslate nohighlight">\(n = 174\)</span>).</strong> <span class="math notranslate nohighlight">\(m = 5 = 2^2 + 1^2\)</span>, so <span class="math notranslate nohighlight">\(k = 2\)</span> and we need <span class="math notranslate nohighlight">\(169\)</span> as <span class="math notranslate nohighlight">\(3\)</span> positive squares: <span class="math notranslate nohighlight">\(12^2 + 4^2 + 3^2\)</span>. Then <span class="math notranslate nohighlight">\(174 = 144 + 16 + 9 + 4 + 1\)</span>.</p>
+<p><strong>Example 7.4.3 (<span class="math notranslate nohighlight">\(n = 175\)</span>).</strong> <span class="math notranslate nohighlight">\(m = 6 = 2^2 + 1^2 + 1^2\)</span>, so <span class="math notranslate nohighlight">\(k = 3\)</span> and we need <span class="math notranslate nohighlight">\(169\)</span> as <span class="math notranslate nohighlight">\(2\)</span> positive squares: <span class="math notranslate nohighlight">\(12^2 + 5^2\)</span>. Then <span class="math notranslate nohighlight">\(175 = 144 + 25 + 4 + 1 + 1\)</span>.</p>
+<p><strong>Example 7.4.4 (<span class="math notranslate nohighlight">\(n = 200\)</span>).</strong> <span class="math notranslate nohighlight">\(m = 31 = 5^2 + 2^2 + 1^2 + 1^2\)</span> (it is <span class="math notranslate nohighlight">\(\equiv 7 \pmod 8\)</span>, so it needs all four squares: <span class="math notranslate nohighlight">\(k = 4\)</span>), so we need <span class="math notranslate nohighlight">\(169\)</span> as <span class="math notranslate nohighlight">\(1\)</span> positive square: <span class="math notranslate nohighlight">\(13^2\)</span>. Then <span class="math notranslate nohighlight">\(200 = 169 + 25 + 4 + 1 + 1\)</span>.</p>
+<p><strong>Example 7.4.5 (a small number).</strong> <span class="math notranslate nohighlight">\(n = 34 = 16 + 9 + 4 + 4 + 1\)</span>: five positive squares. The number <span class="math notranslate nohighlight">\(33\)</span> is not: see Exercise 22.</p>
+<p><strong>Example 7.4.6 (why <span class="math notranslate nohighlight">\(169\)</span> is useful).</strong> <span class="math notranslate nohighlight">\(169 = 13^2\)</span> is a square, and it is also a sum of two, three and four positive squares (Lemma 7.4.1). The smaller squares do not work: <span class="math notranslate nohighlight">\(25 = 5^2 = 4^2 + 3^2\)</span> is a sum of one and of two positive squares but not of three (Exercise 12).</p>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Confusing “five squares” with “five positive squares”.</strong> With zeros allowed there are no exceptions; with positive squares there are twelve.</p>
+<p><strong>Forgetting that the number of nonzero terms <span class="math notranslate nohighlight">\(k\)</span> can be any of <span class="math notranslate nohighlight">\(1, 2, 3, 4\)</span>.</strong> The proof needs a decomposition of <span class="math notranslate nohighlight">\(169\)</span> for each of the four cases.</p>
+<p><strong>Believing that the threshold <span class="math notranslate nohighlight">\(170\)</span> is the truth.</strong> It is only what this proof gives; the computer check lowers it to <span class="math notranslate nohighlight">\(34\)</span>.</p>
+<p><strong>Treating a computer search as a proof for all <span class="math notranslate nohighlight">\(n\)</span>.</strong> The search covers a finite range. The proof for <span class="math notranslate nohighlight">\(n \ge 170\)</span> is the two-column argument; the search handles <span class="math notranslate nohighlight">\(34 \le n \le 169\)</span>.</p>
+<p><strong>Assuming the same theorem holds for four positive squares.</strong> It does not: <span class="math notranslate nohighlight">\(2\cdot 4^k\)</span>, <span class="math notranslate nohighlight">\(6\cdot 4^k\)</span> and <span class="math notranslate nohighlight">\(14\cdot 4^k\)</span> are infinitely many exceptions.</p>
+</div>
+<p><strong>Quick Check 1.</strong> What is the smallest sum of five positive squares?</p>
+<p><strong>Quick Check 2.</strong> Write <span class="math notranslate nohighlight">\(50\)</span> as a sum of five positive squares.</p>
+<p><strong>Quick Check 3.</strong> Is <span class="math notranslate nohighlight">\(33\)</span> a sum of five positive squares?</p>
+<p><strong>Quick Check 4.</strong> Is <span class="math notranslate nohighlight">\(6\)</span> a sum of five positive squares? Is <span class="math notranslate nohighlight">\(8\)</span>?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answers to Quick Checks</p>
+<p><strong>1.</strong> <span class="math notranslate nohighlight">\(5 = 1 + 1 + 1 + 1 + 1\)</span>.</p>
+<p><strong>2.</strong> <span class="math notranslate nohighlight">\(50 = 25 + 16 + 4 + 4 + 1\)</span> (other answers are possible).</p>
+<p><strong>3.</strong> No (Exercise 22).</p>
+<p><strong>4.</strong> <span class="math notranslate nohighlight">\(6\)</span>: no. <span class="math notranslate nohighlight">\(8 = 4 + 1 + 1 + 1 + 1\)</span>: yes. (The only sums of five positive squares in <span class="math notranslate nohighlight">\([5, 9]\)</span> are <span class="math notranslate nohighlight">\(5\)</span> and <span class="math notranslate nohighlight">\(8\)</span>.)</p>
+</div>
+</section>
+<section id="counterexamples-and-flawed-proofs">
+<h2>7.4.5 Counterexamples and flawed proofs<a class="headerlink" href="#counterexamples-and-flawed-proofs" title="Link to this heading">#</a></h2>
+<div class="admonition-where-is-the-error admonition">
+<p class="admonition-title">Where is the error?</p>
+<p>A student argues: <em>“Let <span class="math notranslate nohighlight">\(n \ge 170\)</span>. By Lagrange, <span class="math notranslate nohighlight">\(n - 169 = a^2 + b^2 + c^2 + d^2\)</span>. Therefore <span class="math notranslate nohighlight">\(n = 13^2 + a^2 + b^2 + c^2 + d^2\)</span> is a sum of five positive squares.”</em></p>
+<p><strong>What is wrong?</strong> The four numbers <span class="math notranslate nohighlight">\(a, b, c, d\)</span> are only known to be nonnegative; some of them may be <span class="math notranslate nohighlight">\(0\)</span>. For example <span class="math notranslate nohighlight">\(n = 170\)</span>: <span class="math notranslate nohighlight">\(n - 169 = 1 = 1^2 + 0^2 + 0^2 + 0^2\)</span>, which would give <span class="math notranslate nohighlight">\(170 = 13^2 + 1^2 + 0 + 0 + 0\)</span>, a sum of only two positive squares. The fix is the one in the proof: count the nonzero terms (<span class="math notranslate nohighlight">\(k\)</span>) and use a decomposition of <span class="math notranslate nohighlight">\(169\)</span> into exactly <span class="math notranslate nohighlight">\(5 - k\)</span> positive squares.</p>
+</div>
+<p><strong>Is it true?</strong> “Every integer <span class="math notranslate nohighlight">\(n \ge 5\)</span> is a sum of five positive squares.” False: <span class="math notranslate nohighlight">\(6, 7, 9, 10, 12, 15, 18, 33\)</span> are not (together with <span class="math notranslate nohighlight">\(1\)</span> to <span class="math notranslate nohighlight">\(4\)</span>, these are the twelve exceptions).</p>
+<p><strong>Is it true?</strong> “If <span class="math notranslate nohighlight">\(n\)</span> is a sum of five positive squares then so is <span class="math notranslate nohighlight">\(4n\)</span>.” True: multiply every square by <span class="math notranslate nohighlight">\(4\)</span> (use <span class="math notranslate nohighlight">\((2x_i)^2\)</span>). This explains why the exceptions to the <em>four</em>-positive-squares problem multiply by <span class="math notranslate nohighlight">\(4\)</span> in families, and shows the contrast: here the exceptions stop at <span class="math notranslate nohighlight">\(33\)</span>.</p>
+</section>
+<section id="now-do-it-in-python">
+<h2>7.4.6 Now do it in Python<a class="headerlink" href="#now-do-it-in-python" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">N</span> <span class="o">=</span> <span class="mi">1_000_000</span>
+<span class="n">sq</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span> <span class="o">*</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">isqrt</span><span class="p">(</span><span class="n">N</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)]</span>
+<span class="n">layers</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="n">cur</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">N</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">);</span> <span class="n">cur</span><span class="p">[</span><span class="n">sq</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>       <span class="c1"># exactly one positive square</span>
+<span class="n">layers</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">cur</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">6</span><span class="p">):</span>                                    <span class="c1"># exactly k positive squares</span>
+    <span class="n">new</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">N</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">sq</span><span class="p">:</span>
+        <span class="n">new</span><span class="p">[</span><span class="n">s</span><span class="p">:]</span> <span class="o">|=</span> <span class="n">cur</span><span class="p">[:</span><span class="n">N</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">s</span><span class="p">]</span>
+    <span class="n">cur</span> <span class="o">=</span> <span class="n">new</span><span class="p">;</span> <span class="n">layers</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">cur</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+<span class="n">ex5</span> <span class="o">=</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">N</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">layers</span><span class="p">[</span><span class="mi">5</span><span class="p">][</span><span class="n">n</span><span class="p">]]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"n &lt;= 10^6 that are NOT sums of five positive squares:"</span><span class="p">,</span> <span class="n">ex5</span><span class="p">)</span>
+<span class="n">fam</span> <span class="o">=</span> <span class="p">{</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">17</span><span class="p">,</span> <span class="mi">29</span><span class="p">,</span> <span class="mi">41</span><span class="p">}</span>
+<span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">14</span><span class="p">):</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">b</span>
+    <span class="k">while</span> <span class="n">m</span> <span class="o">&lt;=</span> <span class="n">N</span><span class="p">:</span> <span class="n">fam</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">m</span><span class="p">);</span> <span class="n">m</span> <span class="o">*=</span> <span class="mi">4</span>
+<span class="n">ex4</span> <span class="o">=</span> <span class="p">{</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">N</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">layers</span><span class="p">[</span><span class="mi">4</span><span class="p">][</span><span class="n">n</span><span class="p">]}</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"n &lt;= 10^6 not sums of four positive squares:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">ex4</span><span class="p">),</span> <span class="s2">"| equals {1,2,3,5,6,8,9,11,14,17,29,41} + {2,6,14}*4^k:"</span><span class="p">,</span> <span class="n">ex4</span> <span class="o">==</span> <span class="n">fam</span><span class="p">,</span>
+      <span class="s2">"| largest:"</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="n">ex4</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"exceptions for 2, 3 positive squares up to 40: "</span><span class="p">,</span>
+      <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">41</span><span class="p">)</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">layers</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="n">n</span><span class="p">]]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)})</span>
+
+<span class="c1"># the proof of Theorem 7.4.2(a) as an algorithm: one least-count representation of m, then pad with a decomposition of 169</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">least_count_table</span><span class="p">(</span><span class="n">limit</span><span class="p">):</span>
+    <span class="n">count</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">limit</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int8</span><span class="p">);</span> <span class="n">choice</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">limit</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+    <span class="n">reached</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">limit</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">);</span> <span class="n">reached</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">cur</span> <span class="o">=</span> <span class="n">reached</span><span class="o">.</span><span class="n">copy</span><span class="p">();</span> <span class="n">sq_</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span> <span class="o">*</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">isqrt</span><span class="p">(</span><span class="n">limit</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)]</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">):</span>
+        <span class="n">nxt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">limit</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">sq_</span><span class="p">:</span>
+            <span class="n">cand</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">limit</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">);</span> <span class="n">cand</span><span class="p">[</span><span class="n">s</span><span class="p">:]</span> <span class="o">=</span> <span class="n">cur</span><span class="p">[:</span><span class="n">limit</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">s</span><span class="p">]</span>
+            <span class="n">fresh</span> <span class="o">=</span> <span class="n">cand</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">reached</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">nxt</span>
+            <span class="n">choice</span><span class="p">[</span><span class="n">fresh</span><span class="p">]</span> <span class="o">=</span> <span class="n">s</span><span class="p">;</span> <span class="n">nxt</span> <span class="o">|=</span> <span class="n">fresh</span>
+        <span class="n">count</span><span class="p">[</span><span class="n">nxt</span><span class="p">]</span> <span class="o">=</span> <span class="n">k</span><span class="p">;</span> <span class="n">reached</span> <span class="o">|=</span> <span class="n">nxt</span><span class="p">;</span> <span class="n">cur</span> <span class="o">=</span> <span class="n">nxt</span>
+    <span class="k">return</span> <span class="n">count</span><span class="p">,</span> <span class="n">choice</span>
+
+<span class="n">LIM</span> <span class="o">=</span> <span class="mi">100_000</span>
+<span class="n">cnt</span><span class="p">,</span> <span class="n">ch</span> <span class="o">=</span> <span class="n">least_count_table</span><span class="p">(</span><span class="n">LIM</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"least number of squares needed, n &lt;= 10^5:"</span><span class="p">,</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="nb">int</span><span class="p">((</span><span class="n">cnt</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">==</span> <span class="n">k</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">)})</span>
+<span class="n">PAD</span> <span class="o">=</span> <span class="p">{</span><span class="mi">1</span><span class="p">:</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="mi">2</span><span class="p">:</span> <span class="p">[</span><span class="mi">12</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="mi">3</span><span class="p">:</span> <span class="p">[</span><span class="mi">12</span><span class="p">,</span> <span class="mi">5</span><span class="p">],</span> <span class="mi">4</span><span class="p">:</span> <span class="p">[</span><span class="mi">13</span><span class="p">]}</span>      <span class="c1"># squares-roots of 169 into 5-k positive squares</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">five_positive</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">n</span> <span class="o">-</span> <span class="mi">169</span><span class="p">;</span> <span class="n">k</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">cnt</span><span class="p">[</span><span class="n">m</span><span class="p">]);</span> <span class="n">parts</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">while</span> <span class="n">m</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">s</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">ch</span><span class="p">[</span><span class="n">m</span><span class="p">]);</span> <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">isqrt</span><span class="p">(</span><span class="n">s</span><span class="p">));</span> <span class="n">m</span> <span class="o">-=</span> <span class="n">s</span>
+    <span class="k">return</span> <span class="n">parts</span> <span class="o">+</span> <span class="n">PAD</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">parts</span><span class="p">)]</span>
+
+<span class="n">fails</span> <span class="o">=</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">170</span><span class="p">,</span> <span class="n">LIM</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="p">(</span><span class="k">lambda</span> <span class="n">r</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">5</span> <span class="ow">or</span> <span class="nb">min</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">1</span> <span class="ow">or</span> <span class="nb">sum</span><span class="p">(</span><span class="n">t</span> <span class="o">*</span> <span class="n">t</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">r</span><span class="p">)</span> <span class="o">!=</span> <span class="n">n</span><span class="p">)(</span><span class="n">five_positive</span><span class="p">(</span><span class="n">n</span><span class="p">))]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"n in [170, 10^5] where the algorithm fails:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">fails</span><span class="p">),</span> <span class="s2">"| examples:"</span><span class="p">,</span> <span class="p">{</span><span class="n">n</span><span class="p">:</span> <span class="n">five_positive</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">170</span><span class="p">,</span> <span class="mi">174</span><span class="p">,</span> <span class="mi">175</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">250</span><span class="p">)})</span>
+
+<span class="c1"># part (b): 34..169 by exhaustive search (restated, to show it is a finite check)</span>
+<span class="n">low</span> <span class="o">=</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">34</span><span class="p">,</span> <span class="mi">170</span><span class="p">)</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">layers</span><span class="p">[</span><span class="mi">5</span><span class="p">][</span><span class="n">n</span><span class="p">]]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"n in [34, 169] that are not sums of five positive squares:"</span><span class="p">,</span> <span class="n">low</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"169 as 1, 2, 3, 4 positive squares:"</span><span class="p">,</span> <span class="p">[</span><span class="nb">sum</span><span class="p">(</span><span class="n">t</span> <span class="o">*</span> <span class="n">t</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">PAD</span><span class="o">.</span><span class="n">values</span><span class="p">()])</span>
+</pre></div>
+</div>
+<p>The code confirms Theorem 7.4.2: the proof’s algorithm succeeds for every <span class="math notranslate nohighlight">\(n\)</span> from <span class="math notranslate nohighlight">\(170\)</span> to <span class="math notranslate nohighlight">\(10^5\)</span>, the search finds no exception in <span class="math notranslate nohighlight">\([34, 169]\)</span>, and over the whole range up to <span class="math notranslate nohighlight">\(10^6\)</span> the only integers that are not sums of five positive squares are the twelve listed. It also confirms the classical description of the exceptions for four positive squares up to <span class="math notranslate nohighlight">\(10^6\)</span>.</p>
+</section>
+<section id="data-science-connection">
+<h2>7.4.7 Data science connection<a class="headerlink" href="#data-science-connection" title="Link to this heading">#</a></h2>
+<p><strong>Change-making with square coins, and splitting into exactly five parts.</strong> Suppose you must split a workload of <span class="math notranslate nohighlight">\(n\)</span> units (say, <span class="math notranslate nohighlight">\(n\)</span> rows or <span class="math notranslate nohighlight">\(n\)</span> pixels) into batches whose sizes are perfect squares, because each batch is a <span class="math notranslate nohighlight">\(k\times k\)</span> block. How many batches do you need at least? That is the <strong>coin-change problem</strong> with coin values <span class="math notranslate nohighlight">\(1, 4, 9, 16, \dots\)</span>, and the classical <strong>dynamic program</strong> solves it: <span class="math notranslate nohighlight">\(\text{best}(n) = 1 + \min_s \text{best}(n - s)\)</span> over squares <span class="math notranslate nohighlight">\(s \le n\)</span>. Lagrange’s theorem says <span class="math notranslate nohighlight">\(\text{best}(n) \le 4\)</span> for every <span class="math notranslate nohighlight">\(n\)</span>, and Legendre’s theorem says <span class="math notranslate nohighlight">\(\text{best}(n) = 4\)</span> exactly when <span class="math notranslate nohighlight">\(n = 4^a(8b+7)\)</span>. A second, stricter requirement is that <em>every</em> one of exactly five batches must be non-empty: then the question is whether <span class="math notranslate nohighlight">\(n\)</span> is a sum of five <strong>positive</strong> squares, and Theorem 7.4.2 says the answer is yes for every <span class="math notranslate nohighlight">\(n \ge 34\)</span> and fails for exactly twelve small totals. A scheduler that insists on “exactly five non-empty square-size tiles” is therefore guaranteed to succeed for any total above <span class="math notranslate nohighlight">\(33\)</span>.</p>
+<p>We compute, with the layered dynamic program of Section 7.4.6 (the set of totals reachable with exactly <span class="math notranslate nohighlight">\(k\)</span> positive squares is the previous set shifted by each square): <strong>(1)</strong> the distribution of the least number of squares, <strong>(2)</strong> the number of ordered ways to write <span class="math notranslate nohighlight">\(n\)</span> as a sum of five positive squares for <span class="math notranslate nohighlight">\(n \le 300\)</span> (this shows how close the small totals come to being exceptions), and <strong>(3)</strong> how many of the twelve exceptions each layer explains.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># (1) distribution of the least number of squares needed, n &lt;= 10^5 (the table `cnt` from above)</span>
+<span class="n">dist</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="nb">int</span><span class="p">((</span><span class="n">cnt</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">==</span> <span class="n">k</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">)}</span>
+<span class="n">share</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="o">/</span> <span class="n">LIM</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">dist</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"least number of squares, n &lt;= 10^5:"</span><span class="p">,</span> <span class="n">dist</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"share needing exactly 4 (the numbers 4^a(8b+7)):"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">share</span><span class="p">[</span><span class="mi">4</span><span class="p">],</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">"| 1/6 ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"largest least-count over n &lt;= 10^5:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">cnt</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span><span class="o">.</span><span class="n">max</span><span class="p">()))</span>
+
+<span class="c1"># (2) number of ORDERED representations n = x1^2 + ... + x5^2 with all xi &gt;= 1, n &lt;= 300</span>
+<span class="n">M</span> <span class="o">=</span> <span class="mi">300</span>
+<span class="n">c1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">M</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">isqrt</span><span class="p">(</span><span class="n">M</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span> <span class="n">c1</span><span class="p">[</span><span class="n">t</span> <span class="o">*</span> <span class="n">t</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="n">c</span> <span class="o">=</span> <span class="n">c1</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">):</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">convolve</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">c1</span><span class="p">)[:</span><span class="n">M</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+<span class="n">five</span> <span class="o">=</span> <span class="n">c</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"smallest counts of ordered five-positive-square representations for 34 &lt;= n &lt;= 60:"</span><span class="p">,</span> <span class="p">{</span><span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">five</span><span class="p">[</span><span class="n">n</span><span class="p">])</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">34</span><span class="p">,</span> <span class="mi">61</span><span class="p">)})</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"n &lt;= 300 with five[n] == 0:"</span><span class="p">,</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">M</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="n">five</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">])</span>
+<span class="n">lo</span> <span class="o">=</span> <span class="mi">34</span> <span class="o">+</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">five</span><span class="p">[</span><span class="mi">34</span><span class="p">:]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"smallest count among 34 &lt;= n &lt;= 300:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">five</span><span class="p">[</span><span class="n">lo</span><span class="p">]),</span> <span class="s2">"at n ="</span><span class="p">,</span> <span class="n">lo</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">))</span>
+<span class="n">nn</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">201</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">nn</span><span class="p">,</span> <span class="n">cnt</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">201</span><span class="p">],</span> <span class="s2">"."</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#4C72B0"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"total n"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"least number of squares needed"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">])</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Square coins: never more than 4 (Lagrange)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">semilogy</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">M</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">five</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="n">five</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">),</span> <span class="s2">"."</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#C44E52"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="mf">33.5</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">":"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"total n"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"ordered representations as 5 positive squares"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Zero before 34, positive after (gaps = no representation)"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span> <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"../figures/fig_7_4_coins.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">130</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><img alt="Figure 7.4" src="../_images/fig_7_4_coins.png" /></p>
+<p><em>Figure 7.4. Left: the least number of positive squares whose sum is <span class="math notranslate nohighlight">\(n\)</span>, for <span class="math notranslate nohighlight">\(n \le 200\)</span>; it never exceeds <span class="math notranslate nohighlight">\(4\)</span>. Right: the number of ordered representations of <span class="math notranslate nohighlight">\(n\)</span> as a sum of five positive squares on a logarithmic axis; gaps are the exceptional totals (none occur after <span class="math notranslate nohighlight">\(33\)</span>).</em></p>
+<p><strong>Reading the result.</strong> (All numbers are computed.) Up to <span class="math notranslate nohighlight">\(10^6\)</span> the only integers that are not sums of five positive squares are <span class="math notranslate nohighlight">\(1, 2, 3, 4, 6, 7, 9, 10, 12, 15, 18, 33\)</span>, and the search finds none in <span class="math notranslate nohighlight">\([34, 169]\)</span>; the algorithm of the proof produced a valid representation for each of the <span class="math notranslate nohighlight">\(99{,}831\)</span> integers from <span class="math notranslate nohighlight">\(170\)</span> to <span class="math notranslate nohighlight">\(10^5\)</span> (for example <span class="math notranslate nohighlight">\(170 = 1^2 + 10^2 + 7^2 + 4^2 + 2^2\)</span> and <span class="math notranslate nohighlight">\(250 = 9^2 + 10^2 + 7^2 + 4^2 + 2^2\)</span>). For four positive squares, exactly <span class="math notranslate nohighlight">\(36\)</span> integers up to <span class="math notranslate nohighlight">\(10^6\)</span> are exceptions, they coincide with the cited description (the twelve small numbers plus <span class="math notranslate nohighlight">\(2\cdot 4^k\)</span>, <span class="math notranslate nohighlight">\(6\cdot 4^k\)</span>, <span class="math notranslate nohighlight">\(14\cdot 4^k\)</span>), and the largest is <span class="math notranslate nohighlight">\(917{,}504 = 14\cdot 4^8\)</span>. Among <span class="math notranslate nohighlight">\(n \le 10^5\)</span> the least number of squares needed is <span class="math notranslate nohighlight">\(1\)</span> for <span class="math notranslate nohighlight">\(316\)</span> integers (<span class="math notranslate nohighlight">\(0.3\%\)</span>), <span class="math notranslate nohighlight">\(2\)</span> for <span class="math notranslate nohighlight">\(23{,}712\)</span> (<span class="math notranslate nohighlight">\(23.7\%\)</span>), <span class="math notranslate nohighlight">\(3\)</span> for <span class="math notranslate nohighlight">\(59{,}308\)</span> (<span class="math notranslate nohighlight">\(59.3\%\)</span>) and <span class="math notranslate nohighlight">\(4\)</span> for <span class="math notranslate nohighlight">\(16{,}664\)</span> (<span class="math notranslate nohighlight">\(16.66\%\)</span>, close to <span class="math notranslate nohighlight">\(1/6 = 16.67\%\)</span>), and never more than <span class="math notranslate nohighlight">\(4\)</span>. For <span class="math notranslate nohighlight">\(34 \le n \le 300\)</span> the number of ordered representations as five positive squares is at least <span class="math notranslate nohighlight">\(20\)</span> (smallest at <span class="math notranslate nohighlight">\(n = 57\)</span>), so after <span class="math notranslate nohighlight">\(33\)</span> no total is anywhere near being an exception in this range; before <span class="math notranslate nohighlight">\(34\)</span> the count is <span class="math notranslate nohighlight">\(0\)</span> for exactly the twelve exceptions. (The proof of part (a) relies on the representations of <span class="math notranslate nohighlight">\(169\)</span>; the rest rests on the exhaustive search, which is a finite check, not an argument for all <span class="math notranslate nohighlight">\(n\)</span>.)</p>
+<p><strong>Looking ahead.</strong> Lecture 7.5 turns from sums of squares to the equation <span class="math notranslate nohighlight">\(x^2 - dy^2 = 1\)</span>, Pell’s equation, whose solutions come from the continued fraction of <span class="math notranslate nohighlight">\(\sqrt d\)</span> (Lecture 6.3).</p>
+</section>
+<section id="exercises">
+<h2>7.4.8 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>What is the smallest sum of five positive squares?</p></li>
+<li><p>Write <span class="math notranslate nohighlight">\(50\)</span> and <span class="math notranslate nohighlight">\(100\)</span> as sums of five positive squares.</p></li>
+<li><p>Which of <span class="math notranslate nohighlight">\(6, 34, 60, 33\)</span> are sums of five positive squares?</p></li>
+<li><p>True or false: every positive integer is a sum of five squares (zeros allowed).</p></li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="5">
+<li><p>Use the recipe of Theorem 7.4.2(a) to write <span class="math notranslate nohighlight">\(250 = 81 + 169\)</span> as a sum of five positive squares.</p></li>
+<li><p>Use the recipe for <span class="math notranslate nohighlight">\(n = 300\)</span> (take <span class="math notranslate nohighlight">\(300 - 169 = 131\)</span> and write it as a sum of three squares).</p></li>
+<li><p>Use the recipe for <span class="math notranslate nohighlight">\(n = 500\)</span>.</p></li>
+<li><p>List all <span class="math notranslate nohighlight">\(n \le 50\)</span> that are not sums of five positive squares.</p></li>
+</ol>
+</section>
+<section id="intermediate-practice">
+<h3>Intermediate Practice<a class="headerlink" href="#intermediate-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="9">
+<li><p>Prove that no integer <span class="math notranslate nohighlight">\(n &lt; 5\)</span> is a sum of five positive squares.</p></li>
+<li><p>Prove that the four decompositions of <span class="math notranslate nohighlight">\(169\)</span> in Lemma 7.4.1 add up to <span class="math notranslate nohighlight">\(169\)</span>.</p></li>
+<li><p>Prove that for every <span class="math notranslate nohighlight">\(k \ge 5\)</span>, every integer <span class="math notranslate nohighlight">\(n \ge k + 29\)</span> is a sum of <span class="math notranslate nohighlight">\(k\)</span> positive squares.</p></li>
+<li><p>Prove that <span class="math notranslate nohighlight">\(25\)</span> is not a sum of three positive squares, and explain why this prevents <span class="math notranslate nohighlight">\(25\)</span> from replacing <span class="math notranslate nohighlight">\(169\)</span> in the proof of Theorem 7.4.2.</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="13">
+<li><p><strong>Valid or invalid?</strong> “Every integer is a sum of five squares, so every integer is a sum of five positive squares.” Decide.</p></li>
+<li><p><strong>Is it true?</strong> “Every integer <span class="math notranslate nohighlight">\(n \ge 5\)</span> is a sum of five positive squares.” Decide.</p></li>
+<li><p><strong>Counterexample or proof?</strong> “If <span class="math notranslate nohighlight">\(n\)</span> is a sum of five positive squares then so is <span class="math notranslate nohighlight">\(4n\)</span>.” Decide.</p></li>
+<li><p><strong>Where is the error?</strong> “<span class="math notranslate nohighlight">\(n - 169\)</span> is a sum of four squares, so <span class="math notranslate nohighlight">\(n\)</span> is a sum of five positive squares.” Correct it.</p></li>
+</ol>
+</section>
+<section id="python-practice">
+<h3>Python Practice<a class="headerlink" href="#python-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="17">
+<li><p>Verify by computer that the only integers <span class="math notranslate nohighlight">\(n \le 10^6\)</span> that are not sums of five positive squares are the twelve listed.</p></li>
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">five_positive(n)</span></code> for every <span class="math notranslate nohighlight">\(n\)</span> from <span class="math notranslate nohighlight">\(170\)</span> to <span class="math notranslate nohighlight">\(10^5\)</span> and verify that each output is valid.</p></li>
+<li><p>Dynamic programming for <strong>cubes</strong>: compute the least number of cubes needed for each <span class="math notranslate nohighlight">\(n \le 10^4\)</span>, and find the integers that need the most. (The answer is cited in the literature as <span class="math notranslate nohighlight">\(9\)</span> for a few numbers such as <span class="math notranslate nohighlight">\(23\)</span> and <span class="math notranslate nohighlight">\(239\)</span>; check this for your range.)</p></li>
+<li><p>Compute the share of <span class="math notranslate nohighlight">\(n \le 10^5\)</span> whose least number of squares is <span class="math notranslate nohighlight">\(1, 2, 3, 4\)</span> and compare the share needing <span class="math notranslate nohighlight">\(4\)</span> with <span class="math notranslate nohighlight">\(1/6\)</span>.</p></li>
+</ol>
+</section>
+<section id="visualization-practice">
+<h3>Visualization Practice<a class="headerlink" href="#visualization-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="21">
+<li><p>Plot the number of ordered representations of <span class="math notranslate nohighlight">\(n\)</span> as a sum of five positive squares for <span class="math notranslate nohighlight">\(n \le 300\)</span>, on a logarithmic axis, and mark the exceptions.</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="22">
+<li><p>Prove by hand that <span class="math notranslate nohighlight">\(33\)</span> is not a sum of five positive squares. (Hint: consider the squares <span class="math notranslate nohighlight">\(1, 4, 9, 16, 25\)</span> modulo <span class="math notranslate nohighlight">\(8\)</span>.)</p></li>
+<li><p>Prove that <span class="math notranslate nohighlight">\(2\cdot 4^k\)</span> is not a sum of four positive squares for <span class="math notranslate nohighlight">\(k = 0, 1\)</span> (that is, for <span class="math notranslate nohighlight">\(2\)</span> and <span class="math notranslate nohighlight">\(8\)</span>), and explain why the argument does not obviously extend to larger <span class="math notranslate nohighlight">\(k\)</span>.</p></li>
+</ol>
+</section>
+<section id="hints-and-solutions">
+<h3>Hints and Solutions<a class="headerlink" href="#hints-and-solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(5\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(50 = 25 + 16 + 4 + 4 + 1\)</span>; <span class="math notranslate nohighlight">\(100 = 64 + 25 + 9 + 1 + 1\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(34 = 16 + 9 + 4 + 4 + 1\)</span> and <span class="math notranslate nohighlight">\(60 = 25 + 16 + 9 + 9 + 1\)</span> are; <span class="math notranslate nohighlight">\(6\)</span> and <span class="math notranslate nohighlight">\(33\)</span> are not.</p></li>
+<li><p>True: Lagrange plus <span class="math notranslate nohighlight">\(0^2\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<ol class="arabic simple" start="5">
+<li><p><span class="math notranslate nohighlight">\(81 = 9^2\)</span> (<span class="math notranslate nohighlight">\(k = 1\)</span>), so pad with <span class="math notranslate nohighlight">\(169 = 10^2 + 7^2 + 4^2 + 2^2\)</span>: <span class="math notranslate nohighlight">\(250 = 9^2 + 10^2 + 7^2 + 4^2 + 2^2 = 81 + 100 + 49 + 16 + 4\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(131 = 121 + 9 + 1 = 11^2 + 3^2 + 1^2\)</span> (<span class="math notranslate nohighlight">\(k = 3\)</span>), so pad with <span class="math notranslate nohighlight">\(169 = 12^2 + 5^2\)</span>: <span class="math notranslate nohighlight">\(300 = 121 + 9 + 1 + 144 + 25\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(500 - 169 = 331 = 225 + 81 + 25 = 15^2 + 9^2 + 5^2\)</span> (<span class="math notranslate nohighlight">\(k = 3\)</span>), so <span class="math notranslate nohighlight">\(500 = 15^2 + 9^2 + 5^2 + 12^2 + 5^2 = 225 + 81 + 25 + 144 + 25\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(1, 2, 3, 4, 6, 7, 9, 10, 12, 15, 18, 33\)</span> (all that occur below <span class="math notranslate nohighlight">\(50\)</span>; confirmed by the computer search).</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Intermediate Practice</p>
+<ol class="arabic simple" start="9">
+<li><p>Each of the five terms is at least <span class="math notranslate nohighlight">\(1\)</span>, so the sum is at least <span class="math notranslate nohighlight">\(5\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(13^2 = 169\)</span>; <span class="math notranslate nohighlight">\(144 + 25 = 169\)</span>; <span class="math notranslate nohighlight">\(144 + 16 + 9 = 169\)</span>; <span class="math notranslate nohighlight">\(100 + 49 + 16 + 4 = 169\)</span>.</p></li>
+<li><p>For <span class="math notranslate nohighlight">\(n \ge k + 29\)</span>, <span class="math notranslate nohighlight">\(n - (k - 5) \ge 34\)</span> is a sum of five positive squares, and adding <span class="math notranslate nohighlight">\(k - 5\)</span> copies of <span class="math notranslate nohighlight">\(1^2\)</span> gives <span class="math notranslate nohighlight">\(k\)</span> positive squares.</p></li>
+<li><p>The positive squares below <span class="math notranslate nohighlight">\(25\)</span> are <span class="math notranslate nohighlight">\(1, 4, 9, 16\)</span>. If the largest of the three is <span class="math notranslate nohighlight">\(16\)</span>, the other two must add to <span class="math notranslate nohighlight">\(9\)</span>, but the sums of two numbers from <span class="math notranslate nohighlight">\(\{1, 4\}\)</span> are <span class="math notranslate nohighlight">\(2, 5, 8\)</span>. If the largest is <span class="math notranslate nohighlight">\(9\)</span>, the other two add to <span class="math notranslate nohighlight">\(16\)</span> with both at most <span class="math notranslate nohighlight">\(9\)</span>, but the sums from <span class="math notranslate nohighlight">\(\{1, 4, 9\}\)</span> are <span class="math notranslate nohighlight">\(2, 5, 8, 10, 13, 18\)</span>. If the largest is at most <span class="math notranslate nohighlight">\(4\)</span>, the sum is at most <span class="math notranslate nohighlight">\(12\)</span>. So <span class="math notranslate nohighlight">\(25\)</span> is not a sum of three positive squares, and in the case <span class="math notranslate nohighlight">\(k = 2\)</span> the proof would need <span class="math notranslate nohighlight">\(25\)</span> as a sum of <span class="math notranslate nohighlight">\(5 - 2 = 3\)</span> positive squares.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<ol class="arabic simple" start="13">
+<li><p>Invalid: zeros are allowed in the first statement but not in the second; <span class="math notranslate nohighlight">\(6\)</span> is a sum of five squares (<span class="math notranslate nohighlight">\(4 + 1 + 1 + 0 + 0\)</span>) but not of five positive ones.</p></li>
+<li><p>False: <span class="math notranslate nohighlight">\(6, 7, 9, 10, 12, 15, 18, 33\)</span> are counterexamples.</p></li>
+<li><p>True: <span class="math notranslate nohighlight">\((2x_i)^2 = 4x_i^2\)</span> and <span class="math notranslate nohighlight">\(2x_i \ge 1\)</span> whenever <span class="math notranslate nohighlight">\(x_i \ge 1\)</span>.</p></li>
+<li><p>Some of the four squares may be <span class="math notranslate nohighlight">\(0\)</span>; count the nonzero terms and use a decomposition of <span class="math notranslate nohighlight">\(169\)</span> into exactly <span class="math notranslate nohighlight">\(5 - k\)</span> positive squares.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Hints for Python, Visualization, and Challenge problems</p>
+<p><strong>17.</strong> Reuse <code class="docutils literal notranslate"><span class="pre">layers[5]</span></code> from Section 7.4.6.</p>
+<p><strong>18.</strong> Reuse <code class="docutils literal notranslate"><span class="pre">least_count_table</span></code> and <code class="docutils literal notranslate"><span class="pre">five_positive</span></code>.</p>
+<p><strong>19.</strong> The same layered table with cubes instead of squares, up to <span class="math notranslate nohighlight">\(9\)</span> layers.</p>
+<p><strong>20.</strong> Use <code class="docutils literal notranslate"><span class="pre">cnt</span></code> from Section 7.4.7.</p>
+<p><strong>21.</strong> Use <code class="docutils literal notranslate"><span class="pre">five</span></code> from Section 7.4.7 and mask the zeros.</p>
+<p><strong>22.</strong> The squares that can occur are <span class="math notranslate nohighlight">\(1, 4, 9, 16, 25\)</span> (each at most <span class="math notranslate nohighlight">\(33 - 4 = 29\)</span>), congruent to <span class="math notranslate nohighlight">\(1, 4, 1, 0, 1 \pmod 8\)</span>. Let <span class="math notranslate nohighlight">\(a\)</span> be the number of terms in <span class="math notranslate nohighlight">\(\{1, 9, 25\}\)</span> (each <span class="math notranslate nohighlight">\(\equiv 1 \pmod 8\)</span>), <span class="math notranslate nohighlight">\(b\)</span> the number of terms equal to <span class="math notranslate nohighlight">\(4\)</span>, and <span class="math notranslate nohighlight">\(c\)</span> the number equal to <span class="math notranslate nohighlight">\(16\)</span>. Then <span class="math notranslate nohighlight">\(a + b + c = 5\)</span> and <span class="math notranslate nohighlight">\(a + 4b \equiv 33 \equiv 1 \pmod 8\)</span>. If <span class="math notranslate nohighlight">\(b\)</span> is odd, then <span class="math notranslate nohighlight">\(a \equiv 5 \pmod 8\)</span>, so <span class="math notranslate nohighlight">\(a = 5\)</span>, contradicting <span class="math notranslate nohighlight">\(a + b \le 5\)</span> with <span class="math notranslate nohighlight">\(b \ge 1\)</span>. If <span class="math notranslate nohighlight">\(b\)</span> is even, then <span class="math notranslate nohighlight">\(a \equiv 1 \pmod 8\)</span>, so <span class="math notranslate nohighlight">\(a = 1\)</span> and <span class="math notranslate nohighlight">\((b, c) \in \{(0, 4), (2, 2), (4, 0)\}\)</span>. The first two give sums of at least <span class="math notranslate nohighlight">\(4\cdot 16 + 1 = 65\)</span> and <span class="math notranslate nohighlight">\(2\cdot 16 + 2\cdot 4 + 1 = 41\)</span>. The third gives <span class="math notranslate nohighlight">\(4\cdot 4 + t\)</span> with <span class="math notranslate nohighlight">\(t \in \{1, 9, 25\}\)</span>, i.e., <span class="math notranslate nohighlight">\(17, 25\)</span> or <span class="math notranslate nohighlight">\(41\)</span>. None equals <span class="math notranslate nohighlight">\(33\)</span>.</p>
+<p><strong>23.</strong> For <span class="math notranslate nohighlight">\(2\)</span>: the smallest sum of four positive squares is <span class="math notranslate nohighlight">\(4 &gt; 2\)</span>. For <span class="math notranslate nohighlight">\(8\)</span>: the possible sums of four positive squares from <span class="math notranslate nohighlight">\(\{1, 4\}\)</span> are <span class="math notranslate nohighlight">\(4, 7, 10, 13, 16\)</span> and none is <span class="math notranslate nohighlight">\(8\)</span>. For <span class="math notranslate nohighlight">\(2\cdot 4^k\)</span> with larger <span class="math notranslate nohighlight">\(k\)</span> the squares involved can be larger, and a case analysis modulo <span class="math notranslate nohighlight">\(8\)</span> and <span class="math notranslate nohighlight">\(16\)</span> is needed; no short argument is given here.</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>7.4.9 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>With zeros allowed, every integer is a sum of five squares, trivially from Lagrange’s theorem. With <strong>positive</strong> squares, every integer <span class="math notranslate nohighlight">\(n \ge 34\)</span> is a sum of five positive squares, and the only integers that are not are <span class="math notranslate nohighlight">\(1, 2, 3, 4, 6, 7, 9, 10, 12, 15, 18, 33\)</span>. For <span class="math notranslate nohighlight">\(n \ge 170\)</span> the proof is: write <span class="math notranslate nohighlight">\(n - 169\)</span> as a sum of four squares, count its nonzero terms <span class="math notranslate nohighlight">\(k\)</span>, and add a decomposition of <span class="math notranslate nohighlight">\(169\)</span> into <span class="math notranslate nohighlight">\(5 - k\)</span> positive squares. The range <span class="math notranslate nohighlight">\(34 \le n \le 169\)</span> and the list of exceptions are verified by a finite computer search. In contrast, four positive squares have infinitely many exceptions (<span class="math notranslate nohighlight">\(2\cdot 4^k\)</span>, <span class="math notranslate nohighlight">\(6\cdot 4^k\)</span>, <span class="math notranslate nohighlight">\(14\cdot 4^k\)</span>, plus twelve small numbers; cited, and verified up to <span class="math notranslate nohighlight">\(10^6\)</span>). In data terms, change-making with square coins never needs more than four coins, and splitting any total above <span class="math notranslate nohighlight">\(33\)</span> into exactly five non-empty square-size parts is always possible.</p>
+<div class="note admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>In 60 seconds, explain to a classmate why the proof of the five-positive-squares theorem needs the number <span class="math notranslate nohighlight">\(169\)</span> to be a sum of one, two, three <em>and</em> four positive squares, and what each case corresponds to.</p>
+</div>
+<p><em>Parallel reading:</em> Burton, <em>Elementary Number Theory</em>, Chapter 13 (Section 13.3 Sums of More Than Two Squares; its problems discuss sums of five positive squares); Rosen, <em>Elementary Number Theory and Its Applications</em>, Chapter 11 (the sections on sums of squares; I could not confirm the section numbers, so check your edition).</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch07"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="03-sums-of-four-squares.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">7.3 Sums of Four Squares</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="05-pells-equation.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">7.5 Pell’s Equation</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zeros-allowed-or-not">7.4.1 Zeros allowed or not?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-five-positive-squares-theorem">7.4.2 The five positive squares theorem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-sharp-is-it-four-positive-squares-and-the-exceptions">7.4.3 How sharp is it? Four positive squares and the exceptions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">7.4.4 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">7.4.5 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">7.4.6 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">7.4.7 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">7.4.8 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">7.4.9 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

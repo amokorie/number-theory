@@ -1,0 +1,1041 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>2.3 The Infinitude of Primes &#8212; MTSC 317 Number Theory for Data Science</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "Q": "\\mathbb{Q}", "R": "\\mathbb{R}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch02/03-infinitude-of-primes';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Unit 3: Numerical Functions" href="../ch03/00-overview.html" />
+    <link rel="prev" title="2.2 Unique Factorization" href="02-unique-factorization.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">MTSC 317 Number Theory for Data Science</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    MTSC 317 Number Theory for Data Science
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Lecture Notes</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch01/00-overview.html">Unit 1: Divisibility</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/01-gcd-lcm.html">1.1 GCD and LCM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/02-division-algorithm.html">1.2 The Division Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/03-euclidean-algorithm.html">1.3 Euclid’s Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/04-linear-combinations.html">1.4 Linear Combinations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/05-congruences.html">1.5 Congruences</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview.html">Unit 2: Prime Numbers</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01-fundamental-theorem.html">2.1 The Fundamental Theorem of Arithmetic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-unique-factorization.html">2.2 Unique Factorization</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">2.3 The Infinitude of Primes</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch03/00-overview.html">Unit 3: Numerical Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/01-sum-of-divisors.html">3.1 The Sum of Divisors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/02-multiplicative-functions.html">3.2 Multiplicative Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/03-perfect-numbers.html">3.3 Perfect Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/04-mersenne-fermat.html">3.4 Mersenne and Fermat Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/05-euler-phi.html">3.5 Euler’s Phi Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/06-mobius-inversion.html">3.6 Möbius Inversion</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch04/00-overview.html">Unit 4: Congruence Classes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/01-linear-recurrences.html">4.1 Congruences and Solving Linear Recurrences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/02-chinese-remainder-theorem.html">4.2 The Chinese Remainder Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/03-fermats-little-theorem.html">4.3 Fermat’s Little Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/04-eulers-theorem.html">4.4 Euler’s Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/05-primality.html">4.5 Primality Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/06-public-key-cryptosystems.html">4.6 Public Key Cryptosystems</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch05/00-overview.html">Unit 5: Congruences of Higher Degree</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/01-polynomial-congruences.html">5.1 Polynomial Congruences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/02-prime-power-moduli.html">5.2 Prime Power Moduli</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/03-quadratic-residues.html">5.3 Quadratic Residues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/04-quadratic-reciprocity.html">5.4 Quadratic Reciprocity</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview.html">Unit 6: Theory over the Reals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/01-rational-and-irrational-numbers.html">6.1 Rational and Irrational Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/02-finite-continued-fractions.html">6.2 Finite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/03-infinite-continued-fractions.html">6.3 Infinite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/04-decimal-representation.html">6.4 Decimal Representation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/05-lagranges-theorem-and-primitive-roots.html">6.5 Lagrange’s Theorem and Primitive Roots</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview.html">Unit 7: Diophantine Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/01-pythagorean-triples.html">7.1 Pythagorean Triples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/02-sums-of-two-squares.html">7.2 Sums of Two Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/03-sums-of-four-squares.html">7.3 Sums of Four Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/04-sums-of-five-squares.html">7.4 Sums of Five Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/05-pells-equation.html">7.5 Pell’s Equation</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/amokorie/number-theory" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/ch02/03-infinitude-of-primes.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>2.3 The Infinitude of Primes</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#euclid-s-theorem">2.3.1 Euclid’s theorem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-proof-does-not-say">2.3.2 What the proof does <em>not</em> say</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#primes-of-the-form-4k-3">2.3.3 Primes of the form <span class="math notranslate nohighlight">\(4k + 3\)</span></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gaps-between-primes">2.3.4 Gaps between primes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counting-primes">2.3.5 Counting primes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">2.3.6 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">2.3.7 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">2.3.8 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">2.3.9 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">2.3.10 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">2.3.11 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="the-infinitude-of-primes">
+<h1>2.3 The Infinitude of Primes<a class="headerlink" href="#the-infinitude-of-primes" title="Link to this heading">#</a></h1>
+<p>Do the primes ever run out? A computer can list primes up to a billion and still say nothing about what lies beyond. Euclid answered the question around 300 BCE with an argument of four lines, and it is still the model of how a short proof can settle an infinite question. This lecture proves his theorem, a close variant, and a result about gaps between primes; it then counts primes with the Sieve of Eratosthenes, states two famous problems that evidence supports but no one has proved, and uses primes to size a hash table.</p>
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>2.3.1 Euclid’s theorem</p></li>
+<li><p>2.3.2 What the proof does <em>not</em> say</p></li>
+<li><p>2.3.3 Primes of the form <span class="math notranslate nohighlight">\(4k + 3\)</span></p></li>
+<li><p>2.3.4 Gaps between primes</p></li>
+<li><p>2.3.5 Counting primes</p></li>
+<li><p>2.3.6 Do it by hand</p></li>
+<li><p>2.3.7 Counterexamples and flawed proofs</p></li>
+<li><p>2.3.8 Now do it in Python</p></li>
+<li><p>2.3.9 Data science connection</p></li>
+<li><p>2.3.10 Exercises</p></li>
+<li><p>2.3.11 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-lecture admonition">
+<p class="admonition-title">Objectives for this lecture</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>that Euclid’s proof is a proof by contradiction that builds, from any finite list of primes, a number that must have a prime factor missing from the list;</p></li>
+<li><p>that the number the proof builds, <span class="math notranslate nohighlight">\(p_1 \cdots p_k + 1\)</span>, need not itself be prime, and that a common misreading of the proof assumes it is;</p></li>
+<li><p>that the same idea (build a number, look at its prime factors) proves other results, such as the infinitude of primes of the form <span class="math notranslate nohighlight">\(4k+3\)</span> and the existence of arbitrarily long runs of composite numbers;</p></li>
+<li><p>that the primes thin out slowly: the number of primes up to <span class="math notranslate nohighlight">\(x\)</span> behaves like <span class="math notranslate nohighlight">\(x/\ln x\)</span>, and that this is a <em>theorem</em> (the Prime Number Theorem) which we state but do not prove;</p></li>
+<li><p>the difference between a <em>proved</em> statement (infinitely many primes), a <em>numerically supported but unproved</em> one (Goldbach’s conjecture, the twin prime conjecture), and a <em>false</em> one;</p></li>
+<li><p>that a prime-sized hash table spreads keys evenly even when the keys share a common factor, because of what we learned about gcds in Unit 1.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>state and prove Euclid’s theorem on the infinitude of primes, and explain every step;</p></li>
+<li><p>prove that there are infinitely many primes congruent to 3 modulo 4;</p></li>
+<li><p>show that for every <span class="math notranslate nohighlight">\(n\)</span> there are <span class="math notranslate nohighlight">\(n - 1\)</span> consecutive composite integers;</p></li>
+<li><p>use the Sieve of Eratosthenes by hand for small <span class="math notranslate nohighlight">\(N\)</span> and explain why it only needs primes up to <span class="math notranslate nohighlight">\(\sqrt{N}\)</span>;</p></li>
+<li><p>give a counterexample to a false statement about primes, and tell evidence from proof;</p></li>
+<li><p>in Python, build a sieve, count primes, compare <span class="math notranslate nohighlight">\(\pi(x)\)</span> with <span class="math notranslate nohighlight">\(x/\ln x\)</span>, test Goldbach’s conjecture for a range of even numbers, and choose a prime table size by examining bucket loads.</p></li>
+</ul>
+</div>
+<section id="euclid-s-theorem">
+<h2>2.3.1 Euclid’s theorem<a class="headerlink" href="#euclid-s-theorem" title="Link to this heading">#</a></h2>
+<div class="admonition-theorem-2-3-1-euclid admonition">
+<p class="admonition-title">Theorem 2.3.1 (Euclid)</p>
+<p>There are infinitely many primes.</p>
+</div>
+<p><em>Two-column proof.</em> Prove there are infinitely many primes.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Suppose the only primes are <span class="math notranslate nohighlight">\(p_1, \dots, p_k\)</span></p></td>
+<td><p>Assumption for contradiction</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>Let <span class="math notranslate nohighlight">\(N = p_1 p_2 \cdots p_k + 1\)</span>, so <span class="math notranslate nohighlight">\(N &gt; 1\)</span></p></td>
+<td><p>Construction</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><span class="math notranslate nohighlight">\(N\)</span> has a prime divisor <span class="math notranslate nohighlight">\(q\)</span></p></td>
+<td><p>Lemma 2.1.2</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><span class="math notranslate nohighlight">\(q = p_i\)</span> for some <span class="math notranslate nohighlight">\(i\)</span></p></td>
+<td><p>Step 1 lists all primes</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p><span class="math notranslate nohighlight">\(q \mid p_1 \cdots p_k\)</span></p></td>
+<td><p>Step 4: <span class="math notranslate nohighlight">\(q\)</span> is one of the factors</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p><span class="math notranslate nohighlight">\(q \mid N - p_1 \cdots p_k = 1\)</span></p></td>
+<td><p>Steps 3, 5, Theorem 1.1.3</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>No prime divides <span class="math notranslate nohighlight">\(1\)</span>, a contradiction; so there are infinitely many primes <span class="math notranslate nohighlight">\(\blacksquare\)</span></p></td>
+<td><p>Definition of prime (<span class="math notranslate nohighlight">\(q \ge 2\)</span>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The proof is a template: <em>assume the list is complete, build a number that no member of the list can divide, and find a prime factor outside the list.</em> Pay attention to what is assumed (the list contains every prime), what is built (<span class="math notranslate nohighlight">\(N\)</span>), and where the contradiction occurs (<span class="math notranslate nohighlight">\(q \mid 1\)</span>).</p>
+</section>
+<section id="what-the-proof-does-not-say">
+<h2>2.3.2 What the proof does <em>not</em> say<a class="headerlink" href="#what-the-proof-does-not-say" title="Link to this heading">#</a></h2>
+<p>A very common misreading is that the proof claims <span class="math notranslate nohighlight">\(p_1 \cdots p_k + 1\)</span> is always prime. It does not, and the numbers can be checked:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Primes used</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(p_1\cdots p_k + 1\)</span></p></th>
+<th class="head"><p>Prime?</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>2</p></td>
+<td><p>3</p></td>
+<td><p>yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>2, 3</p></td>
+<td><p>7</p></td>
+<td><p>yes</p></td>
+</tr>
+<tr class="row-even"><td><p>2, 3, 7</p></td>
+<td><p>43</p></td>
+<td><p>yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>2, 3, 7, 43</p></td>
+<td><p>1807</p></td>
+<td><p>no: <span class="math notranslate nohighlight">\(1807 = 13 \cdot 139\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>2, 3, 7, 13, 43</p></td>
+<td><p>23479</p></td>
+<td><p>no: <span class="math notranslate nohighlight">\(23479 = 53 \cdot 443\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Thus the proof gives a new prime <em>factor</em> of <span class="math notranslate nohighlight">\(N\)</span>, not necessarily <span class="math notranslate nohighlight">\(N\)</span> itself. Starting from 2 and repeatedly adding the smallest prime factor of <span class="math notranslate nohighlight">\(p_1 \cdots p_k + 1\)</span> generates a sequence of distinct primes (the <em>Euclid–Mullin sequence</em>) that begins <span class="math notranslate nohighlight">\(2, 3, 7, 43, 13, 53, 5, 6221671, \dots\)</span></p>
+<p>A second misreading is to treat the proof as a recipe for <em>finding</em> large primes quickly. It is not: factoring <span class="math notranslate nohighlight">\(N\)</span> is the slow step we discussed in Lecture 2.1.</p>
+</section>
+<section id="primes-of-the-form-4k-3">
+<h2>2.3.3 Primes of the form <span class="math notranslate nohighlight">\(4k + 3\)</span><a class="headerlink" href="#primes-of-the-form-4k-3" title="Link to this heading">#</a></h2>
+<p>The same idea proves that the primes are infinite in a specific direction. Recall from Lecture 1.5 that two integers are congruent modulo 4 if they differ by a multiple of 4.</p>
+<div class="admonition-lemma-2-3-2 admonition">
+<p class="admonition-title">Lemma 2.3.2</p>
+<p>If <span class="math notranslate nohighlight">\(a \equiv 1 \pmod 4\)</span> and <span class="math notranslate nohighlight">\(b \equiv 1 \pmod 4\)</span>, then <span class="math notranslate nohighlight">\(ab \equiv 1 \pmod 4\)</span>.</p>
+</div>
+<p><em>Proof.</em> Write <span class="math notranslate nohighlight">\(a = 4s + 1\)</span> and <span class="math notranslate nohighlight">\(b = 4t + 1\)</span>. Then <span class="math notranslate nohighlight">\(ab = 16st + 4s + 4t + 1 = 4(4st + s + t) + 1\)</span>. <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
+<div class="admonition-theorem-2-3-3 admonition">
+<p class="admonition-title">Theorem 2.3.3</p>
+<p>There are infinitely many primes of the form <span class="math notranslate nohighlight">\(4k + 3\)</span>.</p>
+</div>
+<p><em>Proof.</em> Suppose there are only finitely many such primes, <span class="math notranslate nohighlight">\(q_1, \dots, q_k\)</span> (note that <span class="math notranslate nohighlight">\(3\)</span> is one of them, so <span class="math notranslate nohighlight">\(k \ge 1\)</span>). Let</p>
+<div class="math notranslate nohighlight">
+\[M = 4 q_1 q_2 \cdots q_k - 1.\]</div>
+<p>Then <span class="math notranslate nohighlight">\(M \equiv 3 \pmod 4\)</span>, so <span class="math notranslate nohighlight">\(M\)</span> is odd and <span class="math notranslate nohighlight">\(M &gt; 1\)</span>. Write <span class="math notranslate nohighlight">\(M\)</span> as a product of primes (Theorem 2.1.4). All of the primes are odd. If every prime factor of <span class="math notranslate nohighlight">\(M\)</span> were of the form <span class="math notranslate nohighlight">\(4k+1\)</span>, then by Lemma 2.3.2 their product <span class="math notranslate nohighlight">\(M\)</span> would be <span class="math notranslate nohighlight">\(\equiv 1 \pmod 4\)</span>, which is false. So at least one prime factor <span class="math notranslate nohighlight">\(r\)</span> of <span class="math notranslate nohighlight">\(M\)</span> is of the form <span class="math notranslate nohighlight">\(4k + 3\)</span>, hence <span class="math notranslate nohighlight">\(r = q_i\)</span> for some <span class="math notranslate nohighlight">\(i\)</span>. Then <span class="math notranslate nohighlight">\(r \mid 4 q_1 \cdots q_k\)</span> and <span class="math notranslate nohighlight">\(r \mid M\)</span>, so <span class="math notranslate nohighlight">\(r\)</span> divides the difference, which is 1. Contradiction. <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
+<p>(There are also infinitely many primes of the form <span class="math notranslate nohighlight">\(4k + 1\)</span>, and more generally in every progression <span class="math notranslate nohighlight">\(an + b\)</span> with <span class="math notranslate nohighlight">\(\gcd(a, b) = 1\)</span>. That is Dirichlet’s theorem, whose proof needs analysis and is beyond this course. The <span class="math notranslate nohighlight">\(4k+1\)</span> case has an elementary proof, but not by this same trick.)</p>
+</section>
+<section id="gaps-between-primes">
+<h2>2.3.4 Gaps between primes<a class="headerlink" href="#gaps-between-primes" title="Link to this heading">#</a></h2>
+<p>Euclid’s theorem says there is always another prime, but it does not say how far away it is. The primes 3 and 5 are two apart; are there places where the primes leave a long gap?</p>
+<div class="admonition-theorem-2-3-4-arbitrarily-long-gaps admonition">
+<p class="admonition-title">Theorem 2.3.4 (Arbitrarily long gaps)</p>
+<p>For every integer <span class="math notranslate nohighlight">\(n \ge 2\)</span> there are <span class="math notranslate nohighlight">\(n - 1\)</span> consecutive composite integers. Consequently the gap between consecutive primes can be as large as we like.</p>
+</div>
+<p><em>Proof.</em> Consider the <span class="math notranslate nohighlight">\(n - 1\)</span> consecutive integers <span class="math notranslate nohighlight">\(n! + 2,\ n! + 3,\ \dots,\ n! + n\)</span>. For <span class="math notranslate nohighlight">\(2 \le k \le n\)</span>, <span class="math notranslate nohighlight">\(k\)</span> divides <span class="math notranslate nohighlight">\(n!\)</span> and <span class="math notranslate nohighlight">\(k\)</span> divides <span class="math notranslate nohighlight">\(k\)</span>, so <span class="math notranslate nohighlight">\(k \mid n! + k\)</span>. Since <span class="math notranslate nohighlight">\(n! + k &gt; k\)</span>, the number <span class="math notranslate nohighlight">\(n! + k\)</span> has a divisor strictly between 1 and itself, so it is composite. <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
+<p>For <span class="math notranslate nohighlight">\(n = 10\)</span> this says that the nine numbers <span class="math notranslate nohighlight">\(10! + 2, \dots, 10! + 10\)</span> (that is, 3628802 to 3628810) are all composite. The bound is far from sharp: a run of nine consecutive composites already occurs at 114 to 122, between the primes 113 and 127, and the largest gap below <span class="math notranslate nohighlight">\(10^6\)</span> is 114 (found in Python below). The theorem matters because it guarantees that gaps can be as large as we like, not because it locates the first one.</p>
+</section>
+<section id="counting-primes">
+<h2>2.3.5 Counting primes<a class="headerlink" href="#counting-primes" title="Link to this heading">#</a></h2>
+<p>Write <span class="math notranslate nohighlight">\(\pi(x)\)</span> for the number of primes <span class="math notranslate nohighlight">\(p \le x\)</span>. So <span class="math notranslate nohighlight">\(\pi(10) = 4\)</span> (the primes 2, 3, 5, 7) and <span class="math notranslate nohighlight">\(\pi(100) = 25\)</span>. Euclid says <span class="math notranslate nohighlight">\(\pi(x) \to \infty\)</span>; how fast?</p>
+<p>The <strong>Sieve of Eratosthenes</strong> finds all primes up to <span class="math notranslate nohighlight">\(N\)</span>: list <span class="math notranslate nohighlight">\(2, 3, \dots, N\)</span>, take the smallest number not crossed out (it is prime), cross out all its multiples, and repeat. We only need to sieve with primes <span class="math notranslate nohighlight">\(p \le \sqrt{N}\)</span>, by Theorem 2.1.3: every composite number up to <span class="math notranslate nohighlight">\(N\)</span> has a prime factor at most <span class="math notranslate nohighlight">\(\sqrt{N}\)</span>, so it is crossed out by then. Crossing out can start at <span class="math notranslate nohighlight">\(p^2\)</span>, because <span class="math notranslate nohighlight">\(p \cdot m\)</span> with <span class="math notranslate nohighlight">\(m &lt; p\)</span> was already crossed out by a smaller prime.</p>
+<p><strong>The Prime Number Theorem</strong> (stated, not proved in this course) says that <span class="math notranslate nohighlight">\(\pi(x)\)</span> grows like <span class="math notranslate nohighlight">\(x / \ln x\)</span>: the ratio <span class="math notranslate nohighlight">\(\pi(x)/(x/\ln x)\)</span> approaches 1 as <span class="math notranslate nohighlight">\(x \to \infty\)</span>. It was proved independently by Hadamard and de la Vallée Poussin in 1896. A consequence is that the “chance” that a random integer near <span class="math notranslate nohighlight">\(x\)</span> is prime is about <span class="math notranslate nohighlight">\(1/\ln x\)</span>.</p>
+<p><strong>Two problems that numerical evidence supports but nobody has proved.</strong></p>
+<ul class="simple">
+<li><p><em>Goldbach’s conjecture:</em> every even integer greater than 2 is the sum of two primes. It has been verified by computer for all even numbers up to about <span class="math notranslate nohighlight">\(4\times 10^{18}\)</span> (as reported by Oliveira e Silva, Herzog, and Pardi in 2013), yet no proof is known.</p></li>
+<li><p><em>Twin prime conjecture:</em> there are infinitely many primes <span class="math notranslate nohighlight">\(p\)</span> with <span class="math notranslate nohighlight">\(p + 2\)</span> also prime.</p></li>
+</ul>
+<p>These are good examples of the difference between <em>evidence</em> and <em>proof</em>. In this course, “I checked up to <span class="math notranslate nohighlight">\(10^5\)</span>” is an observation that suggests a conjecture, and a proof is something that covers every integer.</p>
+</section>
+<section id="do-it-by-hand">
+<h2>2.3.6 Do it by hand<a class="headerlink" href="#do-it-by-hand" title="Link to this heading">#</a></h2>
+<p><strong>Example 2.3.1 (sieve to 50).</strong> Write the numbers 2 to 50. Since <span class="math notranslate nohighlight">\(\sqrt{50} &lt; 8\)</span>, we sieve with 2, 3, 5, 7. Cross out multiples of 2 from 4; of 3 from 9; of 5 from 25; of 7 from 49. What remains are the 15 primes up to 50: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47. So <span class="math notranslate nohighlight">\(\pi(50) = 15\)</span>.</p>
+<p><strong>Example 2.3.2 (a prime gap by hand).</strong> Find a run of 5 consecutive composite numbers. Use Theorem 2.3.4 with <span class="math notranslate nohighlight">\(n = 6\)</span>: <span class="math notranslate nohighlight">\(6! = 720\)</span>, so the numbers <span class="math notranslate nohighlight">\(722, 723, 724, 725, 726\)</span> are composite, divisible by <span class="math notranslate nohighlight">\(2, 3, 4, 5, 6\)</span> respectively. (There are shorter runs, such as 24 to 28, but Theorem 2.3.4 <em>constructs</em> one.)</p>
+<p><strong>Example 2.3.3.</strong> Use Euclid’s construction on the list <span class="math notranslate nohighlight">\(2, 5\)</span>: <span class="math notranslate nohighlight">\(N = 2\cdot 5 + 1 = 11\)</span> is prime, a new prime not in the list.</p>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Believing <span class="math notranslate nohighlight">\(p_1\cdots p_k + 1\)</span> is always prime.</strong> It is not (Section 2.3.2). The proof only needs a prime <em>factor</em> of it.</p>
+<p><strong>Proving by example.</strong> Listing a million primes does not prove there are infinitely many. The proof must argue about an arbitrary finite list.</p>
+<p><strong>Forgetting the contradiction.</strong> The last step “so <span class="math notranslate nohighlight">\(q\)</span> divides 1” is what makes the proof work. A proof that never states where the assumption fails is incomplete.</p>
+<p><strong>Treating “checked up to <span class="math notranslate nohighlight">\(10^{18}\)</span>” as a proof.</strong> Goldbach’s conjecture is checked to enormous bounds and still unproven.</p>
+</div>
+<p><strong>Quick Check 1.</strong> In Euclid’s argument starting from the list <span class="math notranslate nohighlight">\(\{2, 3, 5, 7, 11, 13\}\)</span>, compute <span class="math notranslate nohighlight">\(N\)</span> and find its smallest prime factor.</p>
+<p><strong>Quick Check 2.</strong> Is it true that every even number greater than 2 is a sum of two primes? Which part of your answer is a proof?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answers to Quick Checks</p>
+<p><strong>1.</strong> <span class="math notranslate nohighlight">\(N = 30030 + 1 = 30031 = 59\cdot 509\)</span>, so the smallest prime factor is 59 (not on the list, and <span class="math notranslate nohighlight">\(N\)</span> itself is composite).</p>
+<p><strong>2.</strong> Nobody knows; it is Goldbach’s conjecture. Checking small cases gives <em>evidence</em>, but no proof exists. A single even number that is not a sum of two primes would disprove it; none has been found.</p>
+</div>
+</section>
+<section id="counterexamples-and-flawed-proofs">
+<h2>2.3.7 Counterexamples and flawed proofs<a class="headerlink" href="#counterexamples-and-flawed-proofs" title="Link to this heading">#</a></h2>
+<div class="admonition-where-is-the-error admonition">
+<p class="admonition-title">Where is the error?</p>
+<p>A student writes: <em>“Suppose <span class="math notranslate nohighlight">\(p_1, \dots, p_k\)</span> are all the primes. Then <span class="math notranslate nohighlight">\(N = p_1 \cdots p_k + 1\)</span> is not divisible by any <span class="math notranslate nohighlight">\(p_i\)</span>, so <span class="math notranslate nohighlight">\(N\)</span> is a prime not on the list. Contradiction.”</em></p>
+<p><strong>What is wrong?</strong> The conclusion “<span class="math notranslate nohighlight">\(N\)</span> is prime” does not follow. We only know that <span class="math notranslate nohighlight">\(N\)</span> is not divisible by any prime on the list; it could still be composite with all its prime factors <em>outside</em> the list (as <span class="math notranslate nohighlight">\(1807 = 13\cdot 139\)</span> shows). The correct step is: <span class="math notranslate nohighlight">\(N\)</span> has <em>some</em> prime factor <span class="math notranslate nohighlight">\(q\)</span>, and <span class="math notranslate nohighlight">\(q\)</span> is not on the list.</p>
+</div>
+<p><strong>Is it true?</strong> “The number <span class="math notranslate nohighlight">\(n^2 + 1\)</span> is prime for infinitely many <span class="math notranslate nohighlight">\(n\)</span>.” This is <em>unknown</em> (it is an open problem). Checking a few cases is not a proof, and the failure to find a counterexample is not a proof either.</p>
+<p><strong>Is it true?</strong> “There are infinitely many primes <span class="math notranslate nohighlight">\(p\)</span> such that <span class="math notranslate nohighlight">\(p + 2\)</span> is also prime.” This is the twin prime conjecture. We have many twin pairs (3,5), (5,7), (11,13), and computers find thousands more, but nobody has a proof. The honest answer to “is it true?” is “unknown”, and “I checked a lot of cases” is not an answer a proof can replace.</p>
+</section>
+<section id="now-do-it-in-python">
+<h2>2.3.8 Now do it in Python<a class="headerlink" href="#now-do-it-in-python" title="Link to this heading">#</a></h2>
+<p><strong>Euclid’s construction.</strong> We repeat the process from Section 2.3.2: multiply the primes found so far, add one, and record the smallest prime factor.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">spf_trial</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Smallest prime factor of n &gt;= 2."""</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="mi">2</span>
+    <span class="k">while</span> <span class="n">d</span> <span class="o">*</span> <span class="n">d</span> <span class="o">&lt;=</span> <span class="n">n</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="n">d</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">d</span>
+        <span class="n">d</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">n</span>
+
+<span class="n">primes_so_far</span> <span class="o">=</span> <span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">8</span><span class="p">):</span>
+    <span class="n">N</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">prod</span><span class="p">(</span><span class="n">primes_so_far</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">spf_trial</span><span class="p">(</span><span class="n">N</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">' * '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span><span class="w"> </span><span class="n">primes_so_far</span><span class="p">))</span><span class="si">}</span><span class="s2"> + 1 = </span><span class="si">{</span><span class="n">N</span><span class="si">:</span><span class="s2">&lt;8</span><span class="si">}</span><span class="s2"> smallest prime factor: </span><span class="si">{</span><span class="n">p</span><span class="si">:</span><span class="s2">&lt;6</span><span class="si">}</span><span class="s2"> N itself prime: </span><span class="si">{</span><span class="n">p</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">N</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">p</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">primes_so_far</span><span class="p">:</span>
+        <span class="n">primes_so_far</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+    <span class="n">primes_so_far</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">primes_so_far</span><span class="p">)</span>
+
+<span class="n">chain</span> <span class="o">=</span> <span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+<span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">chain</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">8</span><span class="p">:</span>
+    <span class="n">chain</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">spf_trial</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">prod</span><span class="p">(</span><span class="n">chain</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Euclid-Mullin sequence start:"</span><span class="p">,</span> <span class="n">chain</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The first three steps give 3, 7, 43, all prime; at the fourth, <span class="math notranslate nohighlight">\(N = 1807\)</span> is composite and the new prime is its smallest factor, 13. Always adding the smallest prime factor yields the sequence <span class="math notranslate nohighlight">\(2, 3, 7, 43, 13, 53, 5, 6221671\)</span>. The next term requires factoring <span class="math notranslate nohighlight">\(2\cdot 3\cdot 7\cdot 43\cdot 13\cdot 53\cdot 5\cdot 6221671 + 1\)</span>, a number of about <span class="math notranslate nohighlight">\(3.9\times 10^{13}\)</span>, and the numbers keep growing very quickly, which is why Euclid’s argument is a proof and not a practical prime-finding method.</p>
+<p><strong>The sieve of Eratosthenes.</strong> The Boolean array <code class="docutils literal notranslate"><span class="pre">is_p[k]</span></code> records whether <span class="math notranslate nohighlight">\(k\)</span> is prime:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">sieve</span><span class="p">(</span><span class="n">N</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Boolean array is_p[0..N] by the Sieve of Eratosthenes."""</span>
+    <span class="n">is_p</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">N</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+    <span class="n">is_p</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">N</span> <span class="o">**</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">is_p</span><span class="p">[</span><span class="n">p</span><span class="p">]:</span>
+            <span class="n">is_p</span><span class="p">[</span><span class="n">p</span> <span class="o">*</span> <span class="n">p</span><span class="p">::</span><span class="n">p</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="k">return</span> <span class="n">is_p</span>
+
+<span class="n">is_p</span> <span class="o">=</span> <span class="n">sieve</span><span class="p">(</span><span class="mi">1_000_000</span><span class="p">)</span>
+<span class="n">primes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">is_p</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"number of primes below 10^6:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">primes</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"primes with remainder 1 and 3 mod 4:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">((</span><span class="n">primes</span> <span class="o">%</span> <span class="mi">4</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="nb">int</span><span class="p">((</span><span class="n">primes</span> <span class="o">%</span> <span class="mi">4</span> <span class="o">==</span> <span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+</pre></div>
+</div>
+<p>There are 78,498 primes up to <span class="math notranslate nohighlight">\(10^6\)</span>. They split almost evenly between the two classes modulo 4: 39,175 with remainder 1 and 39,322 with remainder 3 (the remaining prime is 2). Theorem 2.3.3 proves that the second class is infinite; the data suggest the two classes are about equally large. That is an observation here; Dirichlet’s theorem (mentioned above) is what makes it a true pattern in general.</p>
+<p><strong>Gaps and twin primes.</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">gaps</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">primes</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"largest gap between primes below 10^6:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">gaps</span><span class="o">.</span><span class="n">max</span><span class="p">()),</span> <span class="s2">"after the prime"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">primes</span><span class="p">[</span><span class="n">gaps</span><span class="o">.</span><span class="n">argmax</span><span class="p">()]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"twin prime pairs below 10^6:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">((</span><span class="n">gaps</span> <span class="o">==</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+
+<span class="n">n</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="n">run</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">factorial</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">+</span> <span class="mi">2</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">factorial</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">+</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">!+2 .. </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">!+</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">run</span><span class="p">)</span><span class="si">}</span><span class="s2"> consecutive integers; each k divides n!+k:"</span><span class="p">,</span>
+      <span class="nb">all</span><span class="p">((</span><span class="n">math</span><span class="o">.</span><span class="n">factorial</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">+</span> <span class="n">k</span><span class="p">)</span> <span class="o">%</span> <span class="n">k</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)))</span>
+</pre></div>
+</div>
+<p>The largest gap below <span class="math notranslate nohighlight">\(10^6\)</span> is 114 (after the prime 492,113), and there are 8,169 pairs of twin primes. The construction <span class="math notranslate nohighlight">\(10! + 2, \dots, 10! + 10\)</span> gives nine consecutive composites near 3.6 million, a much cruder bound than the actual gaps.</p>
+<p><strong>Counting primes: <span class="math notranslate nohighlight">\(\pi(x)\)</span> against <span class="math notranslate nohighlight">\(x/\ln x\)</span>.</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">big</span> <span class="o">=</span> <span class="n">sieve</span><span class="p">(</span><span class="mi">10_000_000</span><span class="p">)</span>
+<span class="n">cum</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">big</span><span class="p">)</span>
+<span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">8</span><span class="p">):</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="mi">10</span> <span class="o">**</span> <span class="n">k</span>
+    <span class="n">pi</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">cum</span><span class="p">[</span><span class="n">x</span><span class="p">])</span>
+    <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">x</span><span class="p">,</span> <span class="n">pi</span><span class="p">,</span> <span class="n">x</span> <span class="o">/</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="n">pi</span> <span class="o">/</span> <span class="p">(</span><span class="n">x</span> <span class="o">/</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">x</span><span class="p">))))</span>
+<span class="n">pi_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"pi(x)"</span><span class="p">,</span> <span class="s2">"x/ln x"</span><span class="p">,</span> <span class="s2">"ratio"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pi_df</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>For <span class="math notranslate nohighlight">\(x = 10^2, \dots, 10^7\)</span> the counts are 25, 168, 1229, 9592, 78498, and 664579, and the ratio <span class="math notranslate nohighlight">\(\pi(x)/(x/\ln x)\)</span> falls slowly from 1.151 to 1.071. It is moving toward 1, as the Prime Number Theorem says, but slowly. The table is evidence for the theorem; the theorem itself is a separate fact with a deep proof.</p>
+<p><strong>Goldbach’s conjecture, tested.</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">has_goldbach</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="n">ps</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">is_p</span><span class="p">[:</span><span class="n">n</span> <span class="o">//</span> <span class="mi">2</span> <span class="o">+</span> <span class="mi">1</span><span class="p">])</span>
+    <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">is_p</span><span class="p">[</span><span class="n">n</span> <span class="o">-</span> <span class="n">ps</span><span class="p">]</span><span class="o">.</span><span class="n">any</span><span class="p">())</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"every even number 4..100000 is a sum of two primes:"</span><span class="p">,</span>
+      <span class="nb">all</span><span class="p">(</span><span class="n">has_goldbach</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">n</span><span class="p">))</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">100001</span><span class="p">,</span> <span class="mi">2</span><span class="p">)))</span>
+</pre></div>
+</div>
+<p>The test returns <code class="docutils literal notranslate"><span class="pre">True</span></code>: every even number from 4 to 100,000 is a sum of two primes. This is a check of 49,999 cases, and it is not a proof that the conjecture holds for the next even number. Note how the code searches for a witness (a prime <span class="math notranslate nohighlight">\(p \le n/2\)</span> with <span class="math notranslate nohighlight">\(n - p\)</span> prime), so a failure would be a <em>counterexample</em>.</p>
+</section>
+<section id="data-science-connection">
+<h2>2.3.9 Data science connection<a class="headerlink" href="#data-science-connection" title="Link to this heading">#</a></h2>
+<p><strong>Why hash tables use prime sizes.</strong> A hash table with <span class="math notranslate nohighlight">\(m\)</span> buckets stores a key <span class="math notranslate nohighlight">\(x\)</span> in bucket <span class="math notranslate nohighlight">\(x \bmod m\)</span>. If keys are not random (product IDs that are multiples of 12, for instance), a common factor between the keys and <span class="math notranslate nohighlight">\(m\)</span> wastes buckets. By Lecture 1.5, the multiples of <span class="math notranslate nohighlight">\(d\)</span> modulo <span class="math notranslate nohighlight">\(m\)</span> fall in only <span class="math notranslate nohighlight">\(m/\gcd(d, m)\)</span> buckets. A prime <span class="math notranslate nohighlight">\(m\)</span> has <span class="math notranslate nohighlight">\(\gcd(d, m) = 1\)</span> unless <span class="math notranslate nohighlight">\(m \mid d\)</span>, so it avoids this problem. We test it with 2,000 keys <span class="math notranslate nohighlight">\(12, 24, \dots, 24000\)</span>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">keys</span> <span class="o">=</span> <span class="mi">12</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2001</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">1009</span><span class="p">):</span>
+    <span class="n">cnt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">keys</span> <span class="o">%</span> <span class="n">m</span><span class="p">,</span> <span class="n">minlength</span><span class="o">=</span><span class="n">m</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"m = </span><span class="si">{</span><span class="n">m</span><span class="si">}</span><span class="s2">: buckets used = </span><span class="si">{</span><span class="nb">int</span><span class="p">((</span><span class="n">cnt</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="si">}</span><span class="s2">, largest bucket = </span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">cnt</span><span class="o">.</span><span class="n">max</span><span class="p">())</span><span class="si">}</span><span class="s2">, gcd(12, m) = </span><span class="si">{</span><span class="n">math</span><span class="o">.</span><span class="n">gcd</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">next_prime</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">while</span> <span class="n">spf_trial</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">!=</span> <span class="n">n</span><span class="p">:</span>
+        <span class="n">n</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">n</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"next prime at or above 1000, 5000, 100000:"</span><span class="p">,</span> <span class="p">[</span><span class="n">next_prime</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">5000</span><span class="p">,</span> <span class="mi">100000</span><span class="p">)])</span>
+</pre></div>
+</div>
+<p>With <span class="math notranslate nohighlight">\(m = 1000\)</span> (where <span class="math notranslate nohighlight">\(\gcd(12, 1000) = 4\)</span>) only <span class="math notranslate nohighlight">\(1000/4 = 250\)</span> buckets are used and the largest holds 8 keys; with the prime <span class="math notranslate nohighlight">\(m = 1009\)</span> all 1,009 buckets are used and no bucket holds more than 2. The next primes at or above 1,000, 5,000, and 100,000 are 1,009, 5,003, and 100,003.</p>
+<p><strong>How often is a random 9-digit ID prime?</strong> The Prime Number Theorem predicts about <span class="math notranslate nohighlight">\(1/\ln x\)</span> for integers near <span class="math notranslate nohighlight">\(x\)</span>. We test 20,000 simulated random IDs between <span class="math notranslate nohighlight">\(10^8\)</span> and <span class="math notranslate nohighlight">\(10^9\)</span> by trial division with the primes up to <span class="math notranslate nohighlight">\(\sqrt{10^9} \approx 31{,}623\)</span>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">23</span><span class="p">)</span>
+<span class="n">sample</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">10</span> <span class="o">**</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">10</span> <span class="o">**</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">20000</span><span class="p">)</span>
+<span class="n">small_primes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">sieve</span><span class="p">(</span><span class="mi">31623</span><span class="p">))</span>
+<span class="n">composite</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">sample</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">small_primes</span><span class="p">:</span>
+    <span class="n">composite</span> <span class="o">|=</span> <span class="p">(</span><span class="n">sample</span> <span class="o">%</span> <span class="n">p</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">sample</span> <span class="o">!=</span> <span class="n">p</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"share of random 9-digit numbers that are prime:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">((</span><span class="o">~</span><span class="n">composite</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span> <span class="mi">4</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"prediction 1/ln(5.5e8):"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mf">5.5e8</span><span class="p">),</span> <span class="mi">4</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>About 4.88% of the simulated IDs are prime, against a prediction of 4.97% (using <span class="math notranslate nohighlight">\(5.5\times 10^8\)</span> as a typical value). This is simulated data: a different seed gives a different share, usually close to the prediction.</p>
+<p><img alt="Figure 2.3" src="../_images/fig_2_3_primes.png" /></p>
+<p><em>Figure 2.3. Left: <span class="math notranslate nohighlight">\(\pi(x)\)</span> and <span class="math notranslate nohighlight">\(x/\ln x\)</span> for <span class="math notranslate nohighlight">\(x \le 200{,}000\)</span>; the actual count stays above the approximation but the two curves have the same shape. Right: how many times each gap size occurs between consecutive primes below <span class="math notranslate nohighlight">\(10^6\)</span>. Apart from the first gap (2 to 3), every gap is even, and the most common gap is 6.</em></p>
+<p><strong>Looking ahead.</strong> In Unit 3 we study functions defined on divisors, such as <span class="math notranslate nohighlight">\(\tau(n)\)</span> here and the sum of divisors <span class="math notranslate nohighlight">\(\sigma(n)\)</span>. Their formulas come straight from the prime factorization.</p>
+</section>
+<section id="exercises">
+<h2>2.3.10 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>In Euclid’s proof, what is assumed at the start, and where is the contradiction?</p></li>
+<li><p>Is <span class="math notranslate nohighlight">\(2\cdot 3 \cdot 5 \cdot 7 + 1 = 211\)</span> prime?</p></li>
+<li><p>How many primes are there below 50?</p></li>
+<li><p>True or false: “<span class="math notranslate nohighlight">\(N = p_1\cdots p_k + 1\)</span> is always prime.”</p></li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="5">
+<li><p>Use the sieve to list all primes up to 100. How many are there? (Compare with <span class="math notranslate nohighlight">\(\pi(100) = 25\)</span>.)</p></li>
+<li><p>Starting from the list <span class="math notranslate nohighlight">\(\{2, 3, 5, 7, 11\}\)</span>, apply Euclid’s construction. Is <span class="math notranslate nohighlight">\(N\)</span> prime?</p></li>
+<li><p>Find five consecutive composite numbers using <span class="math notranslate nohighlight">\(6! + k\)</span>, and name the divisor of each.</p></li>
+<li><p>List all pairs of twin primes below 100.</p></li>
+</ol>
+</section>
+<section id="intermediate-practice">
+<h3>Intermediate Practice<a class="headerlink" href="#intermediate-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="9">
+<li><p>Prove that the product of two numbers of the form <span class="math notranslate nohighlight">\(6k+1\)</span> has the form <span class="math notranslate nohighlight">\(6k+1\)</span>, and then prove that there are infinitely many primes of the form <span class="math notranslate nohighlight">\(6k + 5\)</span>, using <span class="math notranslate nohighlight">\(M = 6 r_1\cdots r_k - 1\)</span>.</p></li>
+<li><p>Adapt the proof of Theorem 2.3.4 to show that for <span class="math notranslate nohighlight">\(n \ge 3\)</span> the <span class="math notranslate nohighlight">\(n - 1\)</span> integers <span class="math notranslate nohighlight">\(n! - n, n! - n + 1, \dots, n! - 2\)</span> are all composite.</p></li>
+<li><p>Prove that if <span class="math notranslate nohighlight">\(2^n - 1\)</span> is prime, then <span class="math notranslate nohighlight">\(n\)</span> is prime. (Hint: if <span class="math notranslate nohighlight">\(n = ab\)</span>, factor <span class="math notranslate nohighlight">\(2^{ab} - 1\)</span>.)</p></li>
+<li><p>Prove that there are infinitely many primes by showing that the numbers <span class="math notranslate nohighlight">\(F_k = 2^{2^k} + 1\)</span> are pairwise relatively prime. (Hint: <span class="math notranslate nohighlight">\(F_k - 2 = F_0 F_1\cdots F_{k-1}\)</span>, and use induction.)</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="13">
+<li><p><strong>Valid or invalid?</strong> “Let <span class="math notranslate nohighlight">\(p_1, \dots, p_k\)</span> be all the primes. Then <span class="math notranslate nohighlight">\(p_1 \cdots p_k + 1\)</span> is prime, so we have found a new prime.” Find the error and fix it.</p></li>
+<li><p><strong>Counterexample or proof?</strong> Decide: “For every <span class="math notranslate nohighlight">\(n \ge 1\)</span>, the number <span class="math notranslate nohighlight">\(n^2 - n + 41\)</span> is prime.” Prove it or find a counterexample.</p></li>
+<li><p><strong>Is it true?</strong> “Every even integer greater than 2 is the sum of two primes.” Test it for all even <span class="math notranslate nohighlight">\(n \le 1000\)</span>. What can you conclude, and what can you not conclude?</p></li>
+<li><p><strong>Is it true?</strong> “If <span class="math notranslate nohighlight">\(n\)</span> is composite then <span class="math notranslate nohighlight">\(2^n - 1\)</span> is composite.” Prove it or find a counterexample. What about the converse?</p></li>
+</ol>
+</section>
+<section id="python-practice">
+<h3>Python Practice<a class="headerlink" href="#python-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="17">
+<li><p>Count the primes up to <span class="math notranslate nohighlight">\(10^6\)</span> in each residue class modulo 10 (1, 3, 7, 9). Do they look equal?</p></li>
+<li><p>For each even <span class="math notranslate nohighlight">\(n \le 10^4\)</span>, count the number of ways to write <span class="math notranslate nohighlight">\(n = p + q\)</span> with <span class="math notranslate nohighlight">\(p \le q\)</span> prime. What does the smallest count look like? Plot the counts against <span class="math notranslate nohighlight">\(n\)</span>.</p></li>
+<li><p>Generate 5,000 random keys that are multiples of 100 in the range <span class="math notranslate nohighlight">\(10^6\)</span> to <span class="math notranslate nohighlight">\(10^7\)</span> and compare bucket usage for <span class="math notranslate nohighlight">\(m = 1000\)</span> and <span class="math notranslate nohighlight">\(m = 1009\)</span>.</p></li>
+</ol>
+</section>
+<section id="visualization-practice">
+<h3>Visualization Practice<a class="headerlink" href="#visualization-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="20">
+<li><p>Plot the ratio <span class="math notranslate nohighlight">\(\pi(x)/(x/\ln x)\)</span> for <span class="math notranslate nohighlight">\(x\)</span> from <span class="math notranslate nohighlight">\(10^3\)</span> to <span class="math notranslate nohighlight">\(10^7\)</span> on a log-scaled horizontal axis. Add a horizontal line at 1. Describe the trend in one sentence.</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="21">
+<li><p>Prove that the gap between consecutive primes is <em>not</em> bounded: for every <span class="math notranslate nohighlight">\(G\)</span> there are consecutive primes whose difference exceeds <span class="math notranslate nohighlight">\(G\)</span>. (Use Theorem 2.3.4.)</p></li>
+<li><p>Prove Bertrand-style bound by hand in a small case: for each <span class="math notranslate nohighlight">\(n\)</span> with <span class="math notranslate nohighlight">\(2 \le n \le 20\)</span>, check that there is a prime <span class="math notranslate nohighlight">\(p\)</span> with <span class="math notranslate nohighlight">\(n &lt; p \le 2n\)</span>. Why is a computer check not a proof of the general statement?</p></li>
+</ol>
+</section>
+<section id="hints-and-solutions">
+<h3>Hints and Solutions<a class="headerlink" href="#hints-and-solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p>We assume that the list <span class="math notranslate nohighlight">\(p_1, \dots, p_k\)</span> contains <em>all</em> the primes. The contradiction is that a prime <span class="math notranslate nohighlight">\(q\)</span> on the list would divide both <span class="math notranslate nohighlight">\(N\)</span> and <span class="math notranslate nohighlight">\(p_1 \cdots p_k\)</span>, hence divide 1.</p></li>
+<li><p>Yes: <span class="math notranslate nohighlight">\(211\)</span> is prime (<span class="math notranslate nohighlight">\(\sqrt{211} &lt; 15\)</span>, and none of 2, 3, 5, 7, 11, 13 divides it).</p></li>
+<li><ol class="arabic simple" start="15">
+<li></li>
+</ol>
+</li>
+<li><p>False: <span class="math notranslate nohighlight">\(2\cdot3\cdot5\cdot7\cdot11\cdot13 + 1 = 30031 = 59\cdot 509\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<ol class="arabic simple" start="5">
+<li><p>2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97: 25 primes.</p></li>
+<li><p><span class="math notranslate nohighlight">\(N = 2310 + 1 = 2311\)</span>, which is prime (<span class="math notranslate nohighlight">\(\sqrt{2311} &lt; 49\)</span>; none of the primes up to 47 divides it).</p></li>
+<li><p><span class="math notranslate nohighlight">\(722 = 2\cdot 361\)</span>, <span class="math notranslate nohighlight">\(723 = 3\cdot 241\)</span>, <span class="math notranslate nohighlight">\(724 = 4\cdot 181\)</span>, <span class="math notranslate nohighlight">\(725 = 5\cdot 145\)</span>, <span class="math notranslate nohighlight">\(726 = 6\cdot 121\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\((3,5), (5,7), (11,13), (17,19), (29,31), (41,43), (59,61), (71,73)\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Intermediate Practice</p>
+<ol class="arabic simple" start="9">
+<li><p>Every prime <span class="math notranslate nohighlight">\(&gt; 3\)</span> is <span class="math notranslate nohighlight">\(6k+1\)</span> or <span class="math notranslate nohighlight">\(6k+5\)</span> (Exercise 21 in Lecture 2.1), and <span class="math notranslate nohighlight">\((6s+1)(6t+1) = 6(6st + s + t) + 1\)</span>, so a product of numbers <span class="math notranslate nohighlight">\(\equiv 1 \pmod 6\)</span> is <span class="math notranslate nohighlight">\(\equiv 1 \pmod 6\)</span>. Suppose only finitely many primes <span class="math notranslate nohighlight">\(\equiv 5 \pmod 6\)</span>: <span class="math notranslate nohighlight">\(r_1, \dots, r_k\)</span> (with <span class="math notranslate nohighlight">\(r_1 = 5\)</span>). Let <span class="math notranslate nohighlight">\(M = 6 r_1\cdots r_k - 1 \equiv 5 \pmod 6\)</span>. Then <span class="math notranslate nohighlight">\(M\)</span> is not divisible by 2 or 3. If all its prime factors were <span class="math notranslate nohighlight">\(\equiv 1 \pmod 6\)</span>, so would <span class="math notranslate nohighlight">\(M\)</span> be, a contradiction; so some prime factor <span class="math notranslate nohighlight">\(r \equiv 5 \pmod 6\)</span> divides <span class="math notranslate nohighlight">\(M\)</span> and is on the list, so <span class="math notranslate nohighlight">\(r\)</span> divides <span class="math notranslate nohighlight">\(6 r_1\cdots r_k - M = 1\)</span>, impossible.</p></li>
+<li><p>For <span class="math notranslate nohighlight">\(2 \le k \le n\)</span>, <span class="math notranslate nohighlight">\(k \mid n!\)</span> and <span class="math notranslate nohighlight">\(k \mid k\)</span>, so <span class="math notranslate nohighlight">\(k \mid n! - k\)</span>; and <span class="math notranslate nohighlight">\(n! - k &gt; k\)</span> when <span class="math notranslate nohighlight">\(n \ge 3\)</span> and <span class="math notranslate nohighlight">\(k \le n\)</span> (since <span class="math notranslate nohighlight">\(n! \ge 2n\)</span> for <span class="math notranslate nohighlight">\(n \ge 3\)</span>). So <span class="math notranslate nohighlight">\(n! - n, \dots, n! - 2\)</span> are composite.</p></li>
+<li><p>If <span class="math notranslate nohighlight">\(n = ab\)</span> with <span class="math notranslate nohighlight">\(1 &lt; a, b &lt; n\)</span>, then <span class="math notranslate nohighlight">\(2^{ab} - 1 = (2^a - 1)(2^{a(b-1)} + \cdots + 2^a + 1)\)</span> with both factors greater than 1, so <span class="math notranslate nohighlight">\(2^n - 1\)</span> is composite.</p></li>
+<li><p>From <span class="math notranslate nohighlight">\(F_k - 2 = F_0\cdots F_{k-1}\)</span> (induction), a common divisor <span class="math notranslate nohighlight">\(d\)</span> of <span class="math notranslate nohighlight">\(F_k\)</span> and some <span class="math notranslate nohighlight">\(F_j\)</span> with <span class="math notranslate nohighlight">\(j &lt; k\)</span> divides <span class="math notranslate nohighlight">\(F_k - F_0\cdots F_{k-1} = 2\)</span>; but all Fermat numbers are odd, so <span class="math notranslate nohighlight">\(d = 1\)</span>. Each <span class="math notranslate nohighlight">\(F_k\)</span> has a prime factor, and these prime factors are all different, giving infinitely many primes.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<ol class="arabic simple" start="13">
+<li><p>The error is “<span class="math notranslate nohighlight">\(N\)</span> is prime”. We only know that <span class="math notranslate nohighlight">\(N\)</span> has a prime factor not on the list; e.g., <span class="math notranslate nohighlight">\(2\cdot 3\cdot 5\cdot 7\cdot 11\cdot 13 + 1 = 59\cdot 509\)</span>.</p></li>
+<li><p>False: <span class="math notranslate nohighlight">\(n = 41\)</span> gives <span class="math notranslate nohighlight">\(41^2 - 41 + 41 = 41^2\)</span>, which is composite. (The polynomial gives primes for <span class="math notranslate nohighlight">\(n = 1, \dots, 40\)</span>.)</p></li>
+<li><p>It holds for every even <span class="math notranslate nohighlight">\(n \le 1000\)</span>. That is evidence, not a proof: finitely many cases cannot cover every even integer.</p></li>
+<li><p>True. If <span class="math notranslate nohighlight">\(n = ab\)</span> with <span class="math notranslate nohighlight">\(1 &lt; a, b &lt; n\)</span>, then <span class="math notranslate nohighlight">\(2^a - 1\)</span> divides <span class="math notranslate nohighlight">\(2^n - 1\)</span>, as in Exercise 11. The converse is false: <span class="math notranslate nohighlight">\(2^{11} - 1 = 2047 = 23\cdot 89\)</span> is composite although 11 is prime.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Hints for Python, Visualization, and Challenge problems</p>
+<p><strong>17.</strong> Use <code class="docutils literal notranslate"><span class="pre">np.bincount(primes</span> <span class="pre">%</span> <span class="pre">10)</span></code>; the four classes 1, 3, 7, 9 are nearly equal in size.</p>
+<p><strong>18.</strong> For each even <span class="math notranslate nohighlight">\(n\)</span>, count primes <span class="math notranslate nohighlight">\(p \le n/2\)</span> with <span class="math notranslate nohighlight">\(n - p\)</span> prime. The counts grow irregularly but trend upward, and the smallest counts occur at small <span class="math notranslate nohighlight">\(n\)</span>.</p>
+<p><strong>19.</strong> With <span class="math notranslate nohighlight">\(m = 1000\)</span> and keys that are multiples of 100, <span class="math notranslate nohighlight">\(\gcd(100, 1000) = 100\)</span>, so only 10 buckets are used; with <span class="math notranslate nohighlight">\(m = 1009\)</span> most of the 1,009 buckets are used.</p>
+<p><strong>20.</strong> Use <code class="docutils literal notranslate"><span class="pre">plt.semilogx</span></code> and <code class="docutils literal notranslate"><span class="pre">plt.axhline(1)</span></code>. The curve decreases slowly toward 1.</p>
+<p><strong>21.</strong> Take the run <span class="math notranslate nohighlight">\(G!+2, \dots, G!+G\)</span> of composites. The prime just before the run and the first prime after the run are consecutive primes with a difference of more than <span class="math notranslate nohighlight">\(G\)</span>.</p>
+<p><strong>22.</strong> For each <span class="math notranslate nohighlight">\(n\)</span> list the primes between <span class="math notranslate nohighlight">\(n\)</span> and <span class="math notranslate nohighlight">\(2n\)</span>; the first few are <span class="math notranslate nohighlight">\(n=2\)</span>: 3; <span class="math notranslate nohighlight">\(n=3\)</span>: 5; <span class="math notranslate nohighlight">\(n=4\)</span>: 5, 7. Bertrand’s postulate (a prime always exists between <span class="math notranslate nohighlight">\(n\)</span> and <span class="math notranslate nohighlight">\(2n\)</span>) was proved by Chebyshev; a computer check for <span class="math notranslate nohighlight">\(n \le 20\)</span> covers 19 cases and says nothing about <span class="math notranslate nohighlight">\(n = 21\)</span>.</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>2.3.11 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p><strong>Euclid’s theorem</strong> says there are infinitely many primes. The proof assumes a finite list, forms <span class="math notranslate nohighlight">\(N = p_1\cdots p_k + 1\)</span>, and shows that any prime factor of <span class="math notranslate nohighlight">\(N\)</span> is a prime not on the list; <span class="math notranslate nohighlight">\(N\)</span> itself need not be prime. The same idea proves that infinitely many primes are <span class="math notranslate nohighlight">\(\equiv 3 \pmod 4\)</span>, and the numbers <span class="math notranslate nohighlight">\(n!+2, \dots, n!+n\)</span> give arbitrarily long runs of composite integers. The Sieve of Eratosthenes finds all primes up to <span class="math notranslate nohighlight">\(N\)</span> using the primes up to <span class="math notranslate nohighlight">\(\sqrt{N}\)</span>; the Prime Number Theorem says <span class="math notranslate nohighlight">\(\pi(x) \sim x/\ln x\)</span>, which numerical data support. Goldbach’s conjecture and the twin prime conjecture are supported by computation but unproved, a sharp reminder that evidence is not proof. In Python, we reproduced the Euclid–Mullin sequence, counted 78,498 primes below <span class="math notranslate nohighlight">\(10^6\)</span>, checked Goldbach up to 100,000, and found that a prime-sized hash table used all 1,009 buckets where a table of size 1,000 used only 250 on the same keys.</p>
+<div class="note admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>In 60 seconds, explain to a classmate <em>why Euclid’s proof shows there are infinitely many primes</em>, without saying that <span class="math notranslate nohighlight">\(p_1\cdots p_k + 1\)</span> is prime. Your explanation should include the phrase “a prime factor not on the list” and the number <span class="math notranslate nohighlight">\(2\cdot3\cdot5\cdot7\cdot11\cdot13 + 1 = 59\cdot 509\)</span>.</p>
+</div>
+<p><em>Parallel reading:</em> Burton, <em>Elementary Number Theory</em>, Section 3.1 (Euclid’s theorem), Section 3.2 (The Sieve of Eratosthenes) and Section 3.3 (The Goldbach Conjecture); Rosen, <em>Elementary Number Theory and Its Applications</em>, Section 1.5 (Prime Numbers) and Section 2.4 (Factorization Methods and the Fermat Numbers).</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch02"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="02-unique-factorization.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">2.2 Unique Factorization</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../ch03/00-overview.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Unit 3: Numerical Functions</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#euclid-s-theorem">2.3.1 Euclid’s theorem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-proof-does-not-say">2.3.2 What the proof does <em>not</em> say</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#primes-of-the-form-4k-3">2.3.3 Primes of the form <span class="math notranslate nohighlight">\(4k + 3\)</span></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gaps-between-primes">2.3.4 Gaps between primes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counting-primes">2.3.5 Counting primes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">2.3.6 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">2.3.7 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">2.3.8 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">2.3.9 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">2.3.10 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">2.3.11 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

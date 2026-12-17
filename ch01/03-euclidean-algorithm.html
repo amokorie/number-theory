@@ -1,0 +1,1011 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>1.3 Euclid’s Algorithm &#8212; MTSC 317 Number Theory for Data Science</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "Q": "\\mathbb{Q}", "R": "\\mathbb{R}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch01/03-euclidean-algorithm';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="1.4 Linear Combinations" href="04-linear-combinations.html" />
+    <link rel="prev" title="1.2 The Division Algorithm" href="02-division-algorithm.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">MTSC 317 Number Theory for Data Science</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    MTSC 317 Number Theory for Data Science
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Lecture Notes</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview.html">Unit 1: Divisibility</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01-gcd-lcm.html">1.1 GCD and LCM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-division-algorithm.html">1.2 The Division Algorithm</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">1.3 Euclid’s Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-linear-combinations.html">1.4 Linear Combinations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-congruences.html">1.5 Congruences</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch02/00-overview.html">Unit 2: Prime Numbers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/01-fundamental-theorem.html">2.1 The Fundamental Theorem of Arithmetic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/02-unique-factorization.html">2.2 Unique Factorization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/03-infinitude-of-primes.html">2.3 The Infinitude of Primes</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch03/00-overview.html">Unit 3: Numerical Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/01-sum-of-divisors.html">3.1 The Sum of Divisors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/02-multiplicative-functions.html">3.2 Multiplicative Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/03-perfect-numbers.html">3.3 Perfect Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/04-mersenne-fermat.html">3.4 Mersenne and Fermat Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/05-euler-phi.html">3.5 Euler’s Phi Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/06-mobius-inversion.html">3.6 Möbius Inversion</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch04/00-overview.html">Unit 4: Congruence Classes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/01-linear-recurrences.html">4.1 Congruences and Solving Linear Recurrences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/02-chinese-remainder-theorem.html">4.2 The Chinese Remainder Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/03-fermats-little-theorem.html">4.3 Fermat’s Little Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/04-eulers-theorem.html">4.4 Euler’s Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/05-primality.html">4.5 Primality Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/06-public-key-cryptosystems.html">4.6 Public Key Cryptosystems</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch05/00-overview.html">Unit 5: Congruences of Higher Degree</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/01-polynomial-congruences.html">5.1 Polynomial Congruences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/02-prime-power-moduli.html">5.2 Prime Power Moduli</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/03-quadratic-residues.html">5.3 Quadratic Residues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/04-quadratic-reciprocity.html">5.4 Quadratic Reciprocity</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview.html">Unit 6: Theory over the Reals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/01-rational-and-irrational-numbers.html">6.1 Rational and Irrational Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/02-finite-continued-fractions.html">6.2 Finite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/03-infinite-continued-fractions.html">6.3 Infinite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/04-decimal-representation.html">6.4 Decimal Representation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/05-lagranges-theorem-and-primitive-roots.html">6.5 Lagrange’s Theorem and Primitive Roots</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview.html">Unit 7: Diophantine Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/01-pythagorean-triples.html">7.1 Pythagorean Triples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/02-sums-of-two-squares.html">7.2 Sums of Two Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/03-sums-of-four-squares.html">7.3 Sums of Four Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/04-sums-of-five-squares.html">7.4 Sums of Five Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/05-pells-equation.html">7.5 Pell’s Equation</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/amokorie/number-theory" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/ch01/03-euclidean-algorithm.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>1.3 Euclid’s Algorithm</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-a-faster-method">1.3.1 Why a faster method?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-key-lemma">1.3.2 The key lemma</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">1.3.3 Euclid’s Algorithm</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">1.3.4 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-fast-is-it">1.3.5 How fast is it?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">1.3.6 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">1.3.7 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">1.3.8 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">1.3.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">1.3.10 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="euclid-s-algorithm">
+<h1>1.3 Euclid’s Algorithm<a class="headerlink" href="#euclid-s-algorithm" title="Link to this heading">#</a></h1>
+<p>Listing all the divisors of two numbers works for 12 and 30, but not for two 30-digit numbers. Yet a computer finds the gcd of two 30-digit numbers in well under a millisecond. The method is over 2,000 years old, and it uses nothing more than the Division Algorithm from Lecture 1.2, applied again and again. This lecture proves that the method works, shows why it is fast, and uses it to recover the sampling interval of a sensor from nothing but its timestamps.</p>
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>1.3.1 Why a faster method?</p></li>
+<li><p>1.3.2 The key lemma</p></li>
+<li><p>1.3.3 Euclid’s Algorithm</p></li>
+<li><p>1.3.4 Do it by hand</p></li>
+<li><p>1.3.5 How fast is it?</p></li>
+<li><p>1.3.6 Counterexamples and flawed proofs</p></li>
+<li><p>1.3.7 Now do it in Python</p></li>
+<li><p>1.3.8 Data science connection</p></li>
+<li><p>1.3.9 Exercises</p></li>
+<li><p>1.3.10 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-lecture admonition">
+<p class="admonition-title">Objectives for this lecture</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>that <span class="math notranslate nohighlight">\(\gcd(a, b)\)</span> does not change when you replace <span class="math notranslate nohighlight">\(a\)</span> by its remainder <span class="math notranslate nohighlight">\(r\)</span> on division by <span class="math notranslate nohighlight">\(b\)</span>, because the pairs <span class="math notranslate nohighlight">\((a,b)\)</span> and <span class="math notranslate nohighlight">\((b,r)\)</span> have exactly the same common divisors;</p></li>
+<li><p>that the algorithm must stop, because the remainders form a strictly decreasing list of nonnegative integers;</p></li>
+<li><p>that the number of divisions grows with the <em>number of digits</em> of the inputs, not with their size, which is why the method is fast;</p></li>
+<li><p>that the slowest cases for the algorithm are consecutive Fibonacci numbers;</p></li>
+<li><p>that the gcd of the gaps between timestamps reveals a regular sampling interval, and that one noisy reading can destroy that signal.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>state and prove the lemma <span class="math notranslate nohighlight">\(\gcd(a, b) = \gcd(b, r)\)</span> when <span class="math notranslate nohighlight">\(a = qb + r\)</span>;</p></li>
+<li><p>carry out Euclid’s Algorithm by hand, writing every division in the form <span class="math notranslate nohighlight">\(a = qb + r\)</span>;</p></li>
+<li><p>explain why the last nonzero remainder is the gcd;</p></li>
+<li><p>find a counterexample to a false claim about gcds, and identify the error in an invalid argument;</p></li>
+<li><p>implement the algorithm in Python, count its divisions, compare it with <code class="docutils literal notranslate"><span class="pre">math.gcd</span></code>, and apply <code class="docutils literal notranslate"><span class="pre">np.gcd.reduce</span></code> to a column of time gaps.</p></li>
+</ul>
+</div>
+<section id="why-a-faster-method">
+<h2>1.3.1 Why a faster method?<a class="headerlink" href="#why-a-faster-method" title="Link to this heading">#</a></h2>
+<p>In Lecture 1.1 we found <span class="math notranslate nohighlight">\(\gcd(a, b)\)</span> by listing every divisor. For <span class="math notranslate nohighlight">\(a = 123456789\)</span> and <span class="math notranslate nohighlight">\(b = 987654321\)</span> that means checking up to 123 million candidates. Euclid’s Algorithm needs three divisions. To see why it works, we start with a lemma about what the Division Algorithm does to a gcd.</p>
+</section>
+<section id="the-key-lemma">
+<h2>1.3.2 The key lemma<a class="headerlink" href="#the-key-lemma" title="Link to this heading">#</a></h2>
+<div class="admonition-lemma-1-3-1 admonition">
+<p class="admonition-title">Lemma 1.3.1</p>
+<p>If <span class="math notranslate nohighlight">\(a = qb + r\)</span> for integers <span class="math notranslate nohighlight">\(a, b, q, r\)</span> with <span class="math notranslate nohighlight">\(b \neq 0\)</span>, then
+$<span class="math notranslate nohighlight">\(\gcd(a, b) = \gcd(b, r).\)</span>$</p>
+</div>
+<p>The idea is that the pairs <span class="math notranslate nohighlight">\((a, b)\)</span> and <span class="math notranslate nohighlight">\((b, r)\)</span> have exactly the <em>same set of common divisors</em>, so they have the same greatest one.</p>
+<p><em>Two-column proof.</em> Assume <span class="math notranslate nohighlight">\(a = qb + r\)</span>. Prove <span class="math notranslate nohighlight">\(\gcd(a, b) = \gcd(b, r)\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Let <span class="math notranslate nohighlight">\(d\)</span> be any common divisor of <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span></p></td>
+<td><p>Setup</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><span class="math notranslate nohighlight">\(r = a\cdot 1 + b\cdot(-q)\)</span></p></td>
+<td><p>Rearrange <span class="math notranslate nohighlight">\(a = qb + r\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><span class="math notranslate nohighlight">\(d \mid r\)</span></p></td>
+<td><p>Steps 1, 2, Theorem 1.1.3</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>So <span class="math notranslate nohighlight">\(d\)</span> is a common divisor of <span class="math notranslate nohighlight">\(b\)</span> and <span class="math notranslate nohighlight">\(r\)</span></p></td>
+<td><p>Steps 1 and 3</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>Let <span class="math notranslate nohighlight">\(c\)</span> be any common divisor of <span class="math notranslate nohighlight">\(b\)</span> and <span class="math notranslate nohighlight">\(r\)</span></p></td>
+<td><p>Setup</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p><span class="math notranslate nohighlight">\(a = b\cdot q + r\cdot 1\)</span></p></td>
+<td><p>Given</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p><span class="math notranslate nohighlight">\(c \mid a\)</span>, so <span class="math notranslate nohighlight">\(c\)</span> is a common divisor of <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span></p></td>
+<td><p>Steps 5, 6, Theorem 1.1.3</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p><span class="math notranslate nohighlight">\((a,b)\)</span> and <span class="math notranslate nohighlight">\((b,r)\)</span> have the same common divisors</p></td>
+<td><p>Steps 4 and 7</p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p><span class="math notranslate nohighlight">\(\gcd(a, b) = \gcd(b, r)\)</span></p></td>
+<td><p>Same set, so same greatest element <span class="math notranslate nohighlight">\(\blacksquare\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id1">
+<h2>1.3.3 Euclid’s Algorithm<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<p>Let <span class="math notranslate nohighlight">\(a \ge b &gt; 0\)</span>. (Signs do not matter for gcds, and we may swap so that <span class="math notranslate nohighlight">\(a \ge b\)</span>.) Apply the Division Algorithm repeatedly:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+a &amp;= q_1 b + r_1, &amp; 0 \le r_1 &amp;&lt; b,\\
+b &amp;= q_2 r_1 + r_2, &amp; 0 \le r_2 &amp;&lt; r_1,\\
+r_1 &amp;= q_3 r_2 + r_3, &amp; 0 \le r_3 &amp;&lt; r_2,\\
+&amp;\;\;\vdots
+\end{aligned}
+\end{split}\]</div>
+<p>and stop when a remainder is 0.</p>
+<div class="admonition-theorem-1-3-2-euclid-s-algorithm admonition">
+<p class="admonition-title">Theorem 1.3.2 (Euclid’s Algorithm)</p>
+<p>The process above stops after finitely many steps, and the last nonzero remainder equals <span class="math notranslate nohighlight">\(\gcd(a, b)\)</span>. (If <span class="math notranslate nohighlight">\(r_1 = 0\)</span> already, then the gcd is <span class="math notranslate nohighlight">\(b\)</span>.)</p>
+</div>
+<p><em>Proof.</em> <em>It stops.</em> The remainders satisfy <span class="math notranslate nohighlight">\(b &gt; r_1 &gt; r_2 &gt; \cdots \ge 0\)</span>. A strictly decreasing list of nonnegative integers cannot go on forever, so some remainder is eventually 0; in fact there are at most <span class="math notranslate nohighlight">\(b\)</span> steps.</p>
+<p><em>It is correct.</em> Say the last nonzero remainder is <span class="math notranslate nohighlight">\(r_n\)</span>, so that the final step is <span class="math notranslate nohighlight">\(r_{n-1} = q_{n+1} r_n + 0\)</span>. Apply Lemma 1.3.1 at every step:
+$<span class="math notranslate nohighlight">\(\gcd(a, b) = \gcd(b, r_1) = \gcd(r_1, r_2) = \cdots = \gcd(r_{n-1}, r_n) = \gcd(r_n, 0) = r_n.\)</span><span class="math notranslate nohighlight">\(
+The last equality holds because \)</span>\gcd(x, 0) = x<span class="math notranslate nohighlight">\( for \)</span>x &gt; 0<span class="math notranslate nohighlight">\( (Lecture 1.1). \)</span>\blacksquare$</p>
+</section>
+<section id="do-it-by-hand">
+<h2>1.3.4 Do it by hand<a class="headerlink" href="#do-it-by-hand" title="Link to this heading">#</a></h2>
+<p><strong>Recipe.</strong> Write each division as an equation <span class="math notranslate nohighlight">\(\text{dividend} = q \cdot \text{divisor} + \text{remainder}\)</span>. The divisor and the remainder become the next dividend and divisor. Stop when the remainder is 0. The answer is the previous remainder, which is the last divisor you used.</p>
+<p><strong>Example 1.3.1.</strong> Find <span class="math notranslate nohighlight">\(\gcd(1071, 462)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+1071 &amp;= 2\cdot 462 + 147\\
+462 &amp;= 3\cdot 147 + 21\\
+147 &amp;= 7\cdot 21 + 0
+\end{aligned}
+\end{split}\]</div>
+<p>The last nonzero remainder is 21, so <span class="math notranslate nohighlight">\(\gcd(1071, 462) = 21\)</span>. <em>Check:</em> <span class="math notranslate nohighlight">\(1071 = 21\cdot 51\)</span> and <span class="math notranslate nohighlight">\(462 = 21\cdot 22\)</span>, and <span class="math notranslate nohighlight">\(\gcd(51, 22) = 1\)</span>.</p>
+<p><strong>Example 1.3.2.</strong> Find <span class="math notranslate nohighlight">\(\gcd(2024, 1001)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+2024 &amp;= 2\cdot 1001 + 22\\
+1001 &amp;= 45\cdot 22 + 11\\
+22 &amp;= 2\cdot 11 + 0
+\end{aligned}
+\end{split}\]</div>
+<p>So <span class="math notranslate nohighlight">\(\gcd(2024, 1001) = 11\)</span>. <em>Check with factorizations:</em> <span class="math notranslate nohighlight">\(2024 = 2^3\cdot 11\cdot 23\)</span> and <span class="math notranslate nohighlight">\(1001 = 7\cdot 11\cdot 13\)</span>, so the only shared prime is 11.</p>
+<p><strong>Example 1.3.3 (a longer one).</strong> Find <span class="math notranslate nohighlight">\(\gcd(12378, 3054)\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+12378 &amp;= 4\cdot 3054 + 162\\
+3054 &amp;= 18\cdot 162 + 138\\
+162 &amp;= 1\cdot 138 + 24\\
+138 &amp;= 5\cdot 24 + 18\\
+24 &amp;= 1\cdot 18 + 6\\
+18 &amp;= 3\cdot 6 + 0
+\end{aligned}
+\end{split}\]</div>
+<p>So <span class="math notranslate nohighlight">\(\gcd(12378, 3054) = 6\)</span>, found in 6 divisions.</p>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Stopping one step too late.</strong> The answer is the last <em>nonzero remainder</em>, not the final 0.</p>
+<p><strong>Dropping the bigger number.</strong> In each step the new pair is (old divisor, remainder), not (quotient, remainder).</p>
+<p><strong>Starting with <span class="math notranslate nohighlight">\(a &lt; b\)</span>.</strong> Nothing breaks: the first step is <span class="math notranslate nohighlight">\(a = 0\cdot b + a\)</span>, which simply swaps the two numbers. But it wastes a line.</p>
+</div>
+<p><strong>Quick Check 1.</strong> Use Euclid’s Algorithm to find <span class="math notranslate nohighlight">\(\gcd(84, 36)\)</span>.</p>
+<p><strong>Quick Check 2.</strong> Why can we say <span class="math notranslate nohighlight">\(\gcd(a, b) = \gcd(b, r)\)</span> without computing either side?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answers to Quick Checks</p>
+<p><strong>1.</strong> <span class="math notranslate nohighlight">\(84 = 2\cdot 36 + 12\)</span>, <span class="math notranslate nohighlight">\(36 = 3\cdot 12 + 0\)</span>, so <span class="math notranslate nohighlight">\(\gcd = 12\)</span>.</p>
+<p><strong>2.</strong> Because any common divisor of <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> divides <span class="math notranslate nohighlight">\(r = a - qb\)</span>, and any common divisor of <span class="math notranslate nohighlight">\(b\)</span> and <span class="math notranslate nohighlight">\(r\)</span> divides <span class="math notranslate nohighlight">\(a = qb + r\)</span>; the two pairs share the same common divisors.</p>
+</div>
+</section>
+<section id="how-fast-is-it">
+<h2>1.3.5 How fast is it?<a class="headerlink" href="#how-fast-is-it" title="Link to this heading">#</a></h2>
+<p>Each division replaces the pair <span class="math notranslate nohighlight">\((a, b)\)</span> by a smaller pair. Experiments, and a theorem of the French mathematician Gabriel Lamé (1795–1870), show that the number of divisions is at most about five times the number of digits of the smaller number. So doubling the number of digits only doubles the work, instead of squaring or exponentiating it as listing divisors would. We will test this claim with code in Section 1.3.7.</p>
+<p>Which inputs make the algorithm slowest? Look at what happens with consecutive <strong>Fibonacci numbers</strong> <span class="math notranslate nohighlight">\(1, 1, 2, 3, 5, 8, 13, 21, 34, \dots\)</span> (each term is the sum of the previous two). For <span class="math notranslate nohighlight">\(a = 34\)</span> and <span class="math notranslate nohighlight">\(b = 21\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[34 = 1\cdot 21 + 13,\quad 21 = 1\cdot 13 + 8,\quad 13 = 1\cdot 8 + 5,\quad 8 = 1\cdot 5 + 3,\quad 5 = 1\cdot 3 + 2,\quad 3 = 1\cdot 2 + 1,\quad 2 = 2\cdot 1 + 0.\]</div>
+<p>Every quotient is 1, which makes the remainders shrink as slowly as possible: each step peels off just one Fibonacci number. This is the worst case for the algorithm.</p>
+</section>
+<section id="counterexamples-and-flawed-proofs">
+<h2>1.3.6 Counterexamples and flawed proofs<a class="headerlink" href="#counterexamples-and-flawed-proofs" title="Link to this heading">#</a></h2>
+<p><strong>Example 1.3.4.</strong> <em>Claim: <span class="math notranslate nohighlight">\(\gcd(a, b) = \gcd(a + b,\, a - b)\)</span>.</em> This looks plausible: it is similar in shape to the lemma. Test it on <span class="math notranslate nohighlight">\(a = 12\)</span>, <span class="math notranslate nohighlight">\(b = 8\)</span>: <span class="math notranslate nohighlight">\(\gcd(12, 8) = 4\)</span> and <span class="math notranslate nohighlight">\(\gcd(20, 4) = 4\)</span>, so it works. But one success proves nothing. Try <span class="math notranslate nohighlight">\(a = 3\)</span>, <span class="math notranslate nohighlight">\(b = 1\)</span>: <span class="math notranslate nohighlight">\(\gcd(3, 1) = 1\)</span>, while <span class="math notranslate nohighlight">\(\gcd(4, 2) = 2\)</span>. The claim is false. (What <em>is</em> true is that a common divisor of <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> divides both <span class="math notranslate nohighlight">\(a + b\)</span> and <span class="math notranslate nohighlight">\(a - b\)</span>, so <span class="math notranslate nohighlight">\(\gcd(a,b)\)</span> always <em>divides</em> <span class="math notranslate nohighlight">\(\gcd(a+b, a-b)\)</span>.)</p>
+<p><strong>Example 1.3.5.</strong> <em>Claim: if <span class="math notranslate nohighlight">\(a = qb + r\)</span>, then <span class="math notranslate nohighlight">\(\gcd(a, b) = \gcd(q, r)\)</span>.</em> This is false. For <span class="math notranslate nohighlight">\(a = 20\)</span>, <span class="math notranslate nohighlight">\(b = 6\)</span>: <span class="math notranslate nohighlight">\(20 = 3\cdot 6 + 2\)</span>, so <span class="math notranslate nohighlight">\(q = 3\)</span>, <span class="math notranslate nohighlight">\(r = 2\)</span>. But <span class="math notranslate nohighlight">\(\gcd(20, 6) = 2\)</span> while <span class="math notranslate nohighlight">\(\gcd(q, r) = \gcd(3, 2) = 1\)</span>. The lemma replaces <span class="math notranslate nohighlight">\((a, b)\)</span> by <span class="math notranslate nohighlight">\((b, r)\)</span>, not <span class="math notranslate nohighlight">\((q, r)\)</span>.</p>
+<p>Now check this argument:</p>
+<blockquote>
+<div><p><em>Claim: <span class="math notranslate nohighlight">\(\gcd(a,b)\)</span> is always the last remainder in the algorithm.</em> Proof: the remainders get smaller and smaller until the last one is the smallest, and the gcd is the smallest common divisor.</p>
+</div></blockquote>
+<div class="dropdown admonition">
+<p class="admonition-title">Where is the error?</p>
+<p>Two errors. First, the gcd is the <em>greatest</em> common divisor, not the smallest (the smallest positive common divisor is always 1). Second, “the last remainder” would be 0; the claim should say the last <strong>nonzero</strong> remainder. The real reason the last nonzero remainder is the gcd is Lemma 1.3.1, applied at every step.</p>
+</div>
+</section>
+<section id="now-do-it-in-python">
+<h2>1.3.7 Now do it in Python<a class="headerlink" href="#now-do-it-in-python" title="Link to this heading">#</a></h2>
+<p>The following function follows the algorithm line by line and counts the divisions.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">euclid</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return (gcd, number of divisions)."""</span>
+    <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="nb">abs</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+    <span class="n">steps</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">while</span> <span class="n">b</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">q</span><span class="p">,</span> <span class="n">r</span> <span class="o">=</span> <span class="nb">divmod</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>            <span class="c1"># a = q*b + r, 0 &lt;= r &lt; b   (a, b &gt;= 0)</span>
+        <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="n">q</span><span class="si">}</span><span class="s2">*</span><span class="si">{</span><span class="n">b</span><span class="si">}</span><span class="s2"> + </span><span class="si">{</span><span class="n">r</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">b</span><span class="p">,</span> <span class="n">r</span>
+        <span class="n">steps</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">a</span><span class="p">,</span> <span class="n">steps</span>
+
+<span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">1071</span><span class="p">,</span> <span class="mi">462</span><span class="p">),</span> <span class="p">(</span><span class="mi">2024</span><span class="p">,</span> <span class="mi">1001</span><span class="p">),</span> <span class="p">(</span><span class="mi">12378</span><span class="p">,</span> <span class="mi">3054</span><span class="p">)]:</span>
+    <span class="n">g</span><span class="p">,</span> <span class="n">s</span> <span class="o">=</span> <span class="n">euclid</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"gcd(</span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="s2">,</span><span class="si">{</span><span class="n">b</span><span class="si">}</span><span class="s2">) = </span><span class="si">{</span><span class="n">g</span><span class="si">}</span><span class="s2"> after </span><span class="si">{</span><span class="n">s</span><span class="si">}</span><span class="s2"> divisions; math.gcd agrees: </span><span class="si">{</span><span class="n">g</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">math</span><span class="o">.</span><span class="n">gcd</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The printed work reproduces Examples 1.3.1 to 1.3.3 exactly: three divisions for <span class="math notranslate nohighlight">\((1071, 462)\)</span>, three for <span class="math notranslate nohighlight">\((2024, 1001)\)</span>, and six for <span class="math notranslate nohighlight">\((12378, 3054)\)</span>, and <code class="docutils literal notranslate"><span class="pre">math.gcd</span></code> agrees each time.</p>
+<p><strong>Speed.</strong> For <span class="math notranslate nohighlight">\(a = 123456789\)</span> and <span class="math notranslate nohighlight">\(b = 987654321\)</span> we compare Euclid with the divisor-listing method from Lecture 1.1:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">gcd_by_listing</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="n">d</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="n">a</span> <span class="o">%</span> <span class="n">d</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">b</span> <span class="o">%</span> <span class="n">d</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span>
+
+<span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">123456789</span><span class="p">,</span> <span class="mi">987654321</span>
+<span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">();</span> <span class="n">g1</span> <span class="o">=</span> <span class="n">gcd_by_listing</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">);</span> <span class="n">t1</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+<span class="n">g2</span><span class="p">,</span> <span class="n">s</span> <span class="o">=</span> <span class="n">euclid</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">);</span> <span class="n">t2</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"same answer:"</span><span class="p">,</span> <span class="n">g1</span> <span class="o">==</span> <span class="n">g2</span><span class="p">,</span> <span class="s2">"| Euclid divisions:"</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span>
+      <span class="s2">"| listing is roughly"</span><span class="p">,</span> <span class="nb">round</span><span class="p">((</span><span class="n">t1</span> <span class="o">-</span> <span class="n">t0</span><span class="p">)</span> <span class="o">/</span> <span class="nb">max</span><span class="p">(</span><span class="n">t2</span> <span class="o">-</span> <span class="n">t1</span><span class="p">,</span> <span class="mf">1e-9</span><span class="p">)),</span> <span class="s2">"times slower here"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Both methods give the same gcd (it is 9), and Euclid needs 3 divisions. The listing method is slower by a factor of hundreds of thousands on a typical computer; your exact number will differ because timing depends on the machine.</p>
+<p><strong>Counting divisions for random pairs.</strong> We draw 300 random pairs of <span class="math notranslate nohighlight">\(d\)</span>-digit numbers for each <span class="math notranslate nohighlight">\(d\)</span> from 1 to 18, record the average and maximum number of divisions, and compare with the bound <span class="math notranslate nohighlight">\(5d\)</span>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="o">,</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">13</span><span class="p">)</span>
+<span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">digits</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">19</span><span class="p">):</span>
+    <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="mi">10</span> <span class="o">**</span> <span class="p">(</span><span class="n">digits</span> <span class="o">-</span> <span class="mi">1</span><span class="p">),</span> <span class="mi">10</span> <span class="o">**</span> <span class="n">digits</span>
+    <span class="n">steps</span> <span class="o">=</span> <span class="p">[</span><span class="n">euclid</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="n">lo</span><span class="p">,</span> <span class="n">hi</span><span class="p">)),</span> <span class="nb">int</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="n">lo</span><span class="p">,</span> <span class="n">hi</span><span class="p">)))[</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">300</span><span class="p">)]</span>
+    <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">digits</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">steps</span><span class="p">),</span> <span class="nb">max</span><span class="p">(</span><span class="n">steps</span><span class="p">),</span> <span class="mi">5</span> <span class="o">*</span> <span class="n">digits</span><span class="p">))</span>
+<span class="n">steps_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"digits"</span><span class="p">,</span> <span class="s2">"mean_steps"</span><span class="p">,</span> <span class="s2">"max_steps"</span><span class="p">,</span> <span class="s2">"bound_5d"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">steps_df</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"bound never exceeded:"</span><span class="p">,</span> <span class="nb">bool</span><span class="p">((</span><span class="n">steps_df</span><span class="p">[</span><span class="s2">"max_steps"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">steps_df</span><span class="p">[</span><span class="s2">"bound_5d"</span><span class="p">])</span><span class="o">.</span><span class="n">all</span><span class="p">()))</span>
+</pre></div>
+</div>
+<p>A sample of the output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span> digits  mean_steps  max_steps  bound_5d
+      1        2.29          5         5
+      4        8.31         15        20
+      9       17.88         27        45
+     14       27.15         39        70
+     18       35.45         49        90
+bound never exceeded: True
+</pre></div>
+</div>
+<p>(The full table has all 18 rows.) The average number of divisions grows by about two for every extra digit, a straight line, and the bound <span class="math notranslate nohighlight">\(5d\)</span> is never exceeded. In 5,400 random trials this is evidence for Lamé’s theorem; it is not a proof.</p>
+<p><strong>Fibonacci inputs.</strong> Try the worst case:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fib</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+<span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">fib</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">40</span><span class="p">:</span> <span class="n">fib</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">fib</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">fib</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">([(</span><span class="n">fib</span><span class="p">[</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">],</span> <span class="n">fib</span><span class="p">[</span><span class="n">n</span><span class="p">],</span> <span class="n">euclid</span><span class="p">(</span><span class="n">fib</span><span class="p">[</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">],</span> <span class="n">fib</span><span class="p">[</span><span class="n">n</span><span class="p">])[</span><span class="mi">1</span><span class="p">])</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">9</span><span class="p">)])</span>
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[(3, 2, 2), (5, 3, 3), (8, 5, 4), (13, 8, 5), (21, 13, 6), (34, 21, 7), (55, 34, 8)]
+</pre></div>
+</div>
+<p>Each time we move up one Fibonacci number, the algorithm needs exactly one more division, and the pair <span class="math notranslate nohighlight">\((34, 21)\)</span> needs 7, matching the hand computation in Section 1.3.5.</p>
+</section>
+<section id="data-science-connection">
+<h2>1.3.8 Data science connection<a class="headerlink" href="#data-science-connection" title="Link to this heading">#</a></h2>
+<p>A sensor is supposed to record a reading at a regular interval, but some readings are lost. Load the simulated file <code class="docutils literal notranslate"><span class="pre">sensor_readings.csv</span></code>: 600 readings in one day, with columns <code class="docutils literal notranslate"><span class="pre">reading_id</span></code>, <code class="docutils literal notranslate"><span class="pre">timestamp</span></code> (Unix seconds), and <code class="docutils literal notranslate"><span class="pre">timestamp_jittered</span></code> (the same readings, but about 5% of the clocks are off by one second).</p>
+<p><strong>Recover the sampling interval.</strong> Every timestamp is the same starting point plus a multiple of the true interval <span class="math notranslate nohighlight">\(T\)</span>. So every <em>gap</em> between timestamps is a multiple of <span class="math notranslate nohighlight">\(T\)</span>, and therefore <span class="math notranslate nohighlight">\(T\)</span> divides the gcd of all the gaps. If enough different gaps are present, the gcd <em>equals</em> <span class="math notranslate nohighlight">\(T\)</span>. NumPy’s <code class="docutils literal notranslate"><span class="pre">np.gcd.reduce</span></code> applies <code class="docutils literal notranslate"><span class="pre">np.gcd</span></code> across a whole array:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">s</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"../data/sensor_readings.csv"</span><span class="p">)</span>
+<span class="n">gaps</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="s2">"timestamp"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"first gaps (s):"</span><span class="p">,</span> <span class="n">gaps</span><span class="p">[:</span><span class="mi">8</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="s2">"| gcd of all gaps:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">gcd</span><span class="o">.</span><span class="n">reduce</span><span class="p">(</span><span class="n">gaps</span><span class="p">)))</span>
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>first gaps (s): [60, 60, 270, 15, 195, 75, 210, 105] | gcd of all gaps: 15
+</pre></div>
+</div>
+<p>The gaps look irregular (60, 270, 195), but they are all multiples of 15, and the gcd of all 599 gaps is exactly 15 seconds. We have recovered the sampling interval without knowing it in advance. Note that this works even though many readings are missing: a missing reading only turns a gap of 15 into a gap of 30 or 45, still a multiple of 15.</p>
+<p><strong>One noisy clock ruins it.</strong> With the jittered timestamps:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">gaps_j</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="s2">"timestamp_jittered"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"with 1-second jitter, gcd of all gaps:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">gcd</span><span class="o">.</span><span class="n">reduce</span><span class="p">(</span><span class="n">gaps_j</span><span class="p">)))</span>
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>with 1-second jitter, gcd of all gaps: 1
+</pre></div>
+</div>
+<p>A single gap that is off by one second makes the gcd collapse to 1. Reading the data: 545 of the 599 gaps are still exact multiples of 15, so the signal is mostly there, but the gcd is fragile. A common repair is to round each gap to a coarse grid before taking the gcd.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"gcd of gaps after rounding to nearest 5 s:"</span><span class="p">,</span>
+      <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">gcd</span><span class="o">.</span><span class="n">reduce</span><span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">gaps_j</span> <span class="o">/</span> <span class="mi">5</span><span class="p">)</span> <span class="o">*</span> <span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">))))</span>
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>gcd of gaps after rounding to nearest 5 s: 15
+</pre></div>
+</div>
+<p>This works because the jitter is at most one second on each of two readings, so a gap is off by at most two seconds, and a gap of <span class="math notranslate nohighlight">\(15k \pm 2\)</span> rounds to the nearest multiple of 5 back to <span class="math notranslate nohighlight">\(15k\)</span>. It would fail if the jitter were larger than 2.5 seconds.</p>
+<p><img alt="Euclid's Algorithm step counts and sensor gaps" src="../_images/fig_1_3_euclid_sensor.png" /></p>
+<p><em>Figure 1.3. Left: the number of divisions in Euclid’s Algorithm grows linearly with the number of digits, well below the bound of 5 times the number of digits. Right: gaps between sensor readings, measured in units of 15 seconds.</em></p>
+<p><strong>Looking ahead.</strong> Running Euclid’s Algorithm <em>backwards</em> writes the gcd as a combination <span class="math notranslate nohighlight">\(ax + by\)</span>. This is Lecture 1.4, and it lets us solve equations like “which row counts can I build from batches of 18 and 30?”</p>
+</section>
+<section id="exercises">
+<h2>1.3.9 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Use Euclid’s Algorithm to find <span class="math notranslate nohighlight">\(\gcd(84, 36)\)</span>.</p></li>
+<li><p>True or false: <span class="math notranslate nohighlight">\(\gcd(100, 35) = \gcd(35, 30)\)</span>.</p></li>
+<li><p>How many divisions does Euclid’s Algorithm need for <span class="math notranslate nohighlight">\(\gcd(21, 21)\)</span>?</p></li>
+<li><p>What is the gcd of two consecutive integers <span class="math notranslate nohighlight">\(n\)</span> and <span class="math notranslate nohighlight">\(n+1\)</span>?</p></li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="5">
+<li><p>Find <span class="math notranslate nohighlight">\(\gcd(1260, 198)\)</span> using Euclid’s Algorithm, writing out every equation.</p></li>
+<li><p>Find <span class="math notranslate nohighlight">\(\gcd(987, 610)\)</span> and count the divisions. What do you notice about the numbers?</p></li>
+<li><p>Find <span class="math notranslate nohighlight">\(\gcd(-252, 105)\)</span>.</p></li>
+<li><p>Use Euclid’s Algorithm to reduce the fraction <span class="math notranslate nohighlight">\(\dfrac{2024}{1001}\)</span> to lowest terms.</p></li>
+</ol>
+</section>
+<section id="intermediate-practice">
+<h3>Intermediate Practice<a class="headerlink" href="#intermediate-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="9">
+<li><p>Prove that if <span class="math notranslate nohighlight">\(a = qb + r\)</span>, then <span class="math notranslate nohighlight">\(\gcd(a, b) = \gcd(b, r)\)</span> even when <span class="math notranslate nohighlight">\(a\)</span> is negative.</p></li>
+<li><p>Prove that for every positive integer <span class="math notranslate nohighlight">\(n\)</span>, <span class="math notranslate nohighlight">\(\gcd(n, n+1) = 1\)</span> using Lemma 1.3.1 (not by listing).</p></li>
+<li><p>Show that <span class="math notranslate nohighlight">\(\gcd(a, b) = \gcd(a, b - ka)\)</span> for every integer <span class="math notranslate nohighlight">\(k\)</span>.</p></li>
+<li><p>Prove that <span class="math notranslate nohighlight">\(\gcd(n + 1, n^2 + 1)\)</span> divides 2 for every positive integer <span class="math notranslate nohighlight">\(n\)</span>. (Hint: <span class="math notranslate nohighlight">\(n^2 + 1 = (n-1)(n+1) + 2\)</span>.)</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="13">
+<li><p><strong>Valid or invalid?</strong> A student says: “Euclid’s Algorithm on <span class="math notranslate nohighlight">\((a, b)\)</span> with <span class="math notranslate nohighlight">\(a\)</span> much larger than <span class="math notranslate nohighlight">\(b\)</span> takes about <span class="math notranslate nohighlight">\(a/b\)</span> steps, because we subtract <span class="math notranslate nohighlight">\(b\)</span> from <span class="math notranslate nohighlight">\(a\)</span> that many times.” What is wrong with this claim?</p></li>
+<li><p><strong>Counterexample or proof?</strong> Decide whether this is true for all positive integers <span class="math notranslate nohighlight">\(a &gt; b\)</span>: <span class="math notranslate nohighlight">\(\gcd(a, b) = \gcd(a - b, b)\)</span>. Prove it or find a counterexample, then explain how it relates to the algorithm in this lecture.</p></li>
+<li><p><strong>Is it true?</strong> Conjecture the largest possible number of divisions needed when the smaller number is a 2-digit number. Test it on at least five pairs, and explain why testing cannot prove your conjecture.</p></li>
+</ol>
+</section>
+<section id="python-practice">
+<h3>Python Practice<a class="headerlink" href="#python-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="16">
+<li><p>Modify <code class="docutils literal notranslate"><span class="pre">euclid</span></code> so it also returns the list of quotients. For <span class="math notranslate nohighlight">\((12378, 3054)\)</span>, what is the list? Compare with Example 1.3.3.</p></li>
+<li><p>Using the file <code class="docutils literal notranslate"><span class="pre">sensor_readings.csv</span></code>, compute the gcd of gaps after dropping the 5% largest gaps. Does it still equal 15? Explain.</p></li>
+<li><p>For every pair <span class="math notranslate nohighlight">\((a, b)\)</span> with <span class="math notranslate nohighlight">\(1 \le b \le a \le 200\)</span>, find the pair needing the most divisions. What kind of numbers are they?</p></li>
+</ol>
+</section>
+<section id="visualization-practice">
+<h3>Visualization Practice<a class="headerlink" href="#visualization-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="19">
+<li><p>Make a scatter plot of the number of divisions for 2,000 random pairs of numbers up to <span class="math notranslate nohighlight">\(10^6\)</span> against <span class="math notranslate nohighlight">\(\log_{10}\)</span> of the smaller number. Add the line <span class="math notranslate nohighlight">\(5 d\)</span> where <span class="math notranslate nohighlight">\(d\)</span> is the number of digits. Describe the pattern in one sentence.</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="20">
+<li><p>Show that if <span class="math notranslate nohighlight">\(a &gt; b &gt; 0\)</span> and <span class="math notranslate nohighlight">\(a = qb + r\)</span> with <span class="math notranslate nohighlight">\(r &gt; 0\)</span>, then <span class="math notranslate nohighlight">\(r &lt; a/2\)</span>. Use this to show that every two steps of Euclid’s Algorithm at least halve the remainder, so the number of divisions is at most about <span class="math notranslate nohighlight">\(2\log_2 a\)</span>.</p></li>
+<li><p>A sensor has true sampling interval <span class="math notranslate nohighlight">\(T\)</span> seconds, and some readings are missing. If the gaps between its kept readings are <span class="math notranslate nohighlight">\(g_1, \dots, g_k\)</span> (all multiples of <span class="math notranslate nohighlight">\(T\)</span>) and <span class="math notranslate nohighlight">\(\gcd(g_1, \dots, g_k) = G\)</span>, explain why <span class="math notranslate nohighlight">\(T\)</span> divides <span class="math notranslate nohighlight">\(G\)</span>, and give an example where <span class="math notranslate nohighlight">\(G &gt; T\)</span> because the data are too sparse.</p></li>
+</ol>
+</section>
+<section id="hints-and-solutions">
+<h3>Hints and Solutions<a class="headerlink" href="#hints-and-solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(84 = 2\cdot 36 + 12\)</span>, <span class="math notranslate nohighlight">\(36 = 3 \cdot 12 + 0\)</span>: <span class="math notranslate nohighlight">\(\gcd = 12\)</span>.</p></li>
+<li><p>True: <span class="math notranslate nohighlight">\(100 = 2\cdot 35 + 30\)</span>, so by Lemma 1.3.1 <span class="math notranslate nohighlight">\(\gcd(100, 35) = \gcd(35, 30)\)</span> (both equal 5).</p></li>
+<li><p>One division: <span class="math notranslate nohighlight">\(21 = 1\cdot 21 + 0\)</span>.</p></li>
+<li><p>1, because <span class="math notranslate nohighlight">\(n + 1 = 1\cdot n + 1\)</span> and then <span class="math notranslate nohighlight">\(n = n \cdot 1 + 0\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<p><strong>5.</strong> <span class="math notranslate nohighlight">\(1260 = 6\cdot 198 + 72\)</span>; <span class="math notranslate nohighlight">\(198 = 2\cdot 72 + 54\)</span>; <span class="math notranslate nohighlight">\(72 = 1\cdot 54 + 18\)</span>; <span class="math notranslate nohighlight">\(54 = 3\cdot 18 + 0\)</span>. So <span class="math notranslate nohighlight">\(\gcd = 18\)</span>. Check: <span class="math notranslate nohighlight">\(1260 = 2^2\cdot 3^2\cdot 5\cdot 7\)</span> and <span class="math notranslate nohighlight">\(198 = 2\cdot 3^2\cdot 11\)</span>, so <span class="math notranslate nohighlight">\(\gcd = 2\cdot 3^2 = 18\)</span>.</p>
+<p><strong>6.</strong> <span class="math notranslate nohighlight">\(\gcd(987, 610) = 1\)</span> in 14 divisions. Both numbers are consecutive Fibonacci numbers (<span class="math notranslate nohighlight">\(610\)</span> and <span class="math notranslate nohighlight">\(987\)</span>), so every quotient (except the last) is 1: this is the worst case.</p>
+<p><strong>7.</strong> <span class="math notranslate nohighlight">\(\gcd(-252, 105) = \gcd(252, 105)\)</span>: <span class="math notranslate nohighlight">\(252 = 2\cdot 105 + 42\)</span>, <span class="math notranslate nohighlight">\(105 = 2\cdot 42 + 21\)</span>, <span class="math notranslate nohighlight">\(42 = 2\cdot 21 + 0\)</span>. So <span class="math notranslate nohighlight">\(\gcd = 21\)</span>.</p>
+<p><strong>8.</strong> <span class="math notranslate nohighlight">\(\gcd(2024, 1001) = 11\)</span> (Example 1.3.2). Divide both by 11: <span class="math notranslate nohighlight">\(\dfrac{2024}{1001} = \dfrac{184}{91}\)</span>.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Intermediate Practice</p>
+<p><strong>9.</strong> The proof of Lemma 1.3.1 uses only that <span class="math notranslate nohighlight">\(r = a - qb\)</span> and <span class="math notranslate nohighlight">\(a = qb + r\)</span> with integers, so it works for any sign of <span class="math notranslate nohighlight">\(a\)</span>.</p>
+<p><strong>10.</strong> <span class="math notranslate nohighlight">\(n + 1 = 1\cdot n + 1\)</span>, so by the Lemma <span class="math notranslate nohighlight">\(\gcd(n+1, n) = \gcd(n, 1) = 1\)</span>.</p>
+<p><strong>11.</strong> Write <span class="math notranslate nohighlight">\(a' = b - ka\)</span>. A common divisor of <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> divides <span class="math notranslate nohighlight">\(b - ka\)</span> by Theorem 1.1.3; a common divisor of <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b - ka\)</span> divides <span class="math notranslate nohighlight">\((b - ka) + ka = b\)</span>. The two pairs have the same common divisors.</p>
+<p><strong>12.</strong> Let <span class="math notranslate nohighlight">\(d = \gcd(n+1, n^2+1)\)</span>. Since <span class="math notranslate nohighlight">\(d \mid n + 1\)</span>, <span class="math notranslate nohighlight">\(d \mid (n-1)(n+1)\)</span>. Also <span class="math notranslate nohighlight">\(d \mid n^2 + 1\)</span>. So <span class="math notranslate nohighlight">\(d\)</span> divides <span class="math notranslate nohighlight">\((n^2 + 1) - (n-1)(n+1) = 2\)</span>.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<p><strong>13.</strong> The algorithm does not subtract <span class="math notranslate nohighlight">\(b\)</span> repeatedly; one division by <span class="math notranslate nohighlight">\(b\)</span> replaces all of those subtractions at once (that is what the quotient <span class="math notranslate nohighlight">\(q\)</span> records), so the work depends on the number of digits, not the size of <span class="math notranslate nohighlight">\(a/b\)</span>.</p>
+<p><strong>14.</strong> True. The pairs <span class="math notranslate nohighlight">\((a, b)\)</span> and <span class="math notranslate nohighlight">\((a - b, b)\)</span> have the same common divisors (Exercise 11). Repeating this subtraction <span class="math notranslate nohighlight">\(q\)</span> times is exactly one division with remainder, so Euclid’s Algorithm is a fast shortcut for repeated subtraction.</p>
+<p><strong>15.</strong> A reasonable conjecture is 10 divisions. The pair <span class="math notranslate nohighlight">\((144, 89)\)</span> needs exactly 10, and a search over all pairs with a 2-digit smaller number and <span class="math notranslate nohighlight">\(a &lt; 1000\)</span> finds nothing larger. Testing five pairs cannot establish this for all pairs; Lamé’s theorem gives the bound <span class="math notranslate nohighlight">\(5 \cdot 2 = 10\)</span>, and <span class="math notranslate nohighlight">\((144, 89)\)</span> shows it cannot be improved.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Hints for Python, Visualization, and Challenge problems</p>
+<p><strong>16.</strong> Append <code class="docutils literal notranslate"><span class="pre">q</span></code> to a list inside the loop; for <span class="math notranslate nohighlight">\((12378, 3054)\)</span> it is <span class="math notranslate nohighlight">\([4, 18, 1, 5, 1, 3]\)</span>.</p>
+<p><strong>17.</strong> Use <code class="docutils literal notranslate"><span class="pre">np.sort(gaps)[:int(0.95*len(gaps))]</span></code>. The gcd of the remaining 569 gaps is still 15, because plenty of gaps of 15, 30, 45, … remain and their gcd is 15. It would change only if every remaining gap were a multiple of a larger number such as 30.</p>
+<p><strong>18.</strong> Loop over all pairs, use <code class="docutils literal notranslate"><span class="pre">euclid</span></code>, and <code class="docutils literal notranslate"><span class="pre">max</span></code>. The most divisions is 10, reached by pairs such as <span class="math notranslate nohighlight">\((144, 89)\)</span> and <span class="math notranslate nohighlight">\((199, 144)\)</span>: consecutive Fibonacci numbers, or numbers built from them.</p>
+<p><strong>19.</strong> Use <code class="docutils literal notranslate"><span class="pre">np.random.default_rng(seed).integers(1,</span> <span class="pre">10**6,</span> <span class="pre">size=(2000,</span> <span class="pre">2))</span></code>; the points rise roughly linearly with the number of digits and stay below the line.</p>
+<p><strong>20.</strong> If <span class="math notranslate nohighlight">\(b \le a/2\)</span> then <span class="math notranslate nohighlight">\(r &lt; b \le a/2\)</span>. If <span class="math notranslate nohighlight">\(b &gt; a/2\)</span> then <span class="math notranslate nohighlight">\(a = 1\cdot b + r\)</span> with <span class="math notranslate nohighlight">\(r = a - b &lt; a/2\)</span>. So <span class="math notranslate nohighlight">\(r &lt; a/2\)</span> in both cases. Applying this to consecutive steps <span class="math notranslate nohighlight">\(r_k = q\,r_{k+1} + r_{k+2}\)</span> gives <span class="math notranslate nohighlight">\(r_{k+2} &lt; r_k/2\)</span>. After <span class="math notranslate nohighlight">\(2m\)</span> steps the remainder is below <span class="math notranslate nohighlight">\(a/2^m\)</span>, and a nonzero remainder is at least 1, so <span class="math notranslate nohighlight">\(m &lt; \log_2 a\)</span>. The number of divisions is therefore at most <span class="math notranslate nohighlight">\(2\log_2 a\)</span> plus a small constant.</p>
+<p><strong>21.</strong> Every gap is a multiple of <span class="math notranslate nohighlight">\(T\)</span>, so <span class="math notranslate nohighlight">\(T\)</span> divides every <span class="math notranslate nohighlight">\(g_i\)</span> and hence divides their gcd <span class="math notranslate nohighlight">\(G\)</span>. If the only gaps seen are 30, 60, and 90 (the odd-numbered readings were all lost), then <span class="math notranslate nohighlight">\(G = 30\)</span> while <span class="math notranslate nohighlight">\(T = 15\)</span>.</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>1.3.10 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p><strong>Euclid’s Algorithm</strong> computes <span class="math notranslate nohighlight">\(\gcd(a, b)\)</span> by repeating the Division Algorithm. The key is Lemma 1.3.1: if <span class="math notranslate nohighlight">\(a = qb + r\)</span>, then <span class="math notranslate nohighlight">\(\gcd(a, b) = \gcd(b, r)\)</span>, because the two pairs have exactly the same common divisors. The remainders decrease, so the process stops, and the last nonzero remainder is the gcd. The number of divisions grows in proportion to the number of digits of the inputs, with consecutive Fibonacci numbers as the slowest case. In Python, we implemented the algorithm, compared it with <code class="docutils literal notranslate"><span class="pre">math.gcd</span></code>, and saw that the step count stays well below the bound <span class="math notranslate nohighlight">\(5d\)</span> in 5,400 random trials. On a column of timestamps, <code class="docutils literal notranslate"><span class="pre">np.gcd.reduce</span></code> on the gaps recovers a sensor’s sampling interval, but a single noisy reading can destroy the answer unless the gaps are cleaned first.</p>
+<div class="note admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>In 60 seconds, explain to a classmate <em>why Euclid’s Algorithm gives the right answer</em>, using <span class="math notranslate nohighlight">\(\gcd(1071, 462)\)</span> as your example. Your explanation should include the sentence “the pairs have exactly the same common divisors” and say why that matters.</p>
+</div>
+<p><em>Parallel reading:</em> Burton, <em>Elementary Number Theory</em>, Section 2.4 (The Euclidean Algorithm); Rosen, <em>Elementary Number Theory and Its Applications</em>, Section 2.2 (The Euclidean algorithm).</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch01"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="02-division-algorithm.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">1.2 The Division Algorithm</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="04-linear-combinations.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">1.4 Linear Combinations</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-a-faster-method">1.3.1 Why a faster method?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-key-lemma">1.3.2 The key lemma</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">1.3.3 Euclid’s Algorithm</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">1.3.4 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-fast-is-it">1.3.5 How fast is it?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">1.3.6 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">1.3.7 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">1.3.8 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">1.3.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">1.3.10 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

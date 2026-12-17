@@ -1,0 +1,1165 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>4.1 Congruences and Solving Linear Recurrences &#8212; MTSC 317 Number Theory for Data Science</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "Q": "\\mathbb{Q}", "R": "\\mathbb{R}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch04/01-linear-recurrences';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="4.2 The Chinese Remainder Theorem" href="02-chinese-remainder-theorem.html" />
+    <link rel="prev" title="Unit 4: Congruence Classes" href="00-overview.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">MTSC 317 Number Theory for Data Science</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    MTSC 317 Number Theory for Data Science
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Lecture Notes</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch01/00-overview.html">Unit 1: Divisibility</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/01-gcd-lcm.html">1.1 GCD and LCM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/02-division-algorithm.html">1.2 The Division Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/03-euclidean-algorithm.html">1.3 Euclid’s Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/04-linear-combinations.html">1.4 Linear Combinations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/05-congruences.html">1.5 Congruences</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch02/00-overview.html">Unit 2: Prime Numbers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/01-fundamental-theorem.html">2.1 The Fundamental Theorem of Arithmetic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/02-unique-factorization.html">2.2 Unique Factorization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/03-infinitude-of-primes.html">2.3 The Infinitude of Primes</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch03/00-overview.html">Unit 3: Numerical Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/01-sum-of-divisors.html">3.1 The Sum of Divisors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/02-multiplicative-functions.html">3.2 Multiplicative Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/03-perfect-numbers.html">3.3 Perfect Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/04-mersenne-fermat.html">3.4 Mersenne and Fermat Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/05-euler-phi.html">3.5 Euler’s Phi Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/06-mobius-inversion.html">3.6 Möbius Inversion</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview.html">Unit 4: Congruence Classes</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">4.1 Congruences and Solving Linear Recurrences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-chinese-remainder-theorem.html">4.2 The Chinese Remainder Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-fermats-little-theorem.html">4.3 Fermat’s Little Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-eulers-theorem.html">4.4 Euler’s Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-primality.html">4.5 Primality Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06-public-key-cryptosystems.html">4.6 Public Key Cryptosystems</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch05/00-overview.html">Unit 5: Congruences of Higher Degree</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/01-polynomial-congruences.html">5.1 Polynomial Congruences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/02-prime-power-moduli.html">5.2 Prime Power Moduli</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/03-quadratic-residues.html">5.3 Quadratic Residues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/04-quadratic-reciprocity.html">5.4 Quadratic Reciprocity</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview.html">Unit 6: Theory over the Reals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/01-rational-and-irrational-numbers.html">6.1 Rational and Irrational Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/02-finite-continued-fractions.html">6.2 Finite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/03-infinite-continued-fractions.html">6.3 Infinite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/04-decimal-representation.html">6.4 Decimal Representation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/05-lagranges-theorem-and-primitive-roots.html">6.5 Lagrange’s Theorem and Primitive Roots</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview.html">Unit 7: Diophantine Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/01-pythagorean-triples.html">7.1 Pythagorean Triples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/02-sums-of-two-squares.html">7.2 Sums of Two Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/03-sums-of-four-squares.html">7.3 Sums of Four Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/04-sums-of-five-squares.html">7.4 Sums of Five Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/05-pells-equation.html">7.5 Pell’s Equation</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/amokorie/number-theory" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/ch04/01-linear-recurrences.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>4.1 Congruences and Solving Linear Recurrences</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#congruences-and-residue-classes">4.1.1 Congruences and residue classes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#solving-ax-equiv-b-pmod-m">4.1.2 Solving <span class="math notranslate nohighlight">\(ax \equiv b \pmod m\)</span></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#linear-recurrences-modulo-m">4.1.3 Linear recurrences modulo <span class="math notranslate nohighlight">\(m\)</span></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#when-does-a-recurrence-visit-every-residue">4.1.4 When does a recurrence visit every residue?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">4.1.5 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">4.1.6 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">4.1.7 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">4.1.8 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">4.1.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">4.1.10 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="congruences-and-solving-linear-recurrences">
+<h1>4.1 Congruences and Solving Linear Recurrences<a class="headerlink" href="#congruences-and-solving-linear-recurrences" title="Link to this heading">#</a></h1>
+<p>A clock reads 3 now. What does it read 100 hours from now? You do not count around the dial 100 times; you keep only the remainder after division by 12. That habit, keeping remainders and ignoring multiples, is the subject of Unit 4. This lecture introduces congruences and residue classes, solves the linear congruence <span class="math notranslate nohighlight">\(ax \equiv b \pmod m\)</span>, and then studies <em>linear recurrences modulo <span class="math notranslate nohighlight">\(m\)</span></em>, such as <span class="math notranslate nohighlight">\(x_{k+1} = (a x_k + c) \bmod m\)</span>. These recurrences are the engine inside many pseudo-random number generators, and the question “when does the sequence visit every value before repeating?” has a clean answer. This lecture also finally proves the claim from Lecture 3.5 that a probing stride coprime to the table size visits every slot.</p>
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>4.1.1 Congruences and residue classes</p></li>
+<li><p>4.1.2 Solving <span class="math notranslate nohighlight">\(ax \equiv b \pmod m\)</span></p></li>
+<li><p>4.1.3 Linear recurrences modulo <span class="math notranslate nohighlight">\(m\)</span></p></li>
+<li><p>4.1.4 When does a recurrence visit every residue?</p></li>
+<li><p>4.1.5 Do it by hand</p></li>
+<li><p>4.1.6 Counterexamples and flawed proofs</p></li>
+<li><p>4.1.7 Now do it in Python</p></li>
+<li><p>4.1.8 Data science connection</p></li>
+<li><p>4.1.9 Exercises</p></li>
+<li><p>4.1.10 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-lecture admonition">
+<p class="admonition-title">Objectives for this lecture</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>that <span class="math notranslate nohighlight">\(a \equiv b \pmod m\)</span> means <span class="math notranslate nohighlight">\(m \mid (a - b)\)</span>, and that congruence modulo <span class="math notranslate nohighlight">\(m\)</span> sorts the integers into exactly <span class="math notranslate nohighlight">\(m\)</span> residue classes;</p></li>
+<li><p>that congruences can be added, subtracted, and multiplied like equations, but that <em>cancelling</em> a common factor requires care;</p></li>
+<li><p>that <span class="math notranslate nohighlight">\(ax \equiv b \pmod m\)</span> has a solution exactly when <span class="math notranslate nohighlight">\(\gcd(a, m)\)</span> divides <span class="math notranslate nohighlight">\(b\)</span>, and then has exactly <span class="math notranslate nohighlight">\(\gcd(a, m)\)</span> solutions modulo <span class="math notranslate nohighlight">\(m\)</span>;</p></li>
+<li><p>that a sequence defined by a rule on residues must eventually repeat, because there are only <span class="math notranslate nohighlight">\(m\)</span> residues;</p></li>
+<li><p>that a stride <span class="math notranslate nohighlight">\(s\)</span> visits every residue modulo <span class="math notranslate nohighlight">\(m\)</span> if and only if <span class="math notranslate nohighlight">\(\gcd(s, m) = 1\)</span>;</p></li>
+<li><p>that a generator with the longest possible period can still be a poor source of randomness.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>decide whether a congruence statement is true and reduce it to a divisibility statement;</p></li>
+<li><p>solve a linear congruence by hand, or show that it has no solution;</p></li>
+<li><p>find a modular inverse with the Euclidean algorithm;</p></li>
+<li><p>write the closed form of <span class="math notranslate nohighlight">\(x_{k+1} \equiv a x_k + c \pmod m\)</span> and prove it by induction;</p></li>
+<li><p>write a two-column proof of a short congruence argument;</p></li>
+<li><p>state the Hull–Dobell conditions and test them against a brute-force period count in Python.</p></li>
+</ul>
+</div>
+<section id="congruences-and-residue-classes">
+<h2>4.1.1 Congruences and residue classes<a class="headerlink" href="#congruences-and-residue-classes" title="Link to this heading">#</a></h2>
+<div class="admonition-definition-4-1-1-congruence admonition">
+<p class="admonition-title">Definition 4.1.1 (Congruence)</p>
+<p>Let <span class="math notranslate nohighlight">\(m\)</span> be a positive integer. We say <span class="math notranslate nohighlight">\(a\)</span> is <strong>congruent to <span class="math notranslate nohighlight">\(b\)</span> modulo <span class="math notranslate nohighlight">\(m\)</span></strong>, written <span class="math notranslate nohighlight">\(a \equiv b \pmod m\)</span>, if <span class="math notranslate nohighlight">\(m \mid (a - b)\)</span>.</p>
+</div>
+<p>So <span class="math notranslate nohighlight">\(17 \equiv 5 \pmod{12}\)</span> because <span class="math notranslate nohighlight">\(12 \mid 12\)</span>, and <span class="math notranslate nohighlight">\(-3 \equiv 9 \pmod{12}\)</span> because <span class="math notranslate nohighlight">\(12 \mid -12\)</span>. Equivalently, <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> leave the same remainder when divided by <span class="math notranslate nohighlight">\(m\)</span>.</p>
+<div class="admonition-theorem-4-1-2-congruence-is-an-equivalence-relation admonition">
+<p class="admonition-title">Theorem 4.1.2 (Congruence is an equivalence relation)</p>
+<p>For every integer <span class="math notranslate nohighlight">\(m \ge 1\)</span> and all integers <span class="math notranslate nohighlight">\(a, b, c\)</span>: (i) <span class="math notranslate nohighlight">\(a \equiv a\)</span>; (ii) if <span class="math notranslate nohighlight">\(a \equiv b\)</span> then <span class="math notranslate nohighlight">\(b \equiv a\)</span>; (iii) if <span class="math notranslate nohighlight">\(a \equiv b\)</span> and <span class="math notranslate nohighlight">\(b \equiv c\)</span> then <span class="math notranslate nohighlight">\(a \equiv c\)</span> (all modulo <span class="math notranslate nohighlight">\(m\)</span>).</p>
+</div>
+<p><em>Proof.</em> (i) <span class="math notranslate nohighlight">\(a - a = 0 = m\cdot 0\)</span>. (ii) If <span class="math notranslate nohighlight">\(a - b = mk\)</span> then <span class="math notranslate nohighlight">\(b - a = m(-k)\)</span>. (iii) If <span class="math notranslate nohighlight">\(a - b = mk\)</span> and <span class="math notranslate nohighlight">\(b - c = m\ell\)</span>, then <span class="math notranslate nohighlight">\(a - c = m(k + \ell)\)</span>. <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
+<p>Because of this theorem the integers split into <strong>residue classes</strong>: the class of <span class="math notranslate nohighlight">\(a\)</span> is <span class="math notranslate nohighlight">\(\{a + mk : k \in \mathbb{Z}\}\)</span>. There are exactly <span class="math notranslate nohighlight">\(m\)</span> classes, with representatives <span class="math notranslate nohighlight">\(0, 1, \dots, m - 1\)</span> (the possible remainders on division by <span class="math notranslate nohighlight">\(m\)</span>). We write <span class="math notranslate nohighlight">\(\mathbb{Z}_m\)</span> for this set of classes.</p>
+<div class="admonition-theorem-4-1-3-arithmetic-of-congruences admonition">
+<p class="admonition-title">Theorem 4.1.3 (Arithmetic of congruences)</p>
+<p>If <span class="math notranslate nohighlight">\(a \equiv b \pmod m\)</span> and <span class="math notranslate nohighlight">\(c \equiv d \pmod m\)</span>, then <span class="math notranslate nohighlight">\(a + c \equiv b + d\)</span>, <span class="math notranslate nohighlight">\(a - c \equiv b - d\)</span>, and <span class="math notranslate nohighlight">\(ac \equiv bd \pmod m\)</span>. Consequently <span class="math notranslate nohighlight">\(a^k \equiv b^k \pmod m\)</span> for every <span class="math notranslate nohighlight">\(k \ge 0\)</span>.</p>
+</div>
+<p><em>Two-column proof (product).</em> Assume <span class="math notranslate nohighlight">\(a \equiv b\)</span> and <span class="math notranslate nohighlight">\(c \equiv d \pmod m\)</span>. Prove <span class="math notranslate nohighlight">\(ac \equiv bd \pmod m\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><span class="math notranslate nohighlight">\(a \equiv b \pmod m\)</span></p></td>
+<td><p>Given</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><span class="math notranslate nohighlight">\(c \equiv d \pmod m\)</span></p></td>
+<td><p>Given</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><span class="math notranslate nohighlight">\(a - b = mk\)</span> for some integer <span class="math notranslate nohighlight">\(k\)</span></p></td>
+<td><p>Step 1 and Definition 4.1.1</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><span class="math notranslate nohighlight">\(c - d = m\ell\)</span> for some integer <span class="math notranslate nohighlight">\(\ell\)</span></p></td>
+<td><p>Step 2 and Definition 4.1.1</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p><span class="math notranslate nohighlight">\(a = b + mk\)</span> and <span class="math notranslate nohighlight">\(c = d + m\ell\)</span></p></td>
+<td><p>Rearrange Steps 3 and 4</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p><span class="math notranslate nohighlight">\(ac = (b + mk)(d + m\ell)\)</span></p></td>
+<td><p>Multiply the two equations in Step 5</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p><span class="math notranslate nohighlight">\(ac = bd + m(b\ell + dk + mk\ell)\)</span></p></td>
+<td><p>Expand Step 6 and factor out <span class="math notranslate nohighlight">\(m\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p><span class="math notranslate nohighlight">\(ac - bd = m(b\ell + dk + mk\ell)\)</span></p></td>
+<td><p>Subtract <span class="math notranslate nohighlight">\(bd\)</span> from both sides of Step 7</p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p><span class="math notranslate nohighlight">\(b\ell + dk + mk\ell\)</span> is an integer</p></td>
+<td><p>Sums and products of integers are integers</p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p><span class="math notranslate nohighlight">\(m \mid (ac - bd)\)</span></p></td>
+<td><p>Step 8, Step 9, definition of divides</p></td>
+</tr>
+<tr class="row-even"><td><p>11</p></td>
+<td><p><span class="math notranslate nohighlight">\(ac \equiv bd \pmod m\)</span></p></td>
+<td><p>Step 10 and Definition 4.1.1</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The statement about powers follows by repeating the product rule (induction on <span class="math notranslate nohighlight">\(k\)</span>). The sum and difference rules have the same shape of proof; Exercise 9 asks for one as a two-column proof.</p>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Cancelling a factor that is not coprime to the modulus.</strong> <span class="math notranslate nohighlight">\(2\cdot 6 \equiv 2\cdot 0 \pmod{12}\)</span> is true, but cancelling the 2 would give <span class="math notranslate nohighlight">\(6 \equiv 0 \pmod{12}\)</span>, which is false. A common factor <span class="math notranslate nohighlight">\(c\)</span> can be cancelled only after dividing the modulus by <span class="math notranslate nohighlight">\(\gcd(c, m)\)</span> (Theorem 4.1.4): here <span class="math notranslate nohighlight">\(6 \equiv 0 \pmod{12/2}\)</span>, which is true.</p>
+<p><strong>Dividing both sides.</strong> There is no “<span class="math notranslate nohighlight">\(\div\)</span>” in modular arithmetic, only multiplication by an <em>inverse</em>, and an inverse exists only when the number is coprime to the modulus.</p>
+<p><strong>Reducing exponents mod <span class="math notranslate nohighlight">\(m\)</span>.</strong> <span class="math notranslate nohighlight">\(2^{5} \bmod 3\)</span> is not <span class="math notranslate nohighlight">\(2^{5 \bmod 3}\)</span>. Reduce the <em>base</em>, not the exponent. (Lecture 4.3 shows how exponents can be reduced.)</p>
+</div>
+<p><strong>Quick Check 1.</strong> Is <span class="math notranslate nohighlight">\(38 \equiv 14 \pmod 8\)</span>?</p>
+<p><strong>Quick Check 2.</strong> Find the remainder of <span class="math notranslate nohighlight">\(7^{100}\)</span> on division by 6.</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answers to Quick Checks</p>
+<p><strong>1.</strong> <span class="math notranslate nohighlight">\(38 - 14 = 24 = 8\cdot 3\)</span>, so yes.</p>
+<p><strong>2.</strong> <span class="math notranslate nohighlight">\(7 \equiv 1 \pmod 6\)</span>, so <span class="math notranslate nohighlight">\(7^{100} \equiv 1^{100} = 1 \pmod 6\)</span>. The remainder is 1.</p>
+</div>
+</section>
+<section id="solving-ax-equiv-b-pmod-m">
+<h2>4.1.2 Solving <span class="math notranslate nohighlight">\(ax \equiv b \pmod m\)</span><a class="headerlink" href="#solving-ax-equiv-b-pmod-m" title="Link to this heading">#</a></h2>
+<div class="admonition-theorem-4-1-4-linear-congruences admonition">
+<p class="admonition-title">Theorem 4.1.4 (Linear congruences)</p>
+<p>Let <span class="math notranslate nohighlight">\(g = \gcd(a, m)\)</span>. The congruence <span class="math notranslate nohighlight">\(ax \equiv b \pmod m\)</span> has a solution if and only if <span class="math notranslate nohighlight">\(g \mid b\)</span>. When <span class="math notranslate nohighlight">\(g \mid b\)</span> and <span class="math notranslate nohighlight">\(x_0\)</span> is one solution, the solutions are exactly <span class="math notranslate nohighlight">\(x \equiv x_0 \pmod{m/g}\)</span>, so there are exactly <span class="math notranslate nohighlight">\(g\)</span> different solutions modulo <span class="math notranslate nohighlight">\(m\)</span>.</p>
+</div>
+<p><em>Two-column proof (existence part).</em> Prove: <span class="math notranslate nohighlight">\(ax \equiv b \pmod m\)</span> is solvable if and only if <span class="math notranslate nohighlight">\(g \mid b\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><span class="math notranslate nohighlight">\(ax \equiv b \pmod m\)</span> means <span class="math notranslate nohighlight">\(ax - b = my\)</span> for some integer <span class="math notranslate nohighlight">\(y\)</span></p></td>
+<td><p>Definition 4.1.1</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>So <span class="math notranslate nohighlight">\(ax - my = b\)</span></p></td>
+<td><p>Rearrange Step 1</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><span class="math notranslate nohighlight">\((\Rightarrow)\)</span> If a solution <span class="math notranslate nohighlight">\(x\)</span> exists, then <span class="math notranslate nohighlight">\(g \mid a\)</span> and <span class="math notranslate nohighlight">\(g \mid m\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(g = \gcd(a, m)\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>Hence <span class="math notranslate nohighlight">\(g \mid ax - my\)</span>, that is, <span class="math notranslate nohighlight">\(g \mid b\)</span></p></td>
+<td><p>Step 2, Step 3, divisibility of linear combinations</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p><span class="math notranslate nohighlight">\((\Leftarrow)\)</span> Suppose <span class="math notranslate nohighlight">\(g \mid b\)</span>, say <span class="math notranslate nohighlight">\(b = g b'\)</span></p></td>
+<td><p>Assumption</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>There are integers <span class="math notranslate nohighlight">\(s, t\)</span> with <span class="math notranslate nohighlight">\(as + mt = g\)</span></p></td>
+<td><p>Bézout’s identity (Lecture 1)</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>Multiply by <span class="math notranslate nohighlight">\(b'\)</span>: <span class="math notranslate nohighlight">\(a(sb') + m(tb') = gb' = b\)</span></p></td>
+<td><p>Step 6 and Step 5</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p>So <span class="math notranslate nohighlight">\(x = sb'\)</span> satisfies <span class="math notranslate nohighlight">\(ax \equiv b \pmod m\)</span></p></td>
+<td><p>Step 7 and Definition 4.1.1</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Proof of the count.</em> Let <span class="math notranslate nohighlight">\(x_0\)</span> be a solution. If <span class="math notranslate nohighlight">\(x\)</span> is another, then <span class="math notranslate nohighlight">\(a(x - x_0) \equiv 0 \pmod m\)</span>, so <span class="math notranslate nohighlight">\(m \mid a(x - x_0)\)</span>. Divide by <span class="math notranslate nohighlight">\(g\)</span>: <span class="math notranslate nohighlight">\(\tfrac{m}{g} \mid \tfrac{a}{g}(x - x_0)\)</span>, and <span class="math notranslate nohighlight">\(\gcd(m/g, a/g) = 1\)</span>, so Euclid’s Lemma gives <span class="math notranslate nohighlight">\(\tfrac{m}{g} \mid (x - x_0)\)</span>. Conversely every <span class="math notranslate nohighlight">\(x \equiv x_0 \pmod{m/g}\)</span> works. The integers in <span class="math notranslate nohighlight">\(0, \dots, m - 1\)</span> that are congruent to <span class="math notranslate nohighlight">\(x_0\)</span> modulo <span class="math notranslate nohighlight">\(m/g\)</span> number <span class="math notranslate nohighlight">\(g\)</span>. <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
+<p><strong>Special case: inverses.</strong> If <span class="math notranslate nohighlight">\(\gcd(a, m) = 1\)</span> then <span class="math notranslate nohighlight">\(ax \equiv 1 \pmod m\)</span> has exactly one solution modulo <span class="math notranslate nohighlight">\(m\)</span>. We call it the <strong>inverse</strong> of <span class="math notranslate nohighlight">\(a\)</span> and write <span class="math notranslate nohighlight">\(a^{-1}\)</span>. Then <span class="math notranslate nohighlight">\(ax \equiv b\)</span> has the unique solution <span class="math notranslate nohighlight">\(x \equiv a^{-1}b\)</span>.</p>
+<p><strong>Example 4.1.1.</strong> Solve <span class="math notranslate nohighlight">\(7x \equiv 3 \pmod{20}\)</span>. Since <span class="math notranslate nohighlight">\(\gcd(7, 20) = 1\)</span>, there is one solution. The Euclidean algorithm gives <span class="math notranslate nohighlight">\(20 = 2\cdot 7 + 6\)</span>, <span class="math notranslate nohighlight">\(7 = 1\cdot 6 + 1\)</span>, so <span class="math notranslate nohighlight">\(1 = 7 - 6 = 7 - (20 - 2\cdot 7) = 3\cdot 7 - 20\)</span>. So <span class="math notranslate nohighlight">\(7^{-1} \equiv 3\)</span>, and <span class="math notranslate nohighlight">\(x \equiv 3\cdot 3 = 9 \pmod{20}\)</span>. Check: <span class="math notranslate nohighlight">\(7\cdot 9 = 63 = 3 + 60\)</span>. ✓</p>
+<p><strong>Example 4.1.2.</strong> Solve <span class="math notranslate nohighlight">\(6x \equiv 9 \pmod{15}\)</span>. Here <span class="math notranslate nohighlight">\(g = 3 \mid 9\)</span>, so there are 3 solutions mod 15. Divide everything by 3: <span class="math notranslate nohighlight">\(2x \equiv 3 \pmod 5\)</span>, so <span class="math notranslate nohighlight">\(x \equiv 3\cdot 3 = 9 \equiv 4 \pmod 5\)</span>. The solutions mod 15 are <span class="math notranslate nohighlight">\(x = 4, 9, 14\)</span>.</p>
+<p><strong>Example 4.1.3.</strong> Solve <span class="math notranslate nohighlight">\(4x \equiv 6 \pmod{10}\)</span> and <span class="math notranslate nohighlight">\(4x \equiv 5 \pmod{10}\)</span>. For the first, <span class="math notranslate nohighlight">\(g = 2 \mid 6\)</span>, so <span class="math notranslate nohighlight">\(2x \equiv 3 \pmod 5\)</span>, giving <span class="math notranslate nohighlight">\(x \equiv 4 \pmod 5\)</span>, that is <span class="math notranslate nohighlight">\(x = 4, 9\)</span>. For the second, <span class="math notranslate nohighlight">\(g = 2 \nmid 5\)</span>: no solution (the left side is always even and 5 is odd).</p>
+</section>
+<section id="linear-recurrences-modulo-m">
+<h2>4.1.3 Linear recurrences modulo <span class="math notranslate nohighlight">\(m\)</span><a class="headerlink" href="#linear-recurrences-modulo-m" title="Link to this heading">#</a></h2>
+<p>A <strong>linear recurrence modulo <span class="math notranslate nohighlight">\(m\)</span></strong> builds a sequence by repeating one rule on residues:
+$<span class="math notranslate nohighlight">\(x_{k+1} \equiv a\,x_k + c \pmod m,\qquad x_0 \text{ given}.\)</span><span class="math notranslate nohighlight">\(
+Here \)</span>a<span class="math notranslate nohighlight">\( is the multiplier and \)</span>c<span class="math notranslate nohighlight">\( the increment. If \)</span>c = 0<span class="math notranslate nohighlight">\( the recurrence is *multiplicative*; if \)</span>a = 1<span class="math notranslate nohighlight">\( it is a *stride* (add \)</span>c$ each time).</p>
+<div class="admonition-theorem-4-1-5-closed-form admonition">
+<p class="admonition-title">Theorem 4.1.5 (Closed form)</p>
+<p>If <span class="math notranslate nohighlight">\(x_{k+1} \equiv a x_k + c \pmod m\)</span>, then for all <span class="math notranslate nohighlight">\(k \ge 0\)</span>,
+$<span class="math notranslate nohighlight">\(x_k \equiv a^k x_0 + c\,(1 + a + a^2 + \cdots + a^{k-1}) \pmod m.\)</span>$</p>
+</div>
+<p><em>Two-column proof (induction on <span class="math notranslate nohighlight">\(k\)</span>).</em></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>For <span class="math notranslate nohighlight">\(k = 0\)</span> the right side is <span class="math notranslate nohighlight">\(a^0x_0 + c\cdot 0 = x_0\)</span> (an empty sum is 0)</p></td>
+<td><p>Computation</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>So the formula holds for <span class="math notranslate nohighlight">\(k = 0\)</span></p></td>
+<td><p>Step 1</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>Assume <span class="math notranslate nohighlight">\(x_k \equiv a^k x_0 + c(1 + a + \cdots + a^{k-1})\)</span></p></td>
+<td><p>Induction hypothesis</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><span class="math notranslate nohighlight">\(x_{k+1} \equiv a x_k + c\)</span></p></td>
+<td><p>The recurrence</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p><span class="math notranslate nohighlight">\(x_{k+1} \equiv a\big(a^k x_0 + c(1 + \cdots + a^{k-1})\big) + c\)</span></p></td>
+<td><p>Step 3 substituted into Step 4, valid by Theorem 4.1.3</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p><span class="math notranslate nohighlight">\(x_{k+1} \equiv a^{k+1}x_0 + c(a + a^2 + \cdots + a^{k}) + c\)</span></p></td>
+<td><p>Distribute <span class="math notranslate nohighlight">\(a\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p><span class="math notranslate nohighlight">\(x_{k+1} \equiv a^{k+1}x_0 + c(1 + a + \cdots + a^{k})\)</span></p></td>
+<td><p>Combine the lone <span class="math notranslate nohighlight">\(c\)</span> with the sum</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p>The formula holds for all <span class="math notranslate nohighlight">\(k \ge 0\)</span></p></td>
+<td><p>Steps 2 and 7, principle of induction</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Periodicity.</strong> The rule depends only on the current residue, and there are only <span class="math notranslate nohighlight">\(m\)</span> residues. So among <span class="math notranslate nohighlight">\(x_0, x_1, \dots, x_m\)</span> two must be equal (the pigeonhole principle), and from the first repeated value onward the sequence repeats forever. The <strong>period</strong> is the length of the repeating block. We say the recurrence has <strong>full period</strong> if the period is <span class="math notranslate nohighlight">\(m\)</span>, that is, every residue appears exactly once per cycle.</p>
+<div class="admonition-theorem-4-1-6-a-full-period-map-is-a-single-cycle admonition">
+<p class="admonition-title">Theorem 4.1.6 (A full-period map is a single cycle)</p>
+<p>If <span class="math notranslate nohighlight">\(\gcd(a, m) = 1\)</span>, the map <span class="math notranslate nohighlight">\(x \mapsto ax + c \pmod m\)</span> is a bijection on <span class="math notranslate nohighlight">\(\{0, 1, \dots, m - 1\}\)</span>, and therefore every starting value lies on a cycle (the sequence is purely periodic, with no lead-in).</p>
+</div>
+<p><em>Proof.</em> Given <span class="math notranslate nohighlight">\(y\)</span>, the congruence <span class="math notranslate nohighlight">\(ax + c \equiv y\)</span> is <span class="math notranslate nohighlight">\(ax \equiv y - c\)</span>, which by Theorem 4.1.4 has exactly one solution since <span class="math notranslate nohighlight">\(\gcd(a, m) = 1\)</span>. So every value has exactly one preimage, and the map is a bijection. In a bijection on a finite set, following the map from <span class="math notranslate nohighlight">\(x_0\)</span> must return to <span class="math notranslate nohighlight">\(x_0\)</span> (otherwise two different values would map to the first repeated value). <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
+</section>
+<section id="when-does-a-recurrence-visit-every-residue">
+<h2>4.1.4 When does a recurrence visit every residue?<a class="headerlink" href="#when-does-a-recurrence-visit-every-residue" title="Link to this heading">#</a></h2>
+<div class="admonition-theorem-4-1-7-strides admonition">
+<p class="admonition-title">Theorem 4.1.7 (Strides)</p>
+<p>Let <span class="math notranslate nohighlight">\(s\)</span> and <span class="math notranslate nohighlight">\(m \ge 1\)</span> be integers. The sequence <span class="math notranslate nohighlight">\(0, s, 2s, 3s, \dots \pmod m\)</span> visits every residue modulo <span class="math notranslate nohighlight">\(m\)</span> if and only if <span class="math notranslate nohighlight">\(\gcd(s, m) = 1\)</span>. In general it visits exactly <span class="math notranslate nohighlight">\(m/\gcd(s, m)\)</span> residues.</p>
+</div>
+<p><em>Two-column proof.</em> Prove: the sequence <span class="math notranslate nohighlight">\(x_k = ks \bmod m\)</span> visits every residue <span class="math notranslate nohighlight">\(\iff \gcd(s, m) = 1\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>The sequence visits the residue <span class="math notranslate nohighlight">\(r\)</span> if and only if <span class="math notranslate nohighlight">\(ks \equiv r \pmod m\)</span> for some <span class="math notranslate nohighlight">\(k\)</span></p></td>
+<td><p>Definition of the sequence</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>That is a linear congruence in the unknown <span class="math notranslate nohighlight">\(k\)</span></p></td>
+<td><p>Form <span class="math notranslate nohighlight">\(sk \equiv r \pmod m\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>Let <span class="math notranslate nohighlight">\(g = \gcd(s, m)\)</span>. It is solvable iff <span class="math notranslate nohighlight">\(g \mid r\)</span></p></td>
+<td><p>Theorem 4.1.4</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><span class="math notranslate nohighlight">\((\Leftarrow)\)</span> If <span class="math notranslate nohighlight">\(g = 1\)</span> then <span class="math notranslate nohighlight">\(g \mid r\)</span> for every <span class="math notranslate nohighlight">\(r\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1\)</span> divides every integer</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>So every residue is visited</p></td>
+<td><p>Steps 3 and 4</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p><span class="math notranslate nohighlight">\((\Rightarrow)\)</span> If every residue is visited, then in particular <span class="math notranslate nohighlight">\(r = 1\)</span> is visited</p></td>
+<td><p>Hypothesis</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>By Step 3, <span class="math notranslate nohighlight">\(g \mid 1\)</span></p></td>
+<td><p>Step 3 with <span class="math notranslate nohighlight">\(r = 1\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p>So <span class="math notranslate nohighlight">\(g = 1\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(g\)</span> is a positive integer dividing 1</p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p>In general the visited residues are the multiples of <span class="math notranslate nohighlight">\(g\)</span> in <span class="math notranslate nohighlight">\(0, \dots, m - 1\)</span></p></td>
+<td><p>Step 3</p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p>There are <span class="math notranslate nohighlight">\(m/g\)</span> multiples of <span class="math notranslate nohighlight">\(g\)</span> in that range</p></td>
+<td><p>Count: <span class="math notranslate nohighlight">\(0, g, 2g, \dots, m - g\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>This is exactly the claim used in Lecture 3.5: a probing stride visits every slot of a hash table of size <span class="math notranslate nohighlight">\(m\)</span> if and only if it is coprime to <span class="math notranslate nohighlight">\(m\)</span>.</p>
+<div class="admonition-theorem-4-1-8-hulldobell-stated-without-proof admonition">
+<p class="admonition-title">Theorem 4.1.8 (Hull–Dobell, stated without proof)</p>
+<p>The recurrence <span class="math notranslate nohighlight">\(x_{k+1} \equiv a x_k + c \pmod m\)</span> has full period <span class="math notranslate nohighlight">\(m\)</span> (for every starting value) if and only if all three conditions hold:</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(\gcd(c, m) = 1\)</span>;</p></li>
+<li><p><span class="math notranslate nohighlight">\(a - 1\)</span> is divisible by every prime that divides <span class="math notranslate nohighlight">\(m\)</span>;</p></li>
+<li><p>if <span class="math notranslate nohighlight">\(4 \mid m\)</span>, then <span class="math notranslate nohighlight">\(4 \mid (a - 1)\)</span>.</p></li>
+</ol>
+</div>
+<p>We will not prove this theorem here (the proof is a careful induction on prime powers, and you can find it in treatments of pseudo-random number generation). Instead, Section 4.1.7 tests it against a brute-force count on every <span class="math notranslate nohighlight">\((m, a, c)\)</span> with <span class="math notranslate nohighlight">\(m \le 64\)</span>. Remember what that test is: <em>evidence for <span class="math notranslate nohighlight">\(m \le 64\)</span></em>, not a proof for all <span class="math notranslate nohighlight">\(m\)</span>.</p>
+</section>
+<section id="do-it-by-hand">
+<h2>4.1.5 Do it by hand<a class="headerlink" href="#do-it-by-hand" title="Link to this heading">#</a></h2>
+<p><strong>Example 4.1.4.</strong> Find the sequence <span class="math notranslate nohighlight">\(x_{k+1} \equiv 5x_k + 3 \pmod{16}\)</span> with <span class="math notranslate nohighlight">\(x_0 = 0\)</span>. Compute: <span class="math notranslate nohighlight">\(0, 3, 18 \bmod 16 = 2, 13, 68 \bmod 16 = 4, 23 \bmod 16 = 7, 38 \bmod 16 = 6, 33 \bmod 16 = 1, 8, 43 \bmod 16 = 11, 58 \bmod 16 = 10, 53 \bmod 16 = 5, 28 \bmod 16 = 12, 63 \bmod 16 = 15, 78 \bmod 16 = 14, 73 \bmod 16 = 9, 48 \bmod 16 = 0\)</span>. That is 16 distinct values before returning to 0: full period. Hull–Dobell agrees: <span class="math notranslate nohighlight">\(\gcd(3, 16) = 1\)</span>; the only prime dividing 16 is 2 and <span class="math notranslate nohighlight">\(2 \mid 4\)</span>; and <span class="math notranslate nohighlight">\(4 \mid 16\)</span> requires <span class="math notranslate nohighlight">\(4 \mid 4\)</span> ✓.</p>
+<p><strong>Example 4.1.5.</strong> For <span class="math notranslate nohighlight">\(x_{k+1} \equiv 3x_k + 1 \pmod{10}\)</span>, <span class="math notranslate nohighlight">\(x_0 = 0\)</span>: <span class="math notranslate nohighlight">\(0, 1, 4, 3, 0\)</span>, period 4. Hull–Dobell fails: the prime 5 divides 10 but <span class="math notranslate nohighlight">\(5 \nmid (3 - 1) = 2\)</span>. So the period cannot be 10 (it is 4).</p>
+<p><strong>Example 4.1.6 (Stride).</strong> <span class="math notranslate nohighlight">\(x_k = 6k \bmod 15\)</span>: <span class="math notranslate nohighlight">\(0, 6, 12, 3, 9, 0\)</span>. Since <span class="math notranslate nohighlight">\(\gcd(6, 15) = 3\)</span>, only <span class="math notranslate nohighlight">\(15/3 = 5\)</span> residues are visited: the multiples of 3.</p>
+</section>
+<section id="counterexamples-and-flawed-proofs">
+<h2>4.1.6 Counterexamples and flawed proofs<a class="headerlink" href="#counterexamples-and-flawed-proofs" title="Link to this heading">#</a></h2>
+<div class="admonition-where-is-the-error admonition">
+<p class="admonition-title">Where is the error?</p>
+<p>A student argues: <em>“<span class="math notranslate nohighlight">\(12 \equiv 4 \pmod 8\)</span>, and <span class="math notranslate nohighlight">\(12 = 3\cdot 4\)</span> and <span class="math notranslate nohighlight">\(4 = 1\cdot 4\)</span>, so cancelling the 4 gives <span class="math notranslate nohighlight">\(3 \equiv 1 \pmod 8\)</span>.”</em></p>
+<p><strong>What is wrong?</strong> The factor <span class="math notranslate nohighlight">\(4\)</span> is not coprime to 8 (<span class="math notranslate nohighlight">\(\gcd(4, 8) = 4\)</span>). The correct cancellation is <span class="math notranslate nohighlight">\(3 \equiv 1 \pmod{8/4}\)</span>, that is, <span class="math notranslate nohighlight">\(3 \equiv 1 \pmod 2\)</span>, which is true. Modulo 8 itself, <span class="math notranslate nohighlight">\(3 \not\equiv 1\)</span> since <span class="math notranslate nohighlight">\(8 \nmid 2\)</span>.</p>
+</div>
+<p><strong>Is it true?</strong> “If <span class="math notranslate nohighlight">\(m\)</span> is large, then <span class="math notranslate nohighlight">\(x_{k+1} = (ax_k + c) \bmod m\)</span> has a long period.” False: with <span class="math notranslate nohighlight">\(m = 2^{31}\)</span>, the choice <span class="math notranslate nohighlight">\(a = 2\)</span>, <span class="math notranslate nohighlight">\(c = 0\)</span>, <span class="math notranslate nohighlight">\(x_0 = 1\)</span> gives <span class="math notranslate nohighlight">\(1, 2, 4, \dots, 2^{30}, 0, 0, \dots\)</span>, which hits 0 and stays there.</p>
+<p><strong>Is it true?</strong> “A generator with full period produces good random numbers.” False. <span class="math notranslate nohighlight">\(x_{k+1} = (x_k + 1) \bmod m\)</span> has full period <span class="math notranslate nohighlight">\(m\)</span> (take <span class="math notranslate nohighlight">\(a = 1\)</span>, <span class="math notranslate nohighlight">\(c = 1\)</span>), but it counts <span class="math notranslate nohighlight">\(0, 1, 2, \dots\)</span>. The period is a <em>necessary</em> feature of a good generator, never a sufficient one.</p>
+</section>
+<section id="now-do-it-in-python">
+<h2>4.1.7 Now do it in Python<a class="headerlink" href="#now-do-it-in-python" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">period</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">x0</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Length of the cycle that the sequence x -&gt; (a*x + c) % m falls into."""</span>
+    <span class="n">seen</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">i</span> <span class="o">=</span> <span class="p">{},</span> <span class="n">x0</span><span class="p">,</span> <span class="mi">0</span>
+    <span class="k">while</span> <span class="n">x</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">seen</span><span class="p">:</span>
+        <span class="n">seen</span><span class="p">[</span><span class="n">x</span><span class="p">]</span> <span class="o">=</span> <span class="n">i</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="p">(</span><span class="n">a</span> <span class="o">*</span> <span class="n">x</span> <span class="o">+</span> <span class="n">c</span><span class="p">)</span> <span class="o">%</span> <span class="n">m</span>
+        <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">i</span> <span class="o">-</span> <span class="n">seen</span><span class="p">[</span><span class="n">x</span><span class="p">]</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">prime_factors</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="n">s</span><span class="p">,</span> <span class="n">p</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(),</span> <span class="mi">2</span>
+    <span class="k">while</span> <span class="n">p</span> <span class="o">*</span> <span class="n">p</span> <span class="o">&lt;=</span> <span class="n">n</span><span class="p">:</span>
+        <span class="k">while</span> <span class="n">n</span> <span class="o">%</span> <span class="n">p</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">s</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">p</span><span class="p">);</span> <span class="n">n</span> <span class="o">//=</span> <span class="n">p</span>
+        <span class="n">p</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span> <span class="n">s</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">s</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">hull_dobell</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">c</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">gcd</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span>
+            <span class="ow">and</span> <span class="nb">all</span><span class="p">((</span><span class="n">a</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="n">p</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">prime_factors</span><span class="p">(</span><span class="n">m</span><span class="p">))</span>
+            <span class="ow">and</span> <span class="p">(</span><span class="n">m</span> <span class="o">%</span> <span class="mi">4</span> <span class="o">!=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="p">(</span><span class="n">a</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="mi">4</span> <span class="o">==</span> <span class="mi">0</span><span class="p">))</span>
+
+<span class="c1"># 1. Example 4.1.4 and the inverse from Example 4.1.1</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"x_0..x_16 for 5x+3 mod 16:"</span><span class="p">,</span> <span class="p">[(</span><span class="mi">5</span><span class="o">**</span><span class="n">k</span> <span class="o">*</span> <span class="mi">0</span> <span class="o">+</span> <span class="mi">3</span> <span class="o">*</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">5</span><span class="o">**</span><span class="n">j</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">k</span><span class="p">)))</span> <span class="o">%</span> <span class="mi">16</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">17</span><span class="p">)])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"period:"</span><span class="p">,</span> <span class="n">period</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"| inverse of 7 mod 20:"</span><span class="p">,</span> <span class="nb">pow</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">20</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"solutions of 6x = 9 (mod 15):"</span><span class="p">,</span> <span class="p">[</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span> <span class="k">if</span> <span class="p">(</span><span class="mi">6</span> <span class="o">*</span> <span class="n">x</span> <span class="o">-</span> <span class="mi">9</span><span class="p">)</span> <span class="o">%</span> <span class="mi">15</span> <span class="o">==</span> <span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"stride 6 mod 15 visits:"</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">({(</span><span class="mi">6</span> <span class="o">*</span> <span class="n">k</span><span class="p">)</span> <span class="o">%</span> <span class="mi">15</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">15</span><span class="p">)}))</span>
+
+<span class="c1"># 2. Hull-Dobell against brute force for every (m, a, c) with m &lt;= 64</span>
+<span class="n">checked</span> <span class="o">=</span> <span class="n">full</span> <span class="o">=</span> <span class="n">mismatches</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">65</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">m</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">m</span><span class="p">):</span>
+            <span class="n">f</span> <span class="o">=</span> <span class="n">period</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span> <span class="o">==</span> <span class="n">m</span>
+            <span class="n">checked</span> <span class="o">+=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">full</span> <span class="o">+=</span> <span class="n">f</span><span class="p">;</span> <span class="n">mismatches</span> <span class="o">+=</span> <span class="p">(</span><span class="n">f</span> <span class="o">!=</span> <span class="n">hull_dobell</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">c</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"triples checked:"</span><span class="p">,</span> <span class="n">checked</span><span class="p">,</span> <span class="s2">"| full period:"</span><span class="p">,</span> <span class="n">full</span><span class="p">,</span> <span class="s2">"| disagreements with Hull-Dobell:"</span><span class="p">,</span> <span class="n">mismatches</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The first line confirms Example 4.1.4: the 16 values before the sequence returns to 0 are all different, and the period is 16. The brute-force check covers all 89,439 triples <span class="math notranslate nohighlight">\((m, a, c)\)</span> with <span class="math notranslate nohighlight">\(2 \le m \le 64\)</span> and <span class="math notranslate nohighlight">\(0 \le a, c &lt; m\)</span>; 2,843 of them have full period, and Hull–Dobell agrees with the brute-force answer on every one (0 disagreements).</p>
+<p><strong>Stride theorem, checked.</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">bad</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">61</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">m</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">visited</span> <span class="o">=</span> <span class="nb">len</span><span class="p">({(</span><span class="n">k</span> <span class="o">*</span> <span class="n">s</span><span class="p">)</span> <span class="o">%</span> <span class="n">m</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">m</span><span class="p">)})</span>
+        <span class="n">bad</span> <span class="o">+=</span> <span class="p">(</span><span class="n">visited</span> <span class="o">!=</span> <span class="n">m</span> <span class="o">//</span> <span class="n">math</span><span class="o">.</span><span class="n">gcd</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">m</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"pairs (m, s) with m &lt;= 60 where #visited != m/gcd:"</span><span class="p">,</span> <span class="n">bad</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>No exceptions for <span class="math notranslate nohighlight">\(m \le 60\)</span>, matching Theorem 4.1.7.</p>
+<p><strong>A famous bad generator.</strong> The generator RANDU used <span class="math notranslate nohighlight">\(x_{k+1} = 65539\,x_k \bmod 2^{31}\)</span>. Since <span class="math notranslate nohighlight">\(65539 = 2^{16} + 3\)</span>, we get <span class="math notranslate nohighlight">\(65539^2 = 2^{32} + 6\cdot 2^{16} + 9 \equiv 6\cdot 65539 - 9 \pmod{2^{31}}\)</span> (because <span class="math notranslate nohighlight">\(6\cdot 65539 = 6\cdot 2^{16} + 18\)</span>). Hence every value is a fixed function of the previous two: <span class="math notranslate nohighlight">\(x_{k+2} \equiv 6x_{k+1} - 9x_k \pmod{2^{31}}\)</span>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">a</span><span class="p">,</span> <span class="n">m</span> <span class="o">=</span> <span class="mi">65539</span><span class="p">,</span> <span class="mi">2</span><span class="o">**</span><span class="mi">31</span>
+<span class="n">xs</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1001</span><span class="p">):</span>
+    <span class="n">xs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">a</span> <span class="o">*</span> <span class="n">xs</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">%</span> <span class="n">m</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"x_{k+2} = 6 x_{k+1} - 9 x_k (mod 2^31) for k &lt; 1000:"</span><span class="p">,</span>
+      <span class="nb">all</span><span class="p">((</span><span class="n">xs</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="mi">2</span><span class="p">]</span> <span class="o">-</span> <span class="mi">6</span> <span class="o">*</span> <span class="n">xs</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="mi">9</span> <span class="o">*</span> <span class="n">xs</span><span class="p">[</span><span class="n">k</span><span class="p">])</span> <span class="o">%</span> <span class="n">m</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1000</span><span class="p">)))</span>
+</pre></div>
+</div>
+<p>The relation holds on all 1,000 tests, and we just proved it for all <span class="math notranslate nohighlight">\(k\)</span>. Three consecutive “random” values therefore satisfy a fixed linear relation, which is the reason RANDU’s triples of consecutive values fall on a small number of planes.</p>
+</section>
+<section id="data-science-connection">
+<h2>4.1.8 Data science connection<a class="headerlink" href="#data-science-connection" title="Link to this heading">#</a></h2>
+<p>Simulations, bootstrap resampling, and train/test splits all depend on pseudo-random streams. Reproducibility means that anyone who knows the seed <span class="math notranslate nohighlight">\(x_0\)</span> and the three numbers <span class="math notranslate nohighlight">\((m, a, c)\)</span> can regenerate the same stream, which is why the recurrence is valuable and why the choice of <span class="math notranslate nohighlight">\((m, a, c)\)</span> matters.</p>
+<p>The simulated file <code class="docutils literal notranslate"><span class="pre">lcg_configs.csv</span></code> lists 300 candidate generator settings (columns <code class="docutils literal notranslate"><span class="pre">modulus</span></code>, <code class="docutils literal notranslate"><span class="pre">multiplier</span></code>, <code class="docutils literal notranslate"><span class="pre">increment</span></code>). Your task as the data analyst: which settings are <em>safe</em> in the sense that they have full period?</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">cfg</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"../data/lcg_configs.csv"</span><span class="p">)</span>
+<span class="n">cfg</span><span class="p">[</span><span class="s2">"period"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">period</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">modulus</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">multiplier</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">increment</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">cfg</span><span class="o">.</span><span class="n">itertuples</span><span class="p">()]</span>
+<span class="n">cfg</span><span class="p">[</span><span class="s2">"full"</span><span class="p">]</span> <span class="o">=</span> <span class="n">cfg</span><span class="o">.</span><span class="n">period</span> <span class="o">==</span> <span class="n">cfg</span><span class="o">.</span><span class="n">modulus</span>
+<span class="n">cfg</span><span class="p">[</span><span class="s2">"hd"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">hull_dobell</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">modulus</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">multiplier</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">increment</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">cfg</span><span class="o">.</span><span class="n">itertuples</span><span class="p">()]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"configs with full period:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">full</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">"of"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">cfg</span><span class="p">),</span> <span class="s2">"| Hull-Dobell agrees on:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">((</span><span class="n">cfg</span><span class="o">.</span><span class="n">full</span> <span class="o">==</span> <span class="n">cfg</span><span class="o">.</span><span class="n">hd</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"first four configs (modulus, multiplier, increment, period):"</span><span class="p">,</span>
+      <span class="n">cfg</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">4</span><span class="p">)[[</span><span class="s2">"modulus"</span><span class="p">,</span> <span class="s2">"multiplier"</span><span class="p">,</span> <span class="s2">"increment"</span><span class="p">,</span> <span class="s2">"period"</span><span class="p">]]</span><span class="o">.</span><span class="n">values</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+<span class="n">by_mod</span> <span class="o">=</span> <span class="n">cfg</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"modulus"</span><span class="p">)</span><span class="o">.</span><span class="n">full</span><span class="o">.</span><span class="n">agg</span><span class="p">([</span><span class="s2">"sum"</span><span class="p">,</span> <span class="s2">"count"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">by_mod</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"median period / modulus:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">((</span><span class="n">cfg</span><span class="o">.</span><span class="n">period</span> <span class="o">/</span> <span class="n">cfg</span><span class="o">.</span><span class="n">modulus</span><span class="p">)</span><span class="o">.</span><span class="n">median</span><span class="p">()),</span> <span class="mi">3</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>Only 27 of the 300 settings (9%) have full period, and Hull–Dobell identifies exactly these 27. No setting with modulus 210, 360, 500, or 1000 is full-period here: those moduli have odd prime factors 3, 5, 7, so the multiplier would have to satisfy <span class="math notranslate nohighlight">\(a \equiv 1\)</span> modulo all of them, which a randomly chosen <span class="math notranslate nohighlight">\(a\)</span> almost never does. The four hand-picked settings at the top of the file all have full period. Among all 300 settings the median period is only about 6% of the modulus, so a randomly chosen setting typically wastes most of its residues.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">serial_pairs</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">x0</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">n</span> <span class="ow">or</span> <span class="n">m</span>
+    <span class="n">x</span><span class="p">,</span> <span class="n">out</span> <span class="o">=</span> <span class="n">x0</span><span class="p">,</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">x</span><span class="p">);</span> <span class="n">x</span> <span class="o">=</span> <span class="p">(</span><span class="n">a</span> <span class="o">*</span> <span class="n">x</span> <span class="o">+</span> <span class="n">c</span><span class="p">)</span> <span class="o">%</span> <span class="n">m</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">))</span>
+<span class="n">share</span> <span class="o">=</span> <span class="n">by_mod</span><span class="p">[</span><span class="s2">"sum"</span><span class="p">]</span> <span class="o">/</span> <span class="n">by_mod</span><span class="p">[</span><span class="s2">"count"</span><span class="p">]</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">share</span><span class="p">)),</span> <span class="n">share</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#4C72B0"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">share</span><span class="p">)));</span> <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xticklabels</span><span class="p">(</span><span class="n">share</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">rotation</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"modulus"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"share with full period"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Full period by modulus"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="p">(</span><span class="n">a_</span><span class="p">,</span> <span class="n">c_</span><span class="p">,</span> <span class="n">title</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"a = 1, c = 3 (stride)"</span><span class="p">),</span> <span class="p">(</span><span class="mi">137</span><span class="p">,</span> <span class="mi">187</span><span class="p">,</span> <span class="s2">"a = 137, c = 187"</span><span class="p">)]):</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">serial_pairs</span><span class="p">(</span><span class="mi">256</span><span class="p">,</span> <span class="n">a_</span><span class="p">,</span> <span class="n">c_</span><span class="p">)</span>
+    <span class="n">ax</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">s</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">s</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span> <span class="n">s</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#C44E52"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">"m = 256, </span><span class="si">{</span><span class="n">title</span><span class="si">}</span><span class="s2">"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"$x_k$"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"$x_{k+1}$"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span> <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"../figures/fig_4_1_lcg.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">130</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"both settings full period:"</span><span class="p">,</span> <span class="n">period</span><span class="p">(</span><span class="mi">256</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span> <span class="o">==</span> <span class="mi">256</span><span class="p">,</span> <span class="n">period</span><span class="p">(</span><span class="mi">256</span><span class="p">,</span> <span class="mi">137</span><span class="p">,</span> <span class="mi">187</span><span class="p">)</span> <span class="o">==</span> <span class="mi">256</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><img alt="Figure 4.1" src="../_images/fig_4_1_lcg.png" /></p>
+<p><em>Figure 4.1. Left: share of simulated settings with full period, by modulus. Middle and right: plots of <span class="math notranslate nohighlight">\((x_k, x_{k+1})\)</span> for two full-period settings with <span class="math notranslate nohighlight">\(m = 256\)</span>. The stride <span class="math notranslate nohighlight">\(a = 1\)</span> puts every point on one diagonal line (the step is always <span class="math notranslate nohighlight">\(+3\)</span>). The setting <span class="math notranslate nohighlight">\(a = 137\)</span> spreads the points out, but they still form a visibly regular lattice, so even this setting is only a toy.</em></p>
+<p><strong>Reading the result.</strong> Both generators in the right two panels have the full period 256, and Hull–Dobell tells us that. Yet the middle one is useless as a random source: consecutive values differ by exactly 3. The right one looks better, but its regular lattice shows that pair plots reveal structure that full period alone does not rule out. Full period is a necessary check for a generator, and pair plots are a first, informal test of quality.</p>
+<p><strong>Looking ahead.</strong> Lecture 4.2 solves systems of congruences (the Chinese Remainder Theorem), which also explains how two generators with coprime moduli can be combined into one with a much longer period.</p>
+</section>
+<section id="exercises">
+<h2>4.1.9 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Is <span class="math notranslate nohighlight">\(-7 \equiv 18 \pmod 5\)</span>?</p></li>
+<li><p>List the residue classes modulo 6 by their representatives.</p></li>
+<li><p>What is <span class="math notranslate nohighlight">\(\gcd(a, m)\)</span> when <span class="math notranslate nohighlight">\(a\)</span> has an inverse modulo <span class="math notranslate nohighlight">\(m\)</span>?</p></li>
+<li><p>True or false: if <span class="math notranslate nohighlight">\(ax \equiv ay \pmod m\)</span> then <span class="math notranslate nohighlight">\(x \equiv y \pmod m\)</span>.</p></li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="5">
+<li><p>Reduce <span class="math notranslate nohighlight">\(2^{10}\)</span> modulo 7 by squaring and reducing.</p></li>
+<li><p>Find the inverse of 9 modulo 26 and the inverse of 5 modulo 12.</p></li>
+<li><p>Solve <span class="math notranslate nohighlight">\(15x \equiv 25 \pmod{35}\)</span>. Give all solutions mod 35.</p></li>
+<li><p>Determine whether <span class="math notranslate nohighlight">\(12x \equiv 10 \pmod{18}\)</span> has a solution.</p></li>
+</ol>
+</section>
+<section id="intermediate-practice">
+<h3>Intermediate Practice<a class="headerlink" href="#intermediate-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="9">
+<li><p>Prove, as a two-column proof, that if <span class="math notranslate nohighlight">\(a \equiv b\)</span> and <span class="math notranslate nohighlight">\(c \equiv d \pmod m\)</span> then <span class="math notranslate nohighlight">\(a + c \equiv b + d \pmod m\)</span>.</p></li>
+<li><p>Prove that if <span class="math notranslate nohighlight">\(ca \equiv cb \pmod m\)</span> and <span class="math notranslate nohighlight">\(\gcd(c, m) = 1\)</span> then <span class="math notranslate nohighlight">\(a \equiv b \pmod m\)</span>.</p></li>
+<li><p>Prove that <span class="math notranslate nohighlight">\(n^2 \equiv 0\)</span> or <span class="math notranslate nohighlight">\(1 \pmod 4\)</span> for every integer <span class="math notranslate nohighlight">\(n\)</span> (consider <span class="math notranslate nohighlight">\(n\)</span> even and odd). Use this to show that no integer of the form <span class="math notranslate nohighlight">\(4k + 3\)</span> is a sum of two squares.</p></li>
+<li><p>Prove that the number of solutions of <span class="math notranslate nohighlight">\(ax \equiv b \pmod m\)</span> among <span class="math notranslate nohighlight">\(0, \dots, m - 1\)</span> is either 0 or <span class="math notranslate nohighlight">\(\gcd(a, m)\)</span>.</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="13">
+<li><p><strong>Valid or invalid?</strong> “From <span class="math notranslate nohighlight">\(6x \equiv 6y \pmod{9}\)</span> we may conclude <span class="math notranslate nohighlight">\(x \equiv y \pmod 9\)</span>.” Find the error and state the correct conclusion.</p></li>
+<li><p><strong>Counterexample or proof?</strong> “If <span class="math notranslate nohighlight">\(a^2 \equiv b^2 \pmod m\)</span>, then <span class="math notranslate nohighlight">\(a \equiv \pm b \pmod m\)</span>.” Decide.</p></li>
+<li><p><strong>Is it true?</strong> “Every linear recurrence <span class="math notranslate nohighlight">\(x_{k+1} = (ax_k + c) \bmod m\)</span> with <span class="math notranslate nohighlight">\(\gcd(a, m) = 1\)</span> is purely periodic.” Prove it or find a counterexample.</p></li>
+<li><p><strong>Is it true?</strong> “The recurrence <span class="math notranslate nohighlight">\(x_{k+1} = 2x_k \bmod 9\)</span> with <span class="math notranslate nohighlight">\(x_0 = 1\)</span> has full period 9.” Test it, then explain.</p></li>
+</ol>
+</section>
+<section id="python-practice">
+<h3>Python Practice<a class="headerlink" href="#python-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="17">
+<li><p>Write a function <code class="docutils literal notranslate"><span class="pre">solve_linear(a,</span> <span class="pre">b,</span> <span class="pre">m)</span></code> that returns all solutions of <span class="math notranslate nohighlight">\(ax \equiv b \pmod m\)</span> in <span class="math notranslate nohighlight">\(0, \dots, m - 1\)</span> and test it on Examples 4.1.1 to 4.1.3.</p></li>
+<li><p>For <span class="math notranslate nohighlight">\(m = 12\)</span>, find every pair <span class="math notranslate nohighlight">\((a, c)\)</span> giving full period. How many are there? Check that each satisfies Hull–Dobell.</p></li>
+<li><p>Compute the Fibonacci sequence modulo <span class="math notranslate nohighlight">\(m\)</span> (each term <span class="math notranslate nohighlight">\(F_{k+1} = F_k + F_{k-1} \bmod m\)</span>) and find its period for <span class="math notranslate nohighlight">\(m = 2, 3, 4, 5, 7, 10, 100\)</span>. (The periods are called <em>Pisano periods</em>.)</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">lcg_configs.csv</span></code>, among settings that are <em>not</em> full period, what is the largest period relative to the modulus? Give the setting.</p></li>
+</ol>
+</section>
+<section id="visualization-practice">
+<h3>Visualization Practice<a class="headerlink" href="#visualization-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="21">
+<li><p>For <span class="math notranslate nohighlight">\(m = 64\)</span> draw <span class="math notranslate nohighlight">\((x_k, x_{k+1})\)</span> for <span class="math notranslate nohighlight">\(a = 21\)</span>, <span class="math notranslate nohighlight">\(c = 1\)</span> and for <span class="math notranslate nohighlight">\(a = 5\)</span>, <span class="math notranslate nohighlight">\(c = 0\)</span> (start from <span class="math notranslate nohighlight">\(x_0 = 1\)</span>). Describe the patterns and compare the periods.</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="22">
+<li><p>Prove that if <span class="math notranslate nohighlight">\(x_{k+1} \equiv a x_k + c \pmod m\)</span> with <span class="math notranslate nohighlight">\(a \equiv 1 \pmod m\)</span>, then <span class="math notranslate nohighlight">\(x_k \equiv x_0 + kc \pmod m\)</span> and the period is <span class="math notranslate nohighlight">\(m/\gcd(c, m)\)</span>.</p></li>
+<li><p>Prove the RANDU relation <span class="math notranslate nohighlight">\(x_{k+2} \equiv 6x_{k+1} - 9x_k \pmod{2^{31}}\)</span> from <span class="math notranslate nohighlight">\(x_{k+1} \equiv 65539\,x_k\)</span>.</p></li>
+</ol>
+</section>
+<section id="hints-and-solutions">
+<h3>Hints and Solutions<a class="headerlink" href="#hints-and-solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(-7 - 18 = -25 = 5\cdot(-5)\)</span>, so yes.</p></li>
+<li><p><span class="math notranslate nohighlight">\(0, 1, 2, 3, 4, 5\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\gcd(a, m) = 1\)</span>.</p></li>
+<li><p>False. <span class="math notranslate nohighlight">\(2\cdot 1 \equiv 2\cdot 4 \pmod 6\)</span> but <span class="math notranslate nohighlight">\(1 \not\equiv 4 \pmod 6\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<ol class="arabic simple" start="5">
+<li><p><span class="math notranslate nohighlight">\(2^3 = 8 \equiv 1 \pmod 7\)</span>, so <span class="math notranslate nohighlight">\(2^{10} = (2^3)^3\cdot 2 \equiv 2 \pmod 7\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(9\cdot 3 = 27 \equiv 1 \pmod{26}\)</span>, so <span class="math notranslate nohighlight">\(9^{-1} = 3\)</span>. <span class="math notranslate nohighlight">\(5\cdot 5 = 25 \equiv 1 \pmod{12}\)</span>, so <span class="math notranslate nohighlight">\(5^{-1} = 5\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(g = 5 \mid 25\)</span>: divide by 5 to get <span class="math notranslate nohighlight">\(3x \equiv 5 \pmod 7\)</span>; <span class="math notranslate nohighlight">\(3^{-1} = 5\)</span>, so <span class="math notranslate nohighlight">\(x \equiv 25 \equiv 4 \pmod 7\)</span>. Solutions mod 35: <span class="math notranslate nohighlight">\(4, 11, 18, 25, 32\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(g = \gcd(12, 18) = 6\)</span> and <span class="math notranslate nohighlight">\(6 \nmid 10\)</span>, so there is no solution.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Intermediate Practice</p>
+<ol class="arabic simple" start="9">
+<li><p>Follow the format of the product proof: <span class="math notranslate nohighlight">\(a - b = mk\)</span>, <span class="math notranslate nohighlight">\(c - d = m\ell\)</span>, so <span class="math notranslate nohighlight">\((a + c) - (b + d) = m(k + \ell)\)</span>.</p></li>
+<li><p>By Theorem 4.1.4 or Bézout: there is <span class="math notranslate nohighlight">\(c'\)</span> with <span class="math notranslate nohighlight">\(cc' \equiv 1\)</span>; multiply <span class="math notranslate nohighlight">\(ca \equiv cb\)</span> by <span class="math notranslate nohighlight">\(c'\)</span>.</p></li>
+<li><p>If <span class="math notranslate nohighlight">\(n = 2j\)</span>, <span class="math notranslate nohighlight">\(n^2 = 4j^2 \equiv 0\)</span>. If <span class="math notranslate nohighlight">\(n = 2j + 1\)</span>, <span class="math notranslate nohighlight">\(n^2 = 4j(j + 1) + 1 \equiv 1\)</span>. So a sum of two squares is <span class="math notranslate nohighlight">\(\equiv 0, 1, 2 \pmod 4\)</span>, never 3.</p></li>
+<li><p>If <span class="math notranslate nohighlight">\(x_0\)</span> is a solution, the solutions are <span class="math notranslate nohighlight">\(x_0 + (m/g)t\)</span> for <span class="math notranslate nohighlight">\(t = 0, \dots, g - 1\)</span> (Theorem 4.1.4); if no solution exists the count is 0.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<ol class="arabic simple" start="13">
+<li><p><span class="math notranslate nohighlight">\(\gcd(6, 9) = 3\)</span>, so we may cancel only after dividing the modulus: <span class="math notranslate nohighlight">\(x \equiv y \pmod 3\)</span>. Example: <span class="math notranslate nohighlight">\(x = 1\)</span>, <span class="math notranslate nohighlight">\(y = 4\)</span>.</p></li>
+<li><p>False for composite <span class="math notranslate nohighlight">\(m\)</span>: <span class="math notranslate nohighlight">\(1^2 \equiv 3^2 \pmod 8\)</span> but <span class="math notranslate nohighlight">\(3 \not\equiv \pm 1 \pmod 8\)</span>. (It is true for prime <span class="math notranslate nohighlight">\(m\)</span>, as you will see in Lecture 4.3.)</p></li>
+<li><p>True: Theorem 4.1.6.</p></li>
+<li><p><span class="math notranslate nohighlight">\(x_0 = 1\)</span>: <span class="math notranslate nohighlight">\(1, 2, 4, 8, 7, 5, 1\)</span>. The period is 6, not 9. Hull–Dobell fails because <span class="math notranslate nohighlight">\(c = 0\)</span> and <span class="math notranslate nohighlight">\(\gcd(0, 9) = 9 \ne 1\)</span>. Also <span class="math notranslate nohighlight">\(0\)</span> and the multiples of 3 are never reached from 1.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Hints for Python, Visualization, and Challenge problems</p>
+<p><strong>17.</strong> Compute <code class="docutils literal notranslate"><span class="pre">g</span> <span class="pre">=</span> <span class="pre">math.gcd(a,</span> <span class="pre">m)</span></code>; return <code class="docutils literal notranslate"><span class="pre">[]</span></code> if <code class="docutils literal notranslate"><span class="pre">b</span> <span class="pre">%</span> <span class="pre">g</span></code>, otherwise <code class="docutils literal notranslate"><span class="pre">[x</span> <span class="pre">for</span> <span class="pre">x</span> <span class="pre">in</span> <span class="pre">range(m)</span> <span class="pre">if</span> <span class="pre">(a</span> <span class="pre">*</span> <span class="pre">x</span> <span class="pre">-</span> <span class="pre">b)</span> <span class="pre">%</span> <span class="pre">m</span> <span class="pre">==</span> <span class="pre">0]</span></code> and compare the count with <code class="docutils literal notranslate"><span class="pre">g</span></code>.</p>
+<p><strong>18.</strong> Loop over <code class="docutils literal notranslate"><span class="pre">a,</span> <span class="pre">c</span> <span class="pre">in</span> <span class="pre">range(12)</span></code> and use <code class="docutils literal notranslate"><span class="pre">period(12,</span> <span class="pre">a,</span> <span class="pre">c)</span> <span class="pre">==</span> <span class="pre">12</span></code>. Hull–Dobell predicts that <span class="math notranslate nohighlight">\(c\)</span> must be in <span class="math notranslate nohighlight">\(\{1, 5, 7, 11\}\)</span> and that <span class="math notranslate nohighlight">\(a - 1\)</span> must be divisible by 2, by 3, and by 4, so <span class="math notranslate nohighlight">\(a = 1\)</span>. Count the pairs and compare with this prediction.</p>
+<p><strong>19.</strong> Track the pair <span class="math notranslate nohighlight">\((F_k, F_{k+1})\)</span> and stop when it returns to <span class="math notranslate nohighlight">\((0, 1)\)</span>. The periods for <span class="math notranslate nohighlight">\(m = 2, 3, 4, 5, 7, 10, 100\)</span> are <span class="math notranslate nohighlight">\(3, 8, 6, 20, 16, 60, 300\)</span>.</p>
+<p><strong>20.</strong> Add a column <code class="docutils literal notranslate"><span class="pre">period</span> <span class="pre">/</span> <span class="pre">modulus</span></code> and sort descending among rows with <code class="docutils literal notranslate"><span class="pre">full</span> <span class="pre">==</span> <span class="pre">False</span></code>.</p>
+<p><strong>21.</strong> The map with <span class="math notranslate nohighlight">\(a = 5\)</span>, <span class="math notranslate nohighlight">\(c = 0\)</span> never reaches even values from <span class="math notranslate nohighlight">\(x_0 = 1\)</span>, and its period divides 16, since 5 is odd and <span class="math notranslate nohighlight">\(64\)</span> is a power of 2.</p>
+<p><strong>22.</strong> Use the closed form of Theorem 4.1.5 with <span class="math notranslate nohighlight">\(a \equiv 1\)</span>: the geometric sum becomes <span class="math notranslate nohighlight">\(k\)</span>. The period is the least <span class="math notranslate nohighlight">\(k &gt; 0\)</span> with <span class="math notranslate nohighlight">\(kc \equiv 0 \pmod m\)</span>, which is <span class="math notranslate nohighlight">\(m/\gcd(c, m)\)</span>.</p>
+<p><strong>23.</strong> <span class="math notranslate nohighlight">\(x_{k+2} \equiv 65539\,x_{k+1}\)</span> and <span class="math notranslate nohighlight">\(65539^2 \equiv 6\cdot 65539 - 9 \pmod{2^{31}}\)</span>. Multiply the relation <span class="math notranslate nohighlight">\(x_{k+1} \equiv 65539\,x_k\)</span> by <span class="math notranslate nohighlight">\(65539\)</span> and substitute.</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>4.1.10 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p><span class="math notranslate nohighlight">\(a \equiv b \pmod m\)</span> means <span class="math notranslate nohighlight">\(m \mid (a - b)\)</span>; congruence splits the integers into <span class="math notranslate nohighlight">\(m\)</span> residue classes and can be added and multiplied, but not cancelled freely. The congruence <span class="math notranslate nohighlight">\(ax \equiv b \pmod m\)</span> is solvable exactly when <span class="math notranslate nohighlight">\(\gcd(a, m) \mid b\)</span>, and then has <span class="math notranslate nohighlight">\(\gcd(a, m)\)</span> solutions modulo <span class="math notranslate nohighlight">\(m\)</span>. A recurrence <span class="math notranslate nohighlight">\(x_{k+1} \equiv ax_k + c\)</span> has a closed form (proved by induction), must repeat because there are only <span class="math notranslate nohighlight">\(m\)</span> residues, and is purely periodic when <span class="math notranslate nohighlight">\(\gcd(a, m) = 1\)</span>. A stride visits every residue exactly when it is coprime to the modulus, and Hull–Dobell gives the exact conditions for full period (verified here by brute force for <span class="math notranslate nohighlight">\(m \le 64\)</span>). In the simulated data, only 27 of 300 generator settings had full period, and a full-period generator can still be a poor source of randomness.</p>
+<div class="note admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>In 60 seconds, explain to a classmate why a stride <span class="math notranslate nohighlight">\(s\)</span> visits every slot of a hash table of size <span class="math notranslate nohighlight">\(m\)</span> exactly when <span class="math notranslate nohighlight">\(\gcd(s, m) = 1\)</span>. Use the words “linear congruence” and “solvable”.</p>
+</div>
+<p><em>Parallel reading:</em> Burton, <em>Elementary Number Theory</em>, Chapter 4 (The Theory of Congruences); Rosen, <em>Elementary Number Theory and Its Applications</em>, Section 3.1 (Introduction to Congruences) and Section 3.2 (Linear Congruences); for pseudo-random numbers, Rosen Section 8.7.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch04"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="00-overview.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Unit 4: Congruence Classes</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="02-chinese-remainder-theorem.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">4.2 The Chinese Remainder Theorem</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#congruences-and-residue-classes">4.1.1 Congruences and residue classes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#solving-ax-equiv-b-pmod-m">4.1.2 Solving <span class="math notranslate nohighlight">\(ax \equiv b \pmod m\)</span></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#linear-recurrences-modulo-m">4.1.3 Linear recurrences modulo <span class="math notranslate nohighlight">\(m\)</span></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#when-does-a-recurrence-visit-every-residue">4.1.4 When does a recurrence visit every residue?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">4.1.5 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">4.1.6 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">4.1.7 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">4.1.8 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">4.1.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">4.1.10 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

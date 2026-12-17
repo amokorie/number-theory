@@ -1,0 +1,1067 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>6.4 Decimal Representation &#8212; MTSC 317 Number Theory for Data Science</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "Q": "\\mathbb{Q}", "R": "\\mathbb{R}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch06/04-decimal-representation';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="6.5 Lagrange’s Theorem and Primitive Roots" href="05-lagranges-theorem-and-primitive-roots.html" />
+    <link rel="prev" title="6.3 Infinite Continued Fractions" href="03-infinite-continued-fractions.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">MTSC 317 Number Theory for Data Science</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    MTSC 317 Number Theory for Data Science
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Lecture Notes</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch01/00-overview.html">Unit 1: Divisibility</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/01-gcd-lcm.html">1.1 GCD and LCM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/02-division-algorithm.html">1.2 The Division Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/03-euclidean-algorithm.html">1.3 Euclid’s Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/04-linear-combinations.html">1.4 Linear Combinations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/05-congruences.html">1.5 Congruences</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch02/00-overview.html">Unit 2: Prime Numbers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/01-fundamental-theorem.html">2.1 The Fundamental Theorem of Arithmetic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/02-unique-factorization.html">2.2 Unique Factorization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/03-infinitude-of-primes.html">2.3 The Infinitude of Primes</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch03/00-overview.html">Unit 3: Numerical Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/01-sum-of-divisors.html">3.1 The Sum of Divisors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/02-multiplicative-functions.html">3.2 Multiplicative Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/03-perfect-numbers.html">3.3 Perfect Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/04-mersenne-fermat.html">3.4 Mersenne and Fermat Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/05-euler-phi.html">3.5 Euler’s Phi Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/06-mobius-inversion.html">3.6 Möbius Inversion</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch04/00-overview.html">Unit 4: Congruence Classes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/01-linear-recurrences.html">4.1 Congruences and Solving Linear Recurrences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/02-chinese-remainder-theorem.html">4.2 The Chinese Remainder Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/03-fermats-little-theorem.html">4.3 Fermat’s Little Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/04-eulers-theorem.html">4.4 Euler’s Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/05-primality.html">4.5 Primality Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/06-public-key-cryptosystems.html">4.6 Public Key Cryptosystems</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch05/00-overview.html">Unit 5: Congruences of Higher Degree</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/01-polynomial-congruences.html">5.1 Polynomial Congruences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/02-prime-power-moduli.html">5.2 Prime Power Moduli</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/03-quadratic-residues.html">5.3 Quadratic Residues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/04-quadratic-reciprocity.html">5.4 Quadratic Reciprocity</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview.html">Unit 6: Theory over the Reals</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01-rational-and-irrational-numbers.html">6.1 Rational and Irrational Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-finite-continued-fractions.html">6.2 Finite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-infinite-continued-fractions.html">6.3 Infinite Continued Fractions</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">6.4 Decimal Representation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-lagranges-theorem-and-primitive-roots.html">6.5 Lagrange’s Theorem and Primitive Roots</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview.html">Unit 7: Diophantine Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/01-pythagorean-triples.html">7.1 Pythagorean Triples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/02-sums-of-two-squares.html">7.2 Sums of Two Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/03-sums-of-four-squares.html">7.3 Sums of Four Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/04-sums-of-five-squares.html">7.4 Sums of Five Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/05-pells-equation.html">7.5 Pell’s Equation</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/amokorie/number-theory" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/ch06/04-decimal-representation.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>6.4 Decimal Representation</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#decimal-expansions-and-long-division">6.4.1 Decimal expansions and long division</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rational-numbers-have-eventually-periodic-expansions-and-conversely">6.4.2 Rational numbers have eventually periodic expansions, and conversely</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-length-of-the-period">6.4.3 The length of the period</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#other-bases">6.4.4 Other bases</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">6.4.5 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">6.4.6 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">6.4.7 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">6.4.8 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">6.4.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">6.4.10 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="decimal-representation">
+<h1>6.4 Decimal Representation<a class="headerlink" href="#decimal-representation" title="Link to this heading">#</a></h1>
+<p>Long division of <span class="math notranslate nohighlight">\(1\)</span> by <span class="math notranslate nohighlight">\(7\)</span> gives <span class="math notranslate nohighlight">\(0.142857142857\ldots\)</span> and the block <span class="math notranslate nohighlight">\(142857\)</span> repeats forever. Long division of <span class="math notranslate nohighlight">\(1\)</span> by <span class="math notranslate nohighlight">\(4\)</span> stops: <span class="math notranslate nohighlight">\(0.25\)</span>. Why? In Lecture 6.1 we saw that irrational numbers cannot be written as fractions; in Lecture 6.3 we saw that they have infinite continued fractions. Here we study their <em>decimal</em> expansions and, more importantly, the expansions of the <strong>rational</strong> numbers, which are exactly the ones that eventually repeat. The length of the repeating block is a number we already know from Unit 4: it is the <strong>order of 10 modulo the denominator</strong>. The same idea works in any base, in particular in base 2, where it explains why the bit stream of a fraction is perfectly predictable. In the data application we exploit that predictability: given the first <span class="math notranslate nohighlight">\(2\log_2 P + 1\)</span> bits of the binary expansion of an unknown fraction <span class="math notranslate nohighlight">\(a/p\)</span> with <span class="math notranslate nohighlight">\(p \le P\)</span>, a continued fraction computation recovers <span class="math notranslate nohighlight">\(a/p\)</span> exactly.</p>
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>6.4.1 Decimal expansions and long division</p></li>
+<li><p>6.4.2 Rational numbers have eventually periodic expansions, and conversely</p></li>
+<li><p>6.4.3 The length of the period</p></li>
+<li><p>6.4.4 Other bases</p></li>
+<li><p>6.4.5 Do it by hand</p></li>
+<li><p>6.4.6 Counterexamples and flawed proofs</p></li>
+<li><p>6.4.7 Now do it in Python</p></li>
+<li><p>6.4.8 Data science connection</p></li>
+<li><p>6.4.9 Exercises</p></li>
+<li><p>6.4.10 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-lecture admonition">
+<p class="admonition-title">Objectives for this lecture</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>that long division generates the digits of <span class="math notranslate nohighlight">\(a/b\)</span> and that the remainders determine everything that follows;</p></li>
+<li><p>why a real number is rational iff its decimal expansion is eventually periodic;</p></li>
+<li><p>why <span class="math notranslate nohighlight">\(a/b\)</span> in lowest terms terminates iff <span class="math notranslate nohighlight">\(b = 2^\alpha5^\beta\)</span>, and why otherwise the length of the repeating block is the order of <span class="math notranslate nohighlight">\(10\)</span> modulo the part of <span class="math notranslate nohighlight">\(b\)</span> coprime to 10;</p></li>
+<li><p>why the period of <span class="math notranslate nohighlight">\(1/p\)</span> divides <span class="math notranslate nohighlight">\(p - 1\)</span>, with equality exactly when 10 is a primitive root modulo <span class="math notranslate nohighlight">\(p\)</span> (a full-reptend prime);</p></li>
+<li><p>that the same statements hold in any base <span class="math notranslate nohighlight">\(g\)</span> with 10 replaced by <span class="math notranslate nohighlight">\(g\)</span>, in particular binary.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>compute decimal expansions of fractions by long division and find the pre-period and the period;</p></li>
+<li><p>convert a repeating decimal to a fraction;</p></li>
+<li><p>write two-column proofs of the periodicity theorem and the period-length theorem;</p></li>
+<li><p>compute the period of <span class="math notranslate nohighlight">\(a/b\)</span> in any base in Python as an order of the base modulo <span class="math notranslate nohighlight">\(b'\)</span>;</p></li>
+<li><p>recover an unknown fraction <span class="math notranslate nohighlight">\(a/p\)</span> from the first <span class="math notranslate nohighlight">\(2\log_2 P + 1\)</span> bits of its binary expansion and explain why a rational bit stream is not random.</p></li>
+</ul>
+</div>
+<section id="decimal-expansions-and-long-division">
+<h2>6.4.1 Decimal expansions and long division<a class="headerlink" href="#decimal-expansions-and-long-division" title="Link to this heading">#</a></h2>
+<p>Let <span class="math notranslate nohighlight">\(0 \le x &lt; 1\)</span>. The decimal digits of <span class="math notranslate nohighlight">\(x\)</span> are produced by: <span class="math notranslate nohighlight">\(r_0 = x\)</span> and
+$<span class="math notranslate nohighlight">\(d_i = \lfloor 10\,r_{i-1} \rfloor, \qquad r_i = 10\,r_{i-1} - d_i \in [0, 1).\)</span><span class="math notranslate nohighlight">\(
+Then \)</span>x = 0.d_1d_2d_3\ldots = \sum_{i \ge 1} d_i10^{-i}<span class="math notranslate nohighlight">\(. For a fraction \)</span>x = a/b<span class="math notranslate nohighlight">\( with \)</span>0 \le a &lt; b<span class="math notranslate nohighlight">\(, write \)</span>r_i = \rho_i/b<span class="math notranslate nohighlight">\( with integer remainders \)</span>\rho_i \in {0, 1, \dots, b-1}<span class="math notranslate nohighlight">\(. Then
+\)</span><span class="math notranslate nohighlight">\(\rho_0 = a, \qquad d_i = \left\lfloor \frac{10\rho_{i-1}}{b} \right\rfloor, \qquad \rho_i = 10\rho_{i-1} \bmod b, \qquad\text{so}\quad \rho_i \equiv 10^i a \pmod b.\)</span><span class="math notranslate nohighlight">\(
+This is exactly long division: &quot;bring down a 0, divide, keep the remainder&quot;. The digit string from position \)</span>i + 1<span class="math notranslate nohighlight">\( on is the expansion of \)</span>\rho_i/b$.</p>
+<p><strong>Convention.</strong> A terminating decimal such as <span class="math notranslate nohighlight">\(0.5\)</span> also equals <span class="math notranslate nohighlight">\(0.4999\ldots\)</span>; we always use the expansion produced by the algorithm, which never ends in all 9s. (The identity <span class="math notranslate nohighlight">\(0.\overline{9} = 1\)</span> follows from <span class="math notranslate nohighlight">\(9\sum_{i\ge 1} 10^{-i} = 1\)</span>.)</p>
+<p><strong>Example 6.4.1.</strong> <span class="math notranslate nohighlight">\(1/7\)</span>: <span class="math notranslate nohighlight">\(\rho_0 = 1\)</span>; <span class="math notranslate nohighlight">\(10 \to d = 1, \rho = 3\)</span>; <span class="math notranslate nohighlight">\(30 \to 4, 2\)</span>; <span class="math notranslate nohighlight">\(20 \to 2, 6\)</span>; <span class="math notranslate nohighlight">\(60 \to 8, 4\)</span>; <span class="math notranslate nohighlight">\(40 \to 5, 5\)</span>; <span class="math notranslate nohighlight">\(50 \to 7, 1\)</span>; and <span class="math notranslate nohighlight">\(\rho_6 = 1 = \rho_0\)</span>, so the digits repeat: <span class="math notranslate nohighlight">\(1/7 = 0.\overline{142857}\)</span>.</p>
+</section>
+<section id="rational-numbers-have-eventually-periodic-expansions-and-conversely">
+<h2>6.4.2 Rational numbers have eventually periodic expansions, and conversely<a class="headerlink" href="#rational-numbers-have-eventually-periodic-expansions-and-conversely" title="Link to this heading">#</a></h2>
+<div class="admonition-theorem-6-4-1-rational-leftrightarrow-eventually-periodic-decimal admonition">
+<p class="admonition-title">Theorem 6.4.1 (Rational <span class="math notranslate nohighlight">\(\Leftrightarrow\)</span> eventually periodic decimal)</p>
+<p>A real number is rational if and only if its decimal expansion is eventually periodic (terminating expansions count, with repeating block <span class="math notranslate nohighlight">\(\overline{0}\)</span>).</p>
+</div>
+<p><em>Two-column proof (<span class="math notranslate nohighlight">\(\Rightarrow\)</span>).</em> Let <span class="math notranslate nohighlight">\(x = a/b\)</span>, <span class="math notranslate nohighlight">\(0 \le a &lt; b\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>The remainders <span class="math notranslate nohighlight">\(\rho_0, \rho_1, \dots\)</span> all lie in <span class="math notranslate nohighlight">\(\{0, 1, \dots, b - 1\}\)</span></p></td>
+<td><p>Remainders of division by <span class="math notranslate nohighlight">\(b\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>Among <span class="math notranslate nohighlight">\(\rho_0, \dots, \rho_b\)</span> (<span class="math notranslate nohighlight">\(b + 1\)</span> numbers) two are equal: <span class="math notranslate nohighlight">\(\rho_i = \rho_j\)</span> with <span class="math notranslate nohighlight">\(i &lt; j\)</span></p></td>
+<td><p>Pigeonhole principle</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>The next remainder and digit depend only on the current remainder</p></td>
+<td><p><span class="math notranslate nohighlight">\(\rho_{k+1} = 10\rho_k \bmod b\)</span>, <span class="math notranslate nohighlight">\(d_{k+1} = \lfloor 10\rho_k/b\rfloor\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>So <span class="math notranslate nohighlight">\(\rho_{i+t} = \rho_{j+t}\)</span> and <span class="math notranslate nohighlight">\(d_{i+t+1} = d_{j+t+1}\)</span> for all <span class="math notranslate nohighlight">\(t \ge 0\)</span></p></td>
+<td><p>Induction on <span class="math notranslate nohighlight">\(t\)</span> using Step 3</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>The digits repeat from position <span class="math notranslate nohighlight">\(i + 1\)</span> on, with a period of at most <span class="math notranslate nohighlight">\(j - i \le b\)</span></p></td>
+<td><p>Step 4</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Two-column proof (<span class="math notranslate nohighlight">\(\Leftarrow\)</span>).</em></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Suppose <span class="math notranslate nohighlight">\(x = 0.c_1\ldots c_k\overline{d_1\ldots d_m}\)</span></p></td>
+<td><p>Eventually periodic</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>Let <span class="math notranslate nohighlight">\(y = 10^kx - C\)</span> where <span class="math notranslate nohighlight">\(C = \overline{c_1\ldots c_k}\)</span> is the integer with those digits; then <span class="math notranslate nohighlight">\(y = 0.\overline{d_1\ldots d_m}\)</span></p></td>
+<td><p>Shift the decimal point <span class="math notranslate nohighlight">\(k\)</span> places</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><span class="math notranslate nohighlight">\(10^my - y = D\)</span> where <span class="math notranslate nohighlight">\(D\)</span> is the integer <span class="math notranslate nohighlight">\(\overline{d_1\ldots d_m}\)</span></p></td>
+<td><p>Shifting by <span class="math notranslate nohighlight">\(m\)</span> places lines up the repeating blocks</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><span class="math notranslate nohighlight">\(y = D/(10^m - 1)\)</span></p></td>
+<td><p>Solve</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p><span class="math notranslate nohighlight">\(x = (C + y)/10^k = \dfrac{C(10^m - 1) + D}{10^k(10^m - 1)}\)</span> is a quotient of integers</p></td>
+<td><p>Steps 2 to 4</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Consequence.</strong> To prove a number irrational it suffices to show its decimal expansion is <strong>not</strong> eventually periodic (for example Liouville’s number, Exercise 6.1.23, or <span class="math notranslate nohighlight">\(0.101001000100001\ldots\)</span> with ever longer blocks of zeros).</p>
+</section>
+<section id="the-length-of-the-period">
+<h2>6.4.3 The length of the period<a class="headerlink" href="#the-length-of-the-period" title="Link to this heading">#</a></h2>
+<div class="admonition-theorem-6-4-2-purely-periodic-expansions admonition">
+<p class="admonition-title">Theorem 6.4.2 (Purely periodic expansions)</p>
+<p>Let <span class="math notranslate nohighlight">\(0 &lt; a &lt; b\)</span> with <span class="math notranslate nohighlight">\(\gcd(a, b) = 1\)</span> and <span class="math notranslate nohighlight">\(\gcd(b, 10) = 1\)</span>. Then the decimal expansion of <span class="math notranslate nohighlight">\(a/b\)</span> is purely periodic, and the length of its shortest repeating block is <span class="math notranslate nohighlight">\(\operatorname{ord}_b(10)\)</span>, the least <span class="math notranslate nohighlight">\(m \ge 1\)</span> with <span class="math notranslate nohighlight">\(10^m \equiv 1 \pmod b\)</span>.</p>
+</div>
+<p><em>Two-column proof.</em></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><span class="math notranslate nohighlight">\(\rho_i \equiv 10^ia \pmod b\)</span> with <span class="math notranslate nohighlight">\(0 \le \rho_i &lt; b\)</span></p></td>
+<td><p>Section 6.4.1</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><span class="math notranslate nohighlight">\(\rho_i = \rho_0\)</span> iff <span class="math notranslate nohighlight">\(10^ia \equiv a \pmod b\)</span></p></td>
+<td><p>Step 1</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>iff <span class="math notranslate nohighlight">\(10^i \equiv 1 \pmod b\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\gcd(a, b) = 1\)</span>, so <span class="math notranslate nohighlight">\(a\)</span> can be cancelled</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>So the remainder sequence returns to <span class="math notranslate nohighlight">\(\rho_0 = a\)</span> for the first time at <span class="math notranslate nohighlight">\(i = m = \operatorname{ord}_b(10)\)</span> (this order exists because <span class="math notranslate nohighlight">\(\gcd(10, b) = 1\)</span>, Lecture 4.4)</p></td>
+<td><p>Steps 2 and 3</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>The tail of the expansion after position <span class="math notranslate nohighlight">\(i\)</span> is the expansion of <span class="math notranslate nohighlight">\(\rho_i/b\)</span></p></td>
+<td><p>Section 6.4.1</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>Two tails are equal iff the fractions <span class="math notranslate nohighlight">\(\rho_i/b\)</span> and <span class="math notranslate nohighlight">\(\rho_j/b\)</span> are equal (the algorithm never produces an expansion ending in all 9s, so equal digit strings mean equal numbers)</p></td>
+<td><p>Uniqueness of the algorithmic expansion</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>So the digit sequence has period <span class="math notranslate nohighlight">\(m\)</span> from the first digit on, and no smaller period <span class="math notranslate nohighlight">\(m' &lt; m\)</span> (it would give <span class="math notranslate nohighlight">\(\rho_{m'} = \rho_0\)</span>, contradicting Step 4)</p></td>
+<td><p>Steps 4 to 6</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Consequences.</strong> (a) The period divides <span class="math notranslate nohighlight">\(\varphi(b)\)</span> (Euler’s theorem, Lecture 4.4), and for a prime <span class="math notranslate nohighlight">\(p \ne 2, 5\)</span> the period of <span class="math notranslate nohighlight">\(1/p\)</span> divides <span class="math notranslate nohighlight">\(p - 1\)</span> (Fermat). (b) The period is exactly <span class="math notranslate nohighlight">\(p - 1\)</span> if and only if 10 is a <strong>primitive root</strong> modulo <span class="math notranslate nohighlight">\(p\)</span>; such primes are called <strong>full-reptend primes</strong>: <span class="math notranslate nohighlight">\(7, 17, 19, 23, 29, 47, 59, 61, 97, \dots\)</span> The block of <span class="math notranslate nohighlight">\(1/7\)</span>, <span class="math notranslate nohighlight">\(142857\)</span>, is a “cyclic number”: multiplying it by <span class="math notranslate nohighlight">\(1, 2, \dots, 6\)</span> permutes its digits cyclically (since the remainders <span class="math notranslate nohighlight">\(\rho_i\)</span> run through all of <span class="math notranslate nohighlight">\(1, \dots, 6\)</span>).</p>
+<div class="admonition-theorem-6-4-3-general-denominators admonition">
+<p class="admonition-title">Theorem 6.4.3 (General denominators)</p>
+<p>Let <span class="math notranslate nohighlight">\(a/b\)</span> be in lowest terms, <span class="math notranslate nohighlight">\(b = 2^\alpha5^\beta b'\)</span> with <span class="math notranslate nohighlight">\(\gcd(b', 10) = 1\)</span>. Then the expansion of <span class="math notranslate nohighlight">\(a/b\)</span> is eventually periodic with <strong>pre-period</strong> <span class="math notranslate nohighlight">\(t = \max(\alpha, \beta)\)</span> (the number of digits before the repetition starts) and <strong>period</strong> <span class="math notranslate nohighlight">\(\operatorname{ord}_{b'}(10)\)</span>. In particular <span class="math notranslate nohighlight">\(a/b\)</span> terminates iff <span class="math notranslate nohighlight">\(b' = 1\)</span>, i.e., iff <span class="math notranslate nohighlight">\(b = 2^\alpha5^\beta\)</span>.</p>
+</div>
+<p><em>Proof.</em> Put <span class="math notranslate nohighlight">\(t = \max(\alpha, \beta)\)</span>. Then <span class="math notranslate nohighlight">\(10^t\cdot\dfrac ab = \dfrac{a\cdot 2^{t-\alpha}5^{t-\beta}}{b'}\)</span> is an integer <span class="math notranslate nohighlight">\(N\)</span> plus a fraction <span class="math notranslate nohighlight">\(a'/b'\)</span> with <span class="math notranslate nohighlight">\(\gcd(a', b') = 1\)</span> (or <span class="math notranslate nohighlight">\(a' = 0\)</span> if <span class="math notranslate nohighlight">\(b' = 1\)</span>). The digits of <span class="math notranslate nohighlight">\(a/b\)</span> after position <span class="math notranslate nohighlight">\(t\)</span> are the digits of <span class="math notranslate nohighlight">\(a'/b'\)</span>, which are purely periodic with period <span class="math notranslate nohighlight">\(\operatorname{ord}_{b'}(10)\)</span> by Theorem 6.4.2 (or terminate if <span class="math notranslate nohighlight">\(b' = 1\)</span>). That the pre-period cannot be shorter than <span class="math notranslate nohighlight">\(t\)</span> is Exercise 12. <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
+</section>
+<section id="other-bases">
+<h2>6.4.4 Other bases<a class="headerlink" href="#other-bases" title="Link to this heading">#</a></h2>
+<p>Everything above works with 10 replaced by any integer base <span class="math notranslate nohighlight">\(g \ge 2\)</span>. The expansion of <span class="math notranslate nohighlight">\(a/b\)</span> in base <span class="math notranslate nohighlight">\(g\)</span> is eventually periodic, it <strong>terminates iff every prime factor of <span class="math notranslate nohighlight">\(b\)</span> divides <span class="math notranslate nohighlight">\(g\)</span></strong>, and for <span class="math notranslate nohighlight">\(\gcd(b, g) = 1\)</span> the period is <span class="math notranslate nohighlight">\(\operatorname{ord}_b(g)\)</span>. In base 2, a fraction terminates iff its reduced denominator is a power of 2 (this is the representability criterion of Lecture 6.1), and for odd <span class="math notranslate nohighlight">\(b\)</span> the period of the bit stream of <span class="math notranslate nohighlight">\(a/b\)</span> is <span class="math notranslate nohighlight">\(\operatorname{ord}_b(2)\)</span>.</p>
+</section>
+<section id="do-it-by-hand">
+<h2>6.4.5 Do it by hand<a class="headerlink" href="#do-it-by-hand" title="Link to this heading">#</a></h2>
+<p><strong>Example 6.4.2.</strong> <span class="math notranslate nohighlight">\(\tfrac{3}{11}\)</span>: <span class="math notranslate nohighlight">\(\rho_0 = 3\)</span>; <span class="math notranslate nohighlight">\(30 = 2\cdot 11 + 8\)</span>, <span class="math notranslate nohighlight">\(d_1 = 2\)</span>, <span class="math notranslate nohighlight">\(\rho_1 = 8\)</span>; <span class="math notranslate nohighlight">\(80 = 7\cdot 11 + 3\)</span>, <span class="math notranslate nohighlight">\(d_2 = 7\)</span>, <span class="math notranslate nohighlight">\(\rho_2 = 3 = \rho_0\)</span>. So <span class="math notranslate nohighlight">\(3/11 = 0.\overline{27}\)</span>, period <span class="math notranslate nohighlight">\(2 = \operatorname{ord}_{11}(10)\)</span> (<span class="math notranslate nohighlight">\(10^2 = 100 = 9\cdot 11 + 1\)</span>).</p>
+<p><strong>Example 6.4.3 (pre-period).</strong> <span class="math notranslate nohighlight">\(\tfrac{1}{12}\)</span>: <span class="math notranslate nohighlight">\(12 = 2^2\cdot 3\)</span>, <span class="math notranslate nohighlight">\(b' = 3\)</span>, <span class="math notranslate nohighlight">\(t = 2\)</span>, period <span class="math notranslate nohighlight">\(\operatorname{ord}_3(10) = 1\)</span>. Indeed <span class="math notranslate nohighlight">\(1/12 = 0.08\overline{3}\)</span>.</p>
+<p><strong>Example 6.4.4 (back to a fraction).</strong> <span class="math notranslate nohighlight">\(x = 0.1\overline{6}\)</span>: <span class="math notranslate nohighlight">\(10x = 1.\overline{6}\)</span> and <span class="math notranslate nohighlight">\(100x = 16.\overline{6}\)</span>, so <span class="math notranslate nohighlight">\(90x = 15\)</span>, <span class="math notranslate nohighlight">\(x = 1/6\)</span>. And <span class="math notranslate nohighlight">\(0.\overline{142857} = 142857/999999 = 1/7\)</span>.</p>
+<p><strong>Example 6.4.5 (period length without dividing).</strong> Period of <span class="math notranslate nohighlight">\(1/13\)</span>: <span class="math notranslate nohighlight">\(10^1 = 10\)</span>, <span class="math notranslate nohighlight">\(10^2 \equiv 9\)</span>, <span class="math notranslate nohighlight">\(10^3 \equiv 12 \equiv -1\)</span>, so <span class="math notranslate nohighlight">\(10^6 \equiv 1\)</span> and the order is <span class="math notranslate nohighlight">\(6\)</span> (not 12; the order divides 12 and <span class="math notranslate nohighlight">\(10^3 \equiv -1\)</span> rules out 1, 2, 3, 4). So <span class="math notranslate nohighlight">\(1/13 = 0.\overline{076923}\)</span> and <span class="math notranslate nohighlight">\(13\)</span> is not full-reptend.</p>
+<p><strong>Example 6.4.6.</strong> Terminates? <span class="math notranslate nohighlight">\(\tfrac{7}{40}\)</span>: <span class="math notranslate nohighlight">\(40 = 2^35\)</span>, yes, <span class="math notranslate nohighlight">\(7/40 = 0.175\)</span>. <span class="math notranslate nohighlight">\(\tfrac{7}{30}\)</span>: <span class="math notranslate nohighlight">\(30 = 2\cdot 3\cdot 5\)</span>, <span class="math notranslate nohighlight">\(b' = 3\)</span>, no: <span class="math notranslate nohighlight">\(7/30 = 0.2\overline{3}\)</span>.</p>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Reading the period off the denominator.</strong> The period of <span class="math notranslate nohighlight">\(1/n\)</span> is <span class="math notranslate nohighlight">\(\operatorname{ord}_n(10)\)</span>, not <span class="math notranslate nohighlight">\(n - 1\)</span> in general (<span class="math notranslate nohighlight">\(1/13\)</span> has period 6).</p>
+<p><strong>Forgetting to reduce first.</strong> <span class="math notranslate nohighlight">\(3/12 = 1/4\)</span> terminates; <span class="math notranslate nohighlight">\(3/12\)</span> has the “denominator” <span class="math notranslate nohighlight">\(12 = 4\cdot 3\)</span> only before cancelling.</p>
+<p><strong>Counting the pre-period wrongly.</strong> The pre-period of <span class="math notranslate nohighlight">\(a/b\)</span> is <span class="math notranslate nohighlight">\(\max(\alpha, \beta)\)</span>, not <span class="math notranslate nohighlight">\(\alpha + \beta\)</span>.</p>
+<p><strong>Believing <span class="math notranslate nohighlight">\(0.\overline{9} &lt; 1\)</span>.</strong> <span class="math notranslate nohighlight">\(0.\overline{9} = 1\)</span>; the two decimal forms <span class="math notranslate nohighlight">\(0.5\)</span> and <span class="math notranslate nohighlight">\(0.4\overline{9}\)</span> name the same number.</p>
+<p><strong>Believing that a long stretch without repetition proves irrationality.</strong> The period of <span class="math notranslate nohighlight">\(1/p\)</span> can be as long as <span class="math notranslate nohighlight">\(p - 1\)</span>: a fraction with denominator <span class="math notranslate nohighlight">\(10^6 + 3\)</span> can show a million digits before repeating.</p>
+</div>
+<p><strong>Quick Check 1.</strong> Does <span class="math notranslate nohighlight">\(\tfrac{9}{40}\)</span> terminate? Does <span class="math notranslate nohighlight">\(\tfrac{9}{41}\)</span>?</p>
+<p><strong>Quick Check 2.</strong> Convert <span class="math notranslate nohighlight">\(0.\overline{18}\)</span> to a fraction.</p>
+<p><strong>Quick Check 3.</strong> What is the period of <span class="math notranslate nohighlight">\(1/3\)</span> and of <span class="math notranslate nohighlight">\(1/9\)</span>?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answers to Quick Checks</p>
+<p><strong>1.</strong> <span class="math notranslate nohighlight">\(40 = 2^35\)</span>: yes (<span class="math notranslate nohighlight">\(0.225\)</span>). <span class="math notranslate nohighlight">\(41\)</span> is prime and not 2 or 5: no (period <span class="math notranslate nohighlight">\(\operatorname{ord}_{41}(10) = 5\)</span>).</p>
+<p><strong>2.</strong> <span class="math notranslate nohighlight">\(18/99 = 2/11\)</span>.</p>
+<p><strong>3.</strong> Both have period 1: <span class="math notranslate nohighlight">\(0.\overline{3}\)</span> and <span class="math notranslate nohighlight">\(0.\overline{1}\)</span>.</p>
+</div>
+</section>
+<section id="counterexamples-and-flawed-proofs">
+<h2>6.4.6 Counterexamples and flawed proofs<a class="headerlink" href="#counterexamples-and-flawed-proofs" title="Link to this heading">#</a></h2>
+<div class="admonition-where-is-the-error admonition">
+<p class="admonition-title">Where is the error?</p>
+<p>A student claims: <em>“<span class="math notranslate nohighlight">\(\tfrac17 = 0.142857\ldots\)</span> has period 6 because 7 has 6 digits after… so the period of <span class="math notranslate nohighlight">\(1/n\)</span> is always <span class="math notranslate nohighlight">\(n - 1\)</span>.”</em></p>
+<p><strong>What is wrong?</strong> The period of <span class="math notranslate nohighlight">\(1/n\)</span> is <span class="math notranslate nohighlight">\(\operatorname{ord}_n(10)\)</span>, which divides <span class="math notranslate nohighlight">\(\varphi(n)\)</span> but is often much smaller. For <span class="math notranslate nohighlight">\(n = 3\)</span>: period 1, not 2. For <span class="math notranslate nohighlight">\(n = 11\)</span>: period 2, not 10. For <span class="math notranslate nohighlight">\(n = 13\)</span>: period 6, not 12. The period equals <span class="math notranslate nohighlight">\(n - 1\)</span> only for the full-reptend primes (10 a primitive root).</p>
+</div>
+<p><strong>Is it true?</strong> “If <span class="math notranslate nohighlight">\(a/b\)</span> in lowest terms has <span class="math notranslate nohighlight">\(\gcd(b, 10) = 1\)</span> then its decimal expansion is purely periodic.” True (Theorem 6.4.2); no pre-period appears.</p>
+<p><strong>Is it true?</strong> “The decimal <span class="math notranslate nohighlight">\(0.123456789101112131415\ldots\)</span> (concatenating the natural numbers) is rational.” False: it is not eventually periodic, because the blocks of digits keep growing and no block repeats forever; by Theorem 6.4.1 it is irrational (Champernowne’s constant). We do not give a full proof here.</p>
+</section>
+<section id="now-do-it-in-python">
+<h2>6.4.7 Now do it in Python<a class="headerlink" href="#now-do-it-in-python" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fractions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Fraction</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">is_prime</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="ow">and</span> <span class="nb">all</span><span class="p">(</span><span class="n">n</span> <span class="o">%</span> <span class="n">q</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">n</span><span class="o">**</span><span class="mf">0.5</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">mult_order</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">m</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Least k &gt;= 1 with g^k = 1 mod m (needs gcd(g, m) = 1)."""</span>
+    <span class="n">k</span><span class="p">,</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">g</span> <span class="o">%</span> <span class="n">m</span>
+    <span class="k">while</span> <span class="n">x</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">x</span> <span class="o">*</span> <span class="n">g</span> <span class="o">%</span> <span class="n">m</span><span class="p">;</span> <span class="n">k</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">k</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">expansion</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">base</span><span class="o">=</span><span class="mi">10</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return (pre-period digits, repeating digits) of a/b in the given base by tracking remainders."""</span>
+    <span class="n">seen</span> <span class="o">=</span> <span class="p">{};</span> <span class="n">digits</span> <span class="o">=</span> <span class="p">[];</span> <span class="n">r</span> <span class="o">=</span> <span class="n">a</span> <span class="o">%</span> <span class="n">b</span>
+    <span class="k">while</span> <span class="n">r</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">seen</span> <span class="ow">and</span> <span class="n">r</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">seen</span><span class="p">[</span><span class="n">r</span><span class="p">]</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">digits</span><span class="p">)</span>
+        <span class="n">r</span> <span class="o">*=</span> <span class="n">base</span><span class="p">;</span> <span class="n">digits</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">r</span> <span class="o">//</span> <span class="n">b</span><span class="p">);</span> <span class="n">r</span> <span class="o">%=</span> <span class="n">b</span>
+    <span class="k">if</span> <span class="n">r</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span> <span class="k">return</span> <span class="n">digits</span><span class="p">,</span> <span class="p">[]</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">seen</span><span class="p">[</span><span class="n">r</span><span class="p">];</span> <span class="k">return</span> <span class="n">digits</span><span class="p">[:</span><span class="n">s</span><span class="p">],</span> <span class="n">digits</span><span class="p">[</span><span class="n">s</span><span class="p">:]</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">split_b</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">base</span><span class="o">=</span><span class="mi">10</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""b = (primes dividing base)^stuff * b' with gcd(b', base) = 1; return (pre-period length, b')."""</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">bp</span> <span class="o">=</span> <span class="n">b</span>
+    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="p">[</span><span class="n">q</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">base</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="n">is_prime</span><span class="p">(</span><span class="n">q</span><span class="p">)</span> <span class="ow">and</span> <span class="n">base</span> <span class="o">%</span> <span class="n">q</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]:</span>
+        <span class="n">e</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">while</span> <span class="n">bp</span> <span class="o">%</span> <span class="n">p</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span> <span class="n">bp</span> <span class="o">//=</span> <span class="n">p</span><span class="p">;</span> <span class="n">e</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">t</span><span class="p">,</span> <span class="n">bp</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"1/7 :"</span><span class="p">,</span> <span class="n">expansion</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">7</span><span class="p">),</span> <span class="s2">"| 3/11:"</span><span class="p">,</span> <span class="n">expansion</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">11</span><span class="p">),</span> <span class="s2">"| 1/12:"</span><span class="p">,</span> <span class="n">expansion</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span> <span class="s2">"| 1/6:"</span><span class="p">,</span> <span class="n">expansion</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="s2">"| 7/40:"</span><span class="p">,</span> <span class="n">expansion</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">40</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"1/13:"</span><span class="p">,</span> <span class="n">expansion</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">13</span><span class="p">),</span> <span class="s2">"| 1/41:"</span><span class="p">,</span> <span class="n">expansion</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">41</span><span class="p">),</span> <span class="s2">"| 1/101:"</span><span class="p">,</span> <span class="n">expansion</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">101</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"repeating blocks to fractions: 0.(142857) ="</span><span class="p">,</span> <span class="n">Fraction</span><span class="p">(</span><span class="mi">142857</span><span class="p">,</span> <span class="mi">10</span><span class="o">**</span><span class="mi">6</span> <span class="o">-</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"| 0.1(6) ="</span><span class="p">,</span> <span class="n">Fraction</span><span class="p">(</span><span class="mi">16</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">90</span><span class="p">),</span> <span class="s2">"| 0.(18) ="</span><span class="p">,</span> <span class="n">Fraction</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span> <span class="mi">99</span><span class="p">))</span>
+
+<span class="c1"># Theorem 6.4.3 checked for every reduced a/b with b &lt;= 400 (and a &lt; b), in base 10 and base 2</span>
+<span class="n">bad</span> <span class="o">=</span> <span class="p">{</span><span class="mi">10</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">:</span> <span class="mi">0</span><span class="p">};</span> <span class="n">checked</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">base</span><span class="p">,</span> <span class="n">bmax</span> <span class="ow">in</span> <span class="p">((</span><span class="mi">10</span><span class="p">,</span> <span class="mi">400</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">120</span><span class="p">)):</span>
+    <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">bmax</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">gcd</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span> <span class="k">continue</span>
+            <span class="n">pre</span><span class="p">,</span> <span class="n">rep</span> <span class="o">=</span> <span class="n">expansion</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">base</span><span class="p">);</span> <span class="n">t</span><span class="p">,</span> <span class="n">bp</span> <span class="o">=</span> <span class="n">split_b</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">base</span><span class="p">)</span>
+            <span class="n">exp_period</span> <span class="o">=</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">bp</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">mult_order</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">bp</span><span class="p">)</span>
+            <span class="n">bad</span><span class="p">[</span><span class="n">base</span><span class="p">]</span> <span class="o">+=</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">rep</span><span class="p">)</span> <span class="o">!=</span> <span class="n">exp_period</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">pre</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">t</span><span class="p">)</span>
+            <span class="n">checked</span> <span class="o">+=</span> <span class="mi">1</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"reduced fractions checked:"</span><span class="p">,</span> <span class="n">checked</span><span class="p">,</span> <span class="s2">"| mismatches with Theorem 6.4.3 (period, and pre-period &lt;= t) in base 10, base 2:"</span><span class="p">,</span> <span class="n">bad</span><span class="p">[</span><span class="mi">10</span><span class="p">],</span> <span class="n">bad</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+<span class="c1"># exact pre-period: it equals t = max(alpha, beta) for a/b in lowest terms with b' &gt; 1... check separately for base 10</span>
+<span class="n">exact_pre</span> <span class="o">=</span> <span class="nb">all</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">expansion</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span> <span class="o">==</span> <span class="n">split_b</span><span class="p">(</span><span class="n">b</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">301</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">gcd</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">split_b</span><span class="p">(</span><span class="n">b</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"pre-period equals max(alpha, beta) whenever the expansion does not terminate (b &lt;= 300):"</span><span class="p">,</span> <span class="n">exact_pre</span><span class="p">)</span>
+
+<span class="n">full</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span> <span class="k">if</span> <span class="n">is_prime</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="ow">and</span> <span class="n">p</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">5</span><span class="p">,)</span> <span class="ow">and</span> <span class="n">mult_order</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span> <span class="o">==</span> <span class="n">p</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"full-reptend primes &lt; 200:"</span><span class="p">,</span> <span class="n">full</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"period of 1/p divides p-1 for all primes 3 &lt; p &lt; 2000:"</span><span class="p">,</span> <span class="nb">all</span><span class="p">((</span><span class="n">p</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="n">mult_order</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2000</span><span class="p">)</span> <span class="k">if</span> <span class="n">is_prime</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="ow">and</span> <span class="n">p</span> <span class="o">!=</span> <span class="mi">5</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"cyclic number 142857 times 1..6:"</span><span class="p">,</span> <span class="p">[</span><span class="mi">142857</span> <span class="o">*</span> <span class="n">k</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">7</span><span class="p">)])</span>
+</pre></div>
+</div>
+<p>The outputs reproduce the hand work: <span class="math notranslate nohighlight">\(1/7 = 0.\overline{142857}\)</span>, <span class="math notranslate nohighlight">\(3/11 = 0.\overline{27}\)</span>, <span class="math notranslate nohighlight">\(1/12 = 0.08\overline3\)</span>, <span class="math notranslate nohighlight">\(1/6 = 0.1\overline6\)</span>, <span class="math notranslate nohighlight">\(7/40 = 0.175\)</span>, and periods <span class="math notranslate nohighlight">\(6\)</span>, <span class="math notranslate nohighlight">\(5\)</span>, <span class="math notranslate nohighlight">\(4\)</span> for <span class="math notranslate nohighlight">\(1/13\)</span>, <span class="math notranslate nohighlight">\(1/41\)</span>, <span class="math notranslate nohighlight">\(1/101\)</span>. The program checks the period and pre-period rules (Theorem 6.4.3) for every reduced fraction with denominator up to 400 in base 10 and up to 120 in base 2, finds the full-reptend primes below 200, and confirms that the period of <span class="math notranslate nohighlight">\(1/p\)</span> divides <span class="math notranslate nohighlight">\(p - 1\)</span>.</p>
+</section>
+<section id="data-science-connection">
+<h2>6.4.8 Data science connection<a class="headerlink" href="#data-science-connection" title="Link to this heading">#</a></h2>
+<p><strong>A rational bit stream is predictable.</strong> A <em>bit generator</em> based on a fraction produces the binary digits of <span class="math notranslate nohighlight">\(a/p\)</span>: <span class="math notranslate nohighlight">\(x_0 = a\)</span>, <span class="math notranslate nohighlight">\(x_{i+1} = 2x_i \bmod p\)</span>, output bit <span class="math notranslate nohighlight">\(b_{i+1} = \lfloor 2x_i/p\rfloor\)</span>. For a prime <span class="math notranslate nohighlight">\(p\)</span> for which 2 is a primitive root, the period is the maximal <span class="math notranslate nohighlight">\(p - 1\)</span> and the output looks irregular. It is a close relative of the multiplicative generators in Lecture 4.4. But it is <strong>not random in a cryptographic sense</strong>, and the continued fraction explains why. Suppose an attacker sees the first <span class="math notranslate nohighlight">\(L\)</span> bits, i.e., the number <span class="math notranslate nohighlight">\(N = \lfloor 2^La/p \rfloor\)</span>, and knows only that <span class="math notranslate nohighlight">\(p \le P\)</span> (for example <span class="math notranslate nohighlight">\(P = 2^{20}\)</span>). The truncated value <span class="math notranslate nohighlight">\(X = N/2^L\)</span> satisfies <span class="math notranslate nohighlight">\(0 \le a/p - X &lt; 2^{-L}\)</span>.</p>
+<p><strong>Uniqueness (as in Lecture 6.2).</strong> Two different fractions with denominators at most <span class="math notranslate nohighlight">\(P\)</span> differ by at least <span class="math notranslate nohighlight">\(1/P^2\)</span>. So if <span class="math notranslate nohighlight">\(2^{-L} \le 1/(2P^2)\)</span>, i.e., <span class="math notranslate nohighlight">\(L \ge 2\log_2 P + 1\)</span>, at most one fraction with denominator <span class="math notranslate nohighlight">\(\le P\)</span> has a binary expansion beginning with these <span class="math notranslate nohighlight">\(L\)</span> bits, and by <strong>Legendre’s theorem</strong> (cited, Lecture 6.3: <span class="math notranslate nohighlight">\(|X - a/p| &lt; 1/(2p^2)\)</span> implies <span class="math notranslate nohighlight">\(a/p\)</span> is a convergent of <span class="math notranslate nohighlight">\(X\)</span>) it is found among the convergents of <span class="math notranslate nohighlight">\(X\)</span>. For <span class="math notranslate nohighlight">\(P = 2^{20}\)</span> this means <span class="math notranslate nohighlight">\(L = 41\)</span> bits. The attack: compute the continued fraction of <span class="math notranslate nohighlight">\(X\)</span>, take the convergents with denominator <span class="math notranslate nohighlight">\(\le P\)</span>, and keep the last one whose binary expansion begins with the observed bits.</p>
+<p>We test this on 200 random primes <span class="math notranslate nohighlight">\(p\)</span> between <span class="math notranslate nohighlight">\(2^{15}\)</span> and <span class="math notranslate nohighlight">\(2^{20}\)</span> with a random <span class="math notranslate nohighlight">\(a\)</span> (simulated), for several numbers of observed bits <span class="math notranslate nohighlight">\(L\)</span>, and also measure the balance of the bit stream (the share of 1s over one period) for all primes below 400 for which 2 is a primitive root.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">cf_terms</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+    <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">numerator</span><span class="p">,</span> <span class="n">x</span><span class="o">.</span><span class="n">denominator</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">while</span> <span class="n">b</span><span class="p">:</span>
+        <span class="n">q</span><span class="p">,</span> <span class="n">r</span> <span class="o">=</span> <span class="nb">divmod</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">);</span> <span class="n">t</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">q</span><span class="p">);</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">b</span><span class="p">,</span> <span class="n">r</span>
+    <span class="k">return</span> <span class="n">t</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">convergents</span><span class="p">(</span><span class="n">t</span><span class="p">):</span>
+    <span class="n">p_prev</span><span class="p">,</span> <span class="n">q_prev</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">q</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">t</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="mi">1</span><span class="p">;</span> <span class="n">out</span> <span class="o">=</span> <span class="p">[(</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">)]</span>
+    <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">t</span><span class="p">[</span><span class="mi">1</span><span class="p">:]:</span>
+        <span class="n">p_prev</span><span class="p">,</span> <span class="n">q_prev</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">q</span> <span class="o">=</span> <span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">a</span> <span class="o">*</span> <span class="n">p</span> <span class="o">+</span> <span class="n">p_prev</span><span class="p">,</span> <span class="n">a</span> <span class="o">*</span> <span class="n">q</span> <span class="o">+</span> <span class="n">q_prev</span><span class="p">;</span> <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">out</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">recover</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="n">L</span><span class="p">,</span> <span class="n">Pmax</span><span class="p">):</span>
+    <span class="n">X</span> <span class="o">=</span> <span class="n">Fraction</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="n">L</span><span class="p">)</span>
+    <span class="n">cands</span> <span class="o">=</span> <span class="p">[(</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">convergents</span><span class="p">(</span><span class="n">cf_terms</span><span class="p">(</span><span class="n">X</span><span class="p">))</span> <span class="k">if</span> <span class="n">q</span> <span class="o">&lt;=</span> <span class="n">Pmax</span> <span class="ow">and</span> <span class="p">(</span><span class="n">p</span> <span class="o">&lt;&lt;</span> <span class="n">L</span><span class="p">)</span> <span class="o">//</span> <span class="n">q</span> <span class="o">==</span> <span class="n">N</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">Fraction</span><span class="p">(</span><span class="o">*</span><span class="n">cands</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span> <span class="k">if</span> <span class="n">cands</span> <span class="k">else</span> <span class="kc">None</span>
+
+<span class="n">rg</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">Random</span><span class="p">(</span><span class="mi">6404</span><span class="p">)</span>
+<span class="n">Pmax</span> <span class="o">=</span> <span class="mi">2</span><span class="o">**</span><span class="mi">20</span>
+<span class="n">primes</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">primes</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">200</span><span class="p">:</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">rg</span><span class="o">.</span><span class="n">randrange</span><span class="p">(</span><span class="mi">2</span><span class="o">**</span><span class="mi">15</span><span class="p">,</span> <span class="mi">2</span><span class="o">**</span><span class="mi">20</span><span class="p">)</span> <span class="o">|</span> <span class="mi">1</span>
+    <span class="k">if</span> <span class="n">is_prime</span><span class="p">(</span><span class="n">p</span><span class="p">):</span> <span class="n">primes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+<span class="n">Ls</span> <span class="o">=</span> <span class="p">[</span><span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">36</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">41</span><span class="p">,</span> <span class="mi">42</span><span class="p">,</span> <span class="mi">46</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">60</span><span class="p">]</span>
+<span class="n">succ</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">L</span> <span class="ow">in</span> <span class="n">Ls</span><span class="p">:</span>
+    <span class="n">ok</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">primes</span><span class="p">:</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="n">rg</span><span class="o">.</span><span class="n">randrange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">p</span><span class="p">);</span> <span class="n">N</span> <span class="o">=</span> <span class="p">(</span><span class="n">a</span> <span class="o">&lt;&lt;</span> <span class="n">L</span><span class="p">)</span> <span class="o">//</span> <span class="n">p</span>
+        <span class="n">ok</span> <span class="o">+=</span> <span class="n">recover</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="n">L</span><span class="p">,</span> <span class="n">Pmax</span><span class="p">)</span> <span class="o">==</span> <span class="n">Fraction</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span>
+    <span class="n">succ</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ok</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">primes</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"observed bits L -&gt;  share of 200 primes recovered exactly:"</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">Ls</span><span class="p">,</span> <span class="n">succ</span><span class="p">)))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"theory: guaranteed for L &gt;= 2 log2(P) + 1 ="</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="mi">20</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+
+<span class="n">bal</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="p">[</span><span class="n">q</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">400</span><span class="p">)</span> <span class="k">if</span> <span class="n">is_prime</span><span class="p">(</span><span class="n">q</span><span class="p">)</span> <span class="ow">and</span> <span class="n">mult_order</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span> <span class="o">==</span> <span class="n">q</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]:</span>
+    <span class="n">x</span><span class="p">,</span> <span class="n">ones</span> <span class="o">=</span> <span class="mi">5</span> <span class="o">%</span> <span class="n">p</span> <span class="ow">or</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">p</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">x</span> <span class="o">*=</span> <span class="mi">2</span>
+        <span class="k">if</span> <span class="n">x</span> <span class="o">&gt;=</span> <span class="n">p</span><span class="p">:</span> <span class="n">x</span> <span class="o">-=</span> <span class="n">p</span><span class="p">;</span> <span class="n">ones</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="n">bal</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">p</span><span class="p">,</span> <span class="n">ones</span><span class="p">,</span> <span class="p">(</span><span class="n">p</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"primes &lt; 400 with 2 a primitive root:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">bal</span><span class="p">),</span> <span class="s2">"| one period has exactly (p-1)/2 ones for"</span><span class="p">,</span> <span class="nb">sum</span><span class="p">(</span><span class="n">o</span> <span class="o">==</span> <span class="n">h</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">o</span><span class="p">,</span> <span class="n">h</span> <span class="ow">in</span> <span class="n">bal</span><span class="p">),</span> <span class="s2">"of them"</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">))</span>
+<span class="n">ns</span> <span class="o">=</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">301</span><span class="p">)</span> <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">gcd</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span>
+<span class="n">per</span> <span class="o">=</span> <span class="p">[</span><span class="n">mult_order</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">ns</span><span class="p">]</span>
+<span class="n">col</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"#C44E52"</span> <span class="k">if</span> <span class="p">(</span><span class="n">is_prime</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="ow">and</span> <span class="n">mult_order</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="o">==</span> <span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="k">else</span> <span class="s2">"#999999"</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">ns</span><span class="p">]</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">ns</span><span class="p">,</span> <span class="n">per</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="n">col</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">300</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">299</span><span class="p">],</span> <span class="s2">"k--"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"n - 1"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"denominator n (coprime to 10)"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"period of 1/n"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Red: full-reptend primes (period n - 1)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">Ls</span><span class="p">,</span> <span class="n">succ</span><span class="p">,</span> <span class="s2">"o-"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#4C72B0"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="mi">41</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"2 log2(P) + 1 = 41"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"observed bits L"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"share of fractions recovered"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"A rational bit stream is predictable"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span> <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"../figures/fig_6_4_period.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">130</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><img alt="Figure 6.4" src="../_images/fig_6_4_period.png" /></p>
+<p><em>Figure 6.4. Left: the decimal period of <span class="math notranslate nohighlight">\(1/n\)</span> for denominators below 300 coprime to 10; the full-reptend primes lie on the line <span class="math notranslate nohighlight">\(n - 1\)</span>, almost every other denominator is far below it (the exception near the line is <span class="math notranslate nohighlight">\(289 = 17^2\)</span>). Right: the share of 200 simulated fractions <span class="math notranslate nohighlight">\(a/p\)</span> (<span class="math notranslate nohighlight">\(p &lt; 2^{20}\)</span>) recovered from their first <span class="math notranslate nohighlight">\(L\)</span> binary digits.</em></p>
+<p><strong>Reading the result.</strong> (Simulated data.) The right panel shows the prediction of the theory exactly: recovery is <strong>guaranteed</strong> from <span class="math notranslate nohighlight">\(L = 41 = 2\log_2 P + 1\)</span> bits and happened for all 200 fractions at <span class="math notranslate nohighlight">\(L = 41\)</span> and above, while for smaller <span class="math notranslate nohighlight">\(L\)</span> it succeeded for fewer (95.5% at 40 bits, 33% at 36 bits, 1.5% at 30 bits, none at 20 bits). So a generator that outputs the binary digits of a fraction with a 20-bit denominator is completely broken after about 41 output bits. For the 32 primes below 400 for which 2 is a primitive root, one period of the stream has exactly <span class="math notranslate nohighlight">\((p-1)/2\)</span> ones in every case (an <em>observation</em> from these cases, not a theorem proved here). The lesson (a conclusion from the experiment and the theory): a good statistical balance of the output does not make a generator unpredictable, and a bit stream defined by a rational number is eventually periodic and algebraically reconstructible.</p>
+<p><strong>Looking ahead.</strong> The order of <span class="math notranslate nohighlight">\(10\)</span> (or <span class="math notranslate nohighlight">\(2\)</span>) modulo <span class="math notranslate nohighlight">\(p\)</span> determined everything in this lecture, and it equals <span class="math notranslate nohighlight">\(p - 1\)</span> exactly when the base is a primitive root. Lecture 6.5 proves that primitive roots exist for every prime, counts them, and studies the cyclic structure of the multiplicative group.</p>
+</section>
+<section id="exercises">
+<h2>6.4.9 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Write <span class="math notranslate nohighlight">\(\tfrac{5}{16}\)</span> as a decimal. Does it terminate?</p></li>
+<li><p>What is the period of <span class="math notranslate nohighlight">\(1/11\)</span> and of <span class="math notranslate nohighlight">\(1/101\)</span>?</p></li>
+<li><p>Convert <span class="math notranslate nohighlight">\(0.\overline{45}\)</span> to a fraction.</p></li>
+<li><p>Does <span class="math notranslate nohighlight">\(1/3\)</span> terminate in base 3? In base 2?</p></li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="5">
+<li><p>Find the decimal expansions of <span class="math notranslate nohighlight">\(\tfrac{2}{7}\)</span>, <span class="math notranslate nohighlight">\(\tfrac{5}{13}\)</span>, and <span class="math notranslate nohighlight">\(\tfrac{1}{15}\)</span> with their pre-periods and periods.</p></li>
+<li><p>Convert <span class="math notranslate nohighlight">\(0.2\overline{45}\)</span> and <span class="math notranslate nohighlight">\(0.\overline{027}\)</span> to fractions in lowest terms.</p></li>
+<li><p>Find <span class="math notranslate nohighlight">\(\operatorname{ord}_{21}(10)\)</span> and use it to give the period of <span class="math notranslate nohighlight">\(1/21\)</span>; check by long division.</p></li>
+<li><p>Find the binary expansion of <span class="math notranslate nohighlight">\(\tfrac15\)</span> and its period; compare with <span class="math notranslate nohighlight">\(\operatorname{ord}_5(2)\)</span>.</p></li>
+</ol>
+</section>
+<section id="intermediate-practice">
+<h3>Intermediate Practice<a class="headerlink" href="#intermediate-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="9">
+<li><p>Prove, as a two-column proof, that <span class="math notranslate nohighlight">\(0.\overline{9} = 1\)</span> using the formula of Theorem 6.4.1.</p></li>
+<li><p>Prove that if <span class="math notranslate nohighlight">\(p \ne 2, 5\)</span> is prime and the period of <span class="math notranslate nohighlight">\(1/p\)</span> is even, say <span class="math notranslate nohighlight">\(2m\)</span>, then the two halves of the repeating block add up to <span class="math notranslate nohighlight">\(\overline{99\ldots9}\)</span> (<span class="math notranslate nohighlight">\(m\)</span> nines). (Hint: <span class="math notranslate nohighlight">\(10^m \equiv -1 \pmod p\)</span>.)</p></li>
+<li><p>Prove that <span class="math notranslate nohighlight">\(1/p\)</span> has period <span class="math notranslate nohighlight">\(p - 1\)</span> iff 10 is a primitive root modulo <span class="math notranslate nohighlight">\(p\)</span>.</p></li>
+<li><p>Prove that the pre-period of <span class="math notranslate nohighlight">\(a/b\)</span> in lowest terms is exactly <span class="math notranslate nohighlight">\(\max(\alpha, \beta)\)</span> when the expansion does not terminate. (Hint: if the pre-period were shorter, <span class="math notranslate nohighlight">\(10^s(a/b) - \lfloor 10^s a/b \rfloor\)</span> would be purely periodic with denominator divisible by 2 or 5.)</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="13">
+<li><p><strong>Valid or invalid?</strong> “The decimal expansion of <span class="math notranslate nohighlight">\(\sqrt 2\)</span> has no pattern, so it is irrational.” Explain what a valid argument looks like using Theorem 6.4.1.</p></li>
+<li><p><strong>Is it true?</strong> “<span class="math notranslate nohighlight">\(1/n\)</span> has period <span class="math notranslate nohighlight">\(n - 1\)</span> for every prime <span class="math notranslate nohighlight">\(n\)</span>.” Find the counterexample.</p></li>
+<li><p><strong>Counterexample or proof?</strong> “If <span class="math notranslate nohighlight">\(a/b\)</span> and <span class="math notranslate nohighlight">\(c/d\)</span> have periods <span class="math notranslate nohighlight">\(m\)</span> and <span class="math notranslate nohighlight">\(m'\)</span> then <span class="math notranslate nohighlight">\(a/b + c/d\)</span> has period <span class="math notranslate nohighlight">\(m + m'\)</span>.” Test with <span class="math notranslate nohighlight">\(\tfrac13 + \tfrac23\)</span>.</p></li>
+<li><p><strong>Where is the error?</strong> A student says “<span class="math notranslate nohighlight">\(1/6 = 0.1666\ldots\)</span> is purely periodic with period 1, so Theorem 6.4.2 applies.” Find what is wrong.</p></li>
+</ol>
+</section>
+<section id="python-practice">
+<h3>Python Practice<a class="headerlink" href="#python-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="17">
+<li><p>Compute the period of <span class="math notranslate nohighlight">\(1/p\)</span> in base 10 for all primes <span class="math notranslate nohighlight">\(p &lt; 1000\)</span> and list the full-reptend primes. What share of primes below 1000 are full-reptend? Compare with Artin’s conjecture value <span class="math notranslate nohighlight">\(0.3739\ldots\)</span> (cited, not proved).</p></li>
+<li><p>For all <span class="math notranslate nohighlight">\(b \le 200\)</span> coprime to 10, find the <span class="math notranslate nohighlight">\(b\)</span> whose period is largest relative to <span class="math notranslate nohighlight">\(b\)</span> and the <span class="math notranslate nohighlight">\(b\)</span> whose period is smallest.</p></li>
+<li><p>Run the recovery attack of the lecture for 100 random primes below <span class="math notranslate nohighlight">\(2^{24}\)</span> (so <span class="math notranslate nohighlight">\(P = 2^{24}\)</span>) and find the smallest <span class="math notranslate nohighlight">\(L\)</span> at which every prime is recovered. Compare with <span class="math notranslate nohighlight">\(2\log_2 P + 1 = 49\)</span>.</p></li>
+<li><p>Implement a function that, given the first <span class="math notranslate nohighlight">\(L\)</span> decimal digits of an unknown fraction <span class="math notranslate nohighlight">\(a/b\)</span> with <span class="math notranslate nohighlight">\(b \le 10^4\)</span>, recovers <span class="math notranslate nohighlight">\(a/b\)</span> when <span class="math notranslate nohighlight">\(L \ge 9\)</span> and explain why 9 digits suffice (use <span class="math notranslate nohighlight">\(1/(2P^2) \ge 10^{-L}\)</span>).</p></li>
+</ol>
+</section>
+<section id="visualization-practice">
+<h3>Visualization Practice<a class="headerlink" href="#visualization-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="21">
+<li><p>Plot the remainder sequence <span class="math notranslate nohighlight">\(\rho_i\)</span> of <span class="math notranslate nohighlight">\(1/17\)</span> and of <span class="math notranslate nohighlight">\(1/13\)</span> against <span class="math notranslate nohighlight">\(i\)</span> and mark the cycles.</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="22">
+<li><p>Prove that for a prime <span class="math notranslate nohighlight">\(p \ne 2, 5\)</span>, the period of <span class="math notranslate nohighlight">\(1/p\)</span> divides <span class="math notranslate nohighlight">\((p-1)/2\)</span> if and only if 10 is a quadratic residue modulo <span class="math notranslate nohighlight">\(p\)</span>. Conclude that a full-reptend prime has 10 as a quadratic non-residue.</p></li>
+<li><p>Prove that for a full-reptend prime <span class="math notranslate nohighlight">\(p\)</span> the remainders <span class="math notranslate nohighlight">\(\rho_0, \dots, \rho_{p-2}\)</span> of the long division of <span class="math notranslate nohighlight">\(1/p\)</span> are exactly the numbers <span class="math notranslate nohighlight">\(1, 2, \dots, p - 1\)</span>, each once. (Hint: <span class="math notranslate nohighlight">\(\rho_i = 10^i \bmod p\)</span> and 10 is a primitive root.)</p></li>
+</ol>
+</section>
+<section id="hints-and-solutions">
+<h3>Hints and Solutions<a class="headerlink" href="#hints-and-solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(5/16 = 0.3125\)</span>; it terminates (<span class="math notranslate nohighlight">\(16 = 2^4\)</span>).</p></li>
+<li><p><span class="math notranslate nohighlight">\(\operatorname{ord}_{11}(10) = 2\)</span>; <span class="math notranslate nohighlight">\(\operatorname{ord}_{101}(10) = 4\)</span> (<span class="math notranslate nohighlight">\(10^2 = 100 \equiv -1\)</span>, so <span class="math notranslate nohighlight">\(10^4 \equiv 1\)</span>).</p></li>
+<li><p><span class="math notranslate nohighlight">\(45/99 = 5/11\)</span>.</p></li>
+<li><p>In base 3: <span class="math notranslate nohighlight">\(1/3 = 0.1\)</span>, terminates. In base 2: <span class="math notranslate nohighlight">\(3\)</span> is odd, so no; the period is <span class="math notranslate nohighlight">\(\operatorname{ord}_3(2) = 2\)</span>: <span class="math notranslate nohighlight">\(0.\overline{01}\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<ol class="arabic simple" start="5">
+<li><p><span class="math notranslate nohighlight">\(\tfrac27 = 0.\overline{285714}\)</span> (period 6, no pre-period). <span class="math notranslate nohighlight">\(\tfrac{5}{13} = 0.\overline{384615}\)</span> (period 6). <span class="math notranslate nohighlight">\(\tfrac1{15} = 0.0\overline{6}\)</span> (pre-period 1, period 1).</p></li>
+<li><p><span class="math notranslate nohighlight">\(0.2\overline{45}\)</span>: <span class="math notranslate nohighlight">\(x = 0.2\overline{45}\)</span>, <span class="math notranslate nohighlight">\(10x = 2.\overline{45}\)</span>, <span class="math notranslate nohighlight">\(1000x = 245.\overline{45}\)</span>, so <span class="math notranslate nohighlight">\(990x = 243\)</span> and <span class="math notranslate nohighlight">\(x = 243/990 = 27/110\)</span>. <span class="math notranslate nohighlight">\(0.\overline{027} = 27/999 = 1/37\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(10^1 = 10\)</span>, <span class="math notranslate nohighlight">\(10^2 = 100 \equiv 16\)</span>, <span class="math notranslate nohighlight">\(10^3 \equiv 160 \equiv 13\)</span>, <span class="math notranslate nohighlight">\(10^6 \equiv 169 \equiv 1 \pmod{21}\)</span>; and <span class="math notranslate nohighlight">\(10^2, 10^3 \not\equiv 1\)</span>, so the order is 6: <span class="math notranslate nohighlight">\(1/21 = 0.\overline{047619}\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(1/5 = 0.\overline{0011}\)</span> in binary; period <span class="math notranslate nohighlight">\(4 = \operatorname{ord}_5(2)\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Intermediate Practice</p>
+<ol class="arabic simple" start="9">
+<li><p><span class="math notranslate nohighlight">\(0.\overline{9}\)</span>: <span class="math notranslate nohighlight">\(C = 0\)</span> (no pre-period), <span class="math notranslate nohighlight">\(D = 9\)</span>, <span class="math notranslate nohighlight">\(m = 1\)</span>, so <span class="math notranslate nohighlight">\(y = D/(10^m - 1) = 9/9 = 1\)</span>.</p></li>
+<li><p>If <span class="math notranslate nohighlight">\(10^m \equiv -1 \pmod p\)</span> then, writing the block as <span class="math notranslate nohighlight">\(A\,B\)</span> with halves <span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(B\)</span> of <span class="math notranslate nohighlight">\(m\)</span> digits, <span class="math notranslate nohighlight">\(a/p\)</span> and its shifted remainder satisfy <span class="math notranslate nohighlight">\(\rho_{i+m} \equiv -\rho_i\)</span>, so <span class="math notranslate nohighlight">\(\rho_{i+m} = p - \rho_i\)</span> and the digits of <span class="math notranslate nohighlight">\(\rho_i/p\)</span> and <span class="math notranslate nohighlight">\((p - \rho_i)/p = 1 - \rho_i/p\)</span> are complementary (digits sum to 9).</p></li>
+<li><p>By Theorem 6.4.2 the period is <span class="math notranslate nohighlight">\(\operatorname{ord}_p(10)\)</span>, which equals <span class="math notranslate nohighlight">\(p - 1\)</span> iff 10 is a primitive root, by definition.</p></li>
+<li><p>A pre-period shorter than <span class="math notranslate nohighlight">\(t\)</span> would make <span class="math notranslate nohighlight">\(10^s a/b - \lfloor 10^sa/b\rfloor\)</span> a purely periodic expansion, hence a fraction with denominator coprime to 10 (Theorem 6.4.2 in reverse: purely periodic <span class="math notranslate nohighlight">\(= D/(10^m - 1)\)</span>); but this fraction has denominator <span class="math notranslate nohighlight">\(b/\gcd(b, 10^s a)\)</span> still divisible by 2 or 5 when <span class="math notranslate nohighlight">\(s &lt; t\)</span>. Contradiction.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<ol class="arabic simple" start="13">
+<li><p>Absence of an obvious pattern in finitely many digits proves nothing. A valid argument is Theorem 6.1.2 (<span class="math notranslate nohighlight">\(\sqrt 2\)</span> is irrational), after which Theorem 6.4.1 tells us that its expansion cannot be eventually periodic; the converse direction (showing non-periodicity first) is how Liouville’s number is shown irrational.</p></li>
+<li><p>False: <span class="math notranslate nohighlight">\(1/3\)</span> has period <span class="math notranslate nohighlight">\(1\)</span>, <span class="math notranslate nohighlight">\(1/11\)</span> period 2, <span class="math notranslate nohighlight">\(1/13\)</span> period 6.</p></li>
+<li><p>False: <span class="math notranslate nohighlight">\(\tfrac13 + \tfrac23 = 1 = 1.\overline{0}\)</span> has period 1, not <span class="math notranslate nohighlight">\(1 + 1\)</span>. In general the period of a sum divides <span class="math notranslate nohighlight">\(\operatorname{lcm}(m, m')\)</span>.</p></li>
+<li><p>A fraction is purely periodic only when <span class="math notranslate nohighlight">\(\gcd(b, 10) = 1\)</span> (Theorem 6.4.2). Here <span class="math notranslate nohighlight">\(\gcd(6, 10) = 2\)</span>, the factor 2 in the denominator creates a pre-period of <span class="math notranslate nohighlight">\(\max(1, 0) = 1\)</span>: <span class="math notranslate nohighlight">\(1/6 = 0.1\overline{6}\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Hints for Python, Visualization, and Challenge problems</p>
+<p><strong>17.</strong> Use <code class="docutils literal notranslate"><span class="pre">mult_order(10,</span> <span class="pre">p)</span></code>; Artin’s conjecture predicts about 37.4% of primes have 10 as a primitive root.</p>
+<p><strong>18.</strong> Compare <code class="docutils literal notranslate"><span class="pre">mult_order(10,</span> <span class="pre">b)</span> <span class="pre">/</span> <span class="pre">b</span></code>.</p>
+<p><strong>19.</strong> Reuse <code class="docutils literal notranslate"><span class="pre">recover</span></code> with <code class="docutils literal notranslate"><span class="pre">Pmax</span> <span class="pre">=</span> <span class="pre">2**24</span></code>.</p>
+<p><strong>20.</strong> <span class="math notranslate nohighlight">\(L\)</span> digits give a truncation error below <span class="math notranslate nohighlight">\(10^{-L}\)</span>; uniqueness needs <span class="math notranslate nohighlight">\(10^{-L} \le 1/(2P^2) = 1/(2\cdot 10^8)\)</span>, which holds for <span class="math notranslate nohighlight">\(L \ge 9\)</span>.</p>
+<p><strong>21.</strong> Use <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">=</span> <span class="pre">a;</span> <span class="pre">for</span> <span class="pre">i</span> <span class="pre">in</span> <span class="pre">range(40):</span> <span class="pre">x</span> <span class="pre">=</span> <span class="pre">10</span> <span class="pre">*</span> <span class="pre">x</span> <span class="pre">%</span> <span class="pre">b</span></code>.</p>
+<p><strong>22.</strong> The period divides <span class="math notranslate nohighlight">\((p-1)/2\)</span> iff <span class="math notranslate nohighlight">\(10^{(p-1)/2} \equiv 1\)</span> iff <span class="math notranslate nohighlight">\(\left(\tfrac{10}{p}\right) = 1\)</span>.</p>
+<p><strong>23.</strong> <span class="math notranslate nohighlight">\(\rho_i = 10^i \bmod p\)</span> for <span class="math notranslate nohighlight">\(i = 0, \dots, p - 2\)</span> are <span class="math notranslate nohighlight">\(p - 1\)</span> distinct residues (if <span class="math notranslate nohighlight">\(10^i \equiv 10^j\)</span> with <span class="math notranslate nohighlight">\(0 \le i &lt; j \le p - 2\)</span> then <span class="math notranslate nohighlight">\(10^{j-i} \equiv 1\)</span> with <span class="math notranslate nohighlight">\(j - i &lt; p - 1\)</span>, contradicting that the order is <span class="math notranslate nohighlight">\(p - 1\)</span>), none equal to 0, hence all of <span class="math notranslate nohighlight">\(1, \dots, p - 1\)</span>.</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>6.4.10 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>Long division of <span class="math notranslate nohighlight">\(a\)</span> by <span class="math notranslate nohighlight">\(b\)</span> produces remainders <span class="math notranslate nohighlight">\(\rho_i \equiv 10^ia \pmod b\)</span> and the digits; because there are only <span class="math notranslate nohighlight">\(b\)</span> possible remainders, the expansion is eventually periodic, and conversely every eventually periodic expansion is a fraction (geometric series). For <span class="math notranslate nohighlight">\(a/b\)</span> in lowest terms with <span class="math notranslate nohighlight">\(b = 2^\alpha5^\beta b'\)</span>, the pre-period is <span class="math notranslate nohighlight">\(\max(\alpha, \beta)\)</span> and the period is <span class="math notranslate nohighlight">\(\operatorname{ord}_{b'}(10)\)</span>, which divides <span class="math notranslate nohighlight">\(\varphi(b')\)</span>; the expansion terminates iff <span class="math notranslate nohighlight">\(b' = 1\)</span>. For a prime <span class="math notranslate nohighlight">\(p \ne 2, 5\)</span> the period of <span class="math notranslate nohighlight">\(1/p\)</span> is at most <span class="math notranslate nohighlight">\(p - 1\)</span>, with equality iff 10 is a primitive root. The same holds in any base. In data work, the bit stream of a fraction is eventually periodic and reconstructible from about <span class="math notranslate nohighlight">\(2\log_2 P + 1\)</span> bits using continued fractions.</p>
+<div class="note admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>In 60 seconds, explain to a classmate why long division can never produce a new digit forever without repeating when the divisor is <span class="math notranslate nohighlight">\(b\)</span>, and how the order of 10 modulo <span class="math notranslate nohighlight">\(b\)</span> tells you the length of the repeating block.</p>
+</div>
+<p><em>Parallel reading:</em> Burton, <em>Elementary Number Theory</em>, Section 8.1 (the order of an integer modulo <span class="math notranslate nohighlight">\(n\)</span>) and Chapter 15 (continued fractions); Rosen, <em>Elementary Number Theory and Its Applications</em>, Section 10.1 (Decimal Fractions) and Section 8.1 (Order and Primitive Roots). I cannot confirm that either book treats the base-<span class="math notranslate nohighlight">\(g\)</span> period statement in exactly the form given here.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch06"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="03-infinite-continued-fractions.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">6.3 Infinite Continued Fractions</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="05-lagranges-theorem-and-primitive-roots.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">6.5 Lagrange’s Theorem and Primitive Roots</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#decimal-expansions-and-long-division">6.4.1 Decimal expansions and long division</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rational-numbers-have-eventually-periodic-expansions-and-conversely">6.4.2 Rational numbers have eventually periodic expansions, and conversely</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-length-of-the-period">6.4.3 The length of the period</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#other-bases">6.4.4 Other bases</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">6.4.5 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">6.4.6 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">6.4.7 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">6.4.8 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">6.4.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">6.4.10 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

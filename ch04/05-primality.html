@@ -1,0 +1,1034 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>4.5 Primality Testing &#8212; MTSC 317 Number Theory for Data Science</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "Q": "\\mathbb{Q}", "R": "\\mathbb{R}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch04/05-primality';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="4.6 Public Key Cryptosystems" href="06-public-key-cryptosystems.html" />
+    <link rel="prev" title="4.4 Euler’s Theorem" href="04-eulers-theorem.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">MTSC 317 Number Theory for Data Science</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    MTSC 317 Number Theory for Data Science
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Lecture Notes</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch01/00-overview.html">Unit 1: Divisibility</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/01-gcd-lcm.html">1.1 GCD and LCM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/02-division-algorithm.html">1.2 The Division Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/03-euclidean-algorithm.html">1.3 Euclid’s Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/04-linear-combinations.html">1.4 Linear Combinations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/05-congruences.html">1.5 Congruences</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch02/00-overview.html">Unit 2: Prime Numbers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/01-fundamental-theorem.html">2.1 The Fundamental Theorem of Arithmetic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/02-unique-factorization.html">2.2 Unique Factorization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/03-infinitude-of-primes.html">2.3 The Infinitude of Primes</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch03/00-overview.html">Unit 3: Numerical Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/01-sum-of-divisors.html">3.1 The Sum of Divisors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/02-multiplicative-functions.html">3.2 Multiplicative Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/03-perfect-numbers.html">3.3 Perfect Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/04-mersenne-fermat.html">3.4 Mersenne and Fermat Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/05-euler-phi.html">3.5 Euler’s Phi Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/06-mobius-inversion.html">3.6 Möbius Inversion</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview.html">Unit 4: Congruence Classes</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01-linear-recurrences.html">4.1 Congruences and Solving Linear Recurrences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-chinese-remainder-theorem.html">4.2 The Chinese Remainder Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-fermats-little-theorem.html">4.3 Fermat’s Little Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-eulers-theorem.html">4.4 Euler’s Theorem</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">4.5 Primality Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06-public-key-cryptosystems.html">4.6 Public Key Cryptosystems</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch05/00-overview.html">Unit 5: Congruences of Higher Degree</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/01-polynomial-congruences.html">5.1 Polynomial Congruences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/02-prime-power-moduli.html">5.2 Prime Power Moduli</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/03-quadratic-residues.html">5.3 Quadratic Residues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/04-quadratic-reciprocity.html">5.4 Quadratic Reciprocity</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview.html">Unit 6: Theory over the Reals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/01-rational-and-irrational-numbers.html">6.1 Rational and Irrational Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/02-finite-continued-fractions.html">6.2 Finite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/03-infinite-continued-fractions.html">6.3 Infinite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/04-decimal-representation.html">6.4 Decimal Representation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/05-lagranges-theorem-and-primitive-roots.html">6.5 Lagrange’s Theorem and Primitive Roots</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview.html">Unit 7: Diophantine Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/01-pythagorean-triples.html">7.1 Pythagorean Triples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/02-sums-of-two-squares.html">7.2 Sums of Two Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/03-sums-of-four-squares.html">7.3 Sums of Four Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/04-sums-of-five-squares.html">7.4 Sums of Five Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/05-pells-equation.html">7.5 Pell’s Equation</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/amokorie/number-theory" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/ch04/05-primality.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>4.5 Primality Testing</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#from-fermat-to-strong-tests">4.5.1 From Fermat to strong tests</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-millerrabin-test">4.5.2 The Miller–Rabin test</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-reliable-is-it">4.5.3 How reliable is it?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">4.5.4 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">4.5.5 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">4.5.6 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">4.5.7 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">4.5.8 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">4.5.9 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="primality-testing">
+<h1>4.5 Primality Testing<a class="headerlink" href="#primality-testing" title="Link to this heading">#</a></h1>
+<p>Lecture 2.2 tested primality by trial division, which needs about <span class="math notranslate nohighlight">\(\sqrt n\)</span> steps: hopeless for a 300-digit number. Lecture 4.3 gave a faster idea, the Fermat test, but showed that it can be fooled, completely so by Carmichael numbers. This lecture builds a stronger test, the <strong>Miller–Rabin test</strong>, from one extra observation: modulo a prime, the only square roots of 1 are <span class="math notranslate nohighlight">\(1\)</span> and <span class="math notranslate nohighlight">\(-1\)</span>. A composite number has more square roots of 1 (we saw four modulo 15), and the test exploits them. We prove that primes always pass, discuss how often a composite can pass, and use the test to generate large primes, the first step of the RSA cryptosystem in Lecture 4.6.</p>
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>4.5.1 From Fermat to strong tests</p></li>
+<li><p>4.5.2 The Miller–Rabin test</p></li>
+<li><p>4.5.3 How reliable is it?</p></li>
+<li><p>4.5.4 Do it by hand</p></li>
+<li><p>4.5.5 Counterexamples and flawed proofs</p></li>
+<li><p>4.5.6 Now do it in Python</p></li>
+<li><p>4.5.7 Data science connection</p></li>
+<li><p>4.5.8 Exercises</p></li>
+<li><p>4.5.9 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-lecture admonition">
+<p class="admonition-title">Objectives for this lecture</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>that a <em>proof of compositeness</em> (a witness) and <em>evidence of primality</em> are different kinds of outputs, and that a primality test can give the first with certainty and the second only with a probability;</p></li>
+<li><p>that modulo a prime <span class="math notranslate nohighlight">\(p\)</span> the equation <span class="math notranslate nohighlight">\(x^2 \equiv 1\)</span> has only the solutions <span class="math notranslate nohighlight">\(\pm 1\)</span>, and why this is the key to the Miller–Rabin test;</p></li>
+<li><p>that a composite number is a “strong liar” for at most a quarter of the bases, so <span class="math notranslate nohighlight">\(k\)</span> random bases leave an error probability of at most <span class="math notranslate nohighlight">\(4^{-k}\)</span>;</p></li>
+<li><p>that there is no analogue of Carmichael numbers for the strong test;</p></li>
+<li><p>why primes of hundreds of digits can be found quickly although they cannot be proved prime by trial division.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>write the strong test <span class="math notranslate nohighlight">\(a^d \equiv 1\)</span> or <span class="math notranslate nohighlight">\(a^{2^r d} \equiv -1\)</span> for <span class="math notranslate nohighlight">\(n - 1 = 2^s d\)</span> and apply it by hand to small <span class="math notranslate nohighlight">\(n\)</span>;</p></li>
+<li><p>write a two-column proof that every odd prime passes the test;</p></li>
+<li><p>find a base that exposes a given composite number, and a counterexample when a claim about pseudoprimes is false;</p></li>
+<li><p>implement Miller–Rabin in Python and use it to generate random primes of a given bit length;</p></li>
+<li><p>compare the number of candidates tested with the heuristic estimate from the density of primes.</p></li>
+</ul>
+</div>
+<section id="from-fermat-to-strong-tests">
+<h2>4.5.1 From Fermat to strong tests<a class="headerlink" href="#from-fermat-to-strong-tests" title="Link to this heading">#</a></h2>
+<p>The Fermat test with base <span class="math notranslate nohighlight">\(a\)</span> says: if <span class="math notranslate nohighlight">\(a^{n-1} \not\equiv 1 \pmod n\)</span>, then <span class="math notranslate nohighlight">\(n\)</span> is composite. A composite <span class="math notranslate nohighlight">\(n\)</span> with <span class="math notranslate nohighlight">\(a^{n-1} \equiv 1\)</span> is a <strong>Fermat pseudoprime to base <span class="math notranslate nohighlight">\(a\)</span></strong> (341 to base 2). The weakness is that for Carmichael numbers every coprime base fails to expose them.</p>
+<p>The idea of the strong test is to look at the <em>square roots along the way</em>. If <span class="math notranslate nohighlight">\(n\)</span> is an odd prime and <span class="math notranslate nohighlight">\(a^{n-1} \equiv 1\)</span>, then <span class="math notranslate nohighlight">\(y = a^{(n-1)/2}\)</span> satisfies <span class="math notranslate nohighlight">\(y^2 \equiv 1\)</span>, so <span class="math notranslate nohighlight">\(y \equiv \pm 1\)</span>. If <span class="math notranslate nohighlight">\(y \equiv 1\)</span> we may look again at <span class="math notranslate nohighlight">\(a^{(n-1)/4}\)</span>, and so on, until the exponent becomes odd.</p>
+<div class="admonition-lemma-4-5-1-square-roots-of-1-modulo-a-prime admonition">
+<p class="admonition-title">Lemma 4.5.1 (Square roots of 1 modulo a prime)</p>
+<p>If <span class="math notranslate nohighlight">\(p\)</span> is prime and <span class="math notranslate nohighlight">\(x^2 \equiv 1 \pmod p\)</span>, then <span class="math notranslate nohighlight">\(x \equiv 1\)</span> or <span class="math notranslate nohighlight">\(x \equiv -1 \pmod p\)</span>.</p>
+</div>
+<p><em>Two-column proof.</em></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><span class="math notranslate nohighlight">\(x^2 \equiv 1 \pmod p\)</span></p></td>
+<td><p>Hypothesis</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><span class="math notranslate nohighlight">\(p \mid x^2 - 1\)</span></p></td>
+<td><p>Definition of congruence</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><span class="math notranslate nohighlight">\(p \mid (x - 1)(x + 1)\)</span></p></td>
+<td><p>Factor <span class="math notranslate nohighlight">\(x^2 - 1\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><span class="math notranslate nohighlight">\(p \mid (x - 1)\)</span> or <span class="math notranslate nohighlight">\(p \mid (x + 1)\)</span></p></td>
+<td><p>Euclid’s Lemma (<span class="math notranslate nohighlight">\(p\)</span> prime)</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p><span class="math notranslate nohighlight">\(x \equiv 1\)</span> or <span class="math notranslate nohighlight">\(x \equiv -1 \pmod p\)</span></p></td>
+<td><p>Definition of congruence</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For a composite modulus the proof breaks at Step 4: <span class="math notranslate nohighlight">\(15 \mid (x - 1)(x + 1)\)</span> does not force <span class="math notranslate nohighlight">\(15\)</span> to divide one factor (<span class="math notranslate nohighlight">\(x = 4\)</span>: <span class="math notranslate nohighlight">\(3\cdot 5\)</span>).</p>
+</section>
+<section id="the-millerrabin-test">
+<h2>4.5.2 The Miller–Rabin test<a class="headerlink" href="#the-millerrabin-test" title="Link to this heading">#</a></h2>
+<p>Let <span class="math notranslate nohighlight">\(n\)</span> be odd and write <span class="math notranslate nohighlight">\(n - 1 = 2^s d\)</span> with <span class="math notranslate nohighlight">\(d\)</span> odd and <span class="math notranslate nohighlight">\(s \ge 1\)</span>. For a base <span class="math notranslate nohighlight">\(a\)</span> with <span class="math notranslate nohighlight">\(1 &lt; a &lt; n - 1\)</span> consider the chain
+$<span class="math notranslate nohighlight">\(a^d,\quad a^{2d},\quad a^{4d},\quad \dots,\quad a^{2^{s-1}d},\quad a^{2^s d} = a^{n-1} \pmod n.\)</span>$
+Each term is the square of the previous one.</p>
+<div class="admonition-definition-4-5-2-strong-probable-prime admonition">
+<p class="admonition-title">Definition 4.5.2 (Strong probable prime)</p>
+<p><span class="math notranslate nohighlight">\(n\)</span> is a <strong>strong probable prime to base <span class="math notranslate nohighlight">\(a\)</span></strong> if
+$<span class="math notranslate nohighlight">\(a^d \equiv 1 \pmod n \quad\text{or}\quad a^{2^r d} \equiv -1 \pmod n \ \text{ for some } r \text{ with } 0 \le r \le s - 1.\)</span><span class="math notranslate nohighlight">\(
+A *composite* number that satisfies this is a **strong pseudoprime to base \)</span>a<span class="math notranslate nohighlight">\(** (also called a *strong liar*). A base \)</span>a<span class="math notranslate nohighlight">\( for which \)</span>n<span class="math notranslate nohighlight">\( fails the condition is a **witness** to the compositeness of \)</span>n$.</p>
+</div>
+<div class="admonition-theorem-4-5-3-primes-always-pass admonition">
+<p class="admonition-title">Theorem 4.5.3 (Primes always pass)</p>
+<p>If <span class="math notranslate nohighlight">\(n\)</span> is an odd prime and <span class="math notranslate nohighlight">\(\gcd(a, n) = 1\)</span>, then <span class="math notranslate nohighlight">\(n\)</span> is a strong probable prime to base <span class="math notranslate nohighlight">\(a\)</span>.</p>
+</div>
+<p><em>Two-column proof.</em></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><span class="math notranslate nohighlight">\(n - 1 = 2^sd\)</span> with <span class="math notranslate nohighlight">\(d\)</span> odd, and <span class="math notranslate nohighlight">\(a^{n-1} \equiv 1 \pmod n\)</span></p></td>
+<td><p>Fermat’s Little Theorem</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>Consider the chain <span class="math notranslate nohighlight">\(a^d, a^{2d}, \dots, a^{2^sd}\)</span>; each term is the square of the previous term, and the last is <span class="math notranslate nohighlight">\(\equiv 1\)</span></p></td>
+<td><p>Definition of the chain and Step 1</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>Let <span class="math notranslate nohighlight">\(a^{2^jd}\)</span> be the <em>first</em> term in the chain that is <span class="math notranslate nohighlight">\(\equiv 1\)</span></p></td>
+<td><p>The chain contains such a term (the last one)</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>If <span class="math notranslate nohighlight">\(j = 0\)</span>, then <span class="math notranslate nohighlight">\(a^d \equiv 1\)</span> and the condition holds</p></td>
+<td><p>Definition 4.5.2</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>If <span class="math notranslate nohighlight">\(j \ge 1\)</span>, put <span class="math notranslate nohighlight">\(y = a^{2^{j-1}d}\)</span>. Then <span class="math notranslate nohighlight">\(y^2 \equiv 1\)</span></p></td>
+<td><p>Step 3, <span class="math notranslate nohighlight">\(y^2 = a^{2^jd}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p><span class="math notranslate nohighlight">\(y \equiv 1\)</span> or <span class="math notranslate nohighlight">\(y \equiv -1 \pmod n\)</span></p></td>
+<td><p>Lemma 4.5.1</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p><span class="math notranslate nohighlight">\(y \not\equiv 1\)</span>, because <span class="math notranslate nohighlight">\(j\)</span> was the first index with value 1</p></td>
+<td><p>Step 3</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p>So <span class="math notranslate nohighlight">\(a^{2^{j-1}d} \equiv -1\)</span> with <span class="math notranslate nohighlight">\(0 \le j - 1 \le s - 1\)</span></p></td>
+<td><p>Steps 6, 7 and <span class="math notranslate nohighlight">\(j \le s\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p>The condition of Definition 4.5.2 holds</p></td>
+<td><p>Step 8</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>The test.</strong> To test an odd <span class="math notranslate nohighlight">\(n\)</span> with base <span class="math notranslate nohighlight">\(a\)</span>: compute <span class="math notranslate nohighlight">\(x = a^d \bmod n\)</span>. If <span class="math notranslate nohighlight">\(x \equiv \pm 1\)</span>, <strong>pass</strong>. Otherwise square up to <span class="math notranslate nohighlight">\(s - 1\)</span> times; if <span class="math notranslate nohighlight">\(-1\)</span> appears, <strong>pass</strong>; if the chain ends without <span class="math notranslate nohighlight">\(-1\)</span>, <strong><span class="math notranslate nohighlight">\(n\)</span> is composite</strong> (certain).</p>
+</section>
+<section id="how-reliable-is-it">
+<h2>4.5.3 How reliable is it?<a class="headerlink" href="#how-reliable-is-it" title="Link to this heading">#</a></h2>
+<p>The theorem proves that a prime never fails: the test makes no false accusations. How often does a composite pass?</p>
+<div class="admonition-theorem-4-5-4-monier-and-rabin-1980-stated-without-proof admonition">
+<p class="admonition-title">Theorem 4.5.4 (Monier and Rabin, 1980; stated without proof)</p>
+<p>If <span class="math notranslate nohighlight">\(n\)</span> is an odd composite number, then at most one quarter of the bases <span class="math notranslate nohighlight">\(a\)</span> with <span class="math notranslate nohighlight">\(1 \le a \le n - 1\)</span> make <span class="math notranslate nohighlight">\(n\)</span> a strong pseudoprime.</p>
+</div>
+<p>We do not prove this theorem here. It was proved independently by Rabin (<em>Journal of Number Theory</em> 12 (1980), 128–138) and Monier (<em>Theoretical Computer Science</em> 12 (1980), 97–108). Its consequence is that if you test <span class="math notranslate nohighlight">\(k\)</span> <strong>independently chosen random bases</strong> and <span class="math notranslate nohighlight">\(n\)</span> passes all of them, then
+$<span class="math notranslate nohighlight">\(\Pr(n \text{ is composite}) \ \text{(for a composite } n\text{, passing all } k \text{ tests)}\ \le\ 4^{-k}.\)</span><span class="math notranslate nohighlight">\(
+Precisely: the probability that a *fixed composite* number survives \)</span>k<span class="math notranslate nohighlight">\( random bases is at most \)</span>4^{-k}<span class="math notranslate nohighlight">\(. For \)</span>k = 20<span class="math notranslate nohighlight">\( this is below \)</span>10^{-12}$.</p>
+<p><strong>There is no Miller–Rabin analogue of Carmichael numbers.</strong> Because of Theorem 4.5.4, no composite is a strong pseudoprime to every base. The strong test therefore fixes exactly the failure that Lecture 4.3 found in the Fermat test.</p>
+<p><strong>Deterministic primality testing.</strong> Agrawal, Kayal, and Saxena proved in 2002 (published in the <em>Annals of Mathematics</em> 160 (2004), 781–793) that primality can be decided in deterministic polynomial time. In practice, probabilistic tests such as Miller–Rabin remain faster and are what software libraries use for generating random primes.</p>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Stopping at “<span class="math notranslate nohighlight">\(a^{n-1} \equiv 1\)</span>”.</strong> The strong test examines the whole chain <span class="math notranslate nohighlight">\(a^d, a^{2d}, \dots\)</span>, not only the last term.</p>
+<p><strong>Choosing the base <span class="math notranslate nohighlight">\(a = 1\)</span> or <span class="math notranslate nohighlight">\(a = n - 1\)</span>.</strong> These are <span class="math notranslate nohighlight">\(\pm 1\)</span> and always pass; use bases from <span class="math notranslate nohighlight">\(2\)</span> to <span class="math notranslate nohighlight">\(n - 2\)</span>.</p>
+<p><strong>Reading “passes” as “is prime”.</strong> A pass is probabilistic evidence; a failure is a proof. A composite can pass for a particular base (2047 passes base 2).</p>
+<p><strong>Using the same base repeatedly.</strong> The bound <span class="math notranslate nohighlight">\(4^{-k}\)</span> needs <span class="math notranslate nohighlight">\(k\)</span> <em>different</em>, randomly chosen bases.</p>
+</div>
+<p><strong>Quick Check 1.</strong> Write <span class="math notranslate nohighlight">\(n - 1 = 2^s d\)</span> with <span class="math notranslate nohighlight">\(d\)</span> odd for <span class="math notranslate nohighlight">\(n = 97\)</span> and for <span class="math notranslate nohighlight">\(n = 561\)</span>.</p>
+<p><strong>Quick Check 2.</strong> What does a chain that never shows <span class="math notranslate nohighlight">\(-1\)</span> and starts with <span class="math notranslate nohighlight">\(a^d \not\equiv 1\)</span> tell you?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answers to Quick Checks</p>
+<p><strong>1.</strong> <span class="math notranslate nohighlight">\(96 = 2^5\cdot 3\)</span> so <span class="math notranslate nohighlight">\(s = 5\)</span>, <span class="math notranslate nohighlight">\(d = 3\)</span>; <span class="math notranslate nohighlight">\(560 = 2^4\cdot 35\)</span> so <span class="math notranslate nohighlight">\(s = 4\)</span>, <span class="math notranslate nohighlight">\(d = 35\)</span>.</p>
+<p><strong>2.</strong> That <span class="math notranslate nohighlight">\(a\)</span> is a witness: <span class="math notranslate nohighlight">\(n\)</span> is composite, with certainty.</p>
+</div>
+</section>
+<section id="do-it-by-hand">
+<h2>4.5.4 Do it by hand<a class="headerlink" href="#do-it-by-hand" title="Link to this heading">#</a></h2>
+<p><strong>Example 4.5.1 (561 is exposed).</strong> <span class="math notranslate nohighlight">\(561 = 3\cdot 11\cdot 17\)</span> is a Carmichael number, so Fermat’s test with base 2 passes. Strong test: <span class="math notranslate nohighlight">\(560 = 2^4\cdot 35\)</span>, <span class="math notranslate nohighlight">\(s = 4\)</span>, <span class="math notranslate nohighlight">\(d = 35\)</span>. Compute <span class="math notranslate nohighlight">\(2^{35} \bmod 561\)</span>: <span class="math notranslate nohighlight">\(2^{35} \equiv 263\)</span>. Then squaring: <span class="math notranslate nohighlight">\(263^2 \equiv 166\)</span>, <span class="math notranslate nohighlight">\(166^2 \equiv 67\)</span>, <span class="math notranslate nohighlight">\(67^2 \equiv 1 \pmod{561}\)</span>. So the chain is <span class="math notranslate nohighlight">\(263, 166, 67, 1\)</span>: it reaches 1 without passing through <span class="math notranslate nohighlight">\(-1 = 560\)</span>, and the step before 1 is <span class="math notranslate nohighlight">\(67\)</span>, a square root of 1 that is neither <span class="math notranslate nohighlight">\(1\)</span> nor <span class="math notranslate nohighlight">\(-1\)</span> (indeed <span class="math notranslate nohighlight">\(67^2 = 4489 = 8\cdot 561 + 1\)</span>). So 561 is <strong>composite</strong>, proved by a witness. (This is the same phenomenon as the four square roots of 1 modulo 15.)</p>
+<p><strong>Example 4.5.2 (2047 fools base 2).</strong> <span class="math notranslate nohighlight">\(2047 = 23\cdot 89\)</span> and <span class="math notranslate nohighlight">\(2046 = 2\cdot 1023\)</span>, so <span class="math notranslate nohighlight">\(s = 1\)</span>, <span class="math notranslate nohighlight">\(d = 1023\)</span>. <span class="math notranslate nohighlight">\(2^{1023} \equiv 1 \pmod{2047}\)</span> (because <span class="math notranslate nohighlight">\(2^{11} = 2048 \equiv 1\)</span> and <span class="math notranslate nohighlight">\(1023 = 11\cdot 93\)</span>). So 2047 passes base 2: it is a strong pseudoprime to base 2. Base 3 exposes it: <span class="math notranslate nohighlight">\(3^{1023} \bmod 2047 \ne \pm 1\)</span>, so 2047 is composite.</p>
+<p><strong>Example 4.5.3 (a prime).</strong> <span class="math notranslate nohighlight">\(n = 13\)</span>, <span class="math notranslate nohighlight">\(n - 1 = 12 = 2^2\cdot 3\)</span>, <span class="math notranslate nohighlight">\(d = 3\)</span>, <span class="math notranslate nohighlight">\(s = 2\)</span>. Base 2: <span class="math notranslate nohighlight">\(2^3 = 8\)</span>, not <span class="math notranslate nohighlight">\(\pm 1\)</span>; square: <span class="math notranslate nohighlight">\(8^2 = 64 \equiv 12 \equiv -1\)</span>. Pass, as Theorem 4.5.3 predicts.</p>
+</section>
+<section id="counterexamples-and-flawed-proofs">
+<h2>4.5.5 Counterexamples and flawed proofs<a class="headerlink" href="#counterexamples-and-flawed-proofs" title="Link to this heading">#</a></h2>
+<div class="admonition-where-is-the-error admonition">
+<p class="admonition-title">Where is the error?</p>
+<p>A student argues: <em>“2047 passes the Miller–Rabin test with base 2, and Miller–Rabin has error probability at most <span class="math notranslate nohighlight">\(1/4\)</span>, so 2047 is prime with probability at least <span class="math notranslate nohighlight">\(3/4\)</span>.”</em></p>
+<p><strong>What is wrong?</strong> The bound <span class="math notranslate nohighlight">\(1/4\)</span> is about the <em>fraction of bases</em> for a <em>fixed composite</em>: it says most bases are witnesses for a composite number. It is not a statement about the probability that <span class="math notranslate nohighlight">\(n\)</span> is prime given a pass. And 2047 is composite (<span class="math notranslate nohighlight">\(23\cdot 89\)</span>); base 2 happens to be one of its liars, and base 3 is a witness.</p>
+</div>
+<p><strong>Is it true?</strong> “If <span class="math notranslate nohighlight">\(n\)</span> is a strong pseudoprime to base 2, then it is a Fermat pseudoprime to base 2.” True: if <span class="math notranslate nohighlight">\(a^d \equiv 1\)</span> or <span class="math notranslate nohighlight">\(a^{2^rd} \equiv -1\)</span>, squaring up to the exponent <span class="math notranslate nohighlight">\(n - 1 = 2^sd\)</span> gives <span class="math notranslate nohighlight">\(a^{n-1} \equiv 1\)</span>. So every strong pseudoprime is a Fermat pseudoprime to the same base; the converse is false (341 is a Fermat pseudoprime to base 2, but not a strong one).</p>
+<p><strong>Is it true?</strong> “There are infinitely many composite numbers that pass the Miller–Rabin test for <em>every</em> base.” False, by Theorem 4.5.4 (stated, not proved here): for any odd composite <span class="math notranslate nohighlight">\(n\)</span>, at least three quarters of the bases are witnesses.</p>
+</section>
+<section id="now-do-it-in-python">
+<h2>4.5.6 Now do it in Python<a class="headerlink" href="#now-do-it-in-python" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">is_prime_trial</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span> <span class="k">return</span> <span class="kc">False</span>
+    <span class="n">i</span> <span class="o">=</span> <span class="mi">2</span>
+    <span class="k">while</span> <span class="n">i</span> <span class="o">*</span> <span class="n">i</span> <span class="o">&lt;=</span> <span class="n">n</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="n">i</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span> <span class="k">return</span> <span class="kc">False</span>
+        <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="kc">True</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">strong_probable_prime</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">a</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""True if odd n passes the strong test to base a (1 &lt; a &lt; n - 1)."""</span>
+    <span class="n">d</span><span class="p">,</span> <span class="n">s</span> <span class="o">=</span> <span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span>
+    <span class="k">while</span> <span class="n">d</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">d</span> <span class="o">//=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">s</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="nb">pow</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">x</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">True</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">s</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">x</span> <span class="o">*</span> <span class="n">x</span> <span class="o">%</span> <span class="n">n</span>
+        <span class="k">if</span> <span class="n">x</span> <span class="o">==</span> <span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">True</span>
+    <span class="k">return</span> <span class="kc">False</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">chain</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">a</span><span class="p">):</span>
+    <span class="n">d</span><span class="p">,</span> <span class="n">s</span> <span class="o">=</span> <span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span>
+    <span class="k">while</span> <span class="n">d</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">d</span> <span class="o">//=</span> <span class="mi">2</span><span class="p">;</span> <span class="n">s</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="p">[</span><span class="nb">pow</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">d</span> <span class="o">*</span> <span class="mi">2</span><span class="o">**</span><span class="n">r</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">s</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"561, base 2: chain a^d, ..., a^(n-1):"</span><span class="p">,</span> <span class="n">chain</span><span class="p">(</span><span class="mi">561</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">"-&gt; strong test passes:"</span><span class="p">,</span> <span class="n">strong_probable_prime</span><span class="p">(</span><span class="mi">561</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"2047: base 2 passes:"</span><span class="p">,</span> <span class="n">strong_probable_prime</span><span class="p">(</span><span class="mi">2047</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">"| base 3 passes:"</span><span class="p">,</span> <span class="n">strong_probable_prime</span><span class="p">(</span><span class="mi">2047</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"13, base 2 chain:"</span><span class="p">,</span> <span class="n">chain</span><span class="p">(</span><span class="mi">13</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+
+<span class="c1"># Primes always pass (Theorem 4.5.3): every odd prime below 3000 and every base 2 &lt;= a &lt;= p - 2</span>
+<span class="n">ok</span> <span class="o">=</span> <span class="nb">all</span><span class="p">(</span><span class="n">strong_probable_prime</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">a</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">3000</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="k">if</span> <span class="n">is_prime_trial</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">p</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"all odd primes 5 &lt;= p &lt; 3000 pass for every base:"</span><span class="p">,</span> <span class="n">ok</span><span class="p">)</span>
+
+<span class="c1"># Strong pseudoprimes to base 2 versus Fermat pseudoprimes to base 2</span>
+<span class="k">for</span> <span class="n">N</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">10</span><span class="o">**</span><span class="mi">3</span><span class="p">,</span> <span class="mi">10</span><span class="o">**</span><span class="mi">4</span><span class="p">,</span> <span class="mi">10</span><span class="o">**</span><span class="mi">5</span><span class="p">]:</span>
+    <span class="n">comp</span> <span class="o">=</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">N</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">is_prime_trial</span><span class="p">(</span><span class="n">n</span><span class="p">)]</span>
+    <span class="n">fermat</span> <span class="o">=</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">comp</span> <span class="k">if</span> <span class="nb">pow</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span>
+    <span class="n">strong</span> <span class="o">=</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">comp</span> <span class="k">if</span> <span class="n">strong_probable_prime</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="mi">2</span><span class="p">)]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"below </span><span class="si">{</span><span class="n">N</span><span class="si">}</span><span class="s2">: Fermat pseudoprimes base 2 = </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">fermat</span><span class="p">)</span><span class="si">}</span><span class="s2">, strong pseudoprimes base 2 = </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">strong</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"strong pseudoprimes to base 2 below 10^4:"</span><span class="p">,</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">10</span><span class="o">**</span><span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">is_prime_trial</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="ow">and</span> <span class="n">strong_probable_prime</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="mi">2</span><span class="p">)])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"bases (1 &lt;= a &lt;= 560) for which 561 passes the strong test:"</span><span class="p">,</span> <span class="nb">sum</span><span class="p">(</span><span class="n">strong_probable_prime</span><span class="p">(</span><span class="mi">561</span><span class="p">,</span> <span class="n">a</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">560</span><span class="p">))</span> <span class="o">+</span> <span class="mi">2</span><span class="p">,</span>
+      <span class="s2">"of 560 (the quarter bound allows up to"</span><span class="p">,</span> <span class="mi">560</span> <span class="o">//</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">")"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The chain for 561 with base 2 is <span class="math notranslate nohighlight">\([263, 166, 67, 1, 1]\)</span>: it hits 1 without <span class="math notranslate nohighlight">\(-1\)</span>, so 561 is exposed. 2047 passes base 2 but not base 3. All odd primes below 3000 pass every base. Below <span class="math notranslate nohighlight">\(10^3\)</span>, <span class="math notranslate nohighlight">\(10^4\)</span>, <span class="math notranslate nohighlight">\(10^5\)</span> there are 0, 5 and 16 strong pseudoprimes to base 2, compared with 3, 22 and 78 Fermat pseudoprimes to base 2 (the strong ones are a small subset); the five below <span class="math notranslate nohighlight">\(10^4\)</span> are 2047, 3277, 4033, 4681, and 8321. For <span class="math notranslate nohighlight">\(n = 561\)</span>, only 10 of the 560 bases (including the trivial <span class="math notranslate nohighlight">\(a = 1\)</span> and <span class="math notranslate nohighlight">\(a = 560\)</span>) are strong liars, far below the bound of 140.</p>
+<p><strong>Do two bases suffice for small numbers?</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">both</span> <span class="o">=</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2_000_000</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">strong_probable_prime</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="ow">and</span> <span class="n">strong_probable_prime</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">is_prime_trial</span><span class="p">(</span><span class="n">n</span><span class="p">)]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"composites below 2,000,000 passing both base 2 and base 3:"</span><span class="p">,</span> <span class="n">both</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The smallest composite passing both bases 2 and 3 is 1,373,653, and below two million there are exactly three: 1,373,653, 1,530,787 and 1,987,021. So testing bases 2 and 3 is <em>deterministic</em> for <span class="math notranslate nohighlight">\(n &lt; 1{,}373{,}653\)</span> (a statement we verified by computer for that range, not proved by theory).</p>
+</section>
+<section id="data-science-connection">
+<h2>4.5.7 Data science connection<a class="headerlink" href="#data-science-connection" title="Link to this heading">#</a></h2>
+<p><strong>Screening candidates.</strong> The file <code class="docutils literal notranslate"><span class="pre">candidates.csv</span></code> from Lecture 4.3 has 500 candidate numbers of which 21 are Carmichael numbers. Compare the two tests.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">cand</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"../data/candidates.csv"</span><span class="p">)</span>
+<span class="n">cand</span><span class="p">[</span><span class="s2">"prime"</span><span class="p">]</span> <span class="o">=</span> <span class="n">cand</span><span class="o">.</span><span class="n">n</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">is_prime_trial</span><span class="p">)</span>
+<span class="n">cand</span><span class="p">[</span><span class="s2">"fermat2"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="nb">pow</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">cand</span><span class="o">.</span><span class="n">n</span><span class="p">]</span>
+<span class="n">cand</span><span class="p">[</span><span class="s2">"strong2"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">strong_probable_prime</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">cand</span><span class="o">.</span><span class="n">n</span><span class="p">]</span>
+<span class="n">cand</span><span class="p">[</span><span class="s2">"strong3"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">strong_probable_prime</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">cand</span><span class="o">.</span><span class="n">n</span><span class="p">]</span>
+<span class="n">comp</span> <span class="o">=</span> <span class="n">cand</span><span class="p">[</span><span class="o">~</span><span class="n">cand</span><span class="o">.</span><span class="n">prime</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"composites:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">comp</span><span class="p">),</span> <span class="s2">"| pass Fermat base 2:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">comp</span><span class="o">.</span><span class="n">fermat2</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span>
+      <span class="s2">"| pass strong base 2:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">comp</span><span class="o">.</span><span class="n">strong2</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">"| pass strong base 3:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">comp</span><span class="o">.</span><span class="n">strong3</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span>
+      <span class="s2">"| pass both strong bases:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">((</span><span class="n">comp</span><span class="o">.</span><span class="n">strong2</span> <span class="o">&amp;</span> <span class="n">comp</span><span class="o">.</span><span class="n">strong3</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"primes rejected by the strong test (base 2):"</span><span class="p">,</span> <span class="nb">int</span><span class="p">((</span><span class="n">cand</span><span class="o">.</span><span class="n">prime</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">cand</span><span class="o">.</span><span class="n">strong2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+</pre></div>
+</div>
+<p>The Fermat test with base 2 passes all 21 Carmichael composites; the strong test with base 2 passes none of the 298 composites in this file. Base 3 lets 5 of the composites through, and none passes both bases. No prime is rejected (Theorem 4.5.3). These counts come from simulated data.</p>
+<p><strong>Generating a random prime.</strong> To make an RSA key we need random primes with hundreds of digits. The method: pick a random odd number with the top bit set, test it with Miller–Rabin using <span class="math notranslate nohighlight">\(k = 20\)</span> random bases, and repeat until one passes. By the prime number theorem the density of primes near <span class="math notranslate nohighlight">\(x\)</span> is about <span class="math notranslate nohighlight">\(1/\ln x\)</span>, so among odd numbers we expect to test about <span class="math notranslate nohighlight">\(\tfrac12\ln x\)</span> candidates, where <span class="math notranslate nohighlight">\(\ln x \approx b\ln 2\)</span> for a <span class="math notranslate nohighlight">\(b\)</span>-bit number. We check this heuristic by simulation.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">probably_prime</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">rng</span><span class="o">=</span><span class="n">random</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">4</span><span class="p">:</span> <span class="k">return</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span> <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">return</span> <span class="nb">all</span><span class="p">(</span><span class="n">strong_probable_prime</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">rng</span><span class="o">.</span><span class="n">randrange</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">k</span><span class="p">))</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">random_prime</span><span class="p">(</span><span class="n">bits</span><span class="p">,</span> <span class="n">rng</span><span class="p">):</span>
+    <span class="n">tries</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">tries</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">getrandbits</span><span class="p">(</span><span class="n">bits</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="p">(</span><span class="n">bits</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span> <span class="o">|</span> <span class="mi">1</span>       <span class="c1"># top bit set, odd</span>
+        <span class="k">if</span> <span class="n">probably_prime</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">rng</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">n</span><span class="p">,</span> <span class="n">tries</span>
+
+<span class="n">rng</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">Random</span><span class="p">(</span><span class="mi">4501</span><span class="p">)</span>
+<span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">bits</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">16</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">128</span><span class="p">,</span> <span class="mi">256</span><span class="p">,</span> <span class="mi">512</span><span class="p">]:</span>
+    <span class="n">tries</span> <span class="o">=</span> <span class="p">[</span><span class="n">random_prime</span><span class="p">(</span><span class="n">bits</span><span class="p">,</span> <span class="n">rng</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">100</span><span class="p">)]</span>
+    <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">bits</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">tries</span><span class="p">)),</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">bits</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mi">2</span><span class="p">)))</span>
+<span class="n">tab</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"bits"</span><span class="p">,</span> <span class="s2">"mean_tries"</span><span class="p">,</span> <span class="s2">"heuristic"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">tab</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+<span class="n">p512</span><span class="p">,</span> <span class="n">t512</span> <span class="o">=</span> <span class="n">random_prime</span><span class="p">(</span><span class="mi">512</span><span class="p">,</span> <span class="n">rng</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"a 512-bit probable prime has"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">p512</span><span class="p">)),</span> <span class="s2">"decimal digits; found after"</span><span class="p">,</span> <span class="n">t512</span><span class="p">,</span> <span class="s2">"candidates"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"check against 100 more bases:"</span><span class="p">,</span> <span class="nb">all</span><span class="p">(</span><span class="n">strong_probable_prime</span><span class="p">(</span><span class="n">p512</span><span class="p">,</span> <span class="n">rng</span><span class="o">.</span><span class="n">randrange</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">p512</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">100</span><span class="p">)))</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">))</span>
+<span class="n">Ns</span> <span class="o">=</span> <span class="p">[</span><span class="mi">10</span><span class="o">**</span><span class="mi">3</span><span class="p">,</span> <span class="mi">10</span><span class="o">**</span><span class="mi">4</span><span class="p">,</span> <span class="mi">10</span><span class="o">**</span><span class="mi">5</span><span class="p">]</span>
+<span class="n">fer</span> <span class="o">=</span> <span class="p">[</span><span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">N</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">is_prime_trial</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">pow</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">N</span> <span class="ow">in</span> <span class="n">Ns</span><span class="p">]</span>
+<span class="n">stg</span> <span class="o">=</span> <span class="p">[</span><span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">N</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">is_prime_trial</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="ow">and</span> <span class="n">strong_probable_prime</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span> <span class="k">for</span> <span class="n">N</span> <span class="ow">in</span> <span class="n">Ns</span><span class="p">]</span>
+<span class="n">w</span> <span class="o">=</span> <span class="mf">0.35</span><span class="p">;</span> <span class="n">xs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">Ns</span><span class="p">))</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">xs</span> <span class="o">-</span> <span class="n">w</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">fer</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Fermat pseudoprimes (base 2)"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#C44E52"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">xs</span> <span class="o">+</span> <span class="n">w</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">stg</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"strong pseudoprimes (base 2)"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#4C72B0"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">(</span><span class="n">xs</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xticklabels</span><span class="p">([</span><span class="sa">f</span><span class="s2">"&lt; </span><span class="si">{</span><span class="n">N</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">N</span> <span class="ow">in</span> <span class="n">Ns</span><span class="p">]);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"odd composites that pass"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"The strong test lets fewer composites through"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">tab</span><span class="o">.</span><span class="n">bits</span><span class="p">,</span> <span class="n">tab</span><span class="o">.</span><span class="n">mean_tries</span><span class="p">,</span> <span class="s2">"o-"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#4C72B0"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"simulation (mean of 100)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">tab</span><span class="o">.</span><span class="n">bits</span><span class="p">,</span> <span class="n">tab</span><span class="o">.</span><span class="n">heuristic</span><span class="p">,</span> <span class="s2">"--"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">r</span><span class="s2">"heuristic $\frac</span><span class="si">{1}{2}</span><span class="s2">\, b \ln 2$"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"bit length b"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"candidates tested per prime"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">();</span> <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Cost of finding a random prime"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span> <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"../figures/fig_4_5_primality.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">130</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><img alt="Figure 4.5" src="../_images/fig_4_5_primality.png" /></p>
+<p><em>Figure 4.5. Left: how many odd composites pass the Fermat test and the strong test with base 2. Right: the number of random odd candidates tested before a probable prime is found, compared with the heuristic <span class="math notranslate nohighlight">\(\tfrac12 b\ln 2\)</span> from the density of primes.</em></p>
+<p><strong>Reading the result.</strong> The mean number of candidates tested follows the heuristic (with sampling noise from only 100 primes per size; for example 8.3 against 11.1 at 32 bits, and within a few percent at 64 bits and above), and grows only linearly with the bit length: doubling the size of the prime roughly doubles the number of candidates, even though trial division would need exponentially more work. The prime generated at 512 bits is only a <em>probable</em> prime: it passed 20 random bases (error probability for a fixed composite at most <span class="math notranslate nohighlight">\(4^{-20}\)</span> by Theorem 4.5.4) and 100 more checking bases. The simulated numbers will change with the random seed, and the heuristic is an approximation, not a theorem.</p>
+<p><strong>Looking ahead.</strong> Lecture 4.6 uses two such primes <span class="math notranslate nohighlight">\(p, q\)</span> to build an RSA key: the modulus <span class="math notranslate nohighlight">\(n = pq\)</span> is public, but recovering <span class="math notranslate nohighlight">\(p\)</span> and <span class="math notranslate nohighlight">\(q\)</span> from <span class="math notranslate nohighlight">\(n\)</span> is believed to be hard.</p>
+</section>
+<section id="exercises">
+<h2>4.5.8 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Write <span class="math notranslate nohighlight">\(n - 1 = 2^s d\)</span> for <span class="math notranslate nohighlight">\(n = 41\)</span> and <span class="math notranslate nohighlight">\(n = 91\)</span>.</p></li>
+<li><p>What are the only square roots of 1 modulo a prime <span class="math notranslate nohighlight">\(p\)</span>?</p></li>
+<li><p>What does it mean if a chain <span class="math notranslate nohighlight">\(a^d, \dots, a^{n-1}\)</span> ends in 1 but never shows <span class="math notranslate nohighlight">\(-1\)</span> and does not start with 1?</p></li>
+<li><p>True or false: if a number passes the strong test to base 2, it is prime.</p></li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="5">
+<li><p>Apply the strong test with base 2 to <span class="math notranslate nohighlight">\(n = 25\)</span>, <span class="math notranslate nohighlight">\(n = 29\)</span>, and <span class="math notranslate nohighlight">\(n = 91\)</span>.</p></li>
+<li><p>Apply the strong test with base 2 to <span class="math notranslate nohighlight">\(n = 341\)</span>. Is it a strong pseudoprime? (Compare the discussion of 341 in Lecture 4.3.)</p></li>
+<li><p>Find a witness for <span class="math notranslate nohighlight">\(n = 85\)</span> among the bases <span class="math notranslate nohighlight">\(2, 3, 4\)</span>.</p></li>
+<li><p>Show by hand that 17 passes the strong test for base 3.</p></li>
+</ol>
+</section>
+<section id="intermediate-practice">
+<h3>Intermediate Practice<a class="headerlink" href="#intermediate-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="9">
+<li><p>Prove, with a two-column proof, that if <span class="math notranslate nohighlight">\(n\)</span> is a strong pseudoprime to base <span class="math notranslate nohighlight">\(a\)</span> then <span class="math notranslate nohighlight">\(a^{n-1} \equiv 1 \pmod n\)</span>.</p></li>
+<li><p>Prove that a composite <span class="math notranslate nohighlight">\(n\)</span> with at least two different odd prime factors has at least four square roots of 1 modulo <span class="math notranslate nohighlight">\(n\)</span> (use the CRT, Consequence 1 of Lecture 4.2).</p></li>
+<li><p>Prove that if the chain for <span class="math notranslate nohighlight">\((n, a)\)</span> contains a square root of 1 that is not <span class="math notranslate nohighlight">\(\pm 1\)</span>, then <span class="math notranslate nohighlight">\(n\)</span> is composite.</p></li>
+<li><p>Prove that if <span class="math notranslate nohighlight">\(n = 2047 = 2^{11} - 1\)</span>, then <span class="math notranslate nohighlight">\(2^{1023} \equiv 1 \pmod n\)</span>, and explain why this makes 2047 a strong pseudoprime to base 2.</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="13">
+<li><p><strong>Valid or invalid?</strong> “A number that passes 100 random Miller–Rabin tests is certainly prime.” Evaluate the claim.</p></li>
+<li><p><strong>Counterexample or proof?</strong> “If <span class="math notranslate nohighlight">\(n\)</span> is a Fermat pseudoprime to base 2, then <span class="math notranslate nohighlight">\(n\)</span> is a strong pseudoprime to base 2.” Decide.</p></li>
+<li><p><strong>Is it true?</strong> “If <span class="math notranslate nohighlight">\(n\)</span> passes the strong test for base <span class="math notranslate nohighlight">\(a\)</span> then it passes for base <span class="math notranslate nohighlight">\(a^2\)</span>.” Test it on <span class="math notranslate nohighlight">\(n = 2047\)</span>, then decide.</p></li>
+<li><p><strong>Is it true?</strong> “The strong test with the single base 2 is deterministic for all <span class="math notranslate nohighlight">\(n &lt; 2000\)</span>.” Test.</p></li>
+</ol>
+</section>
+<section id="python-practice">
+<h3>Python Practice<a class="headerlink" href="#python-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="17">
+<li><p>Implement <code class="docutils literal notranslate"><span class="pre">miller_rabin(n,</span> <span class="pre">k)</span></code> that handles even <span class="math notranslate nohighlight">\(n\)</span>, small primes, and <span class="math notranslate nohighlight">\(n &lt; 4\)</span>, and verify it against trial division for all <span class="math notranslate nohighlight">\(n &lt; 5000\)</span> with <span class="math notranslate nohighlight">\(k = 10\)</span> and a fixed seed.</p></li>
+<li><p>For <span class="math notranslate nohighlight">\(n = 341\)</span>, <span class="math notranslate nohighlight">\(561\)</span>, <span class="math notranslate nohighlight">\(1105\)</span>, <span class="math notranslate nohighlight">\(1729\)</span>, <span class="math notranslate nohighlight">\(2047\)</span>, count the strong liars among the bases <span class="math notranslate nohighlight">\(1 \le a \le n - 1\)</span> and compare with the <span class="math notranslate nohighlight">\(n/4\)</span> bound.</p></li>
+<li><p>Find the smallest composite number that passes the strong test for the bases 2, 3, and 5 simultaneously (search up to <span class="math notranslate nohighlight">\(3\times 10^7\)</span> if your machine allows, otherwise up to <span class="math notranslate nohighlight">\(10^7\)</span>).</p></li>
+<li><p>Generate 20 random 64-bit probable primes with seed 2026, and report the number of candidates each needed. Compare the mean to <span class="math notranslate nohighlight">\(\tfrac12\cdot 64\ln 2\)</span>.</p></li>
+</ol>
+</section>
+<section id="visualization-practice">
+<h3>Visualization Practice<a class="headerlink" href="#visualization-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="21">
+<li><p>Plot the proportion of bases <span class="math notranslate nohighlight">\(a\)</span> in <span class="math notranslate nohighlight">\([2, n-2]\)</span> that are strong liars for every composite odd <span class="math notranslate nohighlight">\(n &lt; 2000\)</span>. Mark the line <span class="math notranslate nohighlight">\(1/4\)</span>. Describe the picture and name the numbers near the top.</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="22">
+<li><p>Let <span class="math notranslate nohighlight">\(p\)</span> be an odd prime and <span class="math notranslate nohighlight">\(n = p^2\)</span>. Show that every strong liar <span class="math notranslate nohighlight">\(a\)</span> satisfies <span class="math notranslate nohighlight">\(a^{p-1} \equiv 1 \pmod{p^2}\)</span>, so there are at most <span class="math notranslate nohighlight">\(p - 1\)</span> liars (you may use that the congruence <span class="math notranslate nohighlight">\(x^{p-1} \equiv 1 \pmod{p^2}\)</span> has exactly <span class="math notranslate nohighlight">\(p - 1\)</span> solutions, a fact proved in Lecture 6.5). Deduce that the liars are fewer than <span class="math notranslate nohighlight">\(n/4\)</span>.</p></li>
+<li><p>Prove that no composite <span class="math notranslate nohighlight">\(n\)</span> is a strong pseudoprime to <em>every</em> base coprime to <span class="math notranslate nohighlight">\(n\)</span>, using only Lemma 4.5.1 and the CRT for <span class="math notranslate nohighlight">\(n = pq\)</span> (<span class="math notranslate nohighlight">\(p, q\)</span> distinct odd primes).</p></li>
+</ol>
+</section>
+<section id="hints-and-solutions">
+<h3>Hints and Solutions<a class="headerlink" href="#hints-and-solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(40 = 2^3\cdot 5\)</span> (<span class="math notranslate nohighlight">\(s = 3\)</span>, <span class="math notranslate nohighlight">\(d = 5\)</span>); <span class="math notranslate nohighlight">\(90 = 2\cdot 45\)</span> (<span class="math notranslate nohighlight">\(s = 1\)</span>, <span class="math notranslate nohighlight">\(d = 45\)</span>).</p></li>
+<li><p><span class="math notranslate nohighlight">\(1\)</span> and <span class="math notranslate nohighlight">\(-1\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(n\)</span> is composite (the last non-1 term is a non-trivial square root of 1).</p></li>
+<li><p>False: 2047.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<ol class="arabic simple" start="5">
+<li><p><span class="math notranslate nohighlight">\(n = 25\)</span>: <span class="math notranslate nohighlight">\(24 = 2^3\cdot 3\)</span>, <span class="math notranslate nohighlight">\(2^3 = 8\)</span>, <span class="math notranslate nohighlight">\(8^2 = 64 \equiv 14\)</span>, <span class="math notranslate nohighlight">\(14^2 = 196 \equiv 21\)</span>: no <span class="math notranslate nohighlight">\(\pm 1\)</span>, so composite. <span class="math notranslate nohighlight">\(n = 29\)</span>: <span class="math notranslate nohighlight">\(28 = 2^2\cdot 7\)</span>, <span class="math notranslate nohighlight">\(2^7 = 128 \equiv 12\)</span>, <span class="math notranslate nohighlight">\(12^2 = 144 \equiv 28 \equiv -1\)</span>: pass. <span class="math notranslate nohighlight">\(n = 91\)</span>: <span class="math notranslate nohighlight">\(90 = 2\cdot 45\)</span>, <span class="math notranslate nohighlight">\(2^{45} \bmod 91\)</span>: <span class="math notranslate nohighlight">\(2^6 = 64\)</span>, <span class="math notranslate nohighlight">\(2^{12} \equiv 64^2 = 4096 \equiv 4096 - 45\cdot 91 = 1\)</span>, so <span class="math notranslate nohighlight">\(2^{45} = 2^{36}\cdot 2^9 \equiv 2^9 = 512 \equiv 512 - 5\cdot 91 = 57\)</span>, not <span class="math notranslate nohighlight">\(\pm 1\)</span>, and <span class="math notranslate nohighlight">\(s - 1 = 0\)</span> squarings remain: composite.</p></li>
+<li><p><span class="math notranslate nohighlight">\(340 = 2^2\cdot 85\)</span>. <span class="math notranslate nohighlight">\(2^{85} \bmod 341\)</span>: <span class="math notranslate nohighlight">\(2^{10} = 1024 \equiv 1 \pmod{341}\)</span>, so <span class="math notranslate nohighlight">\(2^{85} = 2^{80}\cdot 2^5 \equiv 32\)</span>, not <span class="math notranslate nohighlight">\(\pm 1\)</span>; <span class="math notranslate nohighlight">\(32^2 = 1024 \equiv 1\)</span>, not <span class="math notranslate nohighlight">\(-1\)</span>. The chain is <span class="math notranslate nohighlight">\(32, 1\)</span>: composite. So 341 is not a strong pseudoprime to base 2, although it is a Fermat pseudoprime.</p></li>
+<li><p><span class="math notranslate nohighlight">\(n = 85 = 5\cdot 17\)</span>, <span class="math notranslate nohighlight">\(84 = 2^2\cdot 21\)</span>. Base 2: <span class="math notranslate nohighlight">\(2^{21} \bmod 85\)</span>: <span class="math notranslate nohighlight">\(2^4 = 16\)</span>, <span class="math notranslate nohighlight">\(2^8 = 256 \equiv 1\)</span>, so <span class="math notranslate nohighlight">\(2^{21} = 2^{16}\cdot 2^5 \equiv 32\)</span>; <span class="math notranslate nohighlight">\(32^2 = 1024 \equiv 4\)</span>: neither <span class="math notranslate nohighlight">\(\pm 1\)</span>: base 2 is a witness.</p></li>
+<li><p><span class="math notranslate nohighlight">\(16 = 2^4\)</span>, <span class="math notranslate nohighlight">\(d = 1\)</span>, <span class="math notranslate nohighlight">\(s = 4\)</span>. <span class="math notranslate nohighlight">\(3^1 = 3\)</span>, <span class="math notranslate nohighlight">\(3^2 = 9\)</span>, <span class="math notranslate nohighlight">\(3^4 = 81 \equiv 13\)</span>, <span class="math notranslate nohighlight">\(3^8 = 169 \equiv 16 \equiv -1\)</span>. Pass.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Intermediate Practice</p>
+<ol class="arabic simple" start="9">
+<li><p>If <span class="math notranslate nohighlight">\(a^d \equiv 1\)</span> then <span class="math notranslate nohighlight">\(a^{n-1} = (a^d)^{2^s} \equiv 1\)</span>. If <span class="math notranslate nohighlight">\(a^{2^rd} \equiv -1\)</span> with <span class="math notranslate nohighlight">\(r \le s - 1\)</span> then <span class="math notranslate nohighlight">\(a^{2^{r+1}d} \equiv 1\)</span>, and since <span class="math notranslate nohighlight">\(r + 1 \le s\)</span>, squaring <span class="math notranslate nohighlight">\(s - r - 1\)</span> more times keeps the value 1.</p></li>
+<li><p>Write <span class="math notranslate nohighlight">\(n = n_1n_2\)</span> with coprime factors <span class="math notranslate nohighlight">\(n_1, n_2 &gt; 1\)</span> (both odd); <span class="math notranslate nohighlight">\(x^2 \equiv 1\)</span> has at least two solutions modulo each, so at least four modulo <span class="math notranslate nohighlight">\(n\)</span>.</p></li>
+<li><p>If <span class="math notranslate nohighlight">\(y^2 \equiv 1\)</span> with <span class="math notranslate nohighlight">\(y \not\equiv \pm 1\)</span> then <span class="math notranslate nohighlight">\(n \mid (y - 1)(y + 1)\)</span> but <span class="math notranslate nohighlight">\(n \nmid y - 1\)</span> and <span class="math notranslate nohighlight">\(n \nmid y + 1\)</span>; for a prime this would contradict Lemma 4.5.1.</p></li>
+<li><p><span class="math notranslate nohighlight">\(2^{11} = 2048 \equiv 1 \pmod{2047}\)</span>, so <span class="math notranslate nohighlight">\(2^{1023} = (2^{11})^{93} \equiv 1\)</span>. Since <span class="math notranslate nohighlight">\(d = 1023\)</span> and <span class="math notranslate nohighlight">\(2^d \equiv 1\)</span>, the first condition of Definition 4.5.2 holds.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<ol class="arabic simple" start="13">
+<li><p>Invalid as a claim of certainty. For a fixed composite the chance of passing 100 random bases is at most <span class="math notranslate nohighlight">\(4^{-100}\)</span>, which is tiny, but the test does not prove primality; it gives overwhelming evidence.</p></li>
+<li><p>False: <span class="math notranslate nohighlight">\(n = 341\)</span> (Exercise 6).</p></li>
+<li><p>True. If <span class="math notranslate nohighlight">\(a^d \equiv 1\)</span> then <span class="math notranslate nohighlight">\((a^2)^d \equiv 1\)</span>. If <span class="math notranslate nohighlight">\(a^{d} \equiv -1\)</span> then <span class="math notranslate nohighlight">\((a^2)^d \equiv 1\)</span>. If <span class="math notranslate nohighlight">\(a^{2^rd} \equiv -1\)</span> with <span class="math notranslate nohighlight">\(r \ge 1\)</span> then <span class="math notranslate nohighlight">\((a^2)^{2^{r-1}d} \equiv -1\)</span>. In each case <span class="math notranslate nohighlight">\(a^2\)</span> satisfies the strong condition. For 2047, base 2 passes and so does base 4.</p></li>
+<li><p>True. The strong pseudoprimes to base 2 below <span class="math notranslate nohighlight">\(10^4\)</span> begin with 2047 (list in the text), so no odd composite below 2047 passes base 2; primes always pass (Theorem 4.5.3). For <span class="math notranslate nohighlight">\(n &lt; 2000\)</span> the single base 2 is therefore deterministic (a statement checked by computer for this range).</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Hints for Python, Visualization, and Challenge problems</p>
+<p><strong>17.</strong> Use <code class="docutils literal notranslate"><span class="pre">random.Random(7)</span></code> for the bases; compare with <code class="docutils literal notranslate"><span class="pre">is_prime_trial</span></code> for all <span class="math notranslate nohighlight">\(n &lt; 5000\)</span>.</p>
+<p><strong>18.</strong> Count <code class="docutils literal notranslate"><span class="pre">strong_probable_prime(n,</span> <span class="pre">a)</span></code> over <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">in</span> <span class="pre">range(2,</span> <span class="pre">n</span> <span class="pre">-</span> <span class="pre">1)</span></code> and add 2 for <span class="math notranslate nohighlight">\(a = 1\)</span> and <span class="math notranslate nohighlight">\(a = n - 1\)</span>.</p>
+<p><strong>19.</strong> Run the search and report the number you find. (I have not verified the answer in this session, so I do not quote it.)</p>
+<p><strong>20.</strong> Use <code class="docutils literal notranslate"><span class="pre">random.Random(2026)</span></code>; the mean number of tries should be near 22.</p>
+<p><strong>21.</strong> Use <code class="docutils literal notranslate"><span class="pre">[a</span> <span class="pre">for</span> <span class="pre">a</span> <span class="pre">in</span> <span class="pre">range(2,</span> <span class="pre">n</span> <span class="pre">-</span> <span class="pre">1)</span> <span class="pre">if</span> <span class="pre">strong_probable_prime(n,</span> <span class="pre">a)]</span></code>; the top of the picture is occupied by numbers with a prime square factor or products of two primes sharing a large factor in <span class="math notranslate nohighlight">\(p - 1\)</span> and <span class="math notranslate nohighlight">\(q - 1\)</span>.</p>
+<p><strong>22.</strong> A liar satisfies <span class="math notranslate nohighlight">\(a^{n-1} \equiv 1 \pmod{p^2}\)</span> (Exercise 9), i.e. <span class="math notranslate nohighlight">\(a^{p^2-1} \equiv 1\)</span>. By Euler’s theorem <span class="math notranslate nohighlight">\(a^{p(p-1)} \equiv 1\)</span>. So the order of <span class="math notranslate nohighlight">\(a\)</span> divides <span class="math notranslate nohighlight">\(\gcd(p^2 - 1, p(p-1)) = p - 1\)</span>, and <span class="math notranslate nohighlight">\(a^{p-1} \equiv 1\)</span>. Then <span class="math notranslate nohighlight">\(p - 1 &lt; p^2/4\)</span> because <span class="math notranslate nohighlight">\((p-2)^2 &gt; 0\)</span>.</p>
+<p><strong>23.</strong> Take <span class="math notranslate nohighlight">\(n = pq\)</span> and choose <span class="math notranslate nohighlight">\(a \equiv 1 \pmod p\)</span>, <span class="math notranslate nohighlight">\(a \equiv -1 \pmod q\)</span> (CRT). Then <span class="math notranslate nohighlight">\(a^d \equiv (1, -1)\)</span>, which is neither <span class="math notranslate nohighlight">\(1\)</span> nor <span class="math notranslate nohighlight">\(-1\)</span> modulo <span class="math notranslate nohighlight">\(n\)</span>, and every later term <span class="math notranslate nohighlight">\(a^{2^rd}\)</span> with <span class="math notranslate nohighlight">\(r \ge 1\)</span> is <span class="math notranslate nohighlight">\(\equiv (1, 1) = 1\)</span>. So <span class="math notranslate nohighlight">\(-1\)</span> never appears, and <span class="math notranslate nohighlight">\(a\)</span> is a witness.</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>4.5.9 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>A primality test can prove compositeness but, for large numbers, can only give probabilistic evidence of primality. The Fermat test is fooled by pseudoprimes and Carmichael numbers; the <strong>strong (Miller–Rabin) test</strong> examines the chain <span class="math notranslate nohighlight">\(a^d, a^{2d}, \dots, a^{n-1}\)</span> and uses the fact that a prime has only <span class="math notranslate nohighlight">\(\pm 1\)</span> as square roots of 1. Every odd prime passes; a composite passes for at most a quarter of the bases (Monier and Rabin, stated without proof), so <span class="math notranslate nohighlight">\(k\)</span> random bases give an error bound of <span class="math notranslate nohighlight">\(4^{-k}\)</span>. In the simulated candidates, the Fermat test let all 21 Carmichael numbers through, while the strong test with base 2 let none through. Random primes of hundreds of digits can be found after a few hundred candidates, which is what makes RSA key generation practical.</p>
+<div class="note admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>In 60 seconds, explain to a classmate why 561 passes the Fermat test but fails the Miller–Rabin test. Use the phrase “square root of 1” and the word “witness”.</p>
+</div>
+<p><em>Parallel reading:</em> Burton, <em>Elementary Number Theory</em>, Section 5.2 (Fermat’s Little Theorem and Pseudoprimes) and Section 16.2 (Primality Testing and Factorization); Rosen, <em>Elementary Number Theory and Its Applications</em>, Section 5.2 (Pseudoprimes, which includes Miller’s test and strong pseudoprimes) and Section 8.5 (Primality Tests Using Primitive Roots).</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch04"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="04-eulers-theorem.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">4.4 Euler’s Theorem</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="06-public-key-cryptosystems.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">4.6 Public Key Cryptosystems</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#from-fermat-to-strong-tests">4.5.1 From Fermat to strong tests</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-millerrabin-test">4.5.2 The Miller–Rabin test</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-reliable-is-it">4.5.3 How reliable is it?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">4.5.4 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">4.5.5 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">4.5.6 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">4.5.7 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">4.5.8 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">4.5.9 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

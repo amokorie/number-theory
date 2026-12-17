@@ -1,0 +1,1179 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>7.1 Pythagorean Triples &#8212; MTSC 317 Number Theory for Data Science</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "Q": "\\mathbb{Q}", "R": "\\mathbb{R}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch07/01-pythagorean-triples';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="7.2 Sums of Two Squares" href="02-sums-of-two-squares.html" />
+    <link rel="prev" title="Unit 7: Diophantine Equations" href="00-overview.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">MTSC 317 Number Theory for Data Science</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    MTSC 317 Number Theory for Data Science
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Lecture Notes</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch01/00-overview.html">Unit 1: Divisibility</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/01-gcd-lcm.html">1.1 GCD and LCM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/02-division-algorithm.html">1.2 The Division Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/03-euclidean-algorithm.html">1.3 Euclid’s Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/04-linear-combinations.html">1.4 Linear Combinations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/05-congruences.html">1.5 Congruences</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch02/00-overview.html">Unit 2: Prime Numbers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/01-fundamental-theorem.html">2.1 The Fundamental Theorem of Arithmetic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/02-unique-factorization.html">2.2 Unique Factorization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/03-infinitude-of-primes.html">2.3 The Infinitude of Primes</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch03/00-overview.html">Unit 3: Numerical Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/01-sum-of-divisors.html">3.1 The Sum of Divisors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/02-multiplicative-functions.html">3.2 Multiplicative Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/03-perfect-numbers.html">3.3 Perfect Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/04-mersenne-fermat.html">3.4 Mersenne and Fermat Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/05-euler-phi.html">3.5 Euler’s Phi Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/06-mobius-inversion.html">3.6 Möbius Inversion</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch04/00-overview.html">Unit 4: Congruence Classes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/01-linear-recurrences.html">4.1 Congruences and Solving Linear Recurrences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/02-chinese-remainder-theorem.html">4.2 The Chinese Remainder Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/03-fermats-little-theorem.html">4.3 Fermat’s Little Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/04-eulers-theorem.html">4.4 Euler’s Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/05-primality.html">4.5 Primality Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/06-public-key-cryptosystems.html">4.6 Public Key Cryptosystems</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch05/00-overview.html">Unit 5: Congruences of Higher Degree</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/01-polynomial-congruences.html">5.1 Polynomial Congruences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/02-prime-power-moduli.html">5.2 Prime Power Moduli</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/03-quadratic-residues.html">5.3 Quadratic Residues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/04-quadratic-reciprocity.html">5.4 Quadratic Reciprocity</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview.html">Unit 6: Theory over the Reals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/01-rational-and-irrational-numbers.html">6.1 Rational and Irrational Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/02-finite-continued-fractions.html">6.2 Finite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/03-infinite-continued-fractions.html">6.3 Infinite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/04-decimal-representation.html">6.4 Decimal Representation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/05-lagranges-theorem-and-primitive-roots.html">6.5 Lagrange’s Theorem and Primitive Roots</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview.html">Unit 7: Diophantine Equations</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">7.1 Pythagorean Triples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-sums-of-two-squares.html">7.2 Sums of Two Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-sums-of-four-squares.html">7.3 Sums of Four Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-sums-of-five-squares.html">7.4 Sums of Five Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-pells-equation.html">7.5 Pell’s Equation</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/amokorie/number-theory" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/ch07/01-pythagorean-triples.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>7.1 Pythagorean Triples</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">7.1.1 Pythagorean triples</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-parametrization-of-primitive-triples">7.1.2 The parametrization of primitive triples</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fermat-s-descent-x-4-y-4-z-2">7.1.3 Fermat’s descent: <span class="math notranslate nohighlight">\(x^4 + y^4 = z^2\)</span></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">7.1.4 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">7.1.5 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">7.1.6 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">7.1.7 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">7.1.8 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">7.1.9 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="pythagorean-triples">
+<h1>7.1 Pythagorean Triples<a class="headerlink" href="#pythagorean-triples" title="Link to this heading">#</a></h1>
+<p>A <strong>Diophantine equation</strong> asks for <em>integer</em> solutions of a polynomial equation. The oldest one is <span class="math notranslate nohighlight">\(x^2 + y^2 = z^2\)</span>: which right triangles have three whole-number sides? The triples <span class="math notranslate nohighlight">\((3, 4, 5)\)</span> and <span class="math notranslate nohighlight">\((5, 12, 13)\)</span> are familiar, and this lecture shows that <strong>every</strong> solution can be written down by one formula with two integer parameters. We prove the formula (a model of how factoring and unique factorization solve an equation), we use it to prove that the neighboring equation <span class="math notranslate nohighlight">\(x^4 + y^4 = z^2\)</span> has <strong>no</strong> solutions in positive integers (Fermat’s method of infinite descent), and we compute with it. The data application: points on a pixel grid can be rotated <em>exactly</em>, with integer arithmetic only, when <span class="math notranslate nohighlight">\(\cos\theta\)</span> and <span class="math notranslate nohighlight">\(\sin\theta\)</span> come from a Pythagorean triple. Floating-point rotations by the same angle drift away from the truth.</p>
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>7.1.1 Pythagorean triples</p></li>
+<li><p>7.1.2 The parametrization of primitive triples</p></li>
+<li><p>7.1.3 Fermat’s descent: <span class="math notranslate nohighlight">\(x^4 + y^4 = z^2\)</span></p></li>
+<li><p>7.1.4 Do it by hand</p></li>
+<li><p>7.1.5 Counterexamples and flawed proofs</p></li>
+<li><p>7.1.6 Now do it in Python</p></li>
+<li><p>7.1.7 Data science connection</p></li>
+<li><p>7.1.8 Exercises</p></li>
+<li><p>7.1.9 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-lecture admonition">
+<p class="admonition-title">Objectives for this lecture</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>what a Pythagorean triple and a <em>primitive</em> Pythagorean triple are, and why every triple is a multiple of a primitive one;</p></li>
+<li><p>why exactly one leg of a primitive triple is even and the hypotenuse is odd;</p></li>
+<li><p>why <span class="math notranslate nohighlight">\((m^2 - n^2,\; 2mn,\; m^2 + n^2)\)</span> with <span class="math notranslate nohighlight">\(m &gt; n &gt; 0\)</span>, <span class="math notranslate nohighlight">\(\gcd(m, n) = 1\)</span> and <span class="math notranslate nohighlight">\(m \not\equiv n \pmod 2\)</span> produces <strong>all</strong> primitive triples, each exactly once;</p></li>
+<li><p>how a proof by infinite descent shows that an equation has no solutions;</p></li>
+<li><p>how a rational point on the unit circle gives an exact rotation of integer points.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>generate primitive triples from <span class="math notranslate nohighlight">\((m, n)\)</span> and recover <span class="math notranslate nohighlight">\((m, n)\)</span> from a given triple;</p></li>
+<li><p>list all triples containing a given number as a leg;</p></li>
+<li><p>write a two-column proof of the parametrization theorem and of the non-existence theorem;</p></li>
+<li><p>decide with a counterexample whether claims such as “every integer greater than 2 is a leg of a Pythagorean triple” or “the hypotenuse of a primitive triple can be even” are true;</p></li>
+<li><p>generate triples in Python, verify the parametrization against a brute-force search, and rotate lattice points exactly.</p></li>
+</ul>
+</div>
+<section id="id1">
+<h2>7.1.1 Pythagorean triples<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<div class="admonition-definition-7-1-1-pythagorean-triple admonition">
+<p class="admonition-title">Definition 7.1.1 (Pythagorean triple)</p>
+<p>A <strong>Pythagorean triple</strong> is a triple of positive integers <span class="math notranslate nohighlight">\((a, b, c)\)</span> with <span class="math notranslate nohighlight">\(a^2 + b^2 = c^2\)</span>. It is <strong>primitive</strong> if <span class="math notranslate nohighlight">\(\gcd(a, b) = 1\)</span>.</p>
+</div>
+<p>If <span class="math notranslate nohighlight">\((a, b, c)\)</span> is a triple and <span class="math notranslate nohighlight">\(k \ge 1\)</span>, then <span class="math notranslate nohighlight">\((ka, kb, kc)\)</span> is a triple (multiply the equation by <span class="math notranslate nohighlight">\(k^2\)</span>). Conversely, if <span class="math notranslate nohighlight">\(d = \gcd(a, b)\)</span> then <span class="math notranslate nohighlight">\(d^2 \mid c^2\)</span>, so <span class="math notranslate nohighlight">\(d \mid c\)</span> and <span class="math notranslate nohighlight">\((a/d, b/d, c/d)\)</span> is a primitive triple. So <strong>every triple is a positive integer multiple of a primitive triple</strong>, and it is enough to describe the primitive ones.</p>
+<div class="admonition-lemma-7-1-2-coprimality-inside-a-primitive-triple admonition">
+<p class="admonition-title">Lemma 7.1.2 (Coprimality inside a primitive triple)</p>
+<p>If <span class="math notranslate nohighlight">\((a, b, c)\)</span> is primitive, then <span class="math notranslate nohighlight">\(\gcd(a, c) = \gcd(b, c) = 1\)</span>.</p>
+</div>
+<p><em>Two-column proof.</em></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Suppose a prime <span class="math notranslate nohighlight">\(p\)</span> divides both <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(c\)</span></p></td>
+<td><p>Assume the opposite</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>Then <span class="math notranslate nohighlight">\(p \mid c^2 - a^2 = b^2\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(b^2 = c^2 - a^2\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>So <span class="math notranslate nohighlight">\(p \mid b\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(p\)</span> prime (Euclid’s Lemma)</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>Then <span class="math notranslate nohighlight">\(p \mid \gcd(a, b) = 1\)</span>, a contradiction</p></td>
+<td><p>Steps 1 and 3</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>The case <span class="math notranslate nohighlight">\(\gcd(b, c)\)</span> is the same with <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> exchanged</p></td>
+<td><p>Symmetry</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition-lemma-7-1-3-coprime-factors-of-a-square admonition">
+<p class="admonition-title">Lemma 7.1.3 (Coprime factors of a square)</p>
+<p>If <span class="math notranslate nohighlight">\(u, v\)</span> are positive integers with <span class="math notranslate nohighlight">\(\gcd(u, v) = 1\)</span> and <span class="math notranslate nohighlight">\(uv\)</span> is a perfect square, then <span class="math notranslate nohighlight">\(u\)</span> and <span class="math notranslate nohighlight">\(v\)</span> are both perfect squares.</p>
+</div>
+<p><em>Two-column proof.</em></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Let <span class="math notranslate nohighlight">\(uv = w^2\)</span>. For a prime <span class="math notranslate nohighlight">\(p\)</span> write <span class="math notranslate nohighlight">\(v_p(\cdot)\)</span> for the exponent of <span class="math notranslate nohighlight">\(p\)</span></p></td>
+<td><p>Unique factorization</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><span class="math notranslate nohighlight">\(v_p(u) + v_p(v) = 2v_p(w)\)</span>, which is even</p></td>
+<td><p>Exponents add in a product</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>At most one of <span class="math notranslate nohighlight">\(v_p(u), v_p(v)\)</span> is nonzero</p></td>
+<td><p><span class="math notranslate nohighlight">\(\gcd(u, v) = 1\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>So whichever is nonzero equals <span class="math notranslate nohighlight">\(2v_p(w)\)</span>, hence is even</p></td>
+<td><p>Steps 2 and 3</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>Every prime appears in <span class="math notranslate nohighlight">\(u\)</span> and in <span class="math notranslate nohighlight">\(v\)</span> with an even exponent, so both are squares</p></td>
+<td><p>Step 4, unique factorization</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="the-parametrization-of-primitive-triples">
+<h2>7.1.2 The parametrization of primitive triples<a class="headerlink" href="#the-parametrization-of-primitive-triples" title="Link to this heading">#</a></h2>
+<div class="admonition-theorem-7-1-4-primitive-pythagorean-triples admonition">
+<p class="admonition-title">Theorem 7.1.4 (Primitive Pythagorean triples)</p>
+<p>Let <span class="math notranslate nohighlight">\(a, b, c\)</span> be positive integers with <span class="math notranslate nohighlight">\(a^2 + b^2 = c^2\)</span> and <span class="math notranslate nohighlight">\(\gcd(a, b) = 1\)</span>, with <span class="math notranslate nohighlight">\(b\)</span> even. (Exactly one of <span class="math notranslate nohighlight">\(a, b\)</span> is even, so this is only a naming convention.) Then there are integers <span class="math notranslate nohighlight">\(m &gt; n &gt; 0\)</span> with <span class="math notranslate nohighlight">\(\gcd(m, n) = 1\)</span> and <span class="math notranslate nohighlight">\(m \not\equiv n \pmod 2\)</span> such that
+$<span class="math notranslate nohighlight">\(a = m^2 - n^2, \qquad b = 2mn, \qquad c = m^2 + n^2.\)</span><span class="math notranslate nohighlight">\(
+Conversely, every such pair \)</span>(m, n)$ gives a primitive Pythagorean triple, and distinct pairs give distinct triples.</p>
+</div>
+<p><em>Two-column proof of the first statement.</em></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><span class="math notranslate nohighlight">\(a, b\)</span> are not both even</p></td>
+<td><p><span class="math notranslate nohighlight">\(\gcd(a, b) = 1\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><span class="math notranslate nohighlight">\(a, b\)</span> are not both odd</p></td>
+<td><p>Then <span class="math notranslate nohighlight">\(c^2 = a^2 + b^2 \equiv 2 \pmod 4\)</span>, but squares are <span class="math notranslate nohighlight">\(0\)</span> or <span class="math notranslate nohighlight">\(1 \pmod 4\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>So exactly one of <span class="math notranslate nohighlight">\(a, b\)</span> is even; take <span class="math notranslate nohighlight">\(b\)</span> even, <span class="math notranslate nohighlight">\(a\)</span> odd, and <span class="math notranslate nohighlight">\(c\)</span> odd</p></td>
+<td><p>Steps 1, 2; <span class="math notranslate nohighlight">\(c^2 = a^2 + b^2\)</span> is odd</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><span class="math notranslate nohighlight">\(b^2 = c^2 - a^2 = (c - a)(c + a)\)</span>, and <span class="math notranslate nohighlight">\(c \pm a\)</span> are even</p></td>
+<td><p>Factor; <span class="math notranslate nohighlight">\(c, a\)</span> both odd</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>Put <span class="math notranslate nohighlight">\(u = \dfrac{c + a}{2}\)</span> and <span class="math notranslate nohighlight">\(v = \dfrac{c - a}{2}\)</span>, positive integers with <span class="math notranslate nohighlight">\(\left(\dfrac b2\right)^2 = uv\)</span></p></td>
+<td><p>Divide step 4 by 4; <span class="math notranslate nohighlight">\(c &gt; a\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p><span class="math notranslate nohighlight">\(\gcd(u, v) = 1\)</span></p></td>
+<td><p>If <span class="math notranslate nohighlight">\(d \mid u, v\)</span> then <span class="math notranslate nohighlight">\(d \mid u + v = c\)</span> and <span class="math notranslate nohighlight">\(d \mid u - v = a\)</span>, so <span class="math notranslate nohighlight">\(d \mid \gcd(a, c) = 1\)</span> (Lemma 7.1.2)</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p><span class="math notranslate nohighlight">\(u = m^2\)</span> and <span class="math notranslate nohighlight">\(v = n^2\)</span> for positive integers <span class="math notranslate nohighlight">\(m, n\)</span></p></td>
+<td><p>Step 5, 6 and Lemma 7.1.3</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p><span class="math notranslate nohighlight">\(c = u + v = m^2 + n^2\)</span>, <span class="math notranslate nohighlight">\(a = u - v = m^2 - n^2\)</span>, and <span class="math notranslate nohighlight">\((b/2)^2 = m^2n^2\)</span> so <span class="math notranslate nohighlight">\(b = 2mn\)</span></p></td>
+<td><p>Solve for <span class="math notranslate nohighlight">\(c, a\)</span>; take roots</p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p><span class="math notranslate nohighlight">\(m &gt; n\)</span> since <span class="math notranslate nohighlight">\(a &gt; 0\)</span>; <span class="math notranslate nohighlight">\(\gcd(m, n) = 1\)</span> since <span class="math notranslate nohighlight">\(\gcd(u, v) = 1\)</span></p></td>
+<td><p>Steps 5, 6</p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p><span class="math notranslate nohighlight">\(m, n\)</span> have opposite parity</p></td>
+<td><p><span class="math notranslate nohighlight">\(c = m^2 + n^2\)</span> is odd</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Proof of the converse.</em> Given <span class="math notranslate nohighlight">\(m &gt; n &gt; 0\)</span>, <span class="math notranslate nohighlight">\(\gcd(m, n) = 1\)</span>, opposite parity, put <span class="math notranslate nohighlight">\(a = m^2 - n^2\)</span>, <span class="math notranslate nohighlight">\(b = 2mn\)</span>, <span class="math notranslate nohighlight">\(c = m^2 + n^2\)</span>. The identity <span class="math notranslate nohighlight">\((m^2 - n^2)^2 + (2mn)^2 = (m^2 + n^2)^2\)</span> expands to <span class="math notranslate nohighlight">\(m^4 + 2m^2n^2 + n^4\)</span> on both sides. Primitivity: <span class="math notranslate nohighlight">\(a\)</span> is odd (opposite parity), so a common prime <span class="math notranslate nohighlight">\(p\)</span> of <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b = 2mn\)</span> is odd and divides <span class="math notranslate nohighlight">\(m\)</span> or <span class="math notranslate nohighlight">\(n\)</span>. If <span class="math notranslate nohighlight">\(p \mid m\)</span>, then <span class="math notranslate nohighlight">\(p \mid m^2 - a = n^2\)</span>, so <span class="math notranslate nohighlight">\(p \mid n\)</span>; if <span class="math notranslate nohighlight">\(p \mid n\)</span>, then <span class="math notranslate nohighlight">\(p \mid a + n^2 = m^2\)</span>, so <span class="math notranslate nohighlight">\(p \mid m\)</span>. Either way <span class="math notranslate nohighlight">\(p \mid \gcd(m, n) = 1\)</span>, a contradiction. Distinct pairs give distinct triples because <span class="math notranslate nohighlight">\(m^2 = (c + a)/2\)</span> and <span class="math notranslate nohighlight">\(n^2 = (c - a)/2\)</span> are recovered from the triple. <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
+<p><strong>Remark (why parity matters).</strong> Taking <span class="math notranslate nohighlight">\(m, n\)</span> both odd gives <span class="math notranslate nohighlight">\(a, b, c\)</span> all even, hence a non-primitive triple (<span class="math notranslate nohighlight">\(m = 3\)</span>, <span class="math notranslate nohighlight">\(n = 1\)</span> gives <span class="math notranslate nohighlight">\((8, 6, 10)\)</span>). Taking <span class="math notranslate nohighlight">\(\gcd(m, n) &gt; 1\)</span> gives a multiple of a smaller triple.</p>
+<p><strong>Geometric meaning.</strong> Dividing <span class="math notranslate nohighlight">\(a^2 + b^2 = c^2\)</span> by <span class="math notranslate nohighlight">\(c^2\)</span> gives a point <span class="math notranslate nohighlight">\((a/c,\, b/c)\)</span> with <em>rational</em> coordinates on the unit circle. The parametrization says these are the points <span class="math notranslate nohighlight">\(\left(\dfrac{1 - t^2}{1 + t^2}, \dfrac{2t}{1 + t^2}\right)\)</span> with <span class="math notranslate nohighlight">\(t = n/m\)</span> rational. So rational points on the circle correspond to rational numbers <span class="math notranslate nohighlight">\(t\)</span>, the same idea that parametrizes the circle by the slope of a line through <span class="math notranslate nohighlight">\((-1, 0)\)</span>.</p>
+</section>
+<section id="fermat-s-descent-x-4-y-4-z-2">
+<h2>7.1.3 Fermat’s descent: <span class="math notranslate nohighlight">\(x^4 + y^4 = z^2\)</span><a class="headerlink" href="#fermat-s-descent-x-4-y-4-z-2" title="Link to this heading">#</a></h2>
+<div class="admonition-theorem-7-1-5-fermat admonition">
+<p class="admonition-title">Theorem 7.1.5 (Fermat)</p>
+<p>There are no positive integers <span class="math notranslate nohighlight">\(x, y, z\)</span> with <span class="math notranslate nohighlight">\(x^4 + y^4 = z^2\)</span>.</p>
+</div>
+<p><em>Idea.</em> Assume a solution exists, take one with the smallest possible <span class="math notranslate nohighlight">\(z\)</span>, and use Theorem 7.1.4 twice to build a solution with a strictly smaller <span class="math notranslate nohighlight">\(z\)</span>. This contradicts the choice of <span class="math notranslate nohighlight">\(z\)</span>. This is called <strong>infinite descent</strong>: a positive integer cannot decrease forever.</p>
+<p><em>Two-column proof.</em></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Suppose solutions exist; choose one with <span class="math notranslate nohighlight">\(z\)</span> minimal</p></td>
+<td><p>Well-ordering</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><span class="math notranslate nohighlight">\(\gcd(x, y) = 1\)</span></p></td>
+<td><p>If a prime <span class="math notranslate nohighlight">\(p\)</span> divides <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span> then <span class="math notranslate nohighlight">\(p^4 \mid z^2\)</span>, so <span class="math notranslate nohighlight">\(p^2 \mid z\)</span>, and <span class="math notranslate nohighlight">\((x/p, y/p, z/p^2)\)</span> is a solution with smaller <span class="math notranslate nohighlight">\(z\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><span class="math notranslate nohighlight">\((x^2, y^2, z)\)</span> is a primitive triple; relabel so <span class="math notranslate nohighlight">\(y^2\)</span> is the even leg</p></td>
+<td><p>Step 2 and Theorem 7.1.4</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><span class="math notranslate nohighlight">\(x^2 = m^2 - n^2\)</span>, <span class="math notranslate nohighlight">\(y^2 = 2mn\)</span>, <span class="math notranslate nohighlight">\(z = m^2 + n^2\)</span> with <span class="math notranslate nohighlight">\(m &gt; n &gt; 0\)</span>, <span class="math notranslate nohighlight">\(\gcd(m, n) = 1\)</span>, opposite parity</p></td>
+<td><p>Theorem 7.1.4</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p><span class="math notranslate nohighlight">\(x^2 + n^2 = m^2\)</span> with <span class="math notranslate nohighlight">\(\gcd(x, n) = 1\)</span></p></td>
+<td><p>Step 4; a common prime of <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(n\)</span> divides <span class="math notranslate nohighlight">\(m^2\)</span>, hence <span class="math notranslate nohighlight">\(m\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p><span class="math notranslate nohighlight">\(x\)</span> is odd, and <span class="math notranslate nohighlight">\(n\)</span> is even</p></td>
+<td><p><span class="math notranslate nohighlight">\(x^2 = m^2 - n^2\)</span> is odd (leg of a primitive triple); if <span class="math notranslate nohighlight">\(n\)</span> were odd, <span class="math notranslate nohighlight">\(m\)</span> even, then <span class="math notranslate nohighlight">\(x^2 \equiv 0 - 1 \equiv 3 \pmod 4\)</span>, impossible</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p><span class="math notranslate nohighlight">\((x, n, m)\)</span> is a primitive triple with <span class="math notranslate nohighlight">\(n\)</span> even, so <span class="math notranslate nohighlight">\(x = r^2 - s^2\)</span>, <span class="math notranslate nohighlight">\(n = 2rs\)</span>, <span class="math notranslate nohighlight">\(m = r^2 + s^2\)</span>, <span class="math notranslate nohighlight">\(r &gt; s &gt; 0\)</span>, <span class="math notranslate nohighlight">\(\gcd(r, s) = 1\)</span></p></td>
+<td><p>Theorem 7.1.4</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p><span class="math notranslate nohighlight">\(\left(\dfrac y2\right)^2 = m \cdot \dfrac n2 = m\,r\,s\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(y^2 = 2mn = 4m\,rs\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p><span class="math notranslate nohighlight">\(m, r, s\)</span> are pairwise coprime</p></td>
+<td><p><span class="math notranslate nohighlight">\(\gcd(r, s) = 1\)</span>; a prime dividing <span class="math notranslate nohighlight">\(r\)</span> and <span class="math notranslate nohighlight">\(m = r^2 + s^2\)</span> divides <span class="math notranslate nohighlight">\(s^2\)</span>, so <span class="math notranslate nohighlight">\(s\)</span>; likewise for <span class="math notranslate nohighlight">\(s\)</span> and <span class="math notranslate nohighlight">\(m\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p><span class="math notranslate nohighlight">\(m = w^2\)</span>, <span class="math notranslate nohighlight">\(r = u^2\)</span>, <span class="math notranslate nohighlight">\(s = v^2\)</span> for positive integers <span class="math notranslate nohighlight">\(w, u, v\)</span></p></td>
+<td><p>Step 8, 9 and Lemma 7.1.3 (applied twice)</p></td>
+</tr>
+<tr class="row-even"><td><p>11</p></td>
+<td><p><span class="math notranslate nohighlight">\(w^2 = m = r^2 + s^2 = u^4 + v^4\)</span>, so <span class="math notranslate nohighlight">\((u, v, w)\)</span> is a solution</p></td>
+<td><p>Step 7, 10</p></td>
+</tr>
+<tr class="row-odd"><td><p>12</p></td>
+<td><p><span class="math notranslate nohighlight">\(w \le w^2 = m &lt; m^2 + n^2 = z\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(n &gt; 0\)</span> and <span class="math notranslate nohighlight">\(m \ge 1\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>13</p></td>
+<td><p>This solution has <span class="math notranslate nohighlight">\(w &lt; z\)</span>, contradicting the minimality of <span class="math notranslate nohighlight">\(z\)</span>. Hence no solution exists</p></td>
+<td><p>Steps 1, 11, 12</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Corollary 7.1.6.</strong> The equation <span class="math notranslate nohighlight">\(x^4 + y^4 = w^4\)</span> has no solutions in positive integers. (If <span class="math notranslate nohighlight">\((x, y, w)\)</span> were a solution, then <span class="math notranslate nohighlight">\((x, y, w^2)\)</span> would solve <span class="math notranslate nohighlight">\(x^4 + y^4 = z^2\)</span>.) This is the case <span class="math notranslate nohighlight">\(n = 4\)</span> of Fermat’s Last Theorem; the cases <span class="math notranslate nohighlight">\(n = 3\)</span> and <span class="math notranslate nohighlight">\(n \ge 5\)</span> are much harder, and the general theorem was proved by Wiles (1995) and is <strong>cited here, not proved</strong>.</p>
+</section>
+<section id="do-it-by-hand">
+<h2>7.1.4 Do it by hand<a class="headerlink" href="#do-it-by-hand" title="Link to this heading">#</a></h2>
+<p><strong>Example 7.1.1 (generating triples).</strong> Take all <span class="math notranslate nohighlight">\((m, n)\)</span> with <span class="math notranslate nohighlight">\(m &gt; n &gt; 0\)</span>, coprime and of opposite parity, <span class="math notranslate nohighlight">\(m \le 5\)</span>:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p><span class="math notranslate nohighlight">\((m, n)\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(a = m^2 - n^2\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(b = 2mn\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(c = m^2 + n^2\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\((2, 1)\)</span></p></td>
+<td><p>3</p></td>
+<td><p>4</p></td>
+<td><p>5</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\((3, 2)\)</span></p></td>
+<td><p>5</p></td>
+<td><p>12</p></td>
+<td><p>13</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\((4, 1)\)</span></p></td>
+<td><p>15</p></td>
+<td><p>8</p></td>
+<td><p>17</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\((4, 3)\)</span></p></td>
+<td><p>7</p></td>
+<td><p>24</p></td>
+<td><p>25</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\((5, 2)\)</span></p></td>
+<td><p>21</p></td>
+<td><p>20</p></td>
+<td><p>29</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\((5, 4)\)</span></p></td>
+<td><p>9</p></td>
+<td><p>40</p></td>
+<td><p>41</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The pair <span class="math notranslate nohighlight">\((3, 1)\)</span> is excluded (both odd; it gives <span class="math notranslate nohighlight">\((8, 6, 10) = 2(4, 3, 5)\)</span>) and so is <span class="math notranslate nohighlight">\((4, 2)\)</span> (not coprime; it gives <span class="math notranslate nohighlight">\((12, 16, 20) = 4(3, 4, 5)\)</span>).</p>
+<p><strong>Example 7.1.2 (recovering <span class="math notranslate nohighlight">\((m, n)\)</span>).</strong> For <span class="math notranslate nohighlight">\((20, 21, 29)\)</span>: <span class="math notranslate nohighlight">\(c = 29\)</span>, <span class="math notranslate nohighlight">\(a = 21\)</span> is odd, <span class="math notranslate nohighlight">\(b = 20\)</span> is even. <span class="math notranslate nohighlight">\(m^2 = (c + a)/2 = 25\)</span>, <span class="math notranslate nohighlight">\(n^2 = (c - a)/2 = 4\)</span>, so <span class="math notranslate nohighlight">\((m, n) = (5, 2)\)</span>, and indeed <span class="math notranslate nohighlight">\(2mn = 20\)</span>.</p>
+<p><strong>Example 7.1.3 (all triples with a leg equal to 12).</strong> Every triple is <span class="math notranslate nohighlight">\(k\)</span> times a primitive one. If <span class="math notranslate nohighlight">\(12 = k\cdot b\)</span> with <span class="math notranslate nohighlight">\(b = 2mn\)</span> the even leg of a primitive triple: <span class="math notranslate nohighlight">\(kmn = 6\)</span> with <span class="math notranslate nohighlight">\(m &gt; n\)</span> coprime of opposite parity gives <span class="math notranslate nohighlight">\((m, n, k) = (6, 1, 1)\)</span>, <span class="math notranslate nohighlight">\((3, 2, 1)\)</span>, <span class="math notranslate nohighlight">\((2, 1, 3)\)</span>, i.e., <span class="math notranslate nohighlight">\((35, 12, 37)\)</span>, <span class="math notranslate nohighlight">\((5, 12, 13)\)</span>, <span class="math notranslate nohighlight">\((9, 12, 15)\)</span>. If <span class="math notranslate nohighlight">\(12 = k\cdot a\)</span> with <span class="math notranslate nohighlight">\(a = m^2 - n^2\)</span> odd: <span class="math notranslate nohighlight">\(a \mid 12\)</span> forces <span class="math notranslate nohighlight">\(a \in \{1, 3\}\)</span> and only <span class="math notranslate nohighlight">\(a = 3\)</span> occurs (<span class="math notranslate nohighlight">\(m = 2\)</span>, <span class="math notranslate nohighlight">\(n = 1\)</span>), with <span class="math notranslate nohighlight">\(k = 4\)</span>: <span class="math notranslate nohighlight">\((12, 16, 20)\)</span>. So there are exactly four triples with a leg of <span class="math notranslate nohighlight">\(12\)</span> (checked by computer in Section 7.1.6).</p>
+<p><strong>Example 7.1.4 (a leg that never occurs primitively).</strong> In a primitive triple the even leg is <span class="math notranslate nohighlight">\(2mn\)</span>, so it is divisible by <span class="math notranslate nohighlight">\(4\)</span> (one of <span class="math notranslate nohighlight">\(m, n\)</span> is even). Hence the even leg of a primitive triple is a multiple of <span class="math notranslate nohighlight">\(4\)</span>; the number <span class="math notranslate nohighlight">\(2\)</span> is never a leg of a Pythagorean triple at all (<span class="math notranslate nohighlight">\(a^2 + 4 = c^2\)</span> gives <span class="math notranslate nohighlight">\((c - a)(c + a) = 4\)</span>, so <span class="math notranslate nohighlight">\(c - a = c + a = 2\)</span>, <span class="math notranslate nohighlight">\(a = 0\)</span>).</p>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Forgetting the conditions on <span class="math notranslate nohighlight">\((m, n)\)</span>.</strong> The formulas give a Pythagorean triple for <em>every</em> <span class="math notranslate nohighlight">\(m &gt; n &gt; 0\)</span>, but a <em>primitive</em> one only when <span class="math notranslate nohighlight">\(\gcd(m, n) = 1\)</span> and <span class="math notranslate nohighlight">\(m, n\)</span> have opposite parity.</p>
+<p><strong>Believing the hypotenuse of a primitive triple can be even.</strong> It is <span class="math notranslate nohighlight">\(m^2 + n^2\)</span> with opposite parity, so it is odd.</p>
+<p><strong>Believing every primitive triple has <span class="math notranslate nohighlight">\(a = m^2 - n^2\)</span> as its <em>smaller</em> leg.</strong> For <span class="math notranslate nohighlight">\((m, n) = (4, 1)\)</span> we get <span class="math notranslate nohighlight">\(a = 15 &gt; b = 8\)</span>. The even leg is not always the shorter one.</p>
+<p><strong>Dropping the ordering <span class="math notranslate nohighlight">\(m &gt; n\)</span>.</strong> Without it the formula gives a negative leg (swapping <span class="math notranslate nohighlight">\(m\)</span> and <span class="math notranslate nohighlight">\(n\)</span> changes the sign of <span class="math notranslate nohighlight">\(a\)</span>).</p>
+<p><strong>Treating “no solutions” proofs as a search.</strong> Theorem 7.1.5 is a proof for <em>all</em> sizes; a computer search only supports it up to its bound.</p>
+</div>
+<p><strong>Quick Check 1.</strong> Which triple comes from <span class="math notranslate nohighlight">\((m, n) = (7, 2)\)</span>?</p>
+<p><strong>Quick Check 2.</strong> Is <span class="math notranslate nohighlight">\((9, 12, 15)\)</span> primitive? Which <span class="math notranslate nohighlight">\((m, n)\)</span> gives <span class="math notranslate nohighlight">\((3, 4, 5)\)</span>?</p>
+<p><strong>Quick Check 3.</strong> Can the hypotenuse of a primitive triple be <span class="math notranslate nohighlight">\(65\)</span>? <span class="math notranslate nohighlight">\((m, n)\)</span>?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answers to Quick Checks</p>
+<p><strong>1.</strong> <span class="math notranslate nohighlight">\(a = 49 - 4 = 45\)</span>, <span class="math notranslate nohighlight">\(b = 28\)</span>, <span class="math notranslate nohighlight">\(c = 53\)</span>: <span class="math notranslate nohighlight">\((45, 28, 53)\)</span>. Check: <span class="math notranslate nohighlight">\(45^2 + 28^2 = 2025 + 784 = 2809 = 53^2\)</span>.</p>
+<p><strong>2.</strong> No: <span class="math notranslate nohighlight">\(\gcd(9, 12) = 3\)</span>; it is <span class="math notranslate nohighlight">\(3\cdot(3, 4, 5)\)</span>. <span class="math notranslate nohighlight">\((3, 4, 5)\)</span> comes from <span class="math notranslate nohighlight">\((m, n) = (2, 1)\)</span>.</p>
+<p><strong>3.</strong> Yes: <span class="math notranslate nohighlight">\(65 = m^2 + n^2\)</span> with <span class="math notranslate nohighlight">\((m, n) = (8, 1)\)</span> gives <span class="math notranslate nohighlight">\((63, 16, 65)\)</span> and <span class="math notranslate nohighlight">\((7, 4)\)</span> gives <span class="math notranslate nohighlight">\((33, 56, 65)\)</span>. Both pairs are coprime with opposite parity.</p>
+</div>
+</section>
+<section id="counterexamples-and-flawed-proofs">
+<h2>7.1.5 Counterexamples and flawed proofs<a class="headerlink" href="#counterexamples-and-flawed-proofs" title="Link to this heading">#</a></h2>
+<div class="admonition-is-the-argument-correct admonition">
+<p class="admonition-title">Is the argument correct?</p>
+<p>A student argues: <em>“Every integer <span class="math notranslate nohighlight">\(a \ge 3\)</span> is a leg of some Pythagorean triple. If <span class="math notranslate nohighlight">\(a\)</span> is odd, take <span class="math notranslate nohighlight">\(b = (a^2 - 1)/2\)</span> and <span class="math notranslate nohighlight">\(c = (a^2 + 1)/2\)</span>. If <span class="math notranslate nohighlight">\(a\)</span> is even, take <span class="math notranslate nohighlight">\(b = a^2/4 - 1\)</span> and <span class="math notranslate nohighlight">\(c = a^2/4 + 1\)</span>.”</em></p>
+<p><strong>Yes, the argument is correct.</strong> Both formulas work: in the odd case <span class="math notranslate nohighlight">\(c - b = 1\)</span> and <span class="math notranslate nohighlight">\(c + b = a^2\)</span>, so <span class="math notranslate nohighlight">\(c^2 - b^2 = a^2\)</span>; in the even case <span class="math notranslate nohighlight">\(c - b = 2\)</span> and <span class="math notranslate nohighlight">\(c + b = a^2/2\)</span>, so again <span class="math notranslate nohighlight">\(c^2 - b^2 = a^2\)</span>. (For <span class="math notranslate nohighlight">\(a = 3\)</span> the odd formula gives <span class="math notranslate nohighlight">\((3, 4, 5)\)</span>; for <span class="math notranslate nohighlight">\(a = 4\)</span> the even formula gives <span class="math notranslate nohighlight">\(b = 3\)</span>, <span class="math notranslate nohighlight">\(c = 5\)</span>.) The <em>mistake to avoid</em> is to read the claim as being about <strong>primitive</strong> triples: for even <span class="math notranslate nohighlight">\(a\)</span> the formula gives a primitive triple only when <span class="math notranslate nohighlight">\(4 \mid a\)</span> (<span class="math notranslate nohighlight">\(a = 6\)</span> gives <span class="math notranslate nohighlight">\(b = 8\)</span>, <span class="math notranslate nohighlight">\(c = 10\)</span>, which is not primitive). Also <span class="math notranslate nohighlight">\(a = 1, 2\)</span> are not legs of any triple, which is why the claim starts at <span class="math notranslate nohighlight">\(3\)</span>.</p>
+</div>
+<p><strong>Is it true?</strong> “If <span class="math notranslate nohighlight">\((a, b, c)\)</span> is a Pythagorean triple, then <span class="math notranslate nohighlight">\(60 \mid abc\)</span>.” True (a classical fact); it can be proved by checking divisibility by <span class="math notranslate nohighlight">\(3\)</span>, <span class="math notranslate nohighlight">\(4\)</span> and <span class="math notranslate nohighlight">\(5\)</span> separately with residues (Exercise 17 asks for the argument modulo 3), and we verify it for all triples with <span class="math notranslate nohighlight">\(c \le 1{,}000\)</span> in Python.</p>
+<p><strong>Is it true?</strong> “The equation <span class="math notranslate nohighlight">\(x^2 + y^2 = z^2\)</span> has no solutions with <span class="math notranslate nohighlight">\(x = y\)</span>.” True: <span class="math notranslate nohighlight">\(2x^2 = z^2\)</span> would make <span class="math notranslate nohighlight">\(\sqrt 2 = z/x\)</span> rational (Lecture 6.1).</p>
+</section>
+<section id="now-do-it-in-python">
+<h2>7.1.6 Now do it in Python<a class="headerlink" href="#now-do-it-in-python" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">primitive_triples</span><span class="p">(</span><span class="n">N</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""All primitive triples with hypotenuse &lt;= N, as (a, b, c, m, n) with a &lt; b."""</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="mi">2</span>
+    <span class="k">while</span> <span class="n">m</span> <span class="o">*</span> <span class="n">m</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="n">N</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">m</span><span class="p">):</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">m</span> <span class="o">-</span> <span class="n">n</span><span class="p">)</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">math</span><span class="o">.</span><span class="n">gcd</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="n">c</span> <span class="o">=</span> <span class="n">m</span> <span class="o">*</span> <span class="n">m</span> <span class="o">+</span> <span class="n">n</span> <span class="o">*</span> <span class="n">n</span>
+                <span class="k">if</span> <span class="n">c</span> <span class="o">&lt;=</span> <span class="n">N</span><span class="p">:</span>
+                    <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">m</span> <span class="o">*</span> <span class="n">m</span> <span class="o">-</span> <span class="n">n</span> <span class="o">*</span> <span class="n">n</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">m</span> <span class="o">*</span> <span class="n">n</span>
+                    <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="nb">min</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">),</span> <span class="nb">max</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">),</span> <span class="n">c</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span>
+        <span class="n">m</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">out</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">brute_primitive</span><span class="p">(</span><span class="n">N</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">sorted</span><span class="p">((</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">isqrt</span><span class="p">(</span><span class="n">a</span> <span class="o">*</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span> <span class="o">*</span> <span class="n">b</span><span class="p">))</span>
+                  <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">N</span><span class="p">)</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">N</span><span class="p">)</span>
+                  <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">gcd</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">math</span><span class="o">.</span><span class="n">isqrt</span><span class="p">(</span><span class="n">a</span> <span class="o">*</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span> <span class="o">*</span> <span class="n">b</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">==</span> <span class="n">a</span> <span class="o">*</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span> <span class="o">*</span> <span class="n">b</span>
+                  <span class="ow">and</span> <span class="n">math</span><span class="o">.</span><span class="n">isqrt</span><span class="p">(</span><span class="n">a</span> <span class="o">*</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span> <span class="o">*</span> <span class="n">b</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">N</span><span class="p">)</span>
+
+<span class="c1"># Theorem 7.1.4: compare with brute force for hypotenuse &lt;= 300</span>
+<span class="n">formula</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">((</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">primitive_triples</span><span class="p">(</span><span class="mi">300</span><span class="p">))</span>
+<span class="n">brute</span> <span class="o">=</span> <span class="n">brute_primitive</span><span class="p">(</span><span class="mi">300</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"primitive triples with c &lt;= 300:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">formula</span><span class="p">),</span> <span class="s2">"| formula == brute force:"</span><span class="p">,</span> <span class="n">formula</span> <span class="o">==</span> <span class="n">brute</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"distinct (m, n) -&gt; distinct triples:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">({(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="o">*</span><span class="n">_</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">primitive_triples</span><span class="p">(</span><span class="mi">300</span><span class="p">)})</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">formula</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"first ten:"</span><span class="p">,</span> <span class="n">formula</span><span class="p">[:</span><span class="mi">10</span><span class="p">])</span>
+
+<span class="c1"># Example 7.1.3: all triples (not necessarily primitive) with a leg equal to 12</span>
+<span class="n">legs12</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">({(</span><span class="nb">min</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="n">b</span><span class="p">),</span> <span class="nb">max</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="n">b</span><span class="p">),</span> <span class="n">math</span><span class="o">.</span><span class="n">isqrt</span><span class="p">(</span><span class="mi">144</span> <span class="o">+</span> <span class="n">b</span> <span class="o">*</span> <span class="n">b</span><span class="p">))</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2000</span><span class="p">)</span>
+                 <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">isqrt</span><span class="p">(</span><span class="mi">144</span> <span class="o">+</span> <span class="n">b</span> <span class="o">*</span> <span class="n">b</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">144</span> <span class="o">+</span> <span class="n">b</span> <span class="o">*</span> <span class="n">b</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"triples with a leg equal to 12:"</span><span class="p">,</span> <span class="n">legs12</span><span class="p">)</span>
+
+<span class="c1"># Is it true? 60 | abc for every triple with c &lt;= 1000 (all triples = multiples of primitive ones)</span>
+<span class="n">bad</span> <span class="o">=</span> <span class="p">[(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="o">*</span><span class="n">_</span> <span class="ow">in</span> <span class="n">primitive_triples</span><span class="p">(</span><span class="mi">1000</span><span class="p">)</span>
+       <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1000</span> <span class="o">//</span> <span class="n">c</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="p">(</span><span class="n">k</span><span class="o">**</span><span class="mi">3</span> <span class="o">*</span> <span class="n">a</span> <span class="o">*</span> <span class="n">b</span> <span class="o">*</span> <span class="n">c</span><span class="p">)</span> <span class="o">%</span> <span class="mi">60</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"triples with c &lt;= 1000 where 60 does not divide abc:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">bad</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"parity facts: hypotenuse always odd:"</span><span class="p">,</span> <span class="nb">all</span><span class="p">(</span><span class="n">c</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="o">*</span><span class="n">_</span> <span class="ow">in</span> <span class="n">primitive_triples</span><span class="p">(</span><span class="mi">2000</span><span class="p">)),</span>
+      <span class="s2">"| even leg multiple of 4:"</span><span class="p">,</span> <span class="nb">all</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="o">%</span> <span class="mi">4</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="nb">min</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="o">%</span> <span class="mi">4</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="o">*</span><span class="n">_</span> <span class="ow">in</span> <span class="n">primitive_triples</span><span class="p">(</span><span class="mi">2000</span><span class="p">)))</span>
+
+<span class="c1"># Theorem 7.1.5: no x^4 + y^4 = z^2 for 1 &lt;= x &lt;= y &lt;= 3000 (a search supports it up to that bound; the theorem proves all sizes)</span>
+<span class="n">xs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3001</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+<span class="n">found</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3001</span><span class="p">):</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">x</span><span class="o">**</span><span class="mi">4</span> <span class="o">+</span> <span class="n">xs</span><span class="p">[</span><span class="n">x</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:]</span><span class="o">**</span><span class="mi">4</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">rint</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+    <span class="n">found</span> <span class="o">+=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">r</span> <span class="o">*</span> <span class="n">r</span> <span class="o">==</span> <span class="n">s</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"solutions of x^4 + y^4 = z^2 with x &lt;= y &lt;= 3000:"</span><span class="p">,</span> <span class="n">found</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The formulas agree with a brute-force search; every triple checked has an odd hypotenuse and an even leg divisible by <span class="math notranslate nohighlight">\(4\)</span>; the product <span class="math notranslate nohighlight">\(abc\)</span> is always divisible by <span class="math notranslate nohighlight">\(60\)</span> in the range tested; and the descent theorem is consistent with a search to <span class="math notranslate nohighlight">\(3{,}000\)</span>. (A search can never prove non-existence; the descent proof does.)</p>
+</section>
+<section id="data-science-connection">
+<h2>7.1.7 Data science connection<a class="headerlink" href="#data-science-connection" title="Link to this heading">#</a></h2>
+<p><strong>Exact rotation of integer coordinates.</strong> Data scientists rotate points all the time: aligning images, augmenting data, changing coordinates. With an arbitrary angle <span class="math notranslate nohighlight">\(\theta\)</span> the matrix entries <span class="math notranslate nohighlight">\(\cos\theta, \sin\theta\)</span> are irrational, so a computer stores approximations and each rotation introduces a tiny error. But if <span class="math notranslate nohighlight">\((a, b, c)\)</span> is a Pythagorean triple, then <span class="math notranslate nohighlight">\(\cos\theta = a/c\)</span> and <span class="math notranslate nohighlight">\(\sin\theta = b/c\)</span> are <strong>rational</strong>, and rotation by <span class="math notranslate nohighlight">\(\theta\)</span> of the integer point <span class="math notranslate nohighlight">\((x, y)\)</span> is
+$<span class="math notranslate nohighlight">\(\left(\frac{ax - by}{c},\ \frac{bx + ay}{c}\right),\)</span><span class="math notranslate nohighlight">\(
+a computation with integers and one exact division. Equivalently, treat the point as the complex number \)</span>z = x + iy<span class="math notranslate nohighlight">\( and the rotation as multiplication by \)</span>(a + ib)/c<span class="math notranslate nohighlight">\(; since \)</span>a + ib<span class="math notranslate nohighlight">\( has squared absolute value \)</span>c^2<span class="math notranslate nohighlight">\(, the rotation \)</span>z \mapsto (a + ib)z/c<span class="math notranslate nohighlight">\( preserves lengths exactly. The matrix \)</span>\begin{pmatrix} a &amp; -b \ b &amp; a\end{pmatrix}<span class="math notranslate nohighlight">\( scales every length by exactly \)</span>c<span class="math notranslate nohighlight">\(, and applying it and then its transpose multiplies the original point by \)</span>c^2$: no information is lost.</p>
+<p>We use <em>simulated</em> data: 5,000 pixel coordinates drawn uniformly from <span class="math notranslate nohighlight">\(\{-1000, \dots, 1000\}^2\)</span> (seed 7101). We compare (1) a float rotation by <span class="math notranslate nohighlight">\(\theta = \operatorname{atan2}(b, a)\)</span> followed by a float rotation by <span class="math notranslate nohighlight">\(-\theta\)</span> against the original, (2) the exact integer version, and (3) what share of integer points land on integer points after one exact rotation. We also repeat the rotation <span class="math notranslate nohighlight">\(k\)</span> times and compare the length of the float result with the exactly known length.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">rg</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">7101</span><span class="p">)</span>
+<span class="n">pts</span> <span class="o">=</span> <span class="n">rg</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="o">-</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">1001</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">5000</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">13</span><span class="p">),</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">17</span><span class="p">),</span> <span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">21</span><span class="p">,</span> <span class="mi">29</span><span class="p">),</span> <span class="p">(</span><span class="mi">119</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="mi">169</span><span class="p">),</span> <span class="p">(</span><span class="mi">4059</span><span class="p">,</span> <span class="mi">4060</span><span class="p">,</span> <span class="mi">5741</span><span class="p">)]:</span>
+    <span class="k">assert</span> <span class="n">a</span> <span class="o">*</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span> <span class="o">*</span> <span class="n">b</span> <span class="o">==</span> <span class="n">c</span> <span class="o">*</span> <span class="n">c</span>
+    <span class="n">th</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">atan2</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">a</span><span class="p">)</span>
+    <span class="n">R</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">th</span><span class="p">),</span> <span class="o">-</span><span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">th</span><span class="p">)],</span> <span class="p">[</span><span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">th</span><span class="p">),</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">th</span><span class="p">)]])</span>
+    <span class="n">fwd</span> <span class="o">=</span> <span class="n">pts</span> <span class="o">@</span> <span class="n">R</span><span class="o">.</span><span class="n">T</span>
+    <span class="n">back</span> <span class="o">=</span> <span class="n">fwd</span> <span class="o">@</span> <span class="n">R</span>                                              <span class="c1"># rotate by -theta</span>
+    <span class="n">float_exact_return</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">back</span> <span class="o">==</span> <span class="n">pts</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)))</span>
+    <span class="n">max_err</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">back</span> <span class="o">-</span> <span class="n">pts</span><span class="p">)))</span>
+    <span class="n">M</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="n">a</span><span class="p">,</span> <span class="o">-</span><span class="n">b</span><span class="p">],</span> <span class="p">[</span><span class="n">b</span><span class="p">,</span> <span class="n">a</span><span class="p">]],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+    <span class="n">scaled</span> <span class="o">=</span> <span class="n">pts</span> <span class="o">@</span> <span class="n">M</span><span class="o">.</span><span class="n">T</span>                                          <span class="c1"># c times the rotated point</span>
+    <span class="n">exact_back</span> <span class="o">=</span> <span class="n">scaled</span> <span class="o">@</span> <span class="n">M</span>                                     <span class="c1"># c^2 times the original point</span>
+    <span class="n">ok_exact</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">exact_back</span> <span class="o">==</span> <span class="n">c</span> <span class="o">*</span> <span class="n">c</span> <span class="o">*</span> <span class="n">pts</span><span class="p">))</span>
+    <span class="n">on_lattice</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">scaled</span> <span class="o">%</span> <span class="n">c</span> <span class="o">==</span> <span class="mi">0</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)))</span>
+    <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">c</span><span class="p">,</span> <span class="n">float_exact_return</span><span class="p">,</span> <span class="n">max_err</span><span class="p">,</span> <span class="n">ok_exact</span><span class="p">,</span> <span class="n">on_lattice</span><span class="p">,</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">c</span><span class="p">))</span>
+<span class="n">rot</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"c"</span><span class="p">,</span> <span class="s2">"float_return_exact"</span><span class="p">,</span> <span class="s2">"float_max_error"</span><span class="p">,</span> <span class="s2">"int_exact"</span><span class="p">,</span> <span class="s2">"share_on_lattice"</span><span class="p">,</span> <span class="s2">"1/c"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">rot</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">float_format</span><span class="o">=</span><span class="k">lambda</span> <span class="n">v</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2">.3g</span><span class="si">}</span><span class="s2">"</span><span class="p">))</span>
+
+<span class="c1"># repeated rotation: exact integer power of (3 + 4i) against a float complex product</span>
+<span class="n">ks</span> <span class="o">=</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">10_000</span><span class="p">,</span> <span class="mi">100_000</span><span class="p">,</span> <span class="mi">1_000_000</span><span class="p">]</span>
+<span class="n">w</span> <span class="o">=</span> <span class="nb">complex</span><span class="p">(</span><span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">)</span>
+<span class="n">z</span> <span class="o">=</span> <span class="nb">complex</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+<span class="n">float_norm_err</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="n">step</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">ks</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+    <span class="n">z</span> <span class="o">*=</span> <span class="n">w</span>
+    <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">ks</span><span class="p">:</span> <span class="n">float_norm_err</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">z</span><span class="p">)</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">)</span>
+<span class="n">exact</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">1000</span><span class="p">]:</span>
+    <span class="n">re</span><span class="p">,</span> <span class="n">im</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">k</span><span class="p">):</span>
+        <span class="n">re</span><span class="p">,</span> <span class="n">im</span> <span class="o">=</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">re</span> <span class="o">-</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">im</span><span class="p">,</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">re</span> <span class="o">+</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">im</span>
+    <span class="n">exact</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">re</span> <span class="o">*</span> <span class="n">re</span> <span class="o">+</span> <span class="n">im</span> <span class="o">*</span> <span class="n">im</span> <span class="o">==</span> <span class="mi">25</span> <span class="o">**</span> <span class="n">k</span>                     <span class="c1"># |(3+4i)^k|^2 = 5^(2k), exactly</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"float |z_k| - 1 after k rotations:"</span><span class="p">,</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">float_norm_err</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"exact integer check |(3+4i)^k|^2 == 25^k:"</span><span class="p">,</span> <span class="n">exact</span><span class="p">)</span>
+
+<span class="c1"># how many rational angles are available? primitive triples with hypotenuse &lt;= N against N / (2 pi)</span>
+<span class="n">Ns</span> <span class="o">=</span> <span class="p">[</span><span class="mi">10</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="mi">10</span><span class="o">**</span><span class="mi">3</span><span class="p">,</span> <span class="mi">10</span><span class="o">**</span><span class="mi">4</span><span class="p">,</span> <span class="mi">10</span><span class="o">**</span><span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="o">**</span><span class="mi">6</span><span class="p">]</span>
+<span class="n">cnt</span> <span class="o">=</span> <span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">primitive_triples</span><span class="p">(</span><span class="n">N</span><span class="p">))</span> <span class="k">for</span> <span class="n">N</span> <span class="ow">in</span> <span class="n">Ns</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">({</span><span class="n">N</span><span class="p">:</span> <span class="p">(</span><span class="n">c_</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">c_</span> <span class="o">/</span> <span class="p">(</span><span class="n">N</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="p">)),</span> <span class="mi">3</span><span class="p">))</span> <span class="k">for</span> <span class="n">N</span><span class="p">,</span> <span class="n">c_</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">Ns</span><span class="p">,</span> <span class="n">cnt</span><span class="p">)})</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">))</span>
+<span class="n">kk</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">float_norm_err</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">kk</span><span class="p">,</span> <span class="p">[</span><span class="nb">max</span><span class="p">(</span><span class="n">float_norm_err</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="mf">1e-17</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">kk</span><span class="p">],</span> <span class="s2">"o-"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#C44E52"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"float rotation by (0.6 + 0.8i)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mf">1e-17</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#4C72B0"</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"exact integer rotation: error 0 (drawn at 1e-17)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"number of repeated rotations k"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"| |z_k| - 1 |"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Float drift versus exact rotation"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">semilogx</span><span class="p">(</span><span class="n">Ns</span><span class="p">,</span> <span class="p">[</span><span class="n">c_</span> <span class="o">/</span> <span class="p">(</span><span class="n">N</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="p">))</span> <span class="k">for</span> <span class="n">c_</span><span class="p">,</span> <span class="n">N</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">cnt</span><span class="p">,</span> <span class="n">Ns</span><span class="p">)],</span> <span class="s2">"o-"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#4C72B0"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">":"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"N (largest hypotenuse)"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"primitive triples / (N / 2 pi)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"How many exact rotation angles are there?"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span> <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"../figures/fig_7_1_rotation.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">130</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><img alt="Figure 7.1" src="../_images/fig_7_1_rotation.png" /></p>
+<p><em>Figure 7.1. Left: size error of a float rotation repeated <span class="math notranslate nohighlight">\(k\)</span> times, against the exact integer computation (error exactly zero). Right: the number of primitive triples with hypotenuse at most <span class="math notranslate nohighlight">\(N\)</span>, divided by <span class="math notranslate nohighlight">\(N/(2\pi)\)</span>.</em></p>
+<p><strong>Reading the result.</strong> A float round trip by the angle of any of the six triples returns the original integer point exactly for only about 21% to 40% of the points (the share varies by angle), and the largest error is <span class="math notranslate nohighlight">\(2.27\times 10^{-13}\)</span> for every angle, which is two floating-point spacings for coordinates near 1000. The integer version returned <span class="math notranslate nohighlight">\(c^2\)</span> times the original point for every point and every triple (<code class="docutils literal notranslate"><span class="pre">int_exact</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code> in all six rows). For one exact rotation the share of lattice points that land on lattice points is close to <span class="math notranslate nohighlight">\(1/c\)</span> in this sample (for <span class="math notranslate nohighlight">\(c = 5\)</span>: <span class="math notranslate nohighlight">\(0.194\)</span> against <span class="math notranslate nohighlight">\(0.2\)</span>; for <span class="math notranslate nohighlight">\(c = 13\)</span>: <span class="math notranslate nohighlight">\(0.078\)</span> against <span class="math notranslate nohighlight">\(0.077\)</span>; for <span class="math notranslate nohighlight">\(c = 5741\)</span> the expected number of points is below one, so <span class="math notranslate nohighlight">\(0.0002\)</span> is one point), so exact rotation keeps a sub-lattice and the integer method is best used for the scaled version. Repeating the float rotation by <span class="math notranslate nohighlight">\(0.6 + 0.8i\)</span> makes the length drift from <span class="math notranslate nohighlight">\(1\)</span> by <span class="math notranslate nohighlight">\(4.4\times 10^{-16}\)</span> after 10 steps and <span class="math notranslate nohighlight">\(2.35\times 10^{-11}\)</span> after <span class="math notranslate nohighlight">\(10^6\)</span> steps, roughly in proportion to the number of steps, while the integer computation <span class="math notranslate nohighlight">\(|(3 + 4i)^k|^2 = 25^k\)</span> checked exactly for <span class="math notranslate nohighlight">\(k = 10, 100, 1000\)</span>. Finally, the number of primitive triples with hypotenuse at most <span class="math notranslate nohighlight">\(N\)</span> was <span class="math notranslate nohighlight">\(16, 158, 1593, 15919, 159139\)</span> for <span class="math notranslate nohighlight">\(N = 10^2, \dots, 10^6\)</span>, which is within <span class="math notranslate nohighlight">\(0.7\%\)</span> of <span class="math notranslate nohighlight">\(N/(2\pi)\)</span> for every <span class="math notranslate nohighlight">\(N\)</span> tested (ratios <span class="math notranslate nohighlight">\(1.005, 0.993, 1.001, 1.000, 1.000\)</span>). The asymptotic <span class="math notranslate nohighlight">\(N/(2\pi)\)</span> is a classical result I am quoting from memory (attributed to D. N. Lehmer); the computation supports it but does not prove it.</p>
+<p><strong>Looking ahead.</strong> Lecture 7.2 asks which integers are sums of <strong>two</strong> squares, and the answer uses the Gaussian integers <span class="math notranslate nohighlight">\(a + bi\)</span> that appeared here: <span class="math notranslate nohighlight">\(a^2 + b^2 = c^2\)</span> says that the squared length of <span class="math notranslate nohighlight">\(a + bi\)</span> is a square.</p>
+</section>
+<section id="exercises">
+<h2>7.1.8 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Generate the triple for <span class="math notranslate nohighlight">\((m, n) = (6, 5)\)</span> and check it.</p></li>
+<li><p>Is <span class="math notranslate nohighlight">\((8, 15, 17)\)</span> primitive? Which <span class="math notranslate nohighlight">\((m, n)\)</span> gives it?</p></li>
+<li><p>Is there a primitive triple with hypotenuse <span class="math notranslate nohighlight">\(15\)</span>?</p></li>
+<li><p>True or false: in a primitive triple the two legs are never both prime.</p></li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="5">
+<li><p>List all primitive triples with hypotenuse at most <span class="math notranslate nohighlight">\(50\)</span>.</p></li>
+<li><p>Find all Pythagorean triples (primitive or not) with hypotenuse <span class="math notranslate nohighlight">\(85\)</span>.</p></li>
+<li><p>Find a primitive triple in which the two legs differ by <span class="math notranslate nohighlight">\(1\)</span> and hypotenuse above <span class="math notranslate nohighlight">\(20\)</span>.</p></li>
+<li><p>Find all triples with a leg equal to <span class="math notranslate nohighlight">\(20\)</span>.</p></li>
+</ol>
+</section>
+<section id="intermediate-practice">
+<h3>Intermediate Practice<a class="headerlink" href="#intermediate-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="9">
+<li><p>Prove that in a primitive triple exactly one of the legs is divisible by <span class="math notranslate nohighlight">\(3\)</span> (the hypotenuse is never).</p></li>
+<li><p>Prove that in a primitive triple <span class="math notranslate nohighlight">\((a, b, c)\)</span> with <span class="math notranslate nohighlight">\(b\)</span> even, <span class="math notranslate nohighlight">\(b\)</span> is divisible by <span class="math notranslate nohighlight">\(4\)</span> and <span class="math notranslate nohighlight">\(a + c\)</span>, <span class="math notranslate nohighlight">\(c - a\)</span> are both of the form <span class="math notranslate nohighlight">\(2\cdot\)</span>(a square).</p></li>
+<li><p>Prove that the area <span class="math notranslate nohighlight">\(ab/2\)</span> of a primitive triangle is an integer divisible by <span class="math notranslate nohighlight">\(6\)</span>. (Use Exercises 9 and 10.)</p></li>
+<li><p>Prove that if <span class="math notranslate nohighlight">\((a, b, c)\)</span> is primitive and <span class="math notranslate nohighlight">\(c\)</span> is prime then <span class="math notranslate nohighlight">\(c \equiv 1 \pmod 4\)</span>.</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="13">
+<li><p><strong>Valid or invalid?</strong> “The triple <span class="math notranslate nohighlight">\((m^2 - n^2, 2mn, m^2 + n^2)\)</span> is primitive for every <span class="math notranslate nohighlight">\(m &gt; n &gt; 0\)</span>.” Find a counterexample.</p></li>
+<li><p><strong>Is it true?</strong> “If <span class="math notranslate nohighlight">\(a^2 + b^2 = c^2\)</span> then <span class="math notranslate nohighlight">\(a^3 + b^3 = c^3\)</span>.” Decide.</p></li>
+<li><p><strong>Counterexample or proof?</strong> “<span class="math notranslate nohighlight">\(x^2 + y^2 = z^2\)</span> has no solutions in which <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span> are consecutive integers.” Decide.</p></li>
+<li><p><strong>Where is the error?</strong> “Since <span class="math notranslate nohighlight">\((x^2, y^2, z)\)</span> is a Pythagorean triple whenever <span class="math notranslate nohighlight">\(x^4 + y^4 = z^2\)</span>, and Pythagorean triples exist, <span class="math notranslate nohighlight">\(x^4 + y^4 = z^2\)</span> has solutions.” Find the logical mistake.</p></li>
+</ol>
+</section>
+<section id="python-practice">
+<h3>Python Practice<a class="headerlink" href="#python-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="17">
+<li><p>Verify by computer that <span class="math notranslate nohighlight">\(60 \mid abc\)</span> for all triples with <span class="math notranslate nohighlight">\(c \le 10{,}000\)</span>, then prove that <span class="math notranslate nohighlight">\(3 \mid abc\)</span> using squares modulo <span class="math notranslate nohighlight">\(3\)</span>.</p></li>
+<li><p>Count the primitive triples with hypotenuse at most <span class="math notranslate nohighlight">\(N\)</span> for <span class="math notranslate nohighlight">\(N = 10^2, \dots, 10^6\)</span> and compare with <span class="math notranslate nohighlight">\(N/(2\pi)\)</span>.</p></li>
+<li><p>Find all integers <span class="math notranslate nohighlight">\(c \le 1000\)</span> that are the hypotenuse of at least three different primitive triples.</p></li>
+<li><p>Generate <span class="math notranslate nohighlight">\(1{,}000\)</span> random lattice points, rotate them exactly by the angle of <span class="math notranslate nohighlight">\((20, 21, 29)\)</span> using Python integers, and verify the round trip.</p></li>
+</ol>
+</section>
+<section id="visualization-practice">
+<h3>Visualization Practice<a class="headerlink" href="#visualization-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="21">
+<li><p>Plot the points <span class="math notranslate nohighlight">\((a/c, b/c)\)</span> of all primitive triples with <span class="math notranslate nohighlight">\(c \le 500\)</span> (and their reflections in the axes) on the unit circle. What do you observe about their distribution?</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="22">
+<li><p>Prove that every integer <span class="math notranslate nohighlight">\(a \ge 3\)</span> is a leg of some Pythagorean triple.</p></li>
+<li><p>Prove Corollary 7.1.6 from Theorem 7.1.5.</p></li>
+</ol>
+</section>
+<section id="hints-and-solutions">
+<h3>Hints and Solutions<a class="headerlink" href="#hints-and-solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(a = 36 - 25 = 11\)</span>, <span class="math notranslate nohighlight">\(b = 60\)</span>, <span class="math notranslate nohighlight">\(c = 61\)</span>: <span class="math notranslate nohighlight">\((11, 60, 61)\)</span>; <span class="math notranslate nohighlight">\(121 + 3600 = 3721 = 61^2\)</span>.</p></li>
+<li><p>Yes, <span class="math notranslate nohighlight">\(\gcd(8, 15) = 1\)</span>. <span class="math notranslate nohighlight">\(m^2 = (17 + 15)/2 = 16\)</span>, <span class="math notranslate nohighlight">\(n^2 = (17 - 15)/2 = 1\)</span>: <span class="math notranslate nohighlight">\((m, n) = (4, 1)\)</span>.</p></li>
+<li><p>No: <span class="math notranslate nohighlight">\(15 = 3\cdot 5\)</span> and a hypotenuse of a primitive triple is a product of primes <span class="math notranslate nohighlight">\(\equiv 1 \pmod 4\)</span> (Lecture 7.2); computer check agrees. (Without that result: check <span class="math notranslate nohighlight">\(m^2 + n^2 = 15\)</span> has no solution: <span class="math notranslate nohighlight">\(15 - 1 = 14, 15 - 4 = 11, 15 - 9 = 6\)</span> are not squares.)</p></li>
+<li><p>True: the even leg is a multiple of <span class="math notranslate nohighlight">\(4\)</span> (Example 7.1.4), so it is not prime.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<ol class="arabic simple" start="5">
+<li><p>Seven triples: <span class="math notranslate nohighlight">\((3, 4, 5)\)</span>, <span class="math notranslate nohighlight">\((5, 12, 13)\)</span>, <span class="math notranslate nohighlight">\((8, 15, 17)\)</span>, <span class="math notranslate nohighlight">\((7, 24, 25)\)</span>, <span class="math notranslate nohighlight">\((20, 21, 29)\)</span>, <span class="math notranslate nohighlight">\((12, 35, 37)\)</span>, <span class="math notranslate nohighlight">\((9, 40, 41)\)</span> (checked by computer).</p></li>
+<li><p><span class="math notranslate nohighlight">\(85 = 5\cdot 17\)</span>: primitive <span class="math notranslate nohighlight">\((13, 84, 85)\)</span> and <span class="math notranslate nohighlight">\((36, 77, 85)\)</span>; non-primitive <span class="math notranslate nohighlight">\(5\cdot(8, 15, 17) = (40, 75, 85)\)</span> and <span class="math notranslate nohighlight">\(17\cdot(3, 4, 5) = (51, 68, 85)\)</span>. So four triples (checked by computer).</p></li>
+<li><p><span class="math notranslate nohighlight">\((20, 21, 29)\)</span> has legs differing by one but <span class="math notranslate nohighlight">\(c = 29 &gt; 20\)</span>: yes. Another: <span class="math notranslate nohighlight">\((119, 120, 169)\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\((15, 20, 25)\)</span>, <span class="math notranslate nohighlight">\((20, 21, 29)\)</span>, <span class="math notranslate nohighlight">\((20, 48, 52)\)</span>, <span class="math notranslate nohighlight">\((20, 99, 101)\)</span>. (Confirm by computer.)</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Intermediate Practice</p>
+<ol class="arabic simple" start="9">
+<li><p>Squares are <span class="math notranslate nohighlight">\(0\)</span> or <span class="math notranslate nohighlight">\(1 \pmod 3\)</span>. If <span class="math notranslate nohighlight">\(3 \nmid a\)</span> and <span class="math notranslate nohighlight">\(3 \nmid b\)</span> then <span class="math notranslate nohighlight">\(c^2 \equiv 2 \pmod 3\)</span>, impossible. Both divisible by 3 contradicts <span class="math notranslate nohighlight">\(\gcd(a, b) = 1\)</span>. So exactly one leg is divisible by 3; if <span class="math notranslate nohighlight">\(3 \mid c\)</span> then <span class="math notranslate nohighlight">\(a^2 + b^2 \equiv 0\)</span> forces <span class="math notranslate nohighlight">\(3 \mid a, b\)</span>, again impossible.</p></li>
+<li><p><span class="math notranslate nohighlight">\(b = 2mn\)</span> with one of <span class="math notranslate nohighlight">\(m, n\)</span> even, so <span class="math notranslate nohighlight">\(4 \mid b\)</span>. <span class="math notranslate nohighlight">\(c + a = 2m^2\)</span> and <span class="math notranslate nohighlight">\(c - a = 2n^2\)</span>.</p></li>
+<li><p>With <span class="math notranslate nohighlight">\(b\)</span> even, <span class="math notranslate nohighlight">\(ab/2 = a\cdot(b/2)\)</span> and <span class="math notranslate nohighlight">\(b/2\)</span> is even by Exercise 10, so the area is an even integer. Exactly one leg is divisible by <span class="math notranslate nohighlight">\(3\)</span> (Exercise 9), so <span class="math notranslate nohighlight">\(3 \mid ab/2\)</span>. Hence <span class="math notranslate nohighlight">\(6 \mid ab/2\)</span>. (Example: <span class="math notranslate nohighlight">\((3, 4, 5)\)</span> has area <span class="math notranslate nohighlight">\(6\)</span>; <span class="math notranslate nohighlight">\((5, 12, 13)\)</span> has area <span class="math notranslate nohighlight">\(30\)</span>.)</p></li>
+<li><p><span class="math notranslate nohighlight">\(c = m^2 + n^2\)</span> with <span class="math notranslate nohighlight">\(m, n\)</span> of opposite parity, so <span class="math notranslate nohighlight">\(c \equiv 1 \pmod 4\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<ol class="arabic simple" start="13">
+<li><p>False: <span class="math notranslate nohighlight">\((m, n) = (3, 1)\)</span> gives <span class="math notranslate nohighlight">\((8, 6, 10)\)</span>; also <span class="math notranslate nohighlight">\((4, 2)\)</span> gives <span class="math notranslate nohighlight">\((12, 16, 20)\)</span>.</p></li>
+<li><p>False: <span class="math notranslate nohighlight">\(3^3 + 4^3 = 91 \ne 125 = 5^3\)</span>.</p></li>
+<li><p>False: <span class="math notranslate nohighlight">\((3, 4, 5)\)</span>, <span class="math notranslate nohighlight">\((20, 21, 29)\)</span> have consecutive legs. There are infinitely many such triples.</p></li>
+<li><p>The implication “solution of <span class="math notranslate nohighlight">\(x^4 + y^4 = z^2\)</span> <span class="math notranslate nohighlight">\(\Rightarrow\)</span> Pythagorean triple <span class="math notranslate nohighlight">\((x^2, y^2, z)\)</span>” is true, but its converse is not: a Pythagorean triple has to have <em>both legs perfect squares</em> to give a solution. Pythagorean triples exist, but by Theorem 7.1.5 none has two square legs.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Hints for Python, Visualization, and Challenge problems</p>
+<p><strong>17.</strong> Use <code class="docutils literal notranslate"><span class="pre">primitive_triples(10000)</span></code> and multiples <span class="math notranslate nohighlight">\(k\)</span>; for mod 3, apply Solution 9.</p>
+<p><strong>18.</strong> Reuse the code in Section 7.1.7.</p>
+<p><strong>19.</strong> Count how many <span class="math notranslate nohighlight">\((m, n)\)</span> give each <span class="math notranslate nohighlight">\(c\)</span> with a dictionary.</p>
+<p><strong>20.</strong> Use integers: the point <span class="math notranslate nohighlight">\(p \mapsto (ax - by,\ bx + ay)\)</span> and then the transpose; the result is <span class="math notranslate nohighlight">\(29^2 p\)</span>.</p>
+<p><strong>21.</strong> The points cluster nowhere special; they fill the circle with increasing density.</p>
+<p><strong>22.</strong> Use the formulas of the “Where is the error?” box.</p>
+<p><strong>23.</strong> If <span class="math notranslate nohighlight">\(x^4 + y^4 = w^4 = (w^2)^2\)</span> then <span class="math notranslate nohighlight">\((x, y, w^2)\)</span> solves <span class="math notranslate nohighlight">\(x^4 + y^4 = z^2\)</span>.</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>7.1.9 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>Every Pythagorean triple is a multiple of a primitive one, and the primitive triples are <strong>exactly</strong> <span class="math notranslate nohighlight">\((m^2 - n^2, 2mn, m^2 + n^2)\)</span> with <span class="math notranslate nohighlight">\(m &gt; n &gt; 0\)</span> coprime of opposite parity, each triple arising from exactly one pair <span class="math notranslate nohighlight">\((m, n)\)</span>. The proof factors <span class="math notranslate nohighlight">\(b^2 = (c - a)(c + a)\)</span> and uses the fact that coprime numbers with a square product are squares. The same tools, plus infinite descent, show that <span class="math notranslate nohighlight">\(x^4 + y^4 = z^2\)</span> has no positive solutions. Rational points on the unit circle correspond to triples, and they give exact rotations of integer lattice points.</p>
+<div class="note admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>In 60 seconds, explain to a classmate how factoring <span class="math notranslate nohighlight">\(c^2 - a^2\)</span> into <span class="math notranslate nohighlight">\((c - a)(c + a)\)</span> turns the equation <span class="math notranslate nohighlight">\(a^2 + b^2 = c^2\)</span> into two squares <span class="math notranslate nohighlight">\(m^2, n^2\)</span>, and say which hypothesis (coprimality) is used to conclude that the factors are squares.</p>
+</div>
+<p><em>Parallel reading:</em> Burton, <em>Elementary Number Theory</em>, Chapter 12 (Section 12.1 Pythagorean Triples, Section 12.2 Fermat’s Last Theorem); Rosen, <em>Elementary Number Theory and Its Applications</em>, Section 11.1 (Pythagorean Triples) and Section 11.2 (Fermat’s Last Theorem).</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch07"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="00-overview.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Unit 7: Diophantine Equations</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="02-sums-of-two-squares.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">7.2 Sums of Two Squares</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">7.1.1 Pythagorean triples</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-parametrization-of-primitive-triples">7.1.2 The parametrization of primitive triples</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fermat-s-descent-x-4-y-4-z-2">7.1.3 Fermat’s descent: <span class="math notranslate nohighlight">\(x^4 + y^4 = z^2\)</span></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">7.1.4 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">7.1.5 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">7.1.6 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">7.1.7 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">7.1.8 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">7.1.9 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

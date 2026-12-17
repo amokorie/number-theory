@@ -1,0 +1,1026 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>3.3 Perfect Numbers &#8212; MTSC 317 Number Theory for Data Science</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "Q": "\\mathbb{Q}", "R": "\\mathbb{R}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch03/03-perfect-numbers';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="3.4 Mersenne and Fermat Numbers" href="04-mersenne-fermat.html" />
+    <link rel="prev" title="3.2 Multiplicative Functions" href="02-multiplicative-functions.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">MTSC 317 Number Theory for Data Science</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    MTSC 317 Number Theory for Data Science
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Lecture Notes</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch01/00-overview.html">Unit 1: Divisibility</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/01-gcd-lcm.html">1.1 GCD and LCM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/02-division-algorithm.html">1.2 The Division Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/03-euclidean-algorithm.html">1.3 Euclid’s Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/04-linear-combinations.html">1.4 Linear Combinations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/05-congruences.html">1.5 Congruences</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch02/00-overview.html">Unit 2: Prime Numbers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/01-fundamental-theorem.html">2.1 The Fundamental Theorem of Arithmetic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/02-unique-factorization.html">2.2 Unique Factorization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/03-infinitude-of-primes.html">2.3 The Infinitude of Primes</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview.html">Unit 3: Numerical Functions</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01-sum-of-divisors.html">3.1 The Sum of Divisors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-multiplicative-functions.html">3.2 Multiplicative Functions</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">3.3 Perfect Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-mersenne-fermat.html">3.4 Mersenne and Fermat Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-euler-phi.html">3.5 Euler’s Phi Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06-mobius-inversion.html">3.6 Möbius Inversion</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch04/00-overview.html">Unit 4: Congruence Classes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/01-linear-recurrences.html">4.1 Congruences and Solving Linear Recurrences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/02-chinese-remainder-theorem.html">4.2 The Chinese Remainder Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/03-fermats-little-theorem.html">4.3 Fermat’s Little Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/04-eulers-theorem.html">4.4 Euler’s Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/05-primality.html">4.5 Primality Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/06-public-key-cryptosystems.html">4.6 Public Key Cryptosystems</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch05/00-overview.html">Unit 5: Congruences of Higher Degree</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/01-polynomial-congruences.html">5.1 Polynomial Congruences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/02-prime-power-moduli.html">5.2 Prime Power Moduli</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/03-quadratic-residues.html">5.3 Quadratic Residues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/04-quadratic-reciprocity.html">5.4 Quadratic Reciprocity</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview.html">Unit 6: Theory over the Reals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/01-rational-and-irrational-numbers.html">6.1 Rational and Irrational Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/02-finite-continued-fractions.html">6.2 Finite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/03-infinite-continued-fractions.html">6.3 Infinite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/04-decimal-representation.html">6.4 Decimal Representation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/05-lagranges-theorem-and-primitive-roots.html">6.5 Lagrange’s Theorem and Primitive Roots</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview.html">Unit 7: Diophantine Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/01-pythagorean-triples.html">7.1 Pythagorean Triples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/02-sums-of-two-squares.html">7.2 Sums of Two Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/03-sums-of-four-squares.html">7.3 Sums of Four Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/04-sums-of-five-squares.html">7.4 Sums of Five Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/05-pells-equation.html">7.5 Pell’s Equation</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/amokorie/number-theory" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/ch03/03-perfect-numbers.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>3.3 Perfect Numbers</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">3.3.1 Perfect numbers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#euclid-s-theorem">3.3.2 Euclid’s theorem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#euler-s-theorem">3.3.3 Euler’s theorem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-known-and-what-is-not">3.3.4 What is known and what is not</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">3.3.5 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">3.3.6 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">3.3.7 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">3.3.8 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">3.3.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">3.3.10 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="perfect-numbers">
+<h1>3.3 Perfect Numbers<a class="headerlink" href="#perfect-numbers" title="Link to this heading">#</a></h1>
+<p>The number 6 equals the sum of its proper divisors: <span class="math notranslate nohighlight">\(1 + 2 + 3 = 6\)</span>. So does 28. Numbers like these were studied in ancient Greece, and one question about them is still open after more than two thousand years. In this lecture we prove the complete answer for <em>even</em> perfect numbers (Euclid proved one direction, Euler the other), see why the answer is tied to primes of the form <span class="math notranslate nohighlight">\(2^p - 1\)</span>, and then use the sum-of-proper-divisors map <span class="math notranslate nohighlight">\(n \mapsto \sigma(n) - n\)</span> to explore how integers behave when we apply that map again and again.</p>
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>3.3.1 Perfect numbers</p></li>
+<li><p>3.3.2 Euclid’s theorem</p></li>
+<li><p>3.3.3 Euler’s theorem</p></li>
+<li><p>3.3.4 What is known and what is not</p></li>
+<li><p>3.3.5 Do it by hand</p></li>
+<li><p>3.3.6 Counterexamples and flawed proofs</p></li>
+<li><p>3.3.7 Now do it in Python</p></li>
+<li><p>3.3.8 Data science connection</p></li>
+<li><p>3.3.9 Exercises</p></li>
+<li><p>3.3.10 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-lecture admonition">
+<p class="admonition-title">Objectives for this lecture</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>that a perfect number satisfies <span class="math notranslate nohighlight">\(\sigma(n) = 2n\)</span>, and that the multiplicativity of <span class="math notranslate nohighlight">\(\sigma\)</span> lets us check this quickly for numbers of the form <span class="math notranslate nohighlight">\(2^{p-1}(2^p - 1)\)</span>;</p></li>
+<li><p>that Euclid’s theorem goes one way (a Mersenne prime gives a perfect number) and Euler’s theorem goes the other way (every even perfect number arises this way), and that each needs its own proof;</p></li>
+<li><p>that the proof of Euler’s theorem works by counting divisors of an odd number <span class="math notranslate nohighlight">\(m\)</span> and showing that <span class="math notranslate nohighlight">\(m\)</span> has only two of them, so <span class="math notranslate nohighlight">\(m\)</span> is prime;</p></li>
+<li><p>that whether an odd perfect number exists is an open problem, and that a long computer search is evidence but not a proof;</p></li>
+<li><p>that the map <span class="math notranslate nohighlight">\(n \mapsto \sigma(n) - n\)</span> turns the integers into a directed graph, where perfect numbers are fixed points and amicable pairs are cycles of length two.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>state the definitions of perfect number and amicable pair, and the statements of Euclid’s and Euler’s theorems;</p></li>
+<li><p>prove Euclid’s theorem using multiplicativity of <span class="math notranslate nohighlight">\(\sigma\)</span>;</p></li>
+<li><p>prove Euler’s theorem by following the structure <span class="math notranslate nohighlight">\(n = 2^k m\)</span> with <span class="math notranslate nohighlight">\(m\)</span> odd;</p></li>
+<li><p>use these theorems to decide whether a given even number is perfect and to produce perfect numbers from Mersenne primes;</p></li>
+<li><p>distinguish a proved statement from one that is merely supported by computation, in particular for odd perfect numbers;</p></li>
+<li><p>compute the sum of proper divisors for every integer up to <span class="math notranslate nohighlight">\(N\)</span> in Python, find perfect and amicable numbers, and follow the orbit of a starting value.</p></li>
+</ul>
+</div>
+<section id="id1">
+<h2>3.3.1 Perfect numbers<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<div class="admonition-definition-3-3-1-perfect-number admonition">
+<p class="admonition-title">Definition 3.3.1 (Perfect number)</p>
+<p>A positive integer <span class="math notranslate nohighlight">\(n\)</span> is <strong>perfect</strong> if it equals the sum of its proper divisors, that is, <span class="math notranslate nohighlight">\(\sigma(n) - n = n\)</span>, or equivalently <span class="math notranslate nohighlight">\(\sigma(n) = 2n\)</span>.</p>
+</div>
+<p>The first four perfect numbers are</p>
+<div class="math notranslate nohighlight">
+\[6 = 2\cdot 3,\quad 28 = 4\cdot 7,\quad 496 = 16\cdot 31,\quad 8128 = 64\cdot 127.\]</div>
+<p>Look at the factorizations. In each case a power of two, <span class="math notranslate nohighlight">\(2^{p-1}\)</span>, multiplies the number <span class="math notranslate nohighlight">\(2^p - 1\)</span>, and <span class="math notranslate nohighlight">\(2^p - 1\)</span> is prime: <span class="math notranslate nohighlight">\(3, 7, 31, 127\)</span> for <span class="math notranslate nohighlight">\(p = 2, 3, 5, 7\)</span>. That is the pattern both theorems explain.</p>
+</section>
+<section id="euclid-s-theorem">
+<h2>3.3.2 Euclid’s theorem<a class="headerlink" href="#euclid-s-theorem" title="Link to this heading">#</a></h2>
+<div class="admonition-theorem-3-3-2-euclid admonition">
+<p class="admonition-title">Theorem 3.3.2 (Euclid)</p>
+<p>If <span class="math notranslate nohighlight">\(2^p - 1\)</span> is prime, then <span class="math notranslate nohighlight">\(n = 2^{p-1}(2^p - 1)\)</span> is perfect.</p>
+</div>
+<p><em>Two-column proof.</em> Let <span class="math notranslate nohighlight">\(q = 2^p - 1\)</span> be prime and <span class="math notranslate nohighlight">\(n = 2^{p-1}q\)</span>. Prove <span class="math notranslate nohighlight">\(\sigma(n) = 2n\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><span class="math notranslate nohighlight">\(q\)</span> is odd, so <span class="math notranslate nohighlight">\(\gcd(2^{p-1}, q) = 1\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(q = 2^p - 1\)</span> is odd</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><span class="math notranslate nohighlight">\(\sigma(n) = \sigma(2^{p-1})\,\sigma(q)\)</span></p></td>
+<td><p>Step 1, Theorem 3.2.5</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><span class="math notranslate nohighlight">\(\sigma(2^{p-1}) = 2^p - 1 = q\)</span></p></td>
+<td><p>Theorem 3.1.3</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><span class="math notranslate nohighlight">\(\sigma(q) = q + 1 = 2^p\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(q\)</span> is prime</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p><span class="math notranslate nohighlight">\(\sigma(n) = q \cdot 2^p = 2\cdot 2^{p-1} q\)</span></p></td>
+<td><p>Steps 2, 3, 4</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p><span class="math notranslate nohighlight">\(\sigma(n) = 2n\)</span>, so <span class="math notranslate nohighlight">\(n\)</span> is perfect</p></td>
+<td><p>Step 5 <span class="math notranslate nohighlight">\(\blacksquare\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For example <span class="math notranslate nohighlight">\(p = 13\)</span> gives <span class="math notranslate nohighlight">\(2^{13} - 1 = 8191\)</span>, which is prime, so <span class="math notranslate nohighlight">\(2^{12}\cdot 8191 = 33{,}550{,}336\)</span> is perfect.</p>
+</section>
+<section id="euler-s-theorem">
+<h2>3.3.3 Euler’s theorem<a class="headerlink" href="#euler-s-theorem" title="Link to this heading">#</a></h2>
+<div class="admonition-theorem-3-3-3-euler admonition">
+<p class="admonition-title">Theorem 3.3.3 (Euler)</p>
+<p>If <span class="math notranslate nohighlight">\(n\)</span> is an even perfect number, then <span class="math notranslate nohighlight">\(n = 2^{p-1}(2^p - 1)\)</span> where <span class="math notranslate nohighlight">\(2^p - 1\)</span> is prime.</p>
+</div>
+<p><em>Two-column proof.</em> Let <span class="math notranslate nohighlight">\(n\)</span> be an even perfect number.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><span class="math notranslate nohighlight">\(n = 2^k m\)</span> with <span class="math notranslate nohighlight">\(k \ge 1\)</span>, <span class="math notranslate nohighlight">\(m\)</span> odd</p></td>
+<td><p>Pull out all factors of 2</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><span class="math notranslate nohighlight">\(\sigma(n) = (2^{k+1} - 1)\sigma(m)\)</span></p></td>
+<td><p>Multiplicativity, Theorem 3.1.3</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><span class="math notranslate nohighlight">\(\sigma(n) = 2n = 2^{k+1} m\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(n\)</span> is perfect</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><span class="math notranslate nohighlight">\((2^{k+1} - 1)\sigma(m) = 2^{k+1} m\)</span></p></td>
+<td><p>Steps 2 and 3 (call this (1))</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p><span class="math notranslate nohighlight">\(\gcd(2^{k+1} - 1, 2^{k+1}) = 1\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(2^{k+1} - 1\)</span> is odd</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p><span class="math notranslate nohighlight">\((2^{k+1} - 1) \mid m\)</span>; write <span class="math notranslate nohighlight">\(m = (2^{k+1} - 1)M\)</span></p></td>
+<td><p>Steps 4, 5, Euclid’s Lemma (Theorem 1.4.3)</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p><span class="math notranslate nohighlight">\(\sigma(m) = 2^{k+1} M = m + M\)</span></p></td>
+<td><p>Substitute Step 6 into (1) and cancel; expand <span class="math notranslate nohighlight">\(m + M\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p><span class="math notranslate nohighlight">\(1\)</span>, <span class="math notranslate nohighlight">\(M\)</span>, <span class="math notranslate nohighlight">\(m\)</span> are divisors of <span class="math notranslate nohighlight">\(m\)</span>, so <span class="math notranslate nohighlight">\(\sigma(m) \ge 1 + M + m\)</span> if they are distinct</p></td>
+<td><p>Definition of <span class="math notranslate nohighlight">\(\sigma\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p><span class="math notranslate nohighlight">\(M = 1\)</span></p></td>
+<td><p>If <span class="math notranslate nohighlight">\(M \ne 1\)</span> then <span class="math notranslate nohighlight">\(1 &lt; M &lt; m\)</span> (as <span class="math notranslate nohighlight">\(2^{k+1} - 1 \ge 3\)</span>), so <span class="math notranslate nohighlight">\(\sigma(m) &gt; m + M\)</span>, contradicting Step 7</p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p><span class="math notranslate nohighlight">\(m = 2^{k+1} - 1\)</span> and <span class="math notranslate nohighlight">\(\sigma(m) = m + 1\)</span></p></td>
+<td><p>Steps 6, 7, 9</p></td>
+</tr>
+<tr class="row-even"><td><p>11</p></td>
+<td><p><span class="math notranslate nohighlight">\(m\)</span> is prime</p></td>
+<td><p>Its only divisors are <span class="math notranslate nohighlight">\(1\)</span> and <span class="math notranslate nohighlight">\(m\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>12</p></td>
+<td><p>With <span class="math notranslate nohighlight">\(p = k + 1\)</span>: <span class="math notranslate nohighlight">\(n = 2^{p-1}(2^p - 1)\)</span>, and <span class="math notranslate nohighlight">\(2^p - 1\)</span> is prime</p></td>
+<td><p>Steps 1, 11 <span class="math notranslate nohighlight">\(\blacksquare\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Together, Theorems 3.3.2 and 3.3.3 say:</p>
+<blockquote>
+<div><p><strong>Even perfect numbers correspond exactly to Mersenne primes <span class="math notranslate nohighlight">\(2^p - 1\)</span>.</strong></p>
+</div></blockquote>
+<p>Which exponents <span class="math notranslate nohighlight">\(p\)</span> give a prime <span class="math notranslate nohighlight">\(2^p - 1\)</span> is the subject of Lecture 3.4. Two things are already clear: <span class="math notranslate nohighlight">\(p\)</span> must itself be prime (Lecture 3.4 proves it), and not every prime <span class="math notranslate nohighlight">\(p\)</span> works (for <span class="math notranslate nohighlight">\(p = 11\)</span>, <span class="math notranslate nohighlight">\(2^{11} - 1 = 2047 = 23\cdot 89\)</span>).</p>
+</section>
+<section id="what-is-known-and-what-is-not">
+<h2>3.3.4 What is known and what is not<a class="headerlink" href="#what-is-known-and-what-is-not" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Every even perfect number is of Euclid’s form. So the question about even perfect numbers is exactly the question “which <span class="math notranslate nohighlight">\(2^p - 1\)</span> are prime?”</p></li>
+<li><p>It is <strong>unknown</strong> whether there is any <em>odd</em> perfect number. No odd perfect number has been found, and computer searches reported by Ochem and Rao (2012) show that any odd perfect number would have to be larger than <span class="math notranslate nohighlight">\(10^{1500}\)</span>. This is evidence that none exists; it is not a proof.</p></li>
+<li><p>It is also unknown whether there are infinitely many even perfect numbers, because it is unknown whether there are infinitely many Mersenne primes.</p></li>
+</ul>
+<p>This is a good place to remember the difference between <em>proved</em>, <em>supported but open</em>, and <em>false</em>: Theorems 3.3.2 and 3.3.3 are proved; the nonexistence of odd perfect numbers is open, however long the search.</p>
+</section>
+<section id="do-it-by-hand">
+<h2>3.3.5 Do it by hand<a class="headerlink" href="#do-it-by-hand" title="Link to this heading">#</a></h2>
+<p><strong>Example 3.3.1.</strong> Check that 496 is perfect two ways. By listing: the divisors are 1, 2, 4, 8, 16, 31, 62, 124, 248, 496, and <span class="math notranslate nohighlight">\(1 + 2 + 4 + 8 + 16 + 31 + 62 + 124 + 248 = 496\)</span>. By Euclid: <span class="math notranslate nohighlight">\(496 = 2^4\cdot 31 = 2^{5-1}(2^5 - 1)\)</span> and <span class="math notranslate nohighlight">\(31\)</span> is prime.</p>
+<p><strong>Example 3.3.2.</strong> Is 120 perfect? <span class="math notranslate nohighlight">\(120 = 2^3\cdot 3\cdot 5\)</span>, so <span class="math notranslate nohighlight">\(\sigma(120) = 15\cdot 4\cdot 6 = 360 \ne 240\)</span>. Not perfect; it is abundant.</p>
+<p><strong>Example 3.3.3 (using Euler’s theorem to rule out).</strong> Is <span class="math notranslate nohighlight">\(2^5\cdot 7 = 224\)</span> perfect? By Euler’s theorem an even perfect number must have the form <span class="math notranslate nohighlight">\(2^{p-1}(2^p-1)\)</span>. With <span class="math notranslate nohighlight">\(p - 1 = 5\)</span> we need <span class="math notranslate nohighlight">\(2^6 - 1 = 63 = 9\cdot 7\)</span>, which is not prime and is not 7. So 224 is not perfect. (Direct check: <span class="math notranslate nohighlight">\(\sigma(224) = 63\cdot 8 = 504 \ne 448\)</span>.)</p>
+<p><strong>Example 3.3.4 (amicable pairs).</strong> Two different numbers <span class="math notranslate nohighlight">\(a \ne b\)</span> are <strong>amicable</strong> if the sum of the proper divisors of each equals the other. For <span class="math notranslate nohighlight">\(a = 220 = 2^2\cdot 5\cdot 11\)</span>: <span class="math notranslate nohighlight">\(\sigma(220) - 220 = 7\cdot 6\cdot 12 - 220 = 504 - 220 = 284\)</span>. For <span class="math notranslate nohighlight">\(b = 284 = 2^2\cdot 71\)</span>: <span class="math notranslate nohighlight">\(\sigma(284) - 284 = 7\cdot 72 - 284 = 504 - 284 = 220\)</span>. So 220 and 284 are amicable. (A perfect number is “amicable with itself”.)</p>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Using the wrong form.</strong> The number is <span class="math notranslate nohighlight">\(2^{p-1}(2^p - 1)\)</span>, not <span class="math notranslate nohighlight">\(2^p(2^p - 1)\)</span>. For <span class="math notranslate nohighlight">\(p = 3\)</span> that is <span class="math notranslate nohighlight">\(4\cdot 7 = 28\)</span>.</p>
+<p><strong>Forgetting that <span class="math notranslate nohighlight">\(2^p - 1\)</span> must be prime.</strong> <span class="math notranslate nohighlight">\(p = 11\)</span> gives <span class="math notranslate nohighlight">\(2^{10}\cdot 2047\)</span>, which is not perfect since <span class="math notranslate nohighlight">\(2047 = 23\cdot 89\)</span>.</p>
+<p><strong>Using Euler’s theorem for odd numbers.</strong> Euler’s theorem only classifies <em>even</em> perfect numbers. Nothing is known about odd ones beyond what computers have ruled out.</p>
+<p><strong>Treating “none found” as “none exist”.</strong> No odd perfect number has been found; that is not a theorem.</p>
+</div>
+<p><strong>Quick Check 1.</strong> Use Euclid’s theorem to produce the perfect number for <span class="math notranslate nohighlight">\(p = 5\)</span>.</p>
+<p><strong>Quick Check 2.</strong> Is 12 perfect? Is 20?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answers to Quick Checks</p>
+<p><strong>1.</strong> <span class="math notranslate nohighlight">\(2^5 - 1 = 31\)</span> is prime, so <span class="math notranslate nohighlight">\(2^4\cdot 31 = 496\)</span> is perfect.</p>
+<p><strong>2.</strong> No to both. <span class="math notranslate nohighlight">\(\sigma(12) = 28 \ne 24\)</span> and <span class="math notranslate nohighlight">\(\sigma(20) = 42 \ne 40\)</span>; both are abundant.</p>
+</div>
+</section>
+<section id="counterexamples-and-flawed-proofs">
+<h2>3.3.6 Counterexamples and flawed proofs<a class="headerlink" href="#counterexamples-and-flawed-proofs" title="Link to this heading">#</a></h2>
+<div class="admonition-where-is-the-error admonition">
+<p class="admonition-title">Where is the error?</p>
+<p>A student argues: <em>“Since <span class="math notranslate nohighlight">\(2^2 - 1 = 3\)</span>, <span class="math notranslate nohighlight">\(2^3 - 1 = 7\)</span>, <span class="math notranslate nohighlight">\(2^5 - 1 = 31\)</span>, <span class="math notranslate nohighlight">\(2^7 - 1 = 127\)</span> are all prime, <span class="math notranslate nohighlight">\(2^p - 1\)</span> is prime for every prime <span class="math notranslate nohighlight">\(p\)</span>. So <span class="math notranslate nohighlight">\(2^{p-1}(2^p - 1)\)</span> is perfect for every prime <span class="math notranslate nohighlight">\(p\)</span>.”</em></p>
+<p><strong>What is wrong?</strong> The pattern fails at <span class="math notranslate nohighlight">\(p = 11\)</span>: <span class="math notranslate nohighlight">\(2^{11} - 1 = 2047 = 23\cdot 89\)</span>. Four examples do not prove a statement about all primes. Euclid’s theorem needs the hypothesis that <span class="math notranslate nohighlight">\(2^p - 1\)</span> is prime, and that hypothesis is not automatic.</p>
+</div>
+<p><strong>Is it true?</strong> “Every perfect number is even.” This is <strong>unknown</strong>: no odd perfect number has been found, but none has been ruled out either. A student who writes “true, since we found none” has confused evidence with proof.</p>
+<p><strong>Is it true?</strong> “If <span class="math notranslate nohighlight">\(n\)</span> is perfect then <span class="math notranslate nohighlight">\(2n\)</span> is perfect.” False: <span class="math notranslate nohighlight">\(\sigma(12) = 28 \ne 24\)</span>. (By Theorem 3.1.6(b), <span class="math notranslate nohighlight">\(2n\)</span> is abundant for every perfect <span class="math notranslate nohighlight">\(n\)</span>.)</p>
+</section>
+<section id="now-do-it-in-python">
+<h2>3.3.7 Now do it in Python<a class="headerlink" href="#now-do-it-in-python" title="Link to this heading">#</a></h2>
+<p><strong>The sum of proper divisors for every <span class="math notranslate nohighlight">\(n \le 10^6\)</span>.</strong> We add each <span class="math notranslate nohighlight">\(d\)</span> to all of its multiples (a divisor sieve), then subtract <span class="math notranslate nohighlight">\(n\)</span>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">N</span> <span class="o">=</span> <span class="mi">1_000_000</span>
+<span class="n">sig</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">N</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">N</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+    <span class="n">sig</span><span class="p">[</span><span class="n">d</span><span class="p">::</span><span class="n">d</span><span class="p">]</span> <span class="o">+=</span> <span class="n">d</span>
+<span class="n">n</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">N</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">s</span> <span class="o">=</span> <span class="n">sig</span> <span class="o">-</span> <span class="n">n</span>                      <span class="c1"># s[k] = sum of proper divisors of k</span>
+
+<span class="n">perfect</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">((</span><span class="n">s</span> <span class="o">==</span> <span class="n">n</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">n</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"perfect numbers up to 10^6:"</span><span class="p">,</span> <span class="n">perfect</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+</pre></div>
+</div>
+<p>The only perfect numbers up to one million are 6, 28, 496, and 8128. That fits Euclid’s form for <span class="math notranslate nohighlight">\(p = 2, 3, 5, 7\)</span>; the next one, for <span class="math notranslate nohighlight">\(p = 13\)</span>, is 33,550,336, beyond the search.</p>
+<p><strong>Checking Euclid’s construction.</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">is_prime</span><span class="p">(</span><span class="n">m</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">m</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span> <span class="k">return</span> <span class="kc">False</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="mi">2</span>
+    <span class="k">while</span> <span class="n">d</span> <span class="o">*</span> <span class="n">d</span> <span class="o">&lt;=</span> <span class="n">m</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">m</span> <span class="o">%</span> <span class="n">d</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span> <span class="k">return</span> <span class="kc">False</span>
+        <span class="n">d</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="kc">True</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"2^(p-1)(2^p-1) with 2^p-1 prime, p &lt;= 20:"</span><span class="p">,</span>
+      <span class="p">[(</span><span class="n">p</span><span class="p">,</span> <span class="mi">2</span><span class="o">**</span><span class="p">(</span><span class="n">p</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">2</span><span class="o">**</span><span class="n">p</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">21</span><span class="p">)</span> <span class="k">if</span> <span class="n">is_prime</span><span class="p">(</span><span class="mi">2</span><span class="o">**</span><span class="n">p</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)])</span>
+<span class="n">p</span> <span class="o">=</span> <span class="mi">13</span>
+<span class="n">M13</span> <span class="o">=</span> <span class="mi">2</span><span class="o">**</span><span class="p">(</span><span class="n">p</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">2</span><span class="o">**</span><span class="n">p</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"p=13:"</span><span class="p">,</span> <span class="n">M13</span><span class="p">,</span> <span class="s2">"sigma ="</span><span class="p">,</span> <span class="p">(</span><span class="mi">2</span><span class="o">**</span><span class="n">p</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="p">(</span><span class="mi">2</span><span class="o">**</span><span class="n">p</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)),</span> <span class="s2">"= 2n:"</span><span class="p">,</span> <span class="p">(</span><span class="mi">2</span><span class="o">**</span><span class="n">p</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="p">(</span><span class="mi">2</span><span class="o">**</span><span class="n">p</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span> <span class="o">==</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">M13</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>For <span class="math notranslate nohighlight">\(p \le 20\)</span> the prime values of <span class="math notranslate nohighlight">\(2^p - 1\)</span> occur at <span class="math notranslate nohighlight">\(p = 2, 3, 5, 7, 13, 17, 19\)</span>, giving the perfect numbers 6, 28, 496, 8128, 33,550,336, 8,589,869,056, and 137,438,691,328. For <span class="math notranslate nohighlight">\(p = 13\)</span> the computation <span class="math notranslate nohighlight">\(\sigma(n) = (2^{13} - 1)\cdot 2^{13} = 67{,}100{,}672 = 2n\)</span> is exactly the proof of Theorem 3.3.2.</p>
+<p><strong>How common are abundant numbers?</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="bp">cls</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">s</span> <span class="o">==</span> <span class="n">n</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">s</span> <span class="o">&gt;</span> <span class="n">n</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">))</span>
+<span class="bp">cls</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
+<span class="k">for</span> <span class="n">X</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">10</span><span class="o">**</span><span class="mi">3</span><span class="p">,</span> <span class="mi">10</span><span class="o">**</span><span class="mi">4</span><span class="p">,</span> <span class="mi">10</span><span class="o">**</span><span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="o">**</span><span class="mi">6</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"n&lt;=</span><span class="si">{</span><span class="n">X</span><span class="si">}</span><span class="s2">: abundant </span><span class="si">{</span><span class="mi">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="bp">cls</span><span class="p">[</span><span class="mi">2</span><span class="p">:</span><span class="n">X</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">%  "</span>
+          <span class="sa">f</span><span class="s2">"deficient </span><span class="si">{</span><span class="mi">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="bp">cls</span><span class="p">[</span><span class="mi">2</span><span class="p">:</span><span class="n">X</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">%  perfect: </span><span class="si">{</span><span class="nb">int</span><span class="p">((</span><span class="bp">cls</span><span class="p">[</span><span class="mi">2</span><span class="p">:</span><span class="n">X</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">odd_ab</span> <span class="o">=</span> <span class="p">[</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5001</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="k">if</span> <span class="n">s</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">k</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"odd abundant numbers below 5000:"</span><span class="p">,</span> <span class="n">odd_ab</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The abundant share is 24.62%, 24.88%, 24.80%, and 24.75% for <span class="math notranslate nohighlight">\(X = 10^3, \dots, 10^6\)</span>, so it appears to settle near 24.8% (evidence; we have not proved that it converges). The odd abundant numbers below 5000 are 945, 1575, 2205, 2835, 3465, 4095, and 4725.</p>
+<p><strong>Amicable pairs.</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">am</span> <span class="o">=</span> <span class="p">[(</span><span class="n">a</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="n">a</span><span class="p">]))</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">100000</span><span class="p">)</span>
+      <span class="k">if</span> <span class="n">a</span> <span class="o">&lt;</span> <span class="nb">int</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="n">a</span><span class="p">])</span> <span class="o">&lt;=</span> <span class="n">N</span> <span class="ow">and</span> <span class="nb">int</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="n">a</span><span class="p">])])</span> <span class="o">==</span> <span class="n">a</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"amicable pairs with smaller member below 100000:"</span><span class="p">,</span> <span class="n">am</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>There are 13 amicable pairs with smaller member below 100,000, beginning with <span class="math notranslate nohighlight">\((220, 284)\)</span>, <span class="math notranslate nohighlight">\((1184, 1210)\)</span>, <span class="math notranslate nohighlight">\((2620, 2924)\)</span>, <span class="math notranslate nohighlight">\((5020, 5564)\)</span>, and <span class="math notranslate nohighlight">\((6232, 6368)\)</span>, and ending with <span class="math notranslate nohighlight">\((79750, 88730)\)</span>.</p>
+</section>
+<section id="data-science-connection">
+<h2>3.3.8 Data science connection<a class="headerlink" href="#data-science-connection" title="Link to this heading">#</a></h2>
+<p>The map <span class="math notranslate nohighlight">\(a(n) = \sigma(n) - n\)</span> sends each integer to another integer, so it defines a <strong>functional graph</strong>: each node <span class="math notranslate nohighlight">\(n\)</span> has exactly one outgoing arrow, to <span class="math notranslate nohighlight">\(a(n)\)</span>. Following arrows from a starting value gives an <em>orbit</em>. This is a standard structure in data science (state transitions, pointer chasing, Markov chains with deterministic steps), and we can analyze it with the usual tools: fixed points, cycles, and cycle detection.</p>
+<ul class="simple">
+<li><p>A <strong>perfect number</strong> is a <em>fixed point</em>: <span class="math notranslate nohighlight">\(a(n) = n\)</span>.</p></li>
+<li><p>An <strong>amicable pair</strong> is a <em>cycle of length 2</em>: <span class="math notranslate nohighlight">\(a(a(n)) = n\)</span>.</p></li>
+<li><p>Every prime <span class="math notranslate nohighlight">\(p\)</span> satisfies <span class="math notranslate nohighlight">\(a(p) = 1\)</span>, and we stop at 1.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">orbit</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">cap</span><span class="o">=</span><span class="n">N</span><span class="p">,</span> <span class="n">steps</span><span class="o">=</span><span class="mi">60</span><span class="p">):</span>
+    <span class="n">seen</span> <span class="o">=</span> <span class="p">[</span><span class="n">start</span><span class="p">];</span> <span class="n">cur</span> <span class="o">=</span> <span class="n">start</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">steps</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">cur</span> <span class="o">&gt;</span> <span class="n">cap</span><span class="p">:</span> <span class="k">return</span> <span class="n">seen</span><span class="p">,</span> <span class="s2">"escaped (value above 10^6)"</span>
+        <span class="n">cur</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="n">cur</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">cur</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span> <span class="k">return</span> <span class="n">seen</span> <span class="o">+</span> <span class="p">[</span><span class="n">cur</span><span class="p">],</span> <span class="s2">"reaches 1"</span>
+        <span class="k">if</span> <span class="n">cur</span> <span class="ow">in</span> <span class="n">seen</span><span class="p">:</span>
+            <span class="n">L</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">seen</span><span class="p">)</span> <span class="o">-</span> <span class="n">seen</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">cur</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">seen</span> <span class="o">+</span> <span class="p">[</span><span class="n">cur</span><span class="p">],</span> <span class="sa">f</span><span class="s2">"cycle of length </span><span class="si">{</span><span class="n">L</span><span class="si">}</span><span class="s2">"</span>
+        <span class="n">seen</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">cur</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">seen</span><span class="p">,</span> <span class="s2">"unresolved within 60 steps"</span>
+
+<span class="k">for</span> <span class="n">start</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">220</span><span class="p">,</span> <span class="mi">6</span><span class="p">):</span>
+    <span class="n">path</span><span class="p">,</span> <span class="n">how</span> <span class="o">=</span> <span class="n">orbit</span><span class="p">(</span><span class="n">start</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">how</span><span class="p">)</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">(</span><span class="n">orbit</span><span class="p">(</span><span class="n">k</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1001</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"endings for starting values 2..1000:"</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span><span class="n">res</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>The orbit of 12 is <span class="math notranslate nohighlight">\(12 \to 16 \to 15 \to 9 \to 4 \to 3 \to 1\)</span>, ending at 1. The orbit of 220 is <span class="math notranslate nohighlight">\(220 \to 284 \to 220\)</span>, a cycle of length 2, and 6 is a fixed point. Among starting values <span class="math notranslate nohighlight">\(2 \le k \le 1000\)</span>, 945 reach 1, 19 end in a fixed point (a perfect number), 3 end in a 2-cycle, and 32 are not resolved: 30 escape above <span class="math notranslate nohighlight">\(10^6\)</span> (the cap we set) and 2 are unresolved after 60 steps. The most famous unresolved starting value is 276 (it appears in this list), whose orbit is not known to end.</p>
+<p>We can also check the batch sizes from Lecture 3.1 against the classification:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">b</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"../data/batch_sizes.csv"</span><span class="p">)</span>
+<span class="n">b</span><span class="p">[</span><span class="s2">"class"</span><span class="p">]</span> <span class="o">=</span> <span class="n">b</span><span class="p">[</span><span class="s2">"batch_size"</span><span class="p">]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span>
+    <span class="k">lambda</span> <span class="n">v</span><span class="p">:</span> <span class="s2">"perfect"</span> <span class="k">if</span> <span class="n">s</span><span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="o">==</span> <span class="n">v</span> <span class="k">else</span> <span class="p">(</span><span class="s2">"abundant"</span> <span class="k">if</span> <span class="n">s</span><span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">v</span> <span class="k">else</span> <span class="s2">"deficient"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"batch classes:"</span><span class="p">,</span> <span class="n">b</span><span class="p">[</span><span class="s2">"class"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"perfect batch sizes:"</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">b</span><span class="p">[</span><span class="s2">"class"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"perfect"</span><span class="p">,</span> <span class="s2">"batch_size"</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()))</span>
+</pre></div>
+</div>
+<p>Among the 400 simulated batch sizes, 290 are deficient, 106 are abundant, and 4 are perfect (the sizes 6, 28, 28, and 496; 28 occurs twice). We planted 6, 28, and 496 in the first rows of the file, and 28 also occurred once more at random, so the count of perfect batch sizes says nothing about how frequent perfect numbers are among the integers.</p>
+<p><img alt="Figure 3.3" src="../_images/fig_3_3_perfect.png" /></p>
+<p><em>Figure 3.3. Left: the share of abundant numbers up to <span class="math notranslate nohighlight">\(x\)</span> (log scale on the horizontal axis) rises from about 22% at <span class="math notranslate nohighlight">\(x = 100\)</span> and then stays near 25%. Right: <span class="math notranslate nohighlight">\(\sigma(n)/n\)</span> for <span class="math notranslate nohighlight">\(2 \le n \le 3000\)</span>; the perfect numbers 6, 28, and 496 sit exactly on the dashed line at height 2.</em></p>
+<p><strong>Reading the result.</strong> Treating the integers as a graph gives a different kind of question: not “is <span class="math notranslate nohighlight">\(n\)</span> perfect?” but “where does <span class="math notranslate nohighlight">\(n\)</span> end up?”. The same iterate-and-detect-cycles code works on any functional graph, such as a deterministic state machine in a pipeline.</p>
+<p><strong>Looking ahead.</strong> Lecture 3.4 studies the numbers <span class="math notranslate nohighlight">\(2^p - 1\)</span> (Mersenne) and <span class="math notranslate nohighlight">\(2^{2^k} + 1\)</span> (Fermat) that appeared here, and a fast test, the Lucas–Lehmer test, to decide when <span class="math notranslate nohighlight">\(2^p - 1\)</span> is prime.</p>
+</section>
+<section id="exercises">
+<h2>3.3.9 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Is 6 perfect? Is 12 perfect?</p></li>
+<li><p>Write 28 in the form <span class="math notranslate nohighlight">\(2^{p-1}(2^p - 1)\)</span> and identify <span class="math notranslate nohighlight">\(p\)</span>.</p></li>
+<li><p>Is <span class="math notranslate nohighlight">\(2^4(2^5 - 1) = 496\)</span> perfect? Why?</p></li>
+<li><p>True or false: every perfect number is even.</p></li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="5">
+<li><p>Verify that 8128 is perfect by using <span class="math notranslate nohighlight">\(\sigma\)</span> and the form <span class="math notranslate nohighlight">\(2^6\cdot 127\)</span>.</p></li>
+<li><p>Use Euclid’s theorem to find the perfect number for <span class="math notranslate nohighlight">\(p = 7\)</span> and for <span class="math notranslate nohighlight">\(p = 13\)</span>.</p></li>
+<li><p>Compute <span class="math notranslate nohighlight">\(a(n) = \sigma(n) - n\)</span> for <span class="math notranslate nohighlight">\(n = 12, 16, 15, 9, 4, 3\)</span>. What do you notice?</p></li>
+<li><p>Show that 220 and 284 are amicable by computing <span class="math notranslate nohighlight">\(\sigma\)</span> for each.</p></li>
+</ol>
+</section>
+<section id="intermediate-practice">
+<h3>Intermediate Practice<a class="headerlink" href="#intermediate-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="9">
+<li><p>Prove that every even perfect number is a triangular number, <span class="math notranslate nohighlight">\(n = 1 + 2 + \cdots + (2^p - 1)\)</span>.</p></li>
+<li><p>Prove that the sum of the reciprocals of all the divisors of a perfect number is 2.</p></li>
+<li><p>Prove that a perfect number cannot be a prime power.</p></li>
+<li><p>Prove that if <span class="math notranslate nohighlight">\(n\)</span> is an even perfect number greater than 6, then <span class="math notranslate nohighlight">\(n \equiv 1 \pmod 9\)</span>. (Hint: use <span class="math notranslate nohighlight">\(n = 2^{p-1}(2^p - 1)\)</span> with <span class="math notranslate nohighlight">\(p\)</span> odd.)</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="13">
+<li><p><strong>Valid or invalid?</strong> “Euclid proved that every perfect number has the form <span class="math notranslate nohighlight">\(2^{p-1}(2^p - 1)\)</span>.” Is that what Euclid’s theorem says? What does Euler’s theorem add, and what is still unknown?</p></li>
+<li><p><strong>Counterexample or proof?</strong> Decide: “If <span class="math notranslate nohighlight">\(p\)</span> is prime, then <span class="math notranslate nohighlight">\(2^p - 1\)</span> is prime.” Prove it or find a counterexample.</p></li>
+<li><p><strong>Is it true?</strong> “<span class="math notranslate nohighlight">\(2n\)</span> is perfect whenever <span class="math notranslate nohighlight">\(n\)</span> is perfect.” Test with <span class="math notranslate nohighlight">\(n = 6\)</span>, then prove or disprove.</p></li>
+<li><p><strong>Is it true?</strong> “There are no odd perfect numbers.” What can you say, and what can you not say, given a computer search up to <span class="math notranslate nohighlight">\(10^{18}\)</span> finding none?</p></li>
+</ol>
+</section>
+<section id="python-practice">
+<h3>Python Practice<a class="headerlink" href="#python-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="17">
+<li><p>Using the divisor sieve, list all numbers <span class="math notranslate nohighlight">\(n \le 10^5\)</span> with <span class="math notranslate nohighlight">\(\sigma(n) - n = 1\)</span>. What kind of numbers are these? Compare with your answer to Exercise 11.</p></li>
+<li><p>Find all numbers up to <span class="math notranslate nohighlight">\(10^5\)</span> with <span class="math notranslate nohighlight">\(a(a(n)) = n\)</span> and <span class="math notranslate nohighlight">\(a(n) \ne n\)</span>. How many amicable pairs do you find? (Compare with the list above.)</p></li>
+<li><p>Write a function that follows the orbit of <span class="math notranslate nohighlight">\(n\)</span> under <span class="math notranslate nohighlight">\(a\)</span> and returns the length of the orbit before it repeats or reaches 1. Use it to find which starting value <span class="math notranslate nohighlight">\(\le 200\)</span> has the longest orbit.</p></li>
+</ol>
+</section>
+<section id="visualization-practice">
+<h3>Visualization Practice<a class="headerlink" href="#visualization-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="20">
+<li><p>Plot <span class="math notranslate nohighlight">\(\sigma(n)/n\)</span> for <span class="math notranslate nohighlight">\(n \le 5000\)</span>, circling the points where it equals 2 exactly. Describe in one sentence what the plot suggests about the perfect numbers.</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="21">
+<li><p>Prove that if <span class="math notranslate nohighlight">\(2^n - 1\)</span> is prime, then <span class="math notranslate nohighlight">\(n\)</span> is prime. (This is why only prime exponents matter.)</p></li>
+<li><p>Prove that no even perfect number is a square, and that no even perfect number is of the form <span class="math notranslate nohighlight">\(p^k\)</span>.</p></li>
+</ol>
+</section>
+<section id="hints-and-solutions">
+<h3>Hints and Solutions<a class="headerlink" href="#hints-and-solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p>6 is perfect; 12 is not (<span class="math notranslate nohighlight">\(\sigma(12) = 28 \ne 24\)</span>).</p></li>
+<li><p><span class="math notranslate nohighlight">\(28 = 2^2\cdot 7 = 2^{3-1}(2^3 - 1)\)</span>, so <span class="math notranslate nohighlight">\(p = 3\)</span>.</p></li>
+<li><p>Yes: <span class="math notranslate nohighlight">\(2^5 - 1 = 31\)</span> is prime, so Euclid’s theorem applies.</p></li>
+<li><p>Unknown: no odd perfect number is known, and none has been ruled out by proof.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<ol class="arabic simple" start="5">
+<li><p><span class="math notranslate nohighlight">\(\sigma(2^6) = 127\)</span> and <span class="math notranslate nohighlight">\(\sigma(127) = 128\)</span>; so <span class="math notranslate nohighlight">\(\sigma(8128) = 127\cdot 128 = 16256 = 2\cdot 8128\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(p = 7\)</span>: <span class="math notranslate nohighlight">\(2^6\cdot 127 = 8128\)</span>. <span class="math notranslate nohighlight">\(p = 13\)</span>: <span class="math notranslate nohighlight">\(2^{12}\cdot 8191 = 4096\cdot 8191 = 33{,}550{,}336\)</span>.</p></li>
+<li><p>The values are <span class="math notranslate nohighlight">\(a(12) = 16\)</span>, <span class="math notranslate nohighlight">\(a(16) = 15\)</span>, <span class="math notranslate nohighlight">\(a(15) = 9\)</span>, <span class="math notranslate nohighlight">\(a(9) = 4\)</span>, <span class="math notranslate nohighlight">\(a(4) = 3\)</span>, <span class="math notranslate nohighlight">\(a(3) = 1\)</span>: each is the next in the orbit of 12.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\sigma(220) = 7\cdot 6\cdot 12 = 504\)</span>, so <span class="math notranslate nohighlight">\(a(220) = 284\)</span>; <span class="math notranslate nohighlight">\(\sigma(284) = 7\cdot 72 = 504\)</span>, so <span class="math notranslate nohighlight">\(a(284) = 220\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Intermediate Practice</p>
+<ol class="arabic simple" start="9">
+<li><p><span class="math notranslate nohighlight">\(1 + 2 + \cdots + N = N(N + 1)/2\)</span> with <span class="math notranslate nohighlight">\(N = 2^p - 1\)</span> gives <span class="math notranslate nohighlight">\((2^p - 1)2^p/2 = 2^{p-1}(2^p - 1)\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\sum_{d \mid n} 1/d = \sigma(n)/n = 2n/n = 2\)</span> (Section 3.1.4).</p></li>
+<li><p>For a prime power <span class="math notranslate nohighlight">\(p^e\)</span>, the sum of the proper divisors is <span class="math notranslate nohighlight">\((p^e - 1)/(p - 1) \le p^e - 1 &lt; p^e\)</span>, so <span class="math notranslate nohighlight">\(p^e\)</span> is deficient (Theorem 3.1.6(a)).</p></li>
+<li><p>Check <span class="math notranslate nohighlight">\(n = 28 = 27 + 1\)</span>. For <span class="math notranslate nohighlight">\(p \ge 5\)</span> prime, <span class="math notranslate nohighlight">\(p \equiv 1\)</span> or <span class="math notranslate nohighlight">\(5 \pmod 6\)</span>. The powers of 2 modulo 9 repeat with period 6: <span class="math notranslate nohighlight">\(2, 4, 8, 7, 5, 1, \dots\)</span>, so <span class="math notranslate nohighlight">\(2^p \equiv 2 \pmod 9\)</span> when <span class="math notranslate nohighlight">\(p \equiv 1 \pmod 6\)</span>, and <span class="math notranslate nohighlight">\(2^p \equiv 5 \pmod 9\)</span> when <span class="math notranslate nohighlight">\(p \equiv 5 \pmod 6\)</span>. Since <span class="math notranslate nohighlight">\(2\cdot 5 \equiv 1 \pmod 9\)</span>, dividing by 2 means multiplying by 5, so <span class="math notranslate nohighlight">\(2^{p-1} \equiv 1\)</span> (first case) or <span class="math notranslate nohighlight">\(2^{p-1} \equiv 7\)</span> (second case). Then <span class="math notranslate nohighlight">\(n = 2^{p-1}(2^p - 1) \equiv 1\cdot 1 = 1\)</span> or <span class="math notranslate nohighlight">\(7\cdot 4 = 28 \equiv 1 \pmod 9\)</span>. (Lecture 1.5 gives the tools for congruences.)</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<ol class="arabic simple" start="13">
+<li><p>Invalid as stated. Euclid proved that numbers of the form <span class="math notranslate nohighlight">\(2^{p-1}(2^p - 1)\)</span> with <span class="math notranslate nohighlight">\(2^p - 1\)</span> prime are perfect. Euler proved that every <em>even</em> perfect number has that form. Whether an odd perfect number exists is still unknown.</p></li>
+<li><p>False: <span class="math notranslate nohighlight">\(2^{11} - 1 = 2047 = 23\cdot 89\)</span> with <span class="math notranslate nohighlight">\(p = 11\)</span> prime. (The converse of Exercise 21 fails.)</p></li>
+<li><p>False: <span class="math notranslate nohighlight">\(\sigma(12) = 28 \ne 24\)</span>. If <span class="math notranslate nohighlight">\(n\)</span> is perfect then <span class="math notranslate nohighlight">\(2n\)</span> is abundant.</p></li>
+<li><p>You can say that any odd perfect number must exceed the searched bound (here <span class="math notranslate nohighlight">\(10^{18}\)</span>). You cannot say that none exists: the search covers only finitely many integers.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Hints for Python, Visualization, and Challenge problems</p>
+<p><strong>17.</strong> <span class="math notranslate nohighlight">\(\sigma(n) - n = 1\)</span> exactly when the only proper divisor is 1, i.e. when <span class="math notranslate nohighlight">\(n\)</span> is prime. This agrees with Exercise 11: a prime has <span class="math notranslate nohighlight">\(a(p) = 1 &lt; p\)</span>, so a prime is deficient.</p>
+<p><strong>18.</strong> Use <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">=</span> <span class="pre">s[n]</span></code> and test <code class="docutils literal notranslate"><span class="pre">s[a]</span> <span class="pre">==</span> <span class="pre">n</span> <span class="pre">and</span> <span class="pre">a</span> <span class="pre">!=</span> <span class="pre">n</span></code>, taking only pairs with <span class="math notranslate nohighlight">\(n &lt; a\)</span>. You should find the 13 pairs listed in this lecture (with smaller member below <span class="math notranslate nohighlight">\(10^5\)</span>).</p>
+<p><strong>19.</strong> Reuse <code class="docutils literal notranslate"><span class="pre">orbit</span></code>. Record <code class="docutils literal notranslate"><span class="pre">len(path)</span></code> for each start and take <code class="docutils literal notranslate"><span class="pre">max</span></code>.</p>
+<p><strong>20.</strong> Use <code class="docutils literal notranslate"><span class="pre">plt.scatter(n,</span> <span class="pre">sig[n]</span> <span class="pre">/</span> <span class="pre">n)</span></code>, then <code class="docutils literal notranslate"><span class="pre">plt.scatter(perfect,</span> <span class="pre">[2]</span> <span class="pre">*</span> <span class="pre">len(perfect),</span> <span class="pre">facecolors='none',</span> <span class="pre">edgecolors='r')</span></code>. The perfect numbers lie on the line at height 2, and they are very rare.</p>
+<p><strong>21.</strong> If <span class="math notranslate nohighlight">\(n = ab\)</span> with <span class="math notranslate nohighlight">\(a, b &gt; 1\)</span>, then <span class="math notranslate nohighlight">\(2^a - 1 \mid 2^{ab} - 1\)</span> because <span class="math notranslate nohighlight">\(2^{ab} - 1 = (2^a - 1)(2^{a(b-1)} + 2^{a(b-2)} + \cdots + 1)\)</span>, and <span class="math notranslate nohighlight">\(1 &lt; 2^a - 1 &lt; 2^{ab} - 1\)</span>; so <span class="math notranslate nohighlight">\(2^n - 1\)</span> is composite.</p>
+<p><strong>22.</strong> A square has an odd number of divisors; for an even perfect number <span class="math notranslate nohighlight">\(2^{p-1}(2^p - 1)\)</span> the number of divisors is <span class="math notranslate nohighlight">\(p\cdot 2 = 2p\)</span>, which is even, so it is not a square. It is not a prime power because it has two different prime factors (<span class="math notranslate nohighlight">\(2\)</span> and <span class="math notranslate nohighlight">\(2^p - 1\)</span>).</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>3.3.10 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>A number is <strong>perfect</strong> if <span class="math notranslate nohighlight">\(\sigma(n) = 2n\)</span>. <strong>Euclid’s theorem:</strong> if <span class="math notranslate nohighlight">\(2^p - 1\)</span> is prime, then <span class="math notranslate nohighlight">\(2^{p-1}(2^p - 1)\)</span> is perfect, by multiplicativity of <span class="math notranslate nohighlight">\(\sigma\)</span>. <strong>Euler’s theorem:</strong> every even perfect number arises this way; the proof writes <span class="math notranslate nohighlight">\(n = 2^k m\)</span> with <span class="math notranslate nohighlight">\(m\)</span> odd, shows <span class="math notranslate nohighlight">\(m = (2^{k+1} - 1)M\)</span>, and then shows <span class="math notranslate nohighlight">\(M = 1\)</span> and <span class="math notranslate nohighlight">\(m\)</span> prime by counting divisors. So even perfect numbers correspond exactly to Mersenne primes. Odd perfect numbers have never been found, and whether they exist is an open problem. In Python, a divisor sieve found the perfect numbers 6, 28, 496, 8128 below <span class="math notranslate nohighlight">\(10^6\)</span>, the abundant share settled near 24.8%, there are 13 amicable pairs below <span class="math notranslate nohighlight">\(10^5\)</span>, and the map <span class="math notranslate nohighlight">\(n \mapsto \sigma(n) - n\)</span> turns the integers into a functional graph in which perfect numbers are fixed points and amicable pairs are 2-cycles.</p>
+<div class="note admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>In 60 seconds, explain to a classmate <em>what Euclid proved and what Euler proved about perfect numbers</em>, and why the odd case is still open. Use 28 as your example, and include the words “Mersenne prime” and “even”.</p>
+</div>
+<p><em>Parallel reading:</em> Burton, <em>Elementary Number Theory</em>, Section 11.2 (Perfect Numbers) and Section 11.3 (Mersenne Primes and Amicable Numbers); Rosen, <em>Elementary Number Theory and Its Applications</em>, Section 6.3 (Perfect Numbers and Mersenne Primes).</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch03"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="02-multiplicative-functions.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">3.2 Multiplicative Functions</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="04-mersenne-fermat.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">3.4 Mersenne and Fermat Numbers</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">3.3.1 Perfect numbers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#euclid-s-theorem">3.3.2 Euclid’s theorem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#euler-s-theorem">3.3.3 Euler’s theorem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-known-and-what-is-not">3.3.4 What is known and what is not</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">3.3.5 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">3.3.6 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">3.3.7 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">3.3.8 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">3.3.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">3.3.10 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

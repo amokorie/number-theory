@@ -1,0 +1,1107 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>6.3 Infinite Continued Fractions &#8212; MTSC 317 Number Theory for Data Science</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "Q": "\\mathbb{Q}", "R": "\\mathbb{R}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch06/03-infinite-continued-fractions';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="6.4 Decimal Representation" href="04-decimal-representation.html" />
+    <link rel="prev" title="6.2 Finite Continued Fractions" href="02-finite-continued-fractions.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">MTSC 317 Number Theory for Data Science</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    MTSC 317 Number Theory for Data Science
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Lecture Notes</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch01/00-overview.html">Unit 1: Divisibility</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/01-gcd-lcm.html">1.1 GCD and LCM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/02-division-algorithm.html">1.2 The Division Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/03-euclidean-algorithm.html">1.3 Euclid’s Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/04-linear-combinations.html">1.4 Linear Combinations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/05-congruences.html">1.5 Congruences</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch02/00-overview.html">Unit 2: Prime Numbers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/01-fundamental-theorem.html">2.1 The Fundamental Theorem of Arithmetic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/02-unique-factorization.html">2.2 Unique Factorization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/03-infinitude-of-primes.html">2.3 The Infinitude of Primes</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch03/00-overview.html">Unit 3: Numerical Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/01-sum-of-divisors.html">3.1 The Sum of Divisors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/02-multiplicative-functions.html">3.2 Multiplicative Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/03-perfect-numbers.html">3.3 Perfect Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/04-mersenne-fermat.html">3.4 Mersenne and Fermat Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/05-euler-phi.html">3.5 Euler’s Phi Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/06-mobius-inversion.html">3.6 Möbius Inversion</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch04/00-overview.html">Unit 4: Congruence Classes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/01-linear-recurrences.html">4.1 Congruences and Solving Linear Recurrences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/02-chinese-remainder-theorem.html">4.2 The Chinese Remainder Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/03-fermats-little-theorem.html">4.3 Fermat’s Little Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/04-eulers-theorem.html">4.4 Euler’s Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/05-primality.html">4.5 Primality Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/06-public-key-cryptosystems.html">4.6 Public Key Cryptosystems</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch05/00-overview.html">Unit 5: Congruences of Higher Degree</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/01-polynomial-congruences.html">5.1 Polynomial Congruences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/02-prime-power-moduli.html">5.2 Prime Power Moduli</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/03-quadratic-residues.html">5.3 Quadratic Residues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/04-quadratic-reciprocity.html">5.4 Quadratic Reciprocity</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview.html">Unit 6: Theory over the Reals</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01-rational-and-irrational-numbers.html">6.1 Rational and Irrational Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-finite-continued-fractions.html">6.2 Finite Continued Fractions</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">6.3 Infinite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-decimal-representation.html">6.4 Decimal Representation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-lagranges-theorem-and-primitive-roots.html">6.5 Lagrange’s Theorem and Primitive Roots</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview.html">Unit 7: Diophantine Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/01-pythagorean-triples.html">7.1 Pythagorean Triples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/02-sums-of-two-squares.html">7.2 Sums of Two Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/03-sums-of-four-squares.html">7.3 Sums of Four Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/04-sums-of-five-squares.html">7.4 Sums of Five Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/05-pells-equation.html">7.5 Pell’s Equation</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/amokorie/number-theory" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/ch06/03-infinite-continued-fractions.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>6.3 Infinite Continued Fractions</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#infinite-continued-fractions-converge">6.3.1 Infinite continued fractions converge</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#every-irrational-number-has-an-infinite-expansion">6.3.2 Every irrational number has an infinite expansion</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#periodic-expansions-and-quadratic-irrationals">6.3.3 Periodic expansions and quadratic irrationals</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-good-are-the-convergents">6.3.4 How good are the convergents?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">6.3.5 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">6.3.6 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">6.3.7 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">6.3.8 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">6.3.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">6.3.10 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="infinite-continued-fractions">
+<h1>6.3 Infinite Continued Fractions<a class="headerlink" href="#infinite-continued-fractions" title="Link to this heading">#</a></h1>
+<p>Finite continued fractions describe the rational numbers. What happens if we run the same algorithm on an irrational number? The algorithm never stops: each step produces a new partial quotient, and the convergents <span class="math notranslate nohighlight">\(p_k/q_k\)</span> close in on the number from both sides. This lecture shows that <strong>an infinite continued fraction always converges, that every irrational number has exactly one such expansion, and that the convergents are extraordinarily good rational approximations</strong>: for example <span class="math notranslate nohighlight">\(\pi = [3; 7, 15, 1, 292, \dots]\)</span> has the convergent <span class="math notranslate nohighlight">\(355/113\)</span>, which is accurate to seven digits. We also meet the numbers whose expansions <em>repeat</em> (<span class="math notranslate nohighlight">\(\sqrt 2 = [1; 2, 2, 2, \dots]\)</span>, the golden ratio <span class="math notranslate nohighlight">\([1; 1, 1, \dots]\)</span>). The data application is <strong>low-discrepancy sampling and Fibonacci hashing</strong>: the constant <span class="math notranslate nohighlight">\(0x9E3779B97F4A7C15\)</span> in many hash functions is <span class="math notranslate nohighlight">\(\lfloor 2^{64}/\varphi \rfloor\)</span>, and the continued fraction of the golden ratio explains why it spreads keys so evenly.</p>
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>6.3.1 Infinite continued fractions converge</p></li>
+<li><p>6.3.2 Every irrational number has an infinite expansion</p></li>
+<li><p>6.3.3 Periodic expansions and quadratic irrationals</p></li>
+<li><p>6.3.4 How good are the convergents?</p></li>
+<li><p>6.3.5 Do it by hand</p></li>
+<li><p>6.3.6 Counterexamples and flawed proofs</p></li>
+<li><p>6.3.7 Now do it in Python</p></li>
+<li><p>6.3.8 Data science connection</p></li>
+<li><p>6.3.9 Exercises</p></li>
+<li><p>6.3.10 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-lecture admonition">
+<p class="admonition-title">Objectives for this lecture</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>why <span class="math notranslate nohighlight">\([a_0; a_1, a_2, \dots]\)</span> converges for any sequence of positive integers <span class="math notranslate nohighlight">\(a_1, a_2, \dots\)</span>;</p></li>
+<li><p>why the continued fraction algorithm never stops for an irrational number and why the expansion is unique;</p></li>
+<li><p>that a number is rational iff its continued fraction is finite, and (Euler, Lagrange) that a number is a quadratic irrational iff its expansion is eventually periodic;</p></li>
+<li><p>the error formula <span class="math notranslate nohighlight">\(\alpha - \tfrac{p_k}{q_k} = \tfrac{(-1)^k}{q_k(\alpha_{k+1}q_k + q_{k-1})}\)</span> and why a large partial quotient <span class="math notranslate nohighlight">\(a_{k+1}\)</span> means an unusually good convergent <span class="math notranslate nohighlight">\(p_k/q_k\)</span>;</p></li>
+<li><p>why numbers with small partial quotients (the golden ratio) are the hardest to approximate by fractions, and therefore the best for spreading points evenly.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>compute the continued fraction of a quadratic irrational by hand and identify its period;</p></li>
+<li><p>evaluate a periodic continued fraction by solving a quadratic equation;</p></li>
+<li><p>write two-column proofs of the convergence theorem and of the error formula;</p></li>
+<li><p>compute the convergents of <span class="math notranslate nohighlight">\(\sqrt 2\)</span>, <span class="math notranslate nohighlight">\(\varphi\)</span>, <span class="math notranslate nohighlight">\(\pi\)</span>, and <span class="math notranslate nohighlight">\(e\)</span> in Python and check the error bound;</p></li>
+<li><p>use a number’s continued fraction to predict how evenly the points <span class="math notranslate nohighlight">\(\{k\alpha\}\)</span> are spread in <span class="math notranslate nohighlight">\([0, 1)\)</span>, and verify it on simulated hash keys.</p></li>
+</ul>
+</div>
+<section id="infinite-continued-fractions-converge">
+<h2>6.3.1 Infinite continued fractions converge<a class="headerlink" href="#infinite-continued-fractions-converge" title="Link to this heading">#</a></h2>
+<p>Let <span class="math notranslate nohighlight">\(a_0\)</span> be an integer and <span class="math notranslate nohighlight">\(a_1, a_2, \dots\)</span> positive integers. The convergents <span class="math notranslate nohighlight">\(c_k = p_k/q_k = [a_0; a_1, \dots, a_k]\)</span> are defined exactly as in Lecture 6.2, with the same recurrences.</p>
+<div class="admonition-theorem-6-3-1-convergence admonition">
+<p class="admonition-title">Theorem 6.3.1 (Convergence)</p>
+<p>For every such sequence the limit <span class="math notranslate nohighlight">\(\alpha = \lim_{k \to \infty} c_k\)</span> exists, and <span class="math notranslate nohighlight">\(\alpha\)</span> is irrational. We write <span class="math notranslate nohighlight">\(\alpha = [a_0; a_1, a_2, \dots]\)</span>.</p>
+</div>
+<p><em>Two-column proof.</em></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>The even convergents increase and the odd convergents decrease, and every even one is below every odd one</p></td>
+<td><p>Theorem 6.2.5(a), (b) (the proof there used only the recurrences, not finiteness)</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>So <span class="math notranslate nohighlight">\(L = \lim c_{2k}\)</span> and <span class="math notranslate nohighlight">\(U = \lim c_{2k+1}\)</span> exist, and <span class="math notranslate nohighlight">\(L \le U\)</span></p></td>
+<td><p>Bounded monotone sequences converge</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><span class="math notranslate nohighlight">\(q_k \ge F_{k+1}\)</span> (Fibonacci), so <span class="math notranslate nohighlight">\(q_k \to \infty\)</span></p></td>
+<td><p>Exercise 6.2.9</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>$</p></td>
+<td><p>c_{k+1} - c_k</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>Hence <span class="math notranslate nohighlight">\(U - L = \lim(c_{2k+1} - c_{2k}) = 0\)</span>, so <span class="math notranslate nohighlight">\(L = U = \alpha\)</span> and the whole sequence converges to <span class="math notranslate nohighlight">\(\alpha\)</span></p></td>
+<td><p>Steps 2 and 4</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p><span class="math notranslate nohighlight">\(\alpha\)</span> lies strictly between <span class="math notranslate nohighlight">\(c_k\)</span> and <span class="math notranslate nohighlight">\(c_{k+1}\)</span> for every <span class="math notranslate nohighlight">\(k\)</span></p></td>
+<td><p>Steps 1 and 5 (strictness: <span class="math notranslate nohighlight">\(c_{k+2}\)</span> is also strictly beyond <span class="math notranslate nohighlight">\(c_k\)</span> since <span class="math notranslate nohighlight">\(a_{k+2} \ge 1\)</span>)</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>Suppose <span class="math notranslate nohighlight">\(\alpha = a/b\)</span> with <span class="math notranslate nohighlight">\(b &gt; 0\)</span>. Then $0 &lt;</p></td>
+<td><p>a/b - p_k/q_k</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p>Multiply by <span class="math notranslate nohighlight">\(bq_k\)</span>: $0 &lt;</p></td>
+<td><p>aq_k - bp_k</p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p>For large <span class="math notranslate nohighlight">\(k\)</span>, <span class="math notranslate nohighlight">\(b/q_{k+1} &lt; 1\)</span>, so $</p></td>
+<td><p>aq_k - bp_k</p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p>This is impossible, so <span class="math notranslate nohighlight">\(\alpha\)</span> is irrational</p></td>
+<td><p>Steps 8 and 9</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="every-irrational-number-has-an-infinite-expansion">
+<h2>6.3.2 Every irrational number has an infinite expansion<a class="headerlink" href="#every-irrational-number-has-an-infinite-expansion" title="Link to this heading">#</a></h2>
+<p>For an irrational <span class="math notranslate nohighlight">\(\alpha\)</span> define <span class="math notranslate nohighlight">\(\alpha_0 = \alpha\)</span> and, recursively,
+$<span class="math notranslate nohighlight">\(a_k = \lfloor \alpha_k \rfloor, \qquad \alpha_{k+1} = \frac{1}{\alpha_k - a_k}.\)</span><span class="math notranslate nohighlight">\(
+Since \)</span>\alpha_k<span class="math notranslate nohighlight">\( is irrational, \)</span>\alpha_k - a_k \in (0, 1)<span class="math notranslate nohighlight">\( is never zero, so the process never stops, and \)</span>\alpha_{k+1} &gt; 1<span class="math notranslate nohighlight">\( for every \)</span>k<span class="math notranslate nohighlight">\(. This produces an infinite sequence \)</span>a_0, a_1, \dots<span class="math notranslate nohighlight">\( with \)</span>a_k \ge 1<span class="math notranslate nohighlight">\( for \)</span>k \ge 1$.</p>
+<div class="admonition-theorem-6-3-2-error-formula-and-expansion admonition">
+<p class="admonition-title">Theorem 6.3.2 (Error formula and expansion)</p>
+<p>Let <span class="math notranslate nohighlight">\(\alpha\)</span> be irrational with <span class="math notranslate nohighlight">\(a_k\)</span>, <span class="math notranslate nohighlight">\(\alpha_k\)</span> as above, and <span class="math notranslate nohighlight">\(p_k/q_k\)</span> the convergents. Then for every <span class="math notranslate nohighlight">\(k \ge 0\)</span>:
+$<span class="math notranslate nohighlight">\(\alpha = \frac{\alpha_{k+1}p_k + p_{k-1}}{\alpha_{k+1}q_k + q_{k-1}}, \qquad \alpha - \frac{p_k}{q_k} = \frac{(-1)^k}{q_k(\alpha_{k+1}q_k + q_{k-1})}.\)</span><span class="math notranslate nohighlight">\(
+Consequently \)</span>\left|\alpha - \tfrac{p_k}{q_k}\right| &lt; \dfrac{1}{q_kq_{k+1}} &lt; \dfrac{1}{q_k^2}<span class="math notranslate nohighlight">\(, so \)</span>\alpha = [a_0; a_1, a_2, \dots]$.</p>
+</div>
+<p><em>Two-column proof.</em></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><span class="math notranslate nohighlight">\(\alpha = [a_0; a_1, \dots, a_k, \alpha_{k+1}]\)</span></p></td>
+<td><p>Unwinding <span class="math notranslate nohighlight">\(\alpha_j = a_j + 1/\alpha_{j+1}\)</span> for <span class="math notranslate nohighlight">\(j = 0, \dots, k\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>So <span class="math notranslate nohighlight">\(\alpha = \dfrac{\alpha_{k+1}p_k + p_{k-1}}{\alpha_{k+1}q_k + q_{k-1}}\)</span></p></td>
+<td><p>Theorem 6.2.2 with <span class="math notranslate nohighlight">\(t = \alpha_{k+1}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><span class="math notranslate nohighlight">\(\alpha - \dfrac{p_k}{q_k} = \dfrac{(\alpha_{k+1}p_k + p_{k-1})q_k - p_k(\alpha_{k+1}q_k + q_{k-1})}{q_k(\alpha_{k+1}q_k + q_{k-1})}\)</span></p></td>
+<td><p>Common denominator</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>The numerator is <span class="math notranslate nohighlight">\(p_{k-1}q_k - p_kq_{k-1} = (-1)^k\)</span></p></td>
+<td><p>Theorem 6.2.3</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>This is the error formula</p></td>
+<td><p>Steps 3 and 4</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p><span class="math notranslate nohighlight">\(\alpha_{k+1} &gt; a_{k+1}\)</span>, so <span class="math notranslate nohighlight">\(\alpha_{k+1}q_k + q_{k-1} &gt; a_{k+1}q_k + q_{k-1} = q_{k+1}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\alpha_{k+1}\)</span> is not an integer and <span class="math notranslate nohighlight">\(\lfloor\alpha_{k+1}\rfloor = a_{k+1}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>Hence $</p></td>
+<td><p>\alpha - p_k/q_k</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p>So <span class="math notranslate nohighlight">\(c_k \to \alpha\)</span>, i.e., <span class="math notranslate nohighlight">\(\alpha = [a_0; a_1, \dots]\)</span></p></td>
+<td><p>Step 7</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition-corollary-6-3-3-rational-leftrightarrow-finite-uniqueness admonition">
+<p class="admonition-title">Corollary 6.3.3 (Rational <span class="math notranslate nohighlight">\(\Leftrightarrow\)</span> finite; uniqueness)</p>
+<p>A real number is rational iff its continued fraction is finite. Two different infinite sequences give different irrational numbers: the expansion of an irrational number is unique.</p>
+</div>
+<p><em>Proof.</em> Finite expansions are rational (Theorem 6.2.4) and infinite ones are irrational (Theorem 6.3.1). For uniqueness: if <span class="math notranslate nohighlight">\([a_0; a_1, \dots] = [b_0; b_1, \dots] = \alpha\)</span>, then <span class="math notranslate nohighlight">\(\alpha\)</span> lies strictly between <span class="math notranslate nohighlight">\(c_0 = a_0\)</span> and <span class="math notranslate nohighlight">\(c_1 = a_0 + 1/a_1\)</span>, so <span class="math notranslate nohighlight">\(a_0 = \lfloor\alpha\rfloor = b_0\)</span>. Subtract <span class="math notranslate nohighlight">\(a_0\)</span> and invert: the tails <span class="math notranslate nohighlight">\([a_1; a_2, \dots] = [b_1; b_2, \dots]\)</span> are equal, and induction gives <span class="math notranslate nohighlight">\(a_k = b_k\)</span> for all <span class="math notranslate nohighlight">\(k\)</span>. <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
+<p><strong>Example 6.3.1 (<span class="math notranslate nohighlight">\(\sqrt 2\)</span>).</strong> <span class="math notranslate nohighlight">\(\alpha_0 = \sqrt 2\)</span>, <span class="math notranslate nohighlight">\(a_0 = 1\)</span>; <span class="math notranslate nohighlight">\(\alpha_1 = \dfrac{1}{\sqrt 2 - 1} = \sqrt 2 + 1 \approx 2.414\)</span>, <span class="math notranslate nohighlight">\(a_1 = 2\)</span>; <span class="math notranslate nohighlight">\(\alpha_2 = \dfrac{1}{(\sqrt 2 + 1) - 2} = \dfrac{1}{\sqrt 2 - 1} = \sqrt 2 + 1 = \alpha_1\)</span>. The expansion repeats: <span class="math notranslate nohighlight">\(\sqrt 2 = [1; 2, 2, 2, \dots] = [1; \overline{2}]\)</span>. Convergents: <span class="math notranslate nohighlight">\(p\)</span>: <span class="math notranslate nohighlight">\(1, 3, 7, 17, 41, 99\)</span>; <span class="math notranslate nohighlight">\(q\)</span>: <span class="math notranslate nohighlight">\(1, 2, 5, 12, 29, 70\)</span>; so <span class="math notranslate nohighlight">\(\tfrac11, \tfrac32, \tfrac75, \tfrac{17}{12}, \tfrac{41}{29}, \tfrac{99}{70}\)</span>. Note <span class="math notranslate nohighlight">\(p_k^2 - 2q_k^2 = -1, 1, -1, 1, \dots\)</span> (for example <span class="math notranslate nohighlight">\(3^2 - 2\cdot 2^2 = 1\)</span>, <span class="math notranslate nohighlight">\(7^2 - 2\cdot 5^2 = -1\)</span>): the convergents of <span class="math notranslate nohighlight">\(\sqrt 2\)</span> solve a Pell equation (Lecture 7.5).</p>
+<p><strong>Example 6.3.2 (the golden ratio).</strong> <span class="math notranslate nohighlight">\(\varphi = \tfrac{1 + \sqrt 5}{2}\)</span> satisfies <span class="math notranslate nohighlight">\(\varphi = 1 + 1/\varphi\)</span>, so <span class="math notranslate nohighlight">\(\alpha_1 = 1/(\varphi - 1) = \varphi\)</span> and <span class="math notranslate nohighlight">\(\varphi = [1; 1, 1, 1, \dots]\)</span>. Convergents <span class="math notranslate nohighlight">\(1, 2, \tfrac32, \tfrac53, \tfrac85, \tfrac{13}{8}, \dots\)</span> are ratios of consecutive Fibonacci numbers <span class="math notranslate nohighlight">\(F_{k+2}/F_{k+1}\)</span>.</p>
+</section>
+<section id="periodic-expansions-and-quadratic-irrationals">
+<h2>6.3.3 Periodic expansions and quadratic irrationals<a class="headerlink" href="#periodic-expansions-and-quadratic-irrationals" title="Link to this heading">#</a></h2>
+<p>A <strong>quadratic irrational</strong> is an irrational root of <span class="math notranslate nohighlight">\(ax^2 + bx + c = 0\)</span> with integer coefficients, for example <span class="math notranslate nohighlight">\(\sqrt 2\)</span>, <span class="math notranslate nohighlight">\(\sqrt 3\)</span>, <span class="math notranslate nohighlight">\(\varphi\)</span>. An expansion is <strong>periodic</strong> if <span class="math notranslate nohighlight">\(a_{k+m} = a_k\)</span> for all <span class="math notranslate nohighlight">\(k \ge r\)</span> (some <span class="math notranslate nohighlight">\(r\)</span> and some period <span class="math notranslate nohighlight">\(m\)</span>), written <span class="math notranslate nohighlight">\([a_0; \dots, a_{r-1}, \overline{a_r, \dots, a_{r+m-1}}]\)</span>.</p>
+<div class="admonition-theorem-6-3-4-euler-periodic-rightarrow-quadratic-irrational admonition">
+<p class="admonition-title">Theorem 6.3.4 (Euler: periodic <span class="math notranslate nohighlight">\(\Rightarrow\)</span> quadratic irrational)</p>
+<p>If a continued fraction is periodic, its value is a quadratic irrational.</p>
+</div>
+<p><em>Two-column proof for a purely periodic expansion <span class="math notranslate nohighlight">\(x = [\overline{a_0; a_1, \dots, a_{m-1}}]\)</span>.</em></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><span class="math notranslate nohighlight">\(x = [a_0; a_1, \dots, a_{m-1}, x]\)</span></p></td>
+<td><p>The expansion repeats after <span class="math notranslate nohighlight">\(m\)</span> terms</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><span class="math notranslate nohighlight">\(x = \dfrac{xp_{m-1} + p_{m-2}}{xq_{m-1} + q_{m-2}}\)</span></p></td>
+<td><p>Theorem 6.2.2 with <span class="math notranslate nohighlight">\(t = x\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><span class="math notranslate nohighlight">\(q_{m-1}x^2 + (q_{m-2} - p_{m-1})x - p_{m-2} = 0\)</span></p></td>
+<td><p>Clear the denominator</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><span class="math notranslate nohighlight">\(q_{m-1} \ge 1\)</span>, so this is a genuine quadratic equation with integer coefficients</p></td>
+<td><p>Definition of <span class="math notranslate nohighlight">\(q_{m-1}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p><span class="math notranslate nohighlight">\(x\)</span> is irrational (Theorem 6.3.1) and a root of it, so a quadratic irrational</p></td>
+<td><p>Steps 3 and 4</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For an eventually periodic expansion <span class="math notranslate nohighlight">\(\alpha = [a_0; \dots, a_{r-1}, y]\)</span> with <span class="math notranslate nohighlight">\(y\)</span> purely periodic, <span class="math notranslate nohighlight">\(\alpha = (yp_{r-1} + p_{r-2})/(yq_{r-1} + q_{r-2})\)</span> is a quotient of expressions linear in the quadratic irrational <span class="math notranslate nohighlight">\(y\)</span>, hence again a quadratic irrational. The converse is <strong>Lagrange’s theorem</strong>: <em>the continued fraction of every quadratic irrational is eventually periodic.</em> We cite it (Burton, Chapter 15; Rosen, Section 10.4) and do not prove it here. For <span class="math notranslate nohighlight">\(\sqrt n\)</span> (<span class="math notranslate nohighlight">\(n\)</span> not a square) the expansion has the form <span class="math notranslate nohighlight">\([a_0; \overline{a_1, \dots, a_{m-1}, 2a_0}]\)</span> with the middle block a palindrome (cited, and verified by computer below).</p>
+<p><strong>Example 6.3.3.</strong> Evaluate <span class="math notranslate nohighlight">\(x = [\overline{3}] = [3; 3, 3, \dots]\)</span>. Then <span class="math notranslate nohighlight">\(x = 3 + 1/x\)</span>, so <span class="math notranslate nohighlight">\(x^2 - 3x - 1 = 0\)</span> and <span class="math notranslate nohighlight">\(x = \tfrac{3 + \sqrt{13}}{2} \approx 3.303\)</span>.</p>
+<p><strong>Example 6.3.4 (<span class="math notranslate nohighlight">\(\sqrt 3\)</span>).</strong> <span class="math notranslate nohighlight">\(\alpha_0 = \sqrt 3\)</span>, <span class="math notranslate nohighlight">\(a_0 = 1\)</span>; <span class="math notranslate nohighlight">\(\alpha_1 = \tfrac{1}{\sqrt 3 - 1} = \tfrac{\sqrt 3 + 1}{2} \approx 1.366\)</span>, <span class="math notranslate nohighlight">\(a_1 = 1\)</span>; <span class="math notranslate nohighlight">\(\alpha_2 = \tfrac{1}{\alpha_1 - 1} = \tfrac{2}{\sqrt 3 - 1} = \sqrt 3 + 1 \approx 2.732\)</span>, <span class="math notranslate nohighlight">\(a_2 = 2\)</span>; <span class="math notranslate nohighlight">\(\alpha_3 = \tfrac{1}{\sqrt 3 - 1} = \alpha_1\)</span>. So <span class="math notranslate nohighlight">\(\sqrt 3 = [1; \overline{1, 2}]\)</span> with the palindrome block <span class="math notranslate nohighlight">\(1\)</span> and last term <span class="math notranslate nohighlight">\(2 = 2a_0\)</span>.</p>
+</section>
+<section id="how-good-are-the-convergents">
+<h2>6.3.4 How good are the convergents?<a class="headerlink" href="#how-good-are-the-convergents" title="Link to this heading">#</a></h2>
+<p>From the error formula, since <span class="math notranslate nohighlight">\(q_{k+1} = a_{k+1}q_k + q_{k-1}\)</span>,
+$<span class="math notranslate nohighlight">\(q_k^2\left|\alpha - \frac{p_k}{q_k}\right| &lt; \frac{q_k}{q_{k+1}} \le \frac{1}{a_{k+1}}.\)</span><span class="math notranslate nohighlight">\(
+**A large partial quotient \)</span>a_{k+1}<span class="math notranslate nohighlight">\( makes the convergent \)</span>p_k/q_k<span class="math notranslate nohighlight">\( unusually accurate.** For \)</span>\pi = [3; 7, 15, 1, 292, \dots]<span class="math notranslate nohighlight">\( the convergent \)</span>\tfrac{355}{113} = c_3<span class="math notranslate nohighlight">\( is the one just *before* the large quotient \)</span>a_4 = 292<span class="math notranslate nohighlight">\(, so \)</span>q_3^2|\pi - c_3| &lt; 1/292 \approx 0.0034<span class="math notranslate nohighlight">\(. That is why \)</span>355/113<span class="math notranslate nohighlight">\( is such a good approximation of \)</span>\pi$.</p>
+<p>Two classical results, cited without proof (Burton, Chapter 15): <strong>(Legendre)</strong> if <span class="math notranslate nohighlight">\(|\alpha - p/q| &lt; 1/(2q^2)\)</span> then <span class="math notranslate nohighlight">\(p/q\)</span> is a convergent of <span class="math notranslate nohighlight">\(\alpha\)</span>; <strong>(Hurwitz)</strong> for every irrational <span class="math notranslate nohighlight">\(\alpha\)</span> there are infinitely many fractions <span class="math notranslate nohighlight">\(p/q\)</span> with <span class="math notranslate nohighlight">\(|\alpha - p/q| &lt; 1/(\sqrt 5\,q^2)\)</span>, and the constant <span class="math notranslate nohighlight">\(\sqrt 5\)</span> cannot be improved, because the golden ratio, whose partial quotients are all 1, is the number that is <em>hardest to approximate</em>.</p>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Thinking a periodic expansion means a rational number.</strong> Periodic continued fractions are <em>quadratic irrationals</em>. It is periodic <em>decimal</em> expansions that are rational (Lecture 6.4).</p>
+<p><strong>Treating <span class="math notranslate nohighlight">\([a_0; a_1, \dots]\)</span> as <span class="math notranslate nohighlight">\(a_0 + a_1 + \cdots\)</span>.</strong> Each term lives inside the previous one’s denominator.</p>
+<p><strong>Using the float value of <span class="math notranslate nohighlight">\(\alpha\)</span> for too many terms.</strong> The terms of <span class="math notranslate nohighlight">\(\pi\)</span> computed from a 16-digit float are wrong after about 12 terms; use exact or high-precision arithmetic.</p>
+<p><strong>Believing that the last quotient decides the quality.</strong> The quality of <span class="math notranslate nohighlight">\(p_k/q_k\)</span> is decided by the <em>next</em> quotient <span class="math notranslate nohighlight">\(a_{k+1}\)</span>.</p>
+<p><strong>Confusing <span class="math notranslate nohighlight">\(\alpha_k\)</span> and <span class="math notranslate nohighlight">\(a_k\)</span>.</strong> <span class="math notranslate nohighlight">\(a_k = \lfloor \alpha_k \rfloor\)</span> is an integer; <span class="math notranslate nohighlight">\(\alpha_k\)</span> is the complete (real) quotient.</p>
+</div>
+<p><strong>Quick Check 1.</strong> Find <span class="math notranslate nohighlight">\([\overline{1; 2}]\)</span> (the expansion <span class="math notranslate nohighlight">\([1; 2, 1, 2, \dots]\)</span>) as a quadratic irrational.</p>
+<p><strong>Quick Check 2.</strong> Why is <span class="math notranslate nohighlight">\([1; 1, 1, 1, \dots]\)</span> irrational?</p>
+<p><strong>Quick Check 3.</strong> What does a large partial quotient <span class="math notranslate nohighlight">\(a_{k+1}\)</span> tell you?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answers to Quick Checks</p>
+<p><strong>1.</strong> <span class="math notranslate nohighlight">\(x = 1 + \cfrac{1}{2 + \tfrac1x} = 1 + \dfrac{x}{2x + 1}\)</span>, so <span class="math notranslate nohighlight">\(x(2x + 1) = 2x + 1 + x\)</span>, i.e., <span class="math notranslate nohighlight">\(2x^2 - 2x - 1 = 0\)</span> and <span class="math notranslate nohighlight">\(x = \tfrac{1 + \sqrt 3}{2} \approx 1.366\)</span>.</p>
+<p><strong>2.</strong> It is an infinite continued fraction, so irrational by Theorem 6.3.1 (it equals the golden ratio).</p>
+<p><strong>3.</strong> That the convergent <span class="math notranslate nohighlight">\(p_k/q_k\)</span> is an unusually good approximation: <span class="math notranslate nohighlight">\(q_k^2|\alpha - p_k/q_k| &lt; 1/a_{k+1}\)</span>.</p>
+</div>
+</section>
+<section id="do-it-by-hand">
+<h2>6.3.5 Do it by hand<a class="headerlink" href="#do-it-by-hand" title="Link to this heading">#</a></h2>
+<p><strong>Example 6.3.5 (an irrational you can do exactly).</strong> Find the first terms of <span class="math notranslate nohighlight">\(\sqrt{7}\)</span>. <span class="math notranslate nohighlight">\(a_0 = 2\)</span> (<span class="math notranslate nohighlight">\(\sqrt 7 = 2.6458\)</span>). <span class="math notranslate nohighlight">\(\alpha_1 = \tfrac{1}{\sqrt 7 - 2} = \tfrac{\sqrt 7 + 2}{3} = 1.5486\)</span>, <span class="math notranslate nohighlight">\(a_1 = 1\)</span>. <span class="math notranslate nohighlight">\(\alpha_2 = \tfrac{1}{\alpha_1 - 1} = \tfrac{3}{\sqrt 7 - 1} = \tfrac{\sqrt 7 + 1}{2} = 1.8229\)</span>, <span class="math notranslate nohighlight">\(a_2 = 1\)</span>. <span class="math notranslate nohighlight">\(\alpha_3 = \tfrac{1}{\alpha_2 - 1} = \tfrac{2}{\sqrt 7 - 1} = \tfrac{\sqrt 7 + 1}{3} = 1.2153\)</span>, <span class="math notranslate nohighlight">\(a_3 = 1\)</span>. <span class="math notranslate nohighlight">\(\alpha_4 = \tfrac{3}{\sqrt 7 - 2} = \sqrt 7 + 2 = 4.6458\)</span>, <span class="math notranslate nohighlight">\(a_4 = 4\)</span>, and <span class="math notranslate nohighlight">\(\alpha_5 = \tfrac{1}{\sqrt 7 - 2} = \alpha_1\)</span>. So <span class="math notranslate nohighlight">\(\sqrt 7 = [2; \overline{1, 1, 1, 4}]\)</span> with <span class="math notranslate nohighlight">\(4 = 2a_0\)</span>.</p>
+<p><strong>Example 6.3.6 (approximating <span class="math notranslate nohighlight">\(\pi\)</span>).</strong> With <span class="math notranslate nohighlight">\(\pi = [3; 7, 15, 1, 292, \dots]\)</span>: <span class="math notranslate nohighlight">\(c_0 = 3\)</span>; <span class="math notranslate nohighlight">\(c_1 = 22/7\)</span>; <span class="math notranslate nohighlight">\(p_2 = 15\cdot 22 + 3 = 333\)</span>, <span class="math notranslate nohighlight">\(q_2 = 15\cdot 7 + 1 = 106\)</span>; <span class="math notranslate nohighlight">\(p_3 = 1\cdot 333 + 22 = 355\)</span>, <span class="math notranslate nohighlight">\(q_3 = 106 + 7 = 113\)</span>; <span class="math notranslate nohighlight">\(p_4 = 292\cdot 355 + 333 = 103993\)</span>, <span class="math notranslate nohighlight">\(q_4 = 292\cdot 113 + 106 = 33102\)</span>. So the convergents are <span class="math notranslate nohighlight">\(3, \tfrac{22}{7}, \tfrac{333}{106}, \tfrac{355}{113}, \tfrac{103993}{33102}\)</span>. The error of <span class="math notranslate nohighlight">\(355/113\)</span> is about <span class="math notranslate nohighlight">\(2.7\times 10^{-7}\)</span>, close to the bound <span class="math notranslate nohighlight">\(1/(q_3q_4) = 1/(113\cdot 33102) = 2.67\times 10^{-7}\)</span>.</p>
+<p><strong>Example 6.3.7 (from the error formula).</strong> For the golden ratio all <span class="math notranslate nohighlight">\(a_k = 1\)</span>, so <span class="math notranslate nohighlight">\(q_k^2|\varphi - p_k/q_k| \to 1/\sqrt 5 \approx 0.447\)</span>: no convergent of <span class="math notranslate nohighlight">\(\varphi\)</span> is better than the bound <span class="math notranslate nohighlight">\(1/(\sqrt 5q^2)\)</span> of Hurwitz.</p>
+</section>
+<section id="counterexamples-and-flawed-proofs">
+<h2>6.3.6 Counterexamples and flawed proofs<a class="headerlink" href="#counterexamples-and-flawed-proofs" title="Link to this heading">#</a></h2>
+<div class="admonition-where-is-the-error admonition">
+<p class="admonition-title">Where is the error?</p>
+<p>A student argues: <em>“<span class="math notranslate nohighlight">\([1; 2, 2, 2, \dots]\)</span> is a periodic continued fraction, so it is a rational number, because periodic expansions are rational.”</em></p>
+<p><strong>What is wrong?</strong> Periodic <em>decimal</em> expansions are rational; periodic <em>continued fraction</em> expansions are quadratic irrationals. <span class="math notranslate nohighlight">\([1; \overline{2}] = \sqrt 2\)</span> is irrational (Theorem 6.3.1: every infinite continued fraction is irrational).</p>
+</div>
+<p><strong>Is it true?</strong> “Every convergent <span class="math notranslate nohighlight">\(p_k/q_k\)</span> of <span class="math notranslate nohighlight">\(\alpha\)</span> satisfies <span class="math notranslate nohighlight">\(|\alpha - p_k/q_k| &lt; 1/q_k^2\)</span>.” True (Theorem 6.3.2).</p>
+<p><strong>Is it true?</strong> “If <span class="math notranslate nohighlight">\(p/q\)</span> satisfies <span class="math notranslate nohighlight">\(|\alpha - p/q| &lt; 1/q^2\)</span> then <span class="math notranslate nohighlight">\(p/q\)</span> is a convergent of <span class="math notranslate nohighlight">\(\alpha\)</span>.” False in general. Take <span class="math notranslate nohighlight">\(\alpha = \sqrt 2\)</span> and <span class="math notranslate nohighlight">\(p/q = 4/3\)</span>: <span class="math notranslate nohighlight">\(|\sqrt 2 - 4/3| = 0.0809 &lt; 1/9 = 0.111\)</span>, but the convergents of <span class="math notranslate nohighlight">\(\sqrt 2\)</span> are <span class="math notranslate nohighlight">\(1, 3/2, 7/5, \dots\)</span> and <span class="math notranslate nohighlight">\(4/3\)</span> is not one of them. (Legendre’s theorem needs the stronger bound <span class="math notranslate nohighlight">\(1/(2q^2)\)</span>.)</p>
+</section>
+<section id="now-do-it-in-python">
+<h2>6.3.7 Now do it in Python<a class="headerlink" href="#now-do-it-in-python" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fractions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Fraction</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">isqrt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">convergents_from_terms</span><span class="p">(</span><span class="n">terms</span><span class="p">):</span>
+    <span class="n">p_prev</span><span class="p">,</span> <span class="n">q_prev</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">q</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">terms</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="mi">1</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">[(</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">)]</span>
+    <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">terms</span><span class="p">[</span><span class="mi">1</span><span class="p">:]:</span>
+        <span class="n">p_prev</span><span class="p">,</span> <span class="n">q_prev</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">q</span> <span class="o">=</span> <span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">a</span> <span class="o">*</span> <span class="n">p</span> <span class="o">+</span> <span class="n">p_prev</span><span class="p">,</span> <span class="n">a</span> <span class="o">*</span> <span class="n">q</span> <span class="o">+</span> <span class="n">q_prev</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">out</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">cf_of_fraction</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">nterms</span><span class="p">):</span>
+    <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">numerator</span><span class="p">,</span> <span class="n">x</span><span class="o">.</span><span class="n">denominator</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">while</span> <span class="n">b</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">nterms</span><span class="p">:</span>
+        <span class="n">q</span><span class="p">,</span> <span class="n">r</span> <span class="o">=</span> <span class="nb">divmod</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">);</span> <span class="n">t</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">q</span><span class="p">);</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">b</span><span class="p">,</span> <span class="n">r</span>
+    <span class="k">return</span> <span class="n">t</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">sqrt_cf</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">nterms</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Continued fraction of sqrt(n), n not a square, by the exact integer algorithm."""</span>
+    <span class="n">a0</span> <span class="o">=</span> <span class="n">isqrt</span><span class="p">(</span><span class="n">n</span><span class="p">);</span> <span class="n">m</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">a0</span><span class="p">;</span> <span class="n">t</span> <span class="o">=</span> <span class="p">[</span><span class="n">a0</span><span class="p">]</span>
+    <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">nterms</span><span class="p">:</span>
+        <span class="n">m</span> <span class="o">=</span> <span class="n">d</span> <span class="o">*</span> <span class="n">a</span> <span class="o">-</span> <span class="n">m</span><span class="p">;</span> <span class="n">d</span> <span class="o">=</span> <span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="n">m</span> <span class="o">*</span> <span class="n">m</span><span class="p">)</span> <span class="o">//</span> <span class="n">d</span><span class="p">;</span> <span class="n">a</span> <span class="o">=</span> <span class="p">(</span><span class="n">a0</span> <span class="o">+</span> <span class="n">m</span><span class="p">)</span> <span class="o">//</span> <span class="n">d</span><span class="p">;</span> <span class="n">t</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">t</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"sqrt2:"</span><span class="p">,</span> <span class="n">sqrt_cf</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="s2">"| sqrt3:"</span><span class="p">,</span> <span class="n">sqrt_cf</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="s2">"| sqrt7:"</span><span class="p">,</span> <span class="n">sqrt_cf</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
+<span class="n">cv</span> <span class="o">=</span> <span class="n">convergents_from_terms</span><span class="p">(</span><span class="n">sqrt_cf</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"convergents of sqrt2:"</span><span class="p">,</span> <span class="n">cv</span><span class="p">,</span> <span class="s2">"| p^2 - 2q^2:"</span><span class="p">,</span> <span class="p">[</span><span class="n">p</span> <span class="o">*</span> <span class="n">p</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">q</span> <span class="o">*</span> <span class="n">q</span> <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">cv</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"golden ratio [1;1,1,...] convergents:"</span><span class="p">,</span> <span class="n">convergents_from_terms</span><span class="p">([</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="mi">10</span><span class="p">))</span>
+
+<span class="c1"># period structure of sqrt(n) for non-squares n &lt;= 100: palindrome and last term 2*a0</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">period</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">sqrt_cf</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="mi">400</span><span class="p">);</span> <span class="n">a0</span> <span class="o">=</span> <span class="n">t</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">399</span><span class="p">)</span> <span class="k">if</span> <span class="n">t</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">==</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">a0</span><span class="p">)</span>      <span class="c1"># the first 2*a0 closes the period</span>
+    <span class="k">return</span> <span class="n">t</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="n">m</span><span class="p">],</span> <span class="n">m</span>
+<span class="n">ok_pal</span> <span class="o">=</span> <span class="n">ok_last</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">cnt</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">maxper</span> <span class="o">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">101</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">isqrt</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">==</span> <span class="n">n</span><span class="p">:</span> <span class="k">continue</span>
+    <span class="n">blk</span><span class="p">,</span> <span class="n">m</span> <span class="o">=</span> <span class="n">period</span><span class="p">(</span><span class="n">n</span><span class="p">);</span> <span class="n">cnt</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="n">ok_pal</span> <span class="o">+=</span> <span class="n">blk</span> <span class="o">==</span> <span class="n">blk</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">];</span> <span class="n">ok_last</span> <span class="o">+=</span> <span class="kc">True</span>
+    <span class="n">maxper</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">maxper</span><span class="p">,</span> <span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"non-square n &lt;= 100:"</span><span class="p">,</span> <span class="n">cnt</span><span class="p">,</span> <span class="s2">"| middle block is a palindrome for"</span><span class="p">,</span> <span class="n">ok_pal</span><span class="p">,</span> <span class="s2">"| longest period:"</span><span class="p">,</span> <span class="n">maxper</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"at n ="</span><span class="p">,</span> <span class="n">maxper</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+
+<span class="c1"># pi and e to high precision (exact integers), then continued fractions</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">arctan_inv</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">scale</span><span class="p">):</span>                     <span class="c1"># arctan(1/x) * scale, integer arithmetic</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="n">term</span> <span class="o">=</span> <span class="n">scale</span> <span class="o">//</span> <span class="n">x</span><span class="p">;</span> <span class="n">k</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">x2</span> <span class="o">=</span> <span class="n">x</span> <span class="o">*</span> <span class="n">x</span>
+    <span class="k">while</span> <span class="n">term</span><span class="p">:</span>
+        <span class="n">term</span> <span class="o">//=</span> <span class="n">x2</span><span class="p">;</span> <span class="n">k</span> <span class="o">+=</span> <span class="mi">2</span>
+        <span class="n">total</span> <span class="o">+=</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">**</span> <span class="p">(</span><span class="n">k</span> <span class="o">//</span> <span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">term</span> <span class="o">//</span> <span class="n">k</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">total</span>
+<span class="n">S</span> <span class="o">=</span> <span class="mi">10</span> <span class="o">**</span> <span class="mi">80</span>
+<span class="n">pi_S</span> <span class="o">=</span> <span class="mi">4</span> <span class="o">*</span> <span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">arctan_inv</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">S</span><span class="p">)</span> <span class="o">-</span> <span class="n">arctan_inv</span><span class="p">(</span><span class="mi">239</span><span class="p">,</span> <span class="n">S</span><span class="p">))</span>
+<span class="n">pi_frac</span> <span class="o">=</span> <span class="n">Fraction</span><span class="p">(</span><span class="n">pi_S</span><span class="p">,</span> <span class="n">S</span><span class="p">)</span>
+<span class="n">e_frac</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">Fraction</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">factorial</span><span class="p">(</span><span class="n">k</span><span class="p">))</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">70</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"pi  :"</span><span class="p">,</span> <span class="n">cf_of_fraction</span><span class="p">(</span><span class="n">pi_frac</span><span class="p">,</span> <span class="mi">22</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"e   :"</span><span class="p">,</span> <span class="n">cf_of_fraction</span><span class="p">(</span><span class="n">e_frac</span><span class="p">,</span> <span class="mi">22</span><span class="p">))</span>
+<span class="n">cvp</span> <span class="o">=</span> <span class="n">convergents_from_terms</span><span class="p">(</span><span class="n">cf_of_fraction</span><span class="p">(</span><span class="n">pi_frac</span><span class="p">,</span> <span class="mi">12</span><span class="p">))</span>
+<span class="n">rows</span> <span class="o">=</span> <span class="p">[(</span><span class="n">k</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">pi_frac</span> <span class="o">-</span> <span class="n">Fraction</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">))),</span> <span class="n">q</span> <span class="o">*</span> <span class="n">q</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">pi_frac</span> <span class="o">-</span> <span class="n">Fraction</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">))))</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">cvp</span><span class="p">)]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"k"</span><span class="p">,</span> <span class="s2">"p_k"</span><span class="p">,</span> <span class="s2">"q_k"</span><span class="p">,</span> <span class="s2">"error"</span><span class="p">,</span> <span class="s2">"q_k^2 * error"</span><span class="p">])</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">float_format</span><span class="o">=</span><span class="k">lambda</span> <span class="n">v</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2">.3g</span><span class="si">}</span><span class="s2">"</span><span class="p">))</span>
+
+<span class="c1"># error bound for 500 random irrationals (high-precision quadratic irrationals sqrt(n))</span>
+<span class="n">viol</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">tot</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">502</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">isqrt</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">==</span> <span class="n">n</span><span class="p">:</span> <span class="k">continue</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">sqrt_cf</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="mi">12</span><span class="p">);</span> <span class="n">c</span> <span class="o">=</span> <span class="n">convergents_from_terms</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+    <span class="n">big</span> <span class="o">=</span> <span class="n">isqrt</span><span class="p">(</span><span class="n">n</span> <span class="o">*</span> <span class="mi">10</span> <span class="o">**</span> <span class="mi">80</span><span class="p">)</span> <span class="p">;</span> <span class="n">x</span> <span class="o">=</span> <span class="n">Fraction</span><span class="p">(</span><span class="n">big</span><span class="p">,</span> <span class="mi">10</span> <span class="o">**</span> <span class="mi">40</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">tot</span> <span class="o">+=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">viol</span> <span class="o">+=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">Fraction</span><span class="p">(</span><span class="o">*</span><span class="n">c</span><span class="p">[</span><span class="n">k</span><span class="p">]))</span> <span class="o">&gt;=</span> <span class="n">Fraction</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">c</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">c</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"sqrt(n) convergents checked:"</span><span class="p">,</span> <span class="n">tot</span><span class="p">,</span> <span class="s2">"| violations of |x - p_k/q_k| &lt; 1/(q_k q_{k+1}):"</span><span class="p">,</span> <span class="n">viol</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The output reproduces the hand work: <span class="math notranslate nohighlight">\(\sqrt 2 = [1; \overline 2]\)</span> with <span class="math notranslate nohighlight">\(p_k^2 - 2q_k^2\)</span> alternating <span class="math notranslate nohighlight">\(-1, 1\)</span>; <span class="math notranslate nohighlight">\(\sqrt 3 = [1; \overline{1, 2}]\)</span>; <span class="math notranslate nohighlight">\(\sqrt 7 = [2; \overline{1, 1, 1, 4}]\)</span>; the golden ratio’s convergents are Fibonacci ratios; the continued fraction of <span class="math notranslate nohighlight">\(\pi\)</span> begins <span class="math notranslate nohighlight">\(3, 7, 15, 1, 292\)</span> and that of <span class="math notranslate nohighlight">\(e\)</span> begins <span class="math notranslate nohighlight">\(2, 1, 2, 1, 1, 4, 1, 1, 6\)</span> (Euler’s pattern <span class="math notranslate nohighlight">\(2, \overline{1, 2k, 1}\)</span>, quoted and checked here only for the terms shown); the table shows that <span class="math notranslate nohighlight">\(q_k^2\cdot\text{error}\)</span> is smallest just before a large partial quotient (about <span class="math notranslate nohighlight">\(0.0034 \le 1/292\)</span> for <span class="math notranslate nohighlight">\(355/113\)</span>); and the structural facts about <span class="math notranslate nohighlight">\(\sqrt n\)</span> (palindromic block, last term <span class="math notranslate nohighlight">\(2a_0\)</span>) hold for every non-square <span class="math notranslate nohighlight">\(n \le 100\)</span>.</p>
+</section>
+<section id="data-science-connection">
+<h2>6.3.8 Data science connection<a class="headerlink" href="#data-science-connection" title="Link to this heading">#</a></h2>
+<p><strong>Even coverage: the golden ratio, Weyl sequences, and Fibonacci hashing.</strong> Take points <span class="math notranslate nohighlight">\(x_k = \{k\alpha\}\)</span> (fractional part), <span class="math notranslate nohighlight">\(k = 1, 2, \dots, N\)</span>. Such a <strong>Weyl sequence</strong> is used for low-discrepancy (quasi-random) sampling and for multiplicative hashing, since the bucket of key <span class="math notranslate nohighlight">\(k\)</span> is <span class="math notranslate nohighlight">\(\lfloor m\{k\alpha\}\rfloor\)</span>. How evenly do the <span class="math notranslate nohighlight">\(N\)</span> points cover <span class="math notranslate nohighlight">\([0, 1)\)</span> for different <span class="math notranslate nohighlight">\(\alpha\)</span>? The <strong>Three-Gap Theorem</strong> (a conjecture of Steinhaus, proved in the 1950s; cited here from memory without verifying the attribution, and not proved) says the gaps between consecutive points take at most three distinct lengths, and the continued fraction of <span class="math notranslate nohighlight">\(\alpha\)</span> controls them: when the partial quotients are small, the points are spread almost perfectly evenly; a large partial quotient creates a bad stretch of <span class="math notranslate nohighlight">\(N\)</span> values near the denominators <span class="math notranslate nohighlight">\(q_k\)</span>.</p>
+<p>We measure the largest gap, multiplied by <span class="math notranslate nohighlight">\(N\)</span> (a perfectly even spread would give <span class="math notranslate nohighlight">\(1\)</span>), for several <span class="math notranslate nohighlight">\(\alpha\)</span>: the golden ratio <span class="math notranslate nohighlight">\([0; \overline 1]\)</span>, <span class="math notranslate nohighlight">\(\sqrt 2 - 1 = [0; \overline 2]\)</span>, <span class="math notranslate nohighlight">\(e - 2 = [0; 1, 2, 1, 1, 4, \dots]\)</span> (partial quotients grow slowly), <span class="math notranslate nohighlight">\(\pi - 3 = [0; 7, 15, 1, 292, \dots]\)</span>, and the rational <span class="math notranslate nohighlight">\(1/7\)</span>.</p>
+<p>We also run a hashing experiment: put the 10,000 sequential keys <span class="math notranslate nohighlight">\(0, \dots, 9999\)</span> into 1,024 buckets with <span class="math notranslate nohighlight">\(h(k) = \lfloor 1024\{k\alpha\}\rfloor\)</span> computed in integer arithmetic as <code class="docutils literal notranslate"><span class="pre">((k</span> <span class="pre">*</span> <span class="pre">A)</span> <span class="pre">mod</span> <span class="pre">2**64)</span> <span class="pre">&gt;&gt;</span> <span class="pre">54</span></code> with <span class="math notranslate nohighlight">\(A = \lfloor \alpha\cdot 2^{64}\rfloor\)</span>. The ideal load is <span class="math notranslate nohighlight">\(10000/1024 \approx 9.77\)</span> keys per bucket. We compare the largest bucket and the number of empty buckets with the results for a random hash function. Finally, we check that the constant used in Lecture 5.2, <span class="math notranslate nohighlight">\(A = \)</span> <code class="docutils literal notranslate"><span class="pre">0x9E3779B97F4A7C15</span></code>, is <span class="math notranslate nohighlight">\(\lfloor 2^{64}/\varphi \rfloor\)</span>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">alphas</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"golden: [0;1,1,1,...]"</span><span class="p">:</span> <span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"sqrt2-1: [0;2,2,2,...]"</span><span class="p">:</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span>
+          <span class="s2">"e-2: [0;1,2,1,1,4,...]"</span><span class="p">:</span> <span class="n">math</span><span class="o">.</span><span class="n">e</span> <span class="o">-</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"pi-3: [0;7,15,1,292,...]"</span><span class="p">:</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">-</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"1/7 (rational)"</span><span class="p">:</span> <span class="mi">1</span> <span class="o">/</span> <span class="mi">7</span><span class="p">}</span>
+<span class="n">Ns</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">2001</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+<span class="n">gapcurve</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">alphas</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">vals</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">N</span> <span class="ow">in</span> <span class="n">Ns</span><span class="p">:</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">N</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">a</span><span class="p">)</span> <span class="o">%</span> <span class="mf">1.0</span><span class="p">)</span>
+        <span class="n">g</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">x</span><span class="p">,</span> <span class="p">[</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]]))</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+        <span class="n">vals</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">N</span> <span class="o">*</span> <span class="n">g</span><span class="p">)</span>
+    <span class="n">gapcurve</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">vals</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">({</span><span class="n">k</span><span class="p">:</span> <span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">[[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">24</span><span class="p">,</span> <span class="mi">49</span><span class="p">,</span> <span class="mi">99</span><span class="p">]][</span><span class="mi">0</span><span class="p">]),</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">[[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">24</span><span class="p">,</span> <span class="mi">49</span><span class="p">,</span> <span class="mi">99</span><span class="p">]][</span><span class="mi">1</span><span class="p">]),</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">[[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">24</span><span class="p">,</span> <span class="mi">49</span><span class="p">,</span> <span class="mi">99</span><span class="p">]][</span><span class="mi">2</span><span class="p">]),</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">[[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">24</span><span class="p">,</span> <span class="mi">49</span><span class="p">,</span> <span class="mi">99</span><span class="p">]][</span><span class="mi">3</span><span class="p">]),</span> <span class="mi">2</span><span class="p">))</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">gapcurve</span><span class="o">.</span><span class="n">items</span><span class="p">()},</span> <span class="s2">"&lt;- N * max gap at N = 120, 520, 1020, 2000"</span><span class="p">)</span>
+
+<span class="c1"># Fibonacci hashing: is the constant floor(2^64 / phi)?</span>
+<span class="n">s5</span> <span class="o">=</span> <span class="n">isqrt</span><span class="p">(</span><span class="mi">5</span> <span class="o">&lt;&lt;</span> <span class="mi">128</span><span class="p">)</span>                                   <span class="c1"># floor(sqrt(5) * 2^64)</span>
+<span class="n">A_phi</span> <span class="o">=</span> <span class="p">(</span><span class="n">s5</span> <span class="o">-</span> <span class="p">(</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="mi">64</span><span class="p">))</span> <span class="o">&gt;&gt;</span> <span class="mi">1</span>                          <span class="c1"># floor(2^64 (sqrt5 - 1)/2) = floor(2^64 / phi)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"floor(2^64/phi) ="</span><span class="p">,</span> <span class="nb">hex</span><span class="p">(</span><span class="n">A_phi</span><span class="p">),</span> <span class="s2">"| equals 0x9E3779B97F4A7C15:"</span><span class="p">,</span> <span class="n">A_phi</span> <span class="o">==</span> <span class="mh">0x9E3779B97F4A7C15</span><span class="p">)</span>
+
+<span class="n">keys</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">10000</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint64</span><span class="p">)</span>
+<span class="n">MASK</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="mi">64</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">bucket_stats</span><span class="p">(</span><span class="n">A</span><span class="p">):</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="p">[((</span><span class="nb">int</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="o">*</span> <span class="n">A</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">MASK</span><span class="p">)</span> <span class="o">&gt;&gt;</span> <span class="mi">54</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">]</span>
+    <span class="n">cnt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">minlength</span><span class="o">=</span><span class="mi">1024</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">cnt</span><span class="o">.</span><span class="n">max</span><span class="p">()),</span> <span class="nb">int</span><span class="p">((</span><span class="n">cnt</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="n">cands</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"golden ratio"</span><span class="p">:</span> <span class="n">A_phi</span><span class="p">,</span> <span class="s2">"sqrt2 - 1"</span><span class="p">:</span> <span class="nb">int</span><span class="p">((</span><span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="mi">2</span><span class="o">**</span><span class="mi">64</span><span class="p">)</span> <span class="o">|</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"pi - 3"</span><span class="p">:</span> <span class="nb">int</span><span class="p">((</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">-</span> <span class="mi">3</span><span class="p">)</span> <span class="o">*</span> <span class="mi">2</span><span class="o">**</span><span class="mi">64</span><span class="p">)</span> <span class="o">|</span> <span class="mi">1</span><span class="p">,</span>
+         <span class="s2">"1/7"</span><span class="p">:</span> <span class="p">(</span><span class="mi">2</span><span class="o">**</span><span class="mi">64</span> <span class="o">//</span> <span class="mi">7</span><span class="p">)</span> <span class="o">|</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"near 1/1024"</span><span class="p">:</span> <span class="p">((</span><span class="mi">2</span><span class="o">**</span><span class="mi">64</span> <span class="o">//</span> <span class="mi">1024</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">|</span> <span class="mi">1</span><span class="p">}</span>
+<span class="n">res</span> <span class="o">=</span> <span class="p">{</span><span class="n">n</span><span class="p">:</span> <span class="n">bucket_stats</span><span class="p">(</span><span class="n">A</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">A</span> <span class="ow">in</span> <span class="n">cands</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+<span class="n">rg</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">6303</span><span class="p">)</span>
+<span class="n">rand_max</span> <span class="o">=</span> <span class="p">[];</span> <span class="n">rand_empty</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">200</span><span class="p">):</span>
+    <span class="n">cnt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">rg</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1024</span><span class="p">,</span> <span class="mi">10000</span><span class="p">),</span> <span class="n">minlength</span><span class="o">=</span><span class="mi">1024</span><span class="p">)</span>
+    <span class="n">rand_max</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">cnt</span><span class="o">.</span><span class="n">max</span><span class="p">());</span> <span class="n">rand_empty</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">cnt</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"bucket loads (10,000 sequential keys, 1,024 buckets): ideal 9.77"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="p">(</span><span class="n">mx</span><span class="p">,</span> <span class="n">em</span><span class="p">)</span> <span class="ow">in</span> <span class="n">res</span><span class="o">.</span><span class="n">items</span><span class="p">():</span> <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">n</span><span class="si">:</span><span class="s2">16s</span><span class="si">}</span><span class="s2"> max bucket </span><span class="si">{</span><span class="n">mx</span><span class="si">:</span><span class="s2">4d</span><span class="si">}</span><span class="s2">  empty buckets </span><span class="si">{</span><span class="n">em</span><span class="si">:</span><span class="s2">4d</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  random hash (mean of 200 runs)  max bucket </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">rand_max</span><span class="p">)</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">  empty buckets </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">rand_empty</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">))</span>
+<span class="k">for</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">v</span><span class="p">),</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">gapcurve</span><span class="o">.</span><span class="n">items</span><span class="p">(),</span> <span class="p">[</span><span class="s2">"#C44E52"</span><span class="p">,</span> <span class="s2">"#DD8452"</span><span class="p">,</span> <span class="s2">"#55A868"</span><span class="p">,</span> <span class="s2">"#4C72B0"</span><span class="p">,</span> <span class="s2">"#8172B3"</span><span class="p">]):</span>
+    <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">Ns</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">c</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.2</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_yscale</span><span class="p">(</span><span class="s2">"log"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"number of points N"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"N x (largest gap)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">7</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Small partial quotients: even coverage"</span><span class="p">)</span>
+<span class="n">names</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span> <span class="o">+</span> <span class="p">[</span><span class="s2">"random hash"</span><span class="p">]</span>
+<span class="n">mxs</span> <span class="o">=</span> <span class="p">[</span><span class="n">res</span><span class="p">[</span><span class="n">n</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">res</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">rand_max</span><span class="p">))]</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">)),</span> <span class="n">mxs</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="p">[</span><span class="s2">"#C44E52"</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="s2">"#999999"</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">)</span> <span class="o">-</span> <span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="p">[</span><span class="s2">"#4C72B0"</span><span class="p">])</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">10000</span> <span class="o">/</span> <span class="mi">1024</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"ideal load 9.77"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">)));</span> <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xticklabels</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">rotation</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"right"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_yscale</span><span class="p">(</span><span class="s2">"log"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"largest bucket (log scale)"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Sequential keys, 1,024 buckets"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span> <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"../figures/fig_6_3_golden.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">130</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><img alt="Figure 6.3" src="../_images/fig_6_3_golden.png" /></p>
+<p><em>Figure 6.3. Left: <span class="math notranslate nohighlight">\(N\)</span> times the largest gap between the points <span class="math notranslate nohighlight">\(\{k\alpha\}\)</span>, <span class="math notranslate nohighlight">\(k \le N\)</span>, for five numbers (log scale; 1 would be perfect). Right: the largest bucket when 10,000 sequential keys are hashed into 1,024 buckets with a multiplicative hash using different constants.</em></p>
+<p><strong>Reading the result.</strong> (Computed numbers; keys are simulated sequential integers.) See the printed output for the exact values. The three numbers whose partial quotients stay small (the golden ratio, <span class="math notranslate nohighlight">\(\sqrt 2 - 1\)</span>, and <span class="math notranslate nohighlight">\(e - 2\)</span> whose quotients grow only slowly) keep <span class="math notranslate nohighlight">\(N\)</span> times the largest gap below about 3 for every <span class="math notranslate nohighlight">\(N\)</span> tested (and near 1 to 2 for most), while <span class="math notranslate nohighlight">\(\pi - 3\)</span> and <span class="math notranslate nohighlight">\(1/7\)</span> drift upward as <span class="math notranslate nohighlight">\(N\)</span> grows, which is the effect of the large partial quotient 292 and of the finite expansion <span class="math notranslate nohighlight">\([0; 7]\)</span>. In the hash experiment (10,000 sequential keys, 1,024 buckets, ideal load 9.77) the golden-ratio constant and the constant from <span class="math notranslate nohighlight">\(\sqrt 2 - 1\)</span> both give a largest bucket of 11 with no empty bucket, while a random hash function gives a largest bucket of about 21.2 and 0.05 empty buckets on average (mean of 200 runs). The constant from <span class="math notranslate nohighlight">\(\pi - 3\)</span> is much worse (largest bucket 33, 606 empty buckets), and the constant near <span class="math notranslate nohighlight">\(1/7\)</span> is a disaster (largest bucket 1,429, 1,017 of the 1,024 buckets empty). The constant near <span class="math notranslate nohighlight">\(1/1024\)</span> gives a largest bucket of 10 only because it acts almost like the map <span class="math notranslate nohighlight">\(k \mapsto k \bmod 1024\)</span>; that is perfect for <em>sequential</em> keys but sends all multiples of 1024 to the same bucket (Exercise 20). The conclusion, with a caveat (an opinion supported by this experiment): multiplicative hashing with the golden constant is excellent for <em>sequential</em> or <em>evenly spaced</em> keys, but it is a deterministic structure, so an adversary who knows the constant can choose keys that collide, and it should not be used where keys can be chosen maliciously.</p>
+<p><strong>Looking ahead.</strong> Lecture 6.4 turns to the decimal (and binary) expansion of a rational number. Its period is the order of 10 (or 2) modulo the denominator, and it connects the expansions of fractions with the primitive roots of Lecture 6.5.</p>
+</section>
+<section id="exercises">
+<h2>6.3.9 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Write <span class="math notranslate nohighlight">\(\varphi = [1; 1, 1, \dots]\)</span> and find its first four convergents.</p></li>
+<li><p>Evaluate <span class="math notranslate nohighlight">\([\overline{2}] = [2; 2, 2, \dots]\)</span>.</p></li>
+<li><p>True or false: every periodic continued fraction represents a rational number.</p></li>
+<li><p>Which convergent of <span class="math notranslate nohighlight">\(\pi\)</span> is <span class="math notranslate nohighlight">\(355/113\)</span>?</p></li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="5">
+<li><p>Find the continued fraction of <span class="math notranslate nohighlight">\(\sqrt 5\)</span> and of <span class="math notranslate nohighlight">\(\sqrt{10}\)</span> by hand (first four terms).</p></li>
+<li><p>Evaluate <span class="math notranslate nohighlight">\([\overline{1; 3}]\)</span> as a quadratic irrational.</p></li>
+<li><p>Compute the first five convergents of <span class="math notranslate nohighlight">\(e = [2; 1, 2, 1, 1, 4, 1, 1, 6, \dots]\)</span> and compare with <span class="math notranslate nohighlight">\(e = 2.71828\ldots\)</span>.</p></li>
+<li><p>For <span class="math notranslate nohighlight">\(\sqrt 3 = [1; \overline{1, 2}]\)</span> find the convergents up to <span class="math notranslate nohighlight">\(k = 5\)</span> and the values <span class="math notranslate nohighlight">\(p_k^2 - 3q_k^2\)</span>.</p></li>
+</ol>
+</section>
+<section id="intermediate-practice">
+<h3>Intermediate Practice<a class="headerlink" href="#intermediate-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="9">
+<li><p>Prove, as a two-column proof, that the continued fraction of an irrational <span class="math notranslate nohighlight">\(\alpha &gt; 1\)</span> and of <span class="math notranslate nohighlight">\(1/\alpha\)</span> are related by <span class="math notranslate nohighlight">\(\alpha = [a_0; a_1, \dots] \iff 1/\alpha = [0; a_0, a_1, \dots]\)</span>.</p></li>
+<li><p>Prove that <span class="math notranslate nohighlight">\(q_k^2|\alpha - p_k/q_k| &lt; 1/a_{k+1}\)</span>.</p></li>
+<li><p>Prove that the expansion of <span class="math notranslate nohighlight">\(\alpha\)</span> and of <span class="math notranslate nohighlight">\(\alpha + n\)</span> (<span class="math notranslate nohighlight">\(n\)</span> an integer) differ only in <span class="math notranslate nohighlight">\(a_0\)</span>.</p></li>
+<li><p>Prove that if <span class="math notranslate nohighlight">\(x = [\overline{a}]\)</span> (<span class="math notranslate nohighlight">\(a\)</span> a positive integer), then <span class="math notranslate nohighlight">\(x = \dfrac{a + \sqrt{a^2 + 4}}{2}\)</span>.</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="13">
+<li><p><strong>Valid or invalid?</strong> “Since <span class="math notranslate nohighlight">\([1; 2, 2, 2, \dots]\)</span> repeats, it equals a fraction.” Decide, and state what the periodicity shows.</p></li>
+<li><p><strong>Is it true?</strong> “If <span class="math notranslate nohighlight">\(|\alpha - p/q| &lt; 1/q^2\)</span> then <span class="math notranslate nohighlight">\(p/q\)</span> is a convergent.” Use <span class="math notranslate nohighlight">\(\alpha = \sqrt 2\)</span>, <span class="math notranslate nohighlight">\(p/q = 4/3\)</span>.</p></li>
+<li><p><strong>Counterexample or proof?</strong> “Two different irrational numbers cannot have the same convergents <span class="math notranslate nohighlight">\(c_0, c_1, c_2, c_3\)</span>.” Decide, and give an example if false.</p></li>
+<li><p><strong>Where is the error?</strong> “<span class="math notranslate nohighlight">\(\pi = [3; 7, 15, 1, 292]\)</span> is a finite continued fraction, so <span class="math notranslate nohighlight">\(\pi\)</span> is rational.” Find the error.</p></li>
+</ol>
+</section>
+<section id="python-practice">
+<h3>Python Practice<a class="headerlink" href="#python-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="17">
+<li><p>Compute the first 30 terms of <span class="math notranslate nohighlight">\(\varphi\)</span>, <span class="math notranslate nohighlight">\(\sqrt 2\)</span>, <span class="math notranslate nohighlight">\(\sqrt{23}\)</span>, and <span class="math notranslate nohighlight">\(\pi\)</span> and plot the partial quotients.</p></li>
+<li><p>Verify numerically that <span class="math notranslate nohighlight">\(q_k^2|\alpha - p_k/q_k| \to 1/\sqrt 5\)</span> for the golden ratio.</p></li>
+<li><p>Compute <span class="math notranslate nohighlight">\(N\cdot\text{(largest gap)}\)</span> at <span class="math notranslate nohighlight">\(N = 1, \dots, 3000\)</span> for <span class="math notranslate nohighlight">\(\alpha = \sqrt 3 - 1 = [0; \overline{1, 2}]\)</span> and compare with the golden ratio.</p></li>
+<li><p>For 10,000 keys of the form <span class="math notranslate nohighlight">\(k\cdot 1024\)</span> (multiples of a power of 2), compare the largest bucket for the golden constant and for the multiplicative hash with <span class="math notranslate nohighlight">\(A = 2^{64}/3\)</span> rounded to odd. Report.</p></li>
+</ol>
+</section>
+<section id="visualization-practice">
+<h3>Visualization Practice<a class="headerlink" href="#visualization-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="21">
+<li><p>Plot the points <span class="math notranslate nohighlight">\(\{k\varphi\}\)</span> for <span class="math notranslate nohighlight">\(k = 1, \dots, 55\)</span> on a circle or a line and mark the gaps; compare with the points <span class="math notranslate nohighlight">\(\{k/7\}\)</span>.</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="22">
+<li><p>Prove that if <span class="math notranslate nohighlight">\([a_0; a_1, \dots] = \alpha\)</span> with convergents <span class="math notranslate nohighlight">\(p_k/q_k\)</span>, then for <span class="math notranslate nohighlight">\(0 &lt; q &lt; q_k\)</span> and any integer <span class="math notranslate nohighlight">\(p\)</span>, <span class="math notranslate nohighlight">\(|q\alpha - p| \ge |q_{k-1}\alpha - p_{k-1}|\)</span> (the best approximation property; follow Burton, Chapter 15).</p></li>
+<li><p>Show that if <span class="math notranslate nohighlight">\(x\)</span> is a quadratic irrational root of <span class="math notranslate nohighlight">\(ax^2 + bx + c = 0\)</span>, then there is a constant <span class="math notranslate nohighlight">\(C &gt; 0\)</span> with <span class="math notranslate nohighlight">\(|x - p/q| &gt; C/q^2\)</span> for all fractions <span class="math notranslate nohighlight">\(p/q\)</span> (hint: use the Rational Root idea, as in Exercise 6.1.23).</p></li>
+</ol>
+</section>
+<section id="hints-and-solutions">
+<h3>Hints and Solutions<a class="headerlink" href="#hints-and-solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(1, 2, \tfrac32, \tfrac53\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(x = 2 + 1/x\)</span> so <span class="math notranslate nohighlight">\(x^2 - 2x - 1 = 0\)</span> and <span class="math notranslate nohighlight">\(x = 1 + \sqrt 2\)</span>.</p></li>
+<li><p>False: it represents a quadratic irrational.</p></li>
+<li><p><span class="math notranslate nohighlight">\(c_3\)</span> (terms <span class="math notranslate nohighlight">\(a_0, \dots, a_3 = 3, 7, 15, 1\)</span>).</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<ol class="arabic simple" start="5">
+<li><p><span class="math notranslate nohighlight">\(\sqrt 5 = [2; \overline 4]\)</span> (<span class="math notranslate nohighlight">\(\alpha_1 = \tfrac{1}{\sqrt 5 - 2} = \sqrt 5 + 2 = 4.236\)</span>). <span class="math notranslate nohighlight">\(\sqrt{10} = [3; \overline 6]\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(x = 1 + \cfrac{1}{3 + \tfrac1x} = 1 + \dfrac{x}{3x + 1}\)</span>, so <span class="math notranslate nohighlight">\(x(3x + 1) = 3x + 1 + x\)</span>, i.e., <span class="math notranslate nohighlight">\(3x^2 - 3x - 1 = 0\)</span> and <span class="math notranslate nohighlight">\(x = \tfrac{3 + \sqrt{21}}{6} \approx 1.264\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(p\)</span>: <span class="math notranslate nohighlight">\(2, 3, 8, 11, 19\)</span>; <span class="math notranslate nohighlight">\(q\)</span>: <span class="math notranslate nohighlight">\(1, 1, 3, 4, 7\)</span>: <span class="math notranslate nohighlight">\(2, 3, \tfrac83, \tfrac{11}{4}, \tfrac{19}{7} = 2.7142\ldots\)</span> (error <span class="math notranslate nohighlight">\(0.0040\)</span>).</p></li>
+<li><p><span class="math notranslate nohighlight">\(p\)</span>: <span class="math notranslate nohighlight">\(1, 2, 5, 7, 19, 26\)</span>; <span class="math notranslate nohighlight">\(q\)</span>: <span class="math notranslate nohighlight">\(1, 1, 3, 4, 11, 15\)</span>; <span class="math notranslate nohighlight">\(p^2 - 3q^2\)</span>: <span class="math notranslate nohighlight">\(-2, 1, -2, 1, -2, 1\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Intermediate Practice</p>
+<ol class="arabic simple" start="9">
+<li><p>If <span class="math notranslate nohighlight">\(\alpha &gt; 1\)</span> then <span class="math notranslate nohighlight">\(1/\alpha \in (0, 1)\)</span> has integer part 0 and its complete quotient is <span class="math notranslate nohighlight">\(\alpha\)</span>, so the expansion of <span class="math notranslate nohighlight">\(1/\alpha\)</span> is <span class="math notranslate nohighlight">\([0; a_0, a_1, \dots]\)</span>; conversely invert.</p></li>
+<li><p>From the error formula and <span class="math notranslate nohighlight">\(q_{k+1} \ge a_{k+1}q_k\)</span>: <span class="math notranslate nohighlight">\(q_k^2|\alpha - c_k| &lt; q_k^2/(q_kq_{k+1}) = q_k/q_{k+1} \le 1/a_{k+1}\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\lfloor \alpha + n \rfloor = a_0 + n\)</span> and the fractional part is unchanged.</p></li>
+<li><p><span class="math notranslate nohighlight">\(x = a + 1/x\)</span>, so <span class="math notranslate nohighlight">\(x^2 - ax - 1 = 0\)</span> and <span class="math notranslate nohighlight">\(x = (a + \sqrt{a^2 + 4})/2\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<ol class="arabic simple" start="13">
+<li><p>Invalid. Repetition shows that the number is a quadratic irrational (<span class="math notranslate nohighlight">\(\sqrt 2\)</span>), not a rational.</p></li>
+<li><p>False: <span class="math notranslate nohighlight">\(4/3\)</span> satisfies <span class="math notranslate nohighlight">\(|\sqrt 2 - 4/3| = 0.081 &lt; 1/9\)</span> but is not a convergent of <span class="math notranslate nohighlight">\(\sqrt 2\)</span>.</p></li>
+<li><p>False. The convergents <span class="math notranslate nohighlight">\(c_0, \dots, c_3\)</span> depend only on <span class="math notranslate nohighlight">\(a_0, \dots, a_3\)</span>. The numbers <span class="math notranslate nohighlight">\([3; 7, 15, 1, 292, \dots]\)</span> (<span class="math notranslate nohighlight">\(\pi\)</span>) and <span class="math notranslate nohighlight">\([3; 7, 15, 1, 5, 1, 1, \dots]\)</span> share these four partial quotients, hence the same four convergents, yet differ (by uniqueness, Corollary 6.3.3, any change in a later quotient gives a different number).</p></li>
+<li><p>The list <span class="math notranslate nohighlight">\([3; 7, 15, 1, 292]\)</span> is a <em>truncation</em> of the infinite expansion of <span class="math notranslate nohighlight">\(\pi\)</span>; the finite continued fraction <span class="math notranslate nohighlight">\([3; 7, 15, 1, 292] = c_4\)</span> is a rational convergent, not <span class="math notranslate nohighlight">\(\pi\)</span> itself.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Hints for Python, Visualization, and Challenge problems</p>
+<p><strong>17.</strong> Use <code class="docutils literal notranslate"><span class="pre">sqrt_cf(23,</span> <span class="pre">30)</span></code> and the high precision <span class="math notranslate nohighlight">\(\pi\)</span> from the lecture (30 terms need about 35 digits, the lecture has 80).</p>
+<p><strong>18.</strong> Use the Fibonacci numbers: <span class="math notranslate nohighlight">\(q_k = F_{k+1}\)</span>.</p>
+<p><strong>19.</strong> Reuse the gap code; <span class="math notranslate nohighlight">\(\sqrt 3 - 1 = [0; \overline{1, 2}]\)</span> has bounded partial quotients, so <span class="math notranslate nohighlight">\(N\cdot\)</span>gap stays bounded.</p>
+<p><strong>20.</strong> Keys that are multiples of 1024 have their low 10 bits zero; multiplicative hashing takes the <em>high</em> bits of the product, so the golden constant still spreads them.</p>
+<p><strong>21.</strong> Use polar coordinates <span class="math notranslate nohighlight">\((\cos 2\pi x_k, \sin 2\pi x_k)\)</span>.</p>
+<p><strong>22.</strong> See Burton, Chapter 15, the theorem on best approximations; it uses the determinant identity to write <span class="math notranslate nohighlight">\((p, q)\)</span> as an integer combination of the last two convergent vectors.</p>
+<p><strong>23.</strong> If <span class="math notranslate nohighlight">\(|x - p/q| &lt; C/q^2\)</span> for small <span class="math notranslate nohighlight">\(C\)</span>, then <span class="math notranslate nohighlight">\(|ap^2 + bpq + cq^2|/q^2\)</span> is a nonzero integer over <span class="math notranslate nohighlight">\(q^2\)</span>, bounded below by <span class="math notranslate nohighlight">\(1/q^2\)</span>.</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>6.3.10 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>An infinite continued fraction <span class="math notranslate nohighlight">\([a_0; a_1, a_2, \dots]\)</span> converges (even convergents increase, odd ones decrease, their gap is <span class="math notranslate nohighlight">\(1/(q_kq_{k+1}) \to 0\)</span>) to an <strong>irrational</strong> number. Every irrational number has exactly one expansion, produced by <span class="math notranslate nohighlight">\(a_k = \lfloor\alpha_k\rfloor\)</span>, <span class="math notranslate nohighlight">\(\alpha_{k+1} = 1/(\alpha_k - a_k)\)</span>, and the error formula <span class="math notranslate nohighlight">\(\alpha - p_k/q_k = (-1)^k/(q_k(\alpha_{k+1}q_k + q_{k-1}))\)</span> gives <span class="math notranslate nohighlight">\(|\alpha - p_k/q_k| &lt; 1/(q_kq_{k+1})\)</span>. A large next quotient means an unusually good convergent (<span class="math notranslate nohighlight">\(355/113\)</span> for <span class="math notranslate nohighlight">\(\pi\)</span>). <strong>Periodic</strong> expansions are exactly those of quadratic irrationals (Euler proved one direction by solving a quadratic; Lagrange the other). Numbers with small partial quotients, such as the golden ratio, are the worst approximated by fractions and therefore give the most evenly spread sequences <span class="math notranslate nohighlight">\(\{k\alpha\}\)</span>, which is the reason for Fibonacci (golden-ratio) hashing.</p>
+<div class="note admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>In 60 seconds, explain to a classmate why <span class="math notranslate nohighlight">\(\sqrt 2 = [1; 2, 2, 2, \dots]\)</span> is irrational even though the expansion repeats, and what a repeating expansion tells you about the number.</p>
+</div>
+<p><em>Parallel reading:</em> Burton, <em>Elementary Number Theory</em>, Section 15.3 (Infinite Continued Fractions) and Section 15.4 (the relation to Pell’s equation); Rosen, <em>Elementary Number Theory and Its Applications</em>, Section 10.3 (Infinite Continued Fractions) and Section 10.4 (Periodic Continued Fractions).</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch06"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="02-finite-continued-fractions.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">6.2 Finite Continued Fractions</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="04-decimal-representation.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">6.4 Decimal Representation</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#infinite-continued-fractions-converge">6.3.1 Infinite continued fractions converge</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#every-irrational-number-has-an-infinite-expansion">6.3.2 Every irrational number has an infinite expansion</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#periodic-expansions-and-quadratic-irrationals">6.3.3 Periodic expansions and quadratic irrationals</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-good-are-the-convergents">6.3.4 How good are the convergents?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">6.3.5 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">6.3.6 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">6.3.7 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">6.3.8 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">6.3.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">6.3.10 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

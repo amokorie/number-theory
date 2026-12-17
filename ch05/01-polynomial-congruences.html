@@ -1,0 +1,1034 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>5.1 Polynomial Congruences &#8212; MTSC 317 Number Theory for Data Science</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "Q": "\\mathbb{Q}", "R": "\\mathbb{R}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch05/01-polynomial-congruences';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="5.2 Prime Power Moduli" href="02-prime-power-moduli.html" />
+    <link rel="prev" title="Unit 5: Congruences of Higher Degree" href="00-overview.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">MTSC 317 Number Theory for Data Science</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    MTSC 317 Number Theory for Data Science
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Lecture Notes</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch01/00-overview.html">Unit 1: Divisibility</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/01-gcd-lcm.html">1.1 GCD and LCM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/02-division-algorithm.html">1.2 The Division Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/03-euclidean-algorithm.html">1.3 Euclid’s Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/04-linear-combinations.html">1.4 Linear Combinations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/05-congruences.html">1.5 Congruences</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch02/00-overview.html">Unit 2: Prime Numbers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/01-fundamental-theorem.html">2.1 The Fundamental Theorem of Arithmetic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/02-unique-factorization.html">2.2 Unique Factorization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/03-infinitude-of-primes.html">2.3 The Infinitude of Primes</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch03/00-overview.html">Unit 3: Numerical Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/01-sum-of-divisors.html">3.1 The Sum of Divisors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/02-multiplicative-functions.html">3.2 Multiplicative Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/03-perfect-numbers.html">3.3 Perfect Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/04-mersenne-fermat.html">3.4 Mersenne and Fermat Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/05-euler-phi.html">3.5 Euler’s Phi Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/06-mobius-inversion.html">3.6 Möbius Inversion</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch04/00-overview.html">Unit 4: Congruence Classes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/01-linear-recurrences.html">4.1 Congruences and Solving Linear Recurrences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/02-chinese-remainder-theorem.html">4.2 The Chinese Remainder Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/03-fermats-little-theorem.html">4.3 Fermat’s Little Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/04-eulers-theorem.html">4.4 Euler’s Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/05-primality.html">4.5 Primality Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/06-public-key-cryptosystems.html">4.6 Public Key Cryptosystems</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview.html">Unit 5: Congruences of Higher Degree</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">5.1 Polynomial Congruences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-prime-power-moduli.html">5.2 Prime Power Moduli</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-quadratic-residues.html">5.3 Quadratic Residues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-quadratic-reciprocity.html">5.4 Quadratic Reciprocity</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview.html">Unit 6: Theory over the Reals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/01-rational-and-irrational-numbers.html">6.1 Rational and Irrational Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/02-finite-continued-fractions.html">6.2 Finite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/03-infinite-continued-fractions.html">6.3 Infinite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/04-decimal-representation.html">6.4 Decimal Representation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/05-lagranges-theorem-and-primitive-roots.html">6.5 Lagrange’s Theorem and Primitive Roots</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview.html">Unit 7: Diophantine Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/01-pythagorean-triples.html">7.1 Pythagorean Triples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/02-sums-of-two-squares.html">7.2 Sums of Two Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/03-sums-of-four-squares.html">7.3 Sums of Four Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/04-sums-of-five-squares.html">7.4 Sums of Five Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/05-pells-equation.html">7.5 Pell’s Equation</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/amokorie/number-theory" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/ch05/01-polynomial-congruences.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>5.1 Polynomial Congruences</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#polynomial-congruences-and-their-roots">5.1.1 Polynomial congruences and their roots</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lagrange-s-theorem">5.1.2 Lagrange’s theorem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#two-consequences-x-p-1-1-and-wilson-s-theorem-again">5.1.3 Two consequences: <span class="math notranslate nohighlight">\(x^{p-1} - 1\)</span> and Wilson’s theorem again</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#composite-moduli">5.1.4 Composite moduli</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">5.1.5 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">5.1.6 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">5.1.7 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">5.1.8 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">5.1.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">5.1.10 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="polynomial-congruences">
+<h1>5.1 Polynomial Congruences<a class="headerlink" href="#polynomial-congruences" title="Link to this heading">#</a></h1>
+<p>So far we have solved congruences of degree one: <span class="math notranslate nohighlight">\(ax \equiv b \pmod m\)</span>. In this lecture we meet congruences of higher degree, such as <span class="math notranslate nohighlight">\(x^2 \equiv 1 \pmod{8}\)</span> or <span class="math notranslate nohighlight">\(x^3 + 2x + 5 \equiv 0 \pmod{35}\)</span>. The main result is a theorem of Lagrange: <strong>modulo a prime <span class="math notranslate nohighlight">\(p\)</span>, a nonzero polynomial of degree <span class="math notranslate nohighlight">\(n\)</span> has at most <span class="math notranslate nohighlight">\(n\)</span> roots</strong>. This looks just like what we know for real numbers, but it is false modulo composite numbers (we have already seen four solutions of <span class="math notranslate nohighlight">\(x^2 \equiv 1 \pmod{15}\)</span>), and the proof shows exactly where primality is used. We then use the Chinese Remainder Theorem to reduce a congruence modulo <span class="math notranslate nohighlight">\(n\)</span> to congruences modulo prime powers. In the data application, Lagrange’s theorem becomes a <em>collision bound</em> for polynomial hashing of strings.</p>
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>5.1.1 Polynomial congruences and their roots</p></li>
+<li><p>5.1.2 Lagrange’s theorem</p></li>
+<li><p>5.1.3 Two consequences: <span class="math notranslate nohighlight">\(x^{p-1} - 1\)</span> and Wilson’s theorem again</p></li>
+<li><p>5.1.4 Composite moduli</p></li>
+<li><p>5.1.5 Do it by hand</p></li>
+<li><p>5.1.6 Counterexamples and flawed proofs</p></li>
+<li><p>5.1.7 Now do it in Python</p></li>
+<li><p>5.1.8 Data science connection</p></li>
+<li><p>5.1.9 Exercises</p></li>
+<li><p>5.1.10 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-lecture admonition">
+<p class="admonition-title">Objectives for this lecture</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>that a root of <span class="math notranslate nohighlight">\(f(x) \equiv 0 \pmod m\)</span> is a residue class <span class="math notranslate nohighlight">\(x\)</span> with <span class="math notranslate nohighlight">\(m \mid f(x)\)</span>, and that roots are counted <em>modulo <span class="math notranslate nohighlight">\(m\)</span></em>;</p></li>
+<li><p>that modulo a prime <span class="math notranslate nohighlight">\(p\)</span>, a polynomial of degree <span class="math notranslate nohighlight">\(n\)</span> with leading coefficient not divisible by <span class="math notranslate nohighlight">\(p\)</span> has at most <span class="math notranslate nohighlight">\(n\)</span> roots (Lagrange), and that the proof uses Euclid’s Lemma;</p></li>
+<li><p>that this fails for composite moduli, and why;</p></li>
+<li><p>that a polynomial congruence modulo <span class="math notranslate nohighlight">\(n = m_1\cdots m_k\)</span> (pairwise coprime) has as many roots as the product of the numbers of roots modulo the <span class="math notranslate nohighlight">\(m_i\)</span>;</p></li>
+<li><p>that two distinct strings collide under a random polynomial hash with probability at most (degree)/<span class="math notranslate nohighlight">\(p\)</span>.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>evaluate a polynomial congruence at all residues and list its roots;</p></li>
+<li><p>write a two-column proof of Lagrange’s theorem by induction;</p></li>
+<li><p>derive <span class="math notranslate nohighlight">\(x^{p-1} - 1 \equiv \prod_{a=1}^{p-1}(x - a) \pmod p\)</span> and recover Wilson’s theorem from it;</p></li>
+<li><p>count roots modulo a composite number with the CRT;</p></li>
+<li><p>give a counterexample showing why a statement about roots can fail modulo a composite;</p></li>
+<li><p>compute collision counts for a polynomial string hash in Python and compare them with the Lagrange bound.</p></li>
+</ul>
+</div>
+<section id="polynomial-congruences-and-their-roots">
+<h2>5.1.1 Polynomial congruences and their roots<a class="headerlink" href="#polynomial-congruences-and-their-roots" title="Link to this heading">#</a></h2>
+<p>Let <span class="math notranslate nohighlight">\(f(x) = a_nx^n + \cdots + a_1x + a_0\)</span> with integer coefficients, and <span class="math notranslate nohighlight">\(m \ge 2\)</span>.</p>
+<div class="admonition-definition-5-1-1-root-of-a-polynomial-congruence admonition">
+<p class="admonition-title">Definition 5.1.1 (Root of a polynomial congruence)</p>
+<p>An integer <span class="math notranslate nohighlight">\(r\)</span> is a <strong>root</strong> (or solution) of <span class="math notranslate nohighlight">\(f(x) \equiv 0 \pmod m\)</span> if <span class="math notranslate nohighlight">\(f(r) \equiv 0 \pmod m\)</span>. If <span class="math notranslate nohighlight">\(r\)</span> is a root and <span class="math notranslate nohighlight">\(r' \equiv r \pmod m\)</span>, then <span class="math notranslate nohighlight">\(r'\)</span> is also a root (because <span class="math notranslate nohighlight">\(f(r') \equiv f(r)\)</span> by Theorem 4.1.3). So roots are counted as <strong>residue classes</strong>: the number of roots is the number of <span class="math notranslate nohighlight">\(r \in \{0, 1, \dots, m-1\}\)</span> with <span class="math notranslate nohighlight">\(f(r) \equiv 0\)</span>.</p>
+</div>
+<p>The <strong>degree</strong> of <span class="math notranslate nohighlight">\(f\)</span> modulo <span class="math notranslate nohighlight">\(p\)</span> is the largest <span class="math notranslate nohighlight">\(k\)</span> with <span class="math notranslate nohighlight">\(a_k \not\equiv 0 \pmod p\)</span>. This matters: <span class="math notranslate nohighlight">\(f(x) = 5x^3 + x + 1\)</span> has degree 3 over the integers but degree 1 modulo 5 (the equation is <span class="math notranslate nohighlight">\(x + 1 \equiv 0\)</span>, with one root).</p>
+<p><strong>Example 5.1.1.</strong> For <span class="math notranslate nohighlight">\(f(x) = x^2 + 1\)</span> modulo 5: <span class="math notranslate nohighlight">\(f(0) = 1\)</span>, <span class="math notranslate nohighlight">\(f(1) = 2\)</span>, <span class="math notranslate nohighlight">\(f(2) = 5 \equiv 0\)</span>, <span class="math notranslate nohighlight">\(f(3) = 10 \equiv 0\)</span>, <span class="math notranslate nohighlight">\(f(4) = 17 \equiv 2\)</span>. The roots are <span class="math notranslate nohighlight">\(x \equiv 2\)</span> and <span class="math notranslate nohighlight">\(x \equiv 3\)</span>: two roots for a degree-2 polynomial. Modulo 7, <span class="math notranslate nohighlight">\(x^2 + 1\)</span> has no roots at all (<span class="math notranslate nohighlight">\(f(0), \dots, f(6)\)</span> are <span class="math notranslate nohighlight">\(1, 2, 5, 3, 3, 5, 2\)</span>).</p>
+</section>
+<section id="lagrange-s-theorem">
+<h2>5.1.2 Lagrange’s theorem<a class="headerlink" href="#lagrange-s-theorem" title="Link to this heading">#</a></h2>
+<p>A root can be divided out of a polynomial. For any <span class="math notranslate nohighlight">\(a\)</span>, long division by the monic polynomial <span class="math notranslate nohighlight">\(x - a\)</span> gives <span class="math notranslate nohighlight">\(f(x) = (x - a)g(x) + f(a)\)</span>, where <span class="math notranslate nohighlight">\(g\)</span> has integer coefficients, degree <span class="math notranslate nohighlight">\(\deg f - 1\)</span>, and the same leading coefficient as <span class="math notranslate nohighlight">\(f\)</span> (this is the Remainder Theorem, valid over the integers and hence modulo any <span class="math notranslate nohighlight">\(m\)</span>). If <span class="math notranslate nohighlight">\(f(a) \equiv 0 \pmod m\)</span>, then <span class="math notranslate nohighlight">\(f(x) \equiv (x - a)g(x) \pmod m\)</span>.</p>
+<div class="admonition-theorem-5-1-2-lagrange-s-theorem admonition">
+<p class="admonition-title">Theorem 5.1.2 (Lagrange’s theorem)</p>
+<p>Let <span class="math notranslate nohighlight">\(p\)</span> be prime and <span class="math notranslate nohighlight">\(f(x) = a_nx^n + \cdots + a_0\)</span> with <span class="math notranslate nohighlight">\(n \ge 1\)</span> and <span class="math notranslate nohighlight">\(p \nmid a_n\)</span>. Then <span class="math notranslate nohighlight">\(f(x) \equiv 0 \pmod p\)</span> has at most <span class="math notranslate nohighlight">\(n\)</span> roots modulo <span class="math notranslate nohighlight">\(p\)</span>.</p>
+</div>
+<p><em>Two-column proof (induction on <span class="math notranslate nohighlight">\(n\)</span>).</em></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><strong>Base case <span class="math notranslate nohighlight">\(n = 1\)</span>.</strong> <span class="math notranslate nohighlight">\(a_1x + a_0 \equiv 0\)</span> is the congruence <span class="math notranslate nohighlight">\(a_1x \equiv -a_0 \pmod p\)</span></p></td>
+<td><p>Rewrite</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>Since <span class="math notranslate nohighlight">\(p \nmid a_1\)</span>, <span class="math notranslate nohighlight">\(\gcd(a_1, p) = 1\)</span> and there is exactly one solution modulo <span class="math notranslate nohighlight">\(p\)</span></p></td>
+<td><p>Theorem 4.1.4</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>So the claim holds for <span class="math notranslate nohighlight">\(n = 1\)</span></p></td>
+<td><p>Step 2</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><strong>Inductive step.</strong> Assume the claim for all degrees <span class="math notranslate nohighlight">\(n - 1\)</span> (with <span class="math notranslate nohighlight">\(n \ge 2\)</span>), and let <span class="math notranslate nohighlight">\(f\)</span> have degree <span class="math notranslate nohighlight">\(n\)</span></p></td>
+<td><p>Induction hypothesis</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>Suppose, for contradiction, that <span class="math notranslate nohighlight">\(f\)</span> has <span class="math notranslate nohighlight">\(n + 1\)</span> distinct roots <span class="math notranslate nohighlight">\(r_0, r_1, \dots, r_n\)</span> modulo <span class="math notranslate nohighlight">\(p\)</span></p></td>
+<td><p>Assumption for contradiction</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p><span class="math notranslate nohighlight">\(f(x) \equiv (x - r_0)\,g(x) \pmod p\)</span>, with <span class="math notranslate nohighlight">\(g\)</span> of degree <span class="math notranslate nohighlight">\(n - 1\)</span> and leading coefficient <span class="math notranslate nohighlight">\(a_n\)</span></p></td>
+<td><p>Remainder Theorem and <span class="math notranslate nohighlight">\(f(r_0) \equiv 0\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>For <span class="math notranslate nohighlight">\(i \ge 1\)</span>: <span class="math notranslate nohighlight">\(0 \equiv f(r_i) \equiv (r_i - r_0)\,g(r_i) \pmod p\)</span></p></td>
+<td><p>Step 6 evaluated at <span class="math notranslate nohighlight">\(r_i\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p><span class="math notranslate nohighlight">\(p \nmid (r_i - r_0)\)</span> for <span class="math notranslate nohighlight">\(i \ge 1\)</span></p></td>
+<td><p>The roots are distinct modulo <span class="math notranslate nohighlight">\(p\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p>Hence <span class="math notranslate nohighlight">\(p \mid g(r_i)\)</span>, i.e., <span class="math notranslate nohighlight">\(g(r_i) \equiv 0 \pmod p\)</span> for <span class="math notranslate nohighlight">\(i = 1, \dots, n\)</span></p></td>
+<td><p>Euclid’s Lemma (<span class="math notranslate nohighlight">\(p\)</span> prime), Steps 7 and 8</p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p>So <span class="math notranslate nohighlight">\(g\)</span>, of degree <span class="math notranslate nohighlight">\(n - 1\)</span> and with <span class="math notranslate nohighlight">\(p \nmid a_n\)</span>, has <span class="math notranslate nohighlight">\(n\)</span> distinct roots modulo <span class="math notranslate nohighlight">\(p\)</span></p></td>
+<td><p>Step 9</p></td>
+</tr>
+<tr class="row-even"><td><p>11</p></td>
+<td><p>This contradicts the induction hypothesis (at most <span class="math notranslate nohighlight">\(n - 1\)</span> roots)</p></td>
+<td><p>Step 10</p></td>
+</tr>
+<tr class="row-odd"><td><p>12</p></td>
+<td><p>Therefore <span class="math notranslate nohighlight">\(f\)</span> has at most <span class="math notranslate nohighlight">\(n\)</span> roots modulo <span class="math notranslate nohighlight">\(p\)</span></p></td>
+<td><p>Steps 5 to 11</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Where primality was used.</strong> Step 9 uses Euclid’s Lemma: a product that is <span class="math notranslate nohighlight">\(\equiv 0\)</span> forces a factor to be <span class="math notranslate nohighlight">\(\equiv 0\)</span>. Modulo a composite number a product of two nonzero residues can be zero (<span class="math notranslate nohighlight">\(3\cdot 5 \equiv 0 \pmod{15}\)</span>), and the whole argument collapses.</p>
+<div class="admonition-corollary-5-1-3-two-polynomials-that-agree-too-often admonition">
+<p class="admonition-title">Corollary 5.1.3 (Two polynomials that agree too often)</p>
+<p>If <span class="math notranslate nohighlight">\(p\)</span> is prime and a polynomial <span class="math notranslate nohighlight">\(h(x)\)</span> of degree <span class="math notranslate nohighlight">\(\le n\)</span> has <strong>more than <span class="math notranslate nohighlight">\(n\)</span></strong> roots modulo <span class="math notranslate nohighlight">\(p\)</span>, then every coefficient of <span class="math notranslate nohighlight">\(h\)</span> is divisible by <span class="math notranslate nohighlight">\(p\)</span>.</p>
+</div>
+<p><em>Proof.</em> If some coefficient were not divisible by <span class="math notranslate nohighlight">\(p\)</span>, then <span class="math notranslate nohighlight">\(h\)</span> would have a degree <span class="math notranslate nohighlight">\(k \le n\)</span> modulo <span class="math notranslate nohighlight">\(p\)</span>, and Theorem 5.1.2 would give at most <span class="math notranslate nohighlight">\(k \le n\)</span> roots (if <span class="math notranslate nohighlight">\(k = 0\)</span>, <span class="math notranslate nohighlight">\(h\)</span> is a nonzero constant and has no roots). <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
+</section>
+<section id="two-consequences-x-p-1-1-and-wilson-s-theorem-again">
+<h2>5.1.3 Two consequences: <span class="math notranslate nohighlight">\(x^{p-1} - 1\)</span> and Wilson’s theorem again<a class="headerlink" href="#two-consequences-x-p-1-1-and-wilson-s-theorem-again" title="Link to this heading">#</a></h2>
+<p>By Fermat’s Little Theorem, each of <span class="math notranslate nohighlight">\(1, 2, \dots, p - 1\)</span> is a root of <span class="math notranslate nohighlight">\(x^{p-1} - 1 \pmod p\)</span>. That is <span class="math notranslate nohighlight">\(p - 1\)</span> roots for a polynomial of degree <span class="math notranslate nohighlight">\(p - 1\)</span>: the maximum allowed.</p>
+<div class="admonition-theorem-5-1-4-factorization-of-x-p-1-1 admonition">
+<p class="admonition-title">Theorem 5.1.4 (Factorization of <span class="math notranslate nohighlight">\(x^{p-1} - 1\)</span>)</p>
+<p>For a prime <span class="math notranslate nohighlight">\(p\)</span>, <span class="math notranslate nohighlight">\(\ x^{p-1} - 1 \equiv (x - 1)(x - 2)\cdots(x - (p-1)) \pmod p\)</span> as polynomials, meaning that all coefficients of the difference are divisible by <span class="math notranslate nohighlight">\(p\)</span>.</p>
+</div>
+<p><em>Two-column proof.</em></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Let <span class="math notranslate nohighlight">\(h(x) = (x^{p-1} - 1) - (x - 1)(x - 2)\cdots(x - (p-1))\)</span></p></td>
+<td><p>Definition</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>Both <span class="math notranslate nohighlight">\(x^{p-1} - 1\)</span> and the product are monic of degree <span class="math notranslate nohighlight">\(p - 1\)</span></p></td>
+<td><p>Definition</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>The <span class="math notranslate nohighlight">\(x^{p-1}\)</span> terms cancel, so <span class="math notranslate nohighlight">\(\deg h \le p - 2\)</span></p></td>
+<td><p>Step 2</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>For <span class="math notranslate nohighlight">\(a = 1, \dots, p - 1\)</span>: <span class="math notranslate nohighlight">\(a^{p-1} - 1 \equiv 0\)</span> and the product vanishes at <span class="math notranslate nohighlight">\(x = a\)</span>, so <span class="math notranslate nohighlight">\(h(a) \equiv 0 \pmod p\)</span></p></td>
+<td><p>Fermat’s Little Theorem</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p><span class="math notranslate nohighlight">\(h\)</span> has <span class="math notranslate nohighlight">\(p - 1\)</span> roots modulo <span class="math notranslate nohighlight">\(p\)</span>, more than its degree bound <span class="math notranslate nohighlight">\(p - 2\)</span></p></td>
+<td><p>Steps 3 and 4</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>Every coefficient of <span class="math notranslate nohighlight">\(h\)</span> is divisible by <span class="math notranslate nohighlight">\(p\)</span></p></td>
+<td><p>Corollary 5.1.3</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Setting <span class="math notranslate nohighlight">\(x = 0\)</span> in Theorem 5.1.4 gives <span class="math notranslate nohighlight">\(-1 \equiv (-1)^{p-1}(p-1)! \pmod p\)</span>. For odd <span class="math notranslate nohighlight">\(p\)</span>, <span class="math notranslate nohighlight">\((-1)^{p-1} = 1\)</span>, so <span class="math notranslate nohighlight">\((p-1)! \equiv -1 \pmod p\)</span>. <strong>This is Wilson’s theorem</strong>, now proved without pairing inverses.</p>
+</section>
+<section id="composite-moduli">
+<h2>5.1.4 Composite moduli<a class="headerlink" href="#composite-moduli" title="Link to this heading">#</a></h2>
+<p>If <span class="math notranslate nohighlight">\(m = m_1m_2\cdots m_k\)</span> with pairwise coprime <span class="math notranslate nohighlight">\(m_i\)</span>, then by the CRT (Theorem 4.2.1, Consequence 1 of Section 4.2.4) <span class="math notranslate nohighlight">\(f(r) \equiv 0 \pmod m\)</span> if and only if <span class="math notranslate nohighlight">\(f(r) \equiv 0 \pmod{m_i}\)</span> for every <span class="math notranslate nohighlight">\(i\)</span>, and the number of roots modulo <span class="math notranslate nohighlight">\(m\)</span> is the product of the numbers of roots modulo the <span class="math notranslate nohighlight">\(m_i\)</span>. So to solve <span class="math notranslate nohighlight">\(f(x) \equiv 0 \pmod m\)</span>:</p>
+<ol class="arabic simple">
+<li><p>Factor <span class="math notranslate nohighlight">\(m\)</span> into prime powers <span class="math notranslate nohighlight">\(p_i^{e_i}\)</span>.</p></li>
+<li><p>Solve modulo each prime power (Lecture 5.2 handles prime powers).</p></li>
+<li><p>Combine with the CRT.</p></li>
+</ol>
+<p><strong>Example 5.1.2.</strong> Solve <span class="math notranslate nohighlight">\(x^2 + 1 \equiv 0 \pmod{65}\)</span>. Since <span class="math notranslate nohighlight">\(65 = 5\cdot 13\)</span>: modulo 5 the roots are <span class="math notranslate nohighlight">\(\{2, 3\}\)</span>; modulo 13, <span class="math notranslate nohighlight">\(5^2 + 1 = 26 \equiv 0\)</span> and <span class="math notranslate nohighlight">\(8^2 + 1 = 65 \equiv 0\)</span>, so <span class="math notranslate nohighlight">\(\{5, 8\}\)</span>. Four combinations; CRT gives the roots <span class="math notranslate nohighlight">\(8, 18, 47, 57 \pmod{65}\)</span>. (Check <span class="math notranslate nohighlight">\(18^2 + 1 = 325 = 5\cdot 65\)</span>.) For a prime <span class="math notranslate nohighlight">\(13\)</span> the number of roots is at most 2, but for <span class="math notranslate nohighlight">\(65\)</span> there are four.</p>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Applying Lagrange’s theorem to a composite modulus.</strong> <span class="math notranslate nohighlight">\(x^2 \equiv 1 \pmod 8\)</span> has four roots (<span class="math notranslate nohighlight">\(1, 3, 5, 7\)</span>) and <span class="math notranslate nohighlight">\(x^2 \equiv 0 \pmod{p^2}\)</span> has <span class="math notranslate nohighlight">\(p\)</span> roots (every multiple of <span class="math notranslate nohighlight">\(p\)</span>).</p>
+<p><strong>Ignoring the leading coefficient.</strong> If <span class="math notranslate nohighlight">\(p \mid a_n\)</span> the true degree is lower, so check <span class="math notranslate nohighlight">\(a_n \not\equiv 0\)</span> before counting.</p>
+<p><strong>Confusing polynomials with functions.</strong> <span class="math notranslate nohighlight">\(x^p - x\)</span> is zero as a <em>function</em> modulo <span class="math notranslate nohighlight">\(p\)</span> (every residue is a root) but is <strong>not</strong> the zero polynomial: its coefficients are <span class="math notranslate nohighlight">\(1\)</span> and <span class="math notranslate nohighlight">\(-1\)</span>. Lagrange’s theorem is about polynomials of degree less than <span class="math notranslate nohighlight">\(p\)</span>, or polynomials after reducing their degree.</p>
+<p><strong>Counting roots as integers.</strong> <span class="math notranslate nohighlight">\(x \equiv 2 \pmod 5\)</span> is <em>one</em> root, not infinitely many.</p>
+</div>
+<p><strong>Quick Check 1.</strong> How many roots can <span class="math notranslate nohighlight">\(3x^4 + x + 2 \equiv 0 \pmod 7\)</span> have at most?</p>
+<p><strong>Quick Check 2.</strong> How many roots does <span class="math notranslate nohighlight">\(x^2 \equiv 1 \pmod{21}\)</span> have?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answers to Quick Checks</p>
+<p><strong>1.</strong> At most 4 (the leading coefficient 3 is not divisible by 7).</p>
+<p><strong>2.</strong> Modulo 3: two roots (<span class="math notranslate nohighlight">\(\pm 1\)</span>); modulo 7: two roots. By the CRT, <span class="math notranslate nohighlight">\(2\cdot 2 = 4\)</span> roots modulo 21: <span class="math notranslate nohighlight">\(1, 8, 13, 20\)</span>.</p>
+</div>
+</section>
+<section id="do-it-by-hand">
+<h2>5.1.5 Do it by hand<a class="headerlink" href="#do-it-by-hand" title="Link to this heading">#</a></h2>
+<p><strong>Example 5.1.3.</strong> Find all roots of <span class="math notranslate nohighlight">\(x^3 + x + 1 \equiv 0 \pmod 5\)</span>. Evaluate: <span class="math notranslate nohighlight">\(f(0) = 1\)</span>, <span class="math notranslate nohighlight">\(f(1) = 3\)</span>, <span class="math notranslate nohighlight">\(f(2) = 11 \equiv 1\)</span>, <span class="math notranslate nohighlight">\(f(3) = 31 \equiv 1\)</span>, <span class="math notranslate nohighlight">\(f(4) = 69 \equiv 4\)</span>. No roots. A polynomial of degree 3 may have 0, 1, 2, or 3 roots; it is irreducible modulo 5 here.</p>
+<p><strong>Example 5.1.4.</strong> Find all roots of <span class="math notranslate nohighlight">\(x^3 - x \equiv 0 \pmod 7\)</span>. By Fermat <span class="math notranslate nohighlight">\(x^7 \equiv x\)</span>, but here the degree is 3: factor <span class="math notranslate nohighlight">\(x^3 - x = x(x - 1)(x + 1)\)</span>. By Euclid’s Lemma, a root satisfies <span class="math notranslate nohighlight">\(x \equiv 0\)</span>, <span class="math notranslate nohighlight">\(1\)</span>, or <span class="math notranslate nohighlight">\(-1 \equiv 6\)</span>. Exactly 3 roots, matching the degree bound.</p>
+<p><strong>Example 5.1.5.</strong> Count the roots of <span class="math notranslate nohighlight">\(x^2 + x + 2 \equiv 0 \pmod{15}\)</span>. Modulo 3: <span class="math notranslate nohighlight">\(f(0) = 2\)</span>, <span class="math notranslate nohighlight">\(f(1) = 4 \equiv 1\)</span>, <span class="math notranslate nohighlight">\(f(2) = 8 \equiv 2\)</span>: none. So there are <strong>no</strong> roots modulo 15, whatever happens modulo 5.</p>
+<p><strong>Example 5.1.6 (the key idea behind hashing).</strong> Let <span class="math notranslate nohighlight">\(p = 1009\)</span> and define <span class="math notranslate nohighlight">\(D(x) = x^2 + 1\)</span>. Since <span class="math notranslate nohighlight">\(1009 \equiv 1 \pmod 4\)</span>, <span class="math notranslate nohighlight">\(-1\)</span> is a square modulo <span class="math notranslate nohighlight">\(1009\)</span> (we will prove why in Lecture 5.3); the two roots are <span class="math notranslate nohighlight">\(x \equiv 469\)</span> and <span class="math notranslate nohighlight">\(540\)</span> (check: <span class="math notranslate nohighlight">\(469^2 + 1 = 219962 = 218\cdot 1009\)</span>). Lagrange’s theorem says these are the only two.</p>
+</section>
+<section id="counterexamples-and-flawed-proofs">
+<h2>5.1.6 Counterexamples and flawed proofs<a class="headerlink" href="#counterexamples-and-flawed-proofs" title="Link to this heading">#</a></h2>
+<div class="admonition-where-is-the-error admonition">
+<p class="admonition-title">Where is the error?</p>
+<p>A student argues: <em>“By Lagrange’s theorem the congruence <span class="math notranslate nohighlight">\(x^2 \equiv 1 \pmod{8}\)</span> has at most 2 roots. I found <span class="math notranslate nohighlight">\(x = 1\)</span> and <span class="math notranslate nohighlight">\(x = 7\)</span>, so those are the only ones.”</em></p>
+<p><strong>What is wrong?</strong> Lagrange’s theorem needs a <em>prime</em> modulus. Modulo 8 there are four roots, <span class="math notranslate nohighlight">\(1, 3, 5, 7\)</span> (<span class="math notranslate nohighlight">\(3^2 = 9 \equiv 1\)</span> and <span class="math notranslate nohighlight">\(5^2 = 25 \equiv 1\)</span>). The proof breaks in Step 9: <span class="math notranslate nohighlight">\(8 \mid (x - 1)(x + 1)\)</span> does not force <span class="math notranslate nohighlight">\(8\)</span> to divide a factor (<span class="math notranslate nohighlight">\(x = 3\)</span>: <span class="math notranslate nohighlight">\(2\cdot 4\)</span>).</p>
+</div>
+<p><strong>Is it true?</strong> “If <span class="math notranslate nohighlight">\(f(x) \equiv 0 \pmod p\)</span> has <span class="math notranslate nohighlight">\(n\)</span> roots and <span class="math notranslate nohighlight">\(\deg f = n\)</span>, then <span class="math notranslate nohighlight">\(f\)</span> splits completely into linear factors.” True when <span class="math notranslate nohighlight">\(p \nmid a_n\)</span>: dividing out the roots one at a time (as in Step 6) leaves a constant <span class="math notranslate nohighlight">\(a_n\)</span>, so <span class="math notranslate nohighlight">\(f(x) \equiv a_n(x - r_1)\cdots(x - r_n)\)</span>.</p>
+<p><strong>Is it true?</strong> “A polynomial that is <span class="math notranslate nohighlight">\(\equiv 0 \pmod p\)</span> for every integer <span class="math notranslate nohighlight">\(x\)</span> must have all coefficients divisible by <span class="math notranslate nohighlight">\(p\)</span>.” False: <span class="math notranslate nohighlight">\(x^p - x\)</span> (for <span class="math notranslate nohighlight">\(p = 2\)</span>: <span class="math notranslate nohighlight">\(x^2 - x = x(x - 1)\)</span>, a product of two consecutive integers, always even). It is true for polynomials of degree less than <span class="math notranslate nohighlight">\(p\)</span> (Corollary 5.1.3).</p>
+</section>
+<section id="now-do-it-in-python">
+<h2>5.1.7 Now do it in Python<a class="headerlink" href="#now-do-it-in-python" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">roots_mod</span><span class="p">(</span><span class="n">coeffs</span><span class="p">,</span> <span class="n">m</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Roots in 0..m-1 of c0 + c1 x + c2 x^2 + ... modulo m."""</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">sum</span><span class="p">(</span><span class="n">c</span> <span class="o">*</span> <span class="nb">pow</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">coeffs</span><span class="p">))</span> <span class="o">%</span> <span class="n">m</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"x^2+1 mod 5:"</span><span class="p">,</span> <span class="n">roots_mod</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="mi">5</span><span class="p">),</span> <span class="s2">"| mod 7:"</span><span class="p">,</span> <span class="n">roots_mod</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="mi">7</span><span class="p">),</span> <span class="s2">"| mod 65:"</span><span class="p">,</span> <span class="n">roots_mod</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="mi">65</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"x^3+x+1 mod 5:"</span><span class="p">,</span> <span class="n">roots_mod</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="mi">5</span><span class="p">),</span> <span class="s2">"| x^3-x mod 7:"</span><span class="p">,</span> <span class="n">roots_mod</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="mi">7</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"x^2+x+2 mod 15:"</span><span class="p">,</span> <span class="n">roots_mod</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="mi">15</span><span class="p">),</span> <span class="s2">"| x^2-1 mod 8:"</span><span class="p">,</span> <span class="n">roots_mod</span><span class="p">([</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="mi">8</span><span class="p">),</span> <span class="s2">"| x^2-1 mod 21:"</span><span class="p">,</span> <span class="n">roots_mod</span><span class="p">([</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="mi">21</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"x^2+1 mod 1009:"</span><span class="p">,</span> <span class="n">roots_mod</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="mi">1009</span><span class="p">))</span>
+
+<span class="c1"># Lagrange's theorem on 20,000 random polynomials with p not dividing the leading coefficient</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">Random</span><span class="p">(</span><span class="mi">5101</span><span class="p">)</span>
+<span class="n">viol</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">tested</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">maxratio</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">20000</span><span class="p">):</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">([</span><span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">13</span><span class="p">,</span> <span class="mi">101</span><span class="p">])</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
+    <span class="n">coeffs</span> <span class="o">=</span> <span class="p">[</span><span class="n">rng</span><span class="o">.</span><span class="n">randrange</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)]</span> <span class="o">+</span> <span class="p">[</span><span class="n">rng</span><span class="o">.</span><span class="n">randrange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">p</span><span class="p">)]</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">roots_mod</span><span class="p">(</span><span class="n">coeffs</span><span class="p">,</span> <span class="n">p</span><span class="p">))</span>
+    <span class="n">tested</span> <span class="o">+=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">viol</span> <span class="o">+=</span> <span class="n">r</span> <span class="o">&gt;</span> <span class="n">n</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"random polynomials tested:"</span><span class="p">,</span> <span class="n">tested</span><span class="p">,</span> <span class="s2">"| with more roots than degree:"</span><span class="p">,</span> <span class="n">viol</span><span class="p">)</span>
+
+<span class="c1"># Composite moduli: the number of roots of a random polynomial can exceed the degree</span>
+<span class="n">over</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2000</span><span class="p">):</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">([</span><span class="mi">8</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">21</span><span class="p">,</span> <span class="mi">35</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">105</span><span class="p">])</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+    <span class="n">coeffs</span> <span class="o">=</span> <span class="p">[</span><span class="n">rng</span><span class="o">.</span><span class="n">randrange</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)]</span> <span class="o">+</span> <span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">over</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">roots_mod</span><span class="p">(</span><span class="n">coeffs</span><span class="p">,</span> <span class="n">m</span><span class="p">))</span> <span class="o">&gt;</span> <span class="n">n</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"monic random polynomials mod composite m with more roots than degree (2000 tried):"</span><span class="p">,</span> <span class="n">over</span><span class="p">)</span>
+
+<span class="c1"># Wilson's theorem from x^(p-1) - 1 = prod (x - a): compare coefficients mod p for p = 7, 11</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">poly_mul</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">p</span><span class="p">):</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">b</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">a</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">b</span><span class="p">):</span>
+            <span class="n">out</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">out</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="n">j</span><span class="p">]</span> <span class="o">+</span> <span class="n">x</span> <span class="o">*</span> <span class="n">y</span><span class="p">)</span> <span class="o">%</span> <span class="n">p</span>
+    <span class="k">return</span> <span class="n">out</span>
+<span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">7</span><span class="p">,</span> <span class="mi">11</span><span class="p">]:</span>
+    <span class="n">prod</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">p</span><span class="p">):</span>
+        <span class="n">prod</span> <span class="o">=</span> <span class="n">poly_mul</span><span class="p">(</span><span class="n">prod</span><span class="p">,</span> <span class="p">[</span><span class="o">-</span><span class="n">a</span> <span class="o">%</span> <span class="n">p</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">p</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"p=</span><span class="si">{</span><span class="n">p</span><span class="si">}</span><span class="s2">: prod (x-a) coefficients mod p:"</span><span class="p">,</span> <span class="n">prod</span><span class="p">,</span> <span class="s2">"| equals x^(p-1) - 1:"</span><span class="p">,</span> <span class="n">prod</span> <span class="o">==</span> <span class="p">[</span><span class="n">p</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">p</span> <span class="o">-</span> <span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>The first lines reproduce the hand work: <span class="math notranslate nohighlight">\(x^2 + 1\)</span> has roots <span class="math notranslate nohighlight">\(\{2, 3\}\)</span> mod 5, none mod 7, and <span class="math notranslate nohighlight">\(\{8, 18, 47, 57\}\)</span> mod 65; <span class="math notranslate nohighlight">\(x^3 + x + 1\)</span> has no roots mod 5; <span class="math notranslate nohighlight">\(x^3 - x\)</span> has roots <span class="math notranslate nohighlight">\(\{0, 1, 6\}\)</span> mod 7; <span class="math notranslate nohighlight">\(x^2 + x + 2\)</span> has none mod 15; <span class="math notranslate nohighlight">\(x^2 - 1\)</span> has four roots mod 8 and mod 21; <span class="math notranslate nohighlight">\(x^2 + 1\)</span> has roots 469 and 540 mod 1009. In 20,000 random polynomials modulo a prime, none had more roots than its degree, as Lagrange’s theorem says. For composite moduli the picture changes: 149 of 2,000 random monic polynomials modulo a composite <span class="math notranslate nohighlight">\(m\)</span> had more roots than their degree. The last two lines confirm Theorem 5.1.4 for <span class="math notranslate nohighlight">\(p = 7\)</span> and <span class="math notranslate nohighlight">\(p = 11\)</span>: the expanded product <span class="math notranslate nohighlight">\(\prod (x - a)\)</span> equals <span class="math notranslate nohighlight">\(x^{p-1} - 1\)</span> with all coefficients reduced modulo <span class="math notranslate nohighlight">\(p\)</span>.</p>
+</section>
+<section id="data-science-connection">
+<h2>5.1.8 Data science connection<a class="headerlink" href="#data-science-connection" title="Link to this heading">#</a></h2>
+<p><strong>Polynomial rolling hash.</strong> Document fingerprinting and string matching (the Rabin–Karp method) hash a string <span class="math notranslate nohighlight">\(s = s_0s_1\cdots s_{L-1}\)</span> by
+$<span class="math notranslate nohighlight">\(H_b(s) = s_0 + s_1b + s_2b^2 + \cdots + s_{L-1}b^{L-1} \pmod p,\)</span><span class="math notranslate nohighlight">\(
+where \)</span>p<span class="math notranslate nohighlight">\( is a prime and \)</span>b<span class="math notranslate nohighlight">\( is a *base* chosen at random from \)</span>0, \dots, p-1<span class="math notranslate nohighlight">\(. Two *different* strings \)</span>s \ne t<span class="math notranslate nohighlight">\( of length \)</span>L<span class="math notranslate nohighlight">\( collide when \)</span>H_b(s) = H_b(t)<span class="math notranslate nohighlight">\(, that is, when \)</span>b<span class="math notranslate nohighlight">\( is a root of
+\)</span><span class="math notranslate nohighlight">\(D(x) = \sum_{i}(s_i - t_i)x^i \pmod p.\)</span><span class="math notranslate nohighlight">\(
+If the alphabet is small enough that the coefficients \)</span>s_i - t_i<span class="math notranslate nohighlight">\( are not divisible by \)</span>p<span class="math notranslate nohighlight">\( whenever \)</span>s_i \ne t_i<span class="math notranslate nohighlight">\(, then \)</span>D<span class="math notranslate nohighlight">\( is a **nonzero** polynomial of degree at most \)</span>L - 1<span class="math notranslate nohighlight">\( modulo \)</span>p<span class="math notranslate nohighlight">\(, and by Lagrange's theorem it has at most \)</span>L - 1<span class="math notranslate nohighlight">\( roots. So for a random base,
+\)</span><span class="math notranslate nohighlight">\(\Pr[\text{collision}] \ \le\ \frac{\deg D}{p} \ \le\ \frac{L - 1}{p}.\)</span>$</p>
+<p>The simulated file <code class="docutils literal notranslate"><span class="pre">string_pairs.csv</span></code> has 200 pairs of distinct lowercase strings (columns <code class="docutils literal notranslate"><span class="pre">text_a</span></code>, <code class="docutils literal notranslate"><span class="pre">text_b</span></code>), each pair differing in 1 to 4 positions. With <span class="math notranslate nohighlight">\(p = 1009\)</span> we can check the bound exactly by trying all 1,009 bases.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pairs</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"../data/string_pairs.csv"</span><span class="p">)</span>
+<span class="n">P</span> <span class="o">=</span> <span class="mi">1009</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">poly_hash</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="n">P</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">sum</span><span class="p">((</span><span class="nb">ord</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="o">-</span> <span class="mi">96</span><span class="p">)</span> <span class="o">*</span> <span class="nb">pow</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">s</span><span class="p">))</span> <span class="o">%</span> <span class="n">p</span>
+
+<span class="n">records</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">pairs</span><span class="o">.</span><span class="n">itertuples</span><span class="p">():</span>
+    <span class="n">diff</span> <span class="o">=</span> <span class="p">[</span><span class="nb">ord</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">-</span> <span class="nb">ord</span><span class="p">(</span><span class="n">y</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">text_a</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">text_b</span><span class="p">)]</span>
+    <span class="n">deg</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">diff</span><span class="p">)</span> <span class="k">if</span> <span class="n">c</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="n">bad</span> <span class="o">=</span> <span class="p">[</span><span class="n">b</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">P</span><span class="p">)</span> <span class="k">if</span> <span class="n">poly_hash</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">text_a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="o">==</span> <span class="n">poly_hash</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">text_b</span><span class="p">,</span> <span class="n">b</span><span class="p">)]</span>
+    <span class="n">records</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">text_a</span><span class="p">),</span> <span class="n">deg</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">bad</span><span class="p">)))</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">records</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"length"</span><span class="p">,</span> <span class="s2">"degree"</span><span class="p">,</span> <span class="s2">"colliding_bases"</span><span class="p">])</span>
+<span class="n">res</span><span class="p">[</span><span class="s2">"share"</span><span class="p">]</span> <span class="o">=</span> <span class="n">res</span><span class="o">.</span><span class="n">colliding_bases</span> <span class="o">/</span> <span class="n">P</span>
+<span class="n">res</span><span class="p">[</span><span class="s2">"bound"</span><span class="p">]</span> <span class="o">=</span> <span class="n">res</span><span class="o">.</span><span class="n">degree</span> <span class="o">/</span> <span class="n">P</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"pairs:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">res</span><span class="p">),</span> <span class="s2">"| every pair has colliding bases &lt;= degree of D:"</span><span class="p">,</span> <span class="nb">bool</span><span class="p">((</span><span class="n">res</span><span class="o">.</span><span class="n">colliding_bases</span> <span class="o">&lt;=</span> <span class="n">res</span><span class="o">.</span><span class="n">degree</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"first pair ('bab', 'aaa'): degree"</span><span class="p">,</span> <span class="n">res</span><span class="o">.</span><span class="n">degree</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"colliding bases"</span><span class="p">,</span> <span class="n">res</span><span class="o">.</span><span class="n">colliding_bases</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"-&gt;"</span><span class="p">,</span>
+      <span class="p">[</span><span class="n">b</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">P</span><span class="p">)</span> <span class="k">if</span> <span class="n">poly_hash</span><span class="p">(</span><span class="s1">'bab'</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="o">==</span> <span class="n">poly_hash</span><span class="p">(</span><span class="s1">'aaa'</span><span class="p">,</span> <span class="n">b</span><span class="p">)])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"mean colliding bases:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">colliding_bases</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"| max:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">colliding_bases</span><span class="o">.</span><span class="n">max</span><span class="p">()),</span>
+      <span class="s2">"| pairs with no colliding base:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">((</span><span class="n">res</span><span class="o">.</span><span class="n">colliding_bases</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"mean collision share:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">share</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"% | mean Lagrange bound:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">bound</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"%"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"pairs where the bound is attained:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">((</span><span class="n">res</span><span class="o">.</span><span class="n">colliding_bases</span> <span class="o">==</span> <span class="n">res</span><span class="o">.</span><span class="n">degree</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">))</span>
+<span class="n">jit</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="o">-</span><span class="mf">0.15</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">res</span><span class="p">))</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">degree</span> <span class="o">+</span> <span class="n">jit</span><span class="p">,</span> <span class="n">res</span><span class="o">.</span><span class="n">colliding_bases</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#4C72B0"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="n">res</span><span class="o">.</span><span class="n">degree</span><span class="o">.</span><span class="n">max</span><span class="p">()],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">res</span><span class="o">.</span><span class="n">degree</span><span class="o">.</span><span class="n">max</span><span class="p">()],</span> <span class="s2">"k--"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Lagrange bound"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"degree of the difference polynomial D"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"bases b with a collision (out of 1009)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"No pair exceeds the bound"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">colliding_bases</span><span class="p">,</span> <span class="n">return_counts</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#C44E52"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"number of colliding bases"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"number of string pairs"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Most pairs collide for very few bases"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span> <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"../figures/fig_5_1_hash.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">130</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><img alt="Figure 5.1" src="../_images/fig_5_1_hash.png" /></p>
+<p><em>Figure 5.1. Left: for each pair, the number of bases (out of 1,009) that cause a collision, against the degree of the difference polynomial. Every point lies on or below the dashed line <span class="math notranslate nohighlight">\(y = x\)</span>, as Lagrange’s theorem requires. Right: how many bases cause collisions; most pairs have none or one.</em></p>
+<p><strong>Reading the result.</strong> The theorem guarantees that for any two <em>distinct</em> strings, a randomly chosen base collides with probability at most <span class="math notranslate nohighlight">\((L-1)/p\)</span>, however the strings were chosen, and the simulation agrees: every one of the 200 pairs respects the bound. The average pair collides for only about 1.7 of the 1,009 bases (about 0.16%), far below the worst-case bound averaged over the pairs (about 1.4%), because most difference polynomials have few roots. The tightest case is the first pair: <span class="math notranslate nohighlight">\(D(x) = x^2 + 1\)</span> has exactly 2 roots. The guarantee relies on choosing <span class="math notranslate nohighlight">\(b\)</span> at random <em>after</em> the strings are fixed; a fixed, publicly known base can be attacked by building colliding strings. (These counts come from simulated data.)</p>
+<p><strong>Looking ahead.</strong> Lecture 5.2 solves <span class="math notranslate nohighlight">\(f(x) \equiv 0 \pmod{p^k}\)</span> by lifting a root modulo <span class="math notranslate nohighlight">\(p\)</span> to roots modulo <span class="math notranslate nohighlight">\(p^2, p^3, \dots\)</span> (Hensel’s lemma), completing the recipe for composite moduli.</p>
+</section>
+<section id="exercises">
+<h2>5.1.9 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>How many roots can <span class="math notranslate nohighlight">\(x^5 + 2x + 3 \equiv 0 \pmod{11}\)</span> have at most?</p></li>
+<li><p>Find the roots of <span class="math notranslate nohighlight">\(x^2 - 1 \pmod{11}\)</span>.</p></li>
+<li><p>True or false: Lagrange’s theorem holds for <span class="math notranslate nohighlight">\(f(x) \equiv 0 \pmod{12}\)</span>.</p></li>
+<li><p>What is the degree of <span class="math notranslate nohighlight">\(7x^3 + 2x + 1\)</span> modulo 7?</p></li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="5">
+<li><p>Find all roots of <span class="math notranslate nohighlight">\(x^2 + x + 1 \equiv 0 \pmod 7\)</span> and of <span class="math notranslate nohighlight">\(x^2 + x + 1 \equiv 0 \pmod 5\)</span>.</p></li>
+<li><p>Find all roots of <span class="math notranslate nohighlight">\(x^3 - 2 \equiv 0 \pmod 7\)</span> and <span class="math notranslate nohighlight">\(x^3 - 2 \equiv 0 \pmod{11}\)</span>.</p></li>
+<li><p>Find all roots of <span class="math notranslate nohighlight">\(x^2 \equiv 1 \pmod{35}\)</span> using the CRT, and of <span class="math notranslate nohighlight">\(x^2 + 1 \equiv 0 \pmod{85}\)</span>.</p></li>
+<li><p>Factor <span class="math notranslate nohighlight">\(x^4 - 1\)</span> into linear factors modulo 5 and verify with <span class="math notranslate nohighlight">\(x = 2\)</span>.</p></li>
+</ol>
+</section>
+<section id="intermediate-practice">
+<h3>Intermediate Practice<a class="headerlink" href="#intermediate-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="9">
+<li><p>Prove, as a two-column proof, the Remainder Theorem step used in Section 5.1.2: if <span class="math notranslate nohighlight">\(f\)</span> has integer coefficients, then <span class="math notranslate nohighlight">\(f(x) = (x - a)g(x) + f(a)\)</span> with <span class="math notranslate nohighlight">\(g\)</span> having integer coefficients. (Hint: <span class="math notranslate nohighlight">\(x^k - a^k = (x - a)(x^{k-1} + x^{k-2}a + \cdots + a^{k-1})\)</span>.)</p></li>
+<li><p>Prove that if <span class="math notranslate nohighlight">\(p\)</span> is prime and <span class="math notranslate nohighlight">\(d \mid p - 1\)</span>, then <span class="math notranslate nohighlight">\(x^d \equiv 1 \pmod p\)</span> has exactly <span class="math notranslate nohighlight">\(d\)</span> roots. (Hint: <span class="math notranslate nohighlight">\(x^{p-1} - 1 = (x^d - 1)(x^{p-1-d} + x^{p-1-2d} + \cdots + 1)\)</span>; count roots of both factors.)</p></li>
+<li><p>Prove that if <span class="math notranslate nohighlight">\(p \mid a_n\)</span> fails and <span class="math notranslate nohighlight">\(f\)</span> has exactly <span class="math notranslate nohighlight">\(n\)</span> roots <span class="math notranslate nohighlight">\(r_1, \dots, r_n\)</span> modulo <span class="math notranslate nohighlight">\(p\)</span>, then <span class="math notranslate nohighlight">\(f(x) \equiv a_n(x - r_1)\cdots(x - r_n) \pmod p\)</span>.</p></li>
+<li><p>Prove that <span class="math notranslate nohighlight">\((p - 1)! \equiv -1 \pmod p\)</span> follows from Theorem 5.1.4 for <span class="math notranslate nohighlight">\(p = 2\)</span> as well.</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="13">
+<li><p><strong>Valid or invalid?</strong> “Since <span class="math notranslate nohighlight">\(x^2 - 1 = (x - 1)(x + 1)\)</span>, the roots of <span class="math notranslate nohighlight">\(x^2 \equiv 1 \pmod n\)</span> are always <span class="math notranslate nohighlight">\(\pm 1\)</span>.” Find the error.</p></li>
+<li><p><strong>Counterexample or proof?</strong> “A polynomial of degree <span class="math notranslate nohighlight">\(n\)</span> has at most <span class="math notranslate nohighlight">\(n\)</span> roots modulo every prime power <span class="math notranslate nohighlight">\(p^e\)</span>.” Decide, using <span class="math notranslate nohighlight">\(x^2 \equiv 0 \pmod{p^2}\)</span>.</p></li>
+<li><p><strong>Is it true?</strong> “If two polynomials of degree less than <span class="math notranslate nohighlight">\(p\)</span> agree at all residues modulo <span class="math notranslate nohighlight">\(p\)</span>, then they are the same polynomial modulo <span class="math notranslate nohighlight">\(p\)</span>.” Prove or disprove.</p></li>
+<li><p><strong>Is it true?</strong> “If <span class="math notranslate nohighlight">\(f(x) \equiv 0 \pmod{mn}\)</span> has <span class="math notranslate nohighlight">\(r\)</span> roots then <span class="math notranslate nohighlight">\(f(x) \equiv 0 \pmod m\)</span> has at most <span class="math notranslate nohighlight">\(r\)</span> roots.” Test it on <span class="math notranslate nohighlight">\(f(x) = x^2 - 1\)</span> with <span class="math notranslate nohighlight">\(m = 3\)</span>, <span class="math notranslate nohighlight">\(n = 5\)</span>, and decide.</p></li>
+</ol>
+</section>
+<section id="python-practice">
+<h3>Python Practice<a class="headerlink" href="#python-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="17">
+<li><p>Write <code class="docutils literal notranslate"><span class="pre">count_roots(coeffs,</span> <span class="pre">m)</span></code> and verify the multiplicativity of the root count for <span class="math notranslate nohighlight">\(m = m_1m_2\)</span> (<span class="math notranslate nohighlight">\(\gcd(m_1, m_2) = 1\)</span>) on 500 random polynomials.</p></li>
+<li><p>For each prime <span class="math notranslate nohighlight">\(p &lt; 50\)</span>, find the number of roots of <span class="math notranslate nohighlight">\(x^2 + 1\)</span> and <span class="math notranslate nohighlight">\(x^2 - 2\)</span>. Record those primes with 2 roots and with 0 roots. What pattern do you see for <span class="math notranslate nohighlight">\(x^2 + 1\)</span>?</p></li>
+<li><p>For 100 random monic cubic polynomials over <span class="math notranslate nohighlight">\(\mathbb{Z}_{13}\)</span>, record the distribution of the number of roots (0, 1, 2, 3). Which values occur?</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">string_pairs.csv</span></code>, find the pair with the largest number of colliding bases, report its strings, the degree of <span class="math notranslate nohighlight">\(D\)</span>, and compute the probability bound for a prime <span class="math notranslate nohighlight">\(p = 100003\)</span> instead of <span class="math notranslate nohighlight">\(1009\)</span>.</p></li>
+</ol>
+</section>
+<section id="visualization-practice">
+<h3>Visualization Practice<a class="headerlink" href="#visualization-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="21">
+<li><p>For <span class="math notranslate nohighlight">\(f(x) = x^3 + x + 1\)</span>, plot <span class="math notranslate nohighlight">\(f(x) \bmod p\)</span> against <span class="math notranslate nohighlight">\(x\)</span> for <span class="math notranslate nohighlight">\(p = 31\)</span> and mark the roots. Compare with the number of roots predicted for a degree-3 polynomial.</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="22">
+<li><p>Prove that for a prime <span class="math notranslate nohighlight">\(p\)</span> and <span class="math notranslate nohighlight">\(a \not\equiv 0\)</span>, the congruence <span class="math notranslate nohighlight">\(x^d \equiv a \pmod p\)</span> has either 0 or <span class="math notranslate nohighlight">\(\gcd(d, p-1)\)</span> solutions. (Hint: assume one solution <span class="math notranslate nohighlight">\(x_0\)</span> exists and compare with the solutions of <span class="math notranslate nohighlight">\(y^d \equiv 1\)</span>; use Exercise 10 and a primitive root, Lecture 6.5, or a direct argument.)</p></li>
+<li><p>Prove that if <span class="math notranslate nohighlight">\(f\)</span> has integer coefficients and <span class="math notranslate nohighlight">\(f(x) \equiv 0 \pmod p\)</span> for <span class="math notranslate nohighlight">\(p\)</span> consecutive integers <span class="math notranslate nohighlight">\(x\)</span>, then <span class="math notranslate nohighlight">\(p \mid f(x)\)</span> for all <span class="math notranslate nohighlight">\(x\)</span>, and every coefficient of <span class="math notranslate nohighlight">\(f\)</span>, reduced to degree <span class="math notranslate nohighlight">\(&lt; p\)</span> by <span class="math notranslate nohighlight">\(x^p \to x\)</span>, is divisible by <span class="math notranslate nohighlight">\(p\)</span>.</p></li>
+</ol>
+</section>
+<section id="hints-and-solutions">
+<h3>Hints and Solutions<a class="headerlink" href="#hints-and-solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p>At most 5.</p></li>
+<li><p><span class="math notranslate nohighlight">\(x \equiv 1\)</span> and <span class="math notranslate nohighlight">\(x \equiv 10\)</span>.</p></li>
+<li><p>False. <span class="math notranslate nohighlight">\(x^2 \equiv 1 \pmod{12}\)</span> has four roots: <span class="math notranslate nohighlight">\(1, 5, 7, 11\)</span>.</p></li>
+<li><p>Degree 1: the leading coefficient 7 is divisible by 7, so modulo 7 the polynomial is <span class="math notranslate nohighlight">\(2x + 1\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<ol class="arabic simple" start="5">
+<li><p>Modulo 7: <span class="math notranslate nohighlight">\(f(0) = 1, f(1) = 3, f(2) = 7 \equiv 0, f(3) = 13 \equiv 6, f(4) = 21 \equiv 0, f(5) = 31 \equiv 3, f(6) = 43 \equiv 1\)</span>: roots <span class="math notranslate nohighlight">\(2\)</span> and <span class="math notranslate nohighlight">\(4\)</span>. Modulo 5: <span class="math notranslate nohighlight">\(f(0), \dots, f(4) = 1, 3, 7, 13, 21 \equiv 1, 3, 2, 3, 1\)</span>: no roots.</p></li>
+<li><p>Modulo 7: cubes are <span class="math notranslate nohighlight">\(0, 1, 1, 6, 1, 6, 6\)</span> for <span class="math notranslate nohighlight">\(x = 0..6\)</span>; none equal 2: no roots. Modulo 11: since <span class="math notranslate nohighlight">\(\gcd(3, 10) = 1\)</span>, cubing is a bijection and there is exactly one root, <span class="math notranslate nohighlight">\(x \equiv 7\)</span> (<span class="math notranslate nohighlight">\(7^3 = 343 = 31\cdot 11 + 2\)</span>).</p></li>
+<li><p><span class="math notranslate nohighlight">\(x^2 \equiv 1 \pmod{35}\)</span>: roots modulo 5 are <span class="math notranslate nohighlight">\(\pm 1\)</span>, modulo 7 are <span class="math notranslate nohighlight">\(\pm 1\)</span>: four roots, <span class="math notranslate nohighlight">\(1, 6, 29, 34\)</span>. <span class="math notranslate nohighlight">\(x^2 + 1 \equiv 0 \pmod{85}\)</span>: modulo 5, <span class="math notranslate nohighlight">\(x \equiv 2, 3\)</span>; modulo 17, <span class="math notranslate nohighlight">\(4^2 + 1 = 17\)</span> so <span class="math notranslate nohighlight">\(x \equiv 4, 13\)</span>; four roots: <span class="math notranslate nohighlight">\(13, 38, 47, 72\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(x^4 - 1 \equiv (x - 1)(x - 2)(x - 3)(x - 4) \pmod 5\)</span> (Theorem 5.1.4). At <span class="math notranslate nohighlight">\(x = 2\)</span>: both sides are <span class="math notranslate nohighlight">\(0\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Intermediate Practice</p>
+<ol class="arabic simple" start="9">
+<li><p>Write <span class="math notranslate nohighlight">\(f(x) - f(a) = \sum c_k(x^k - a^k)\)</span> and factor each term using the identity in the hint.</p></li>
+<li><p><span class="math notranslate nohighlight">\(x^{p-1} - 1 = (x^d - 1)h(x)\)</span> with <span class="math notranslate nohighlight">\(\deg h = p - 1 - d\)</span>. <span class="math notranslate nohighlight">\(x^{p-1} - 1\)</span> has <span class="math notranslate nohighlight">\(p - 1\)</span> roots, <span class="math notranslate nohighlight">\(h\)</span> has at most <span class="math notranslate nohighlight">\(p - 1 - d\)</span> roots, so <span class="math notranslate nohighlight">\(x^d - 1\)</span> has at least <span class="math notranslate nohighlight">\(d\)</span> roots, and at most <span class="math notranslate nohighlight">\(d\)</span> by Lagrange.</p></li>
+<li><p>Divide out the roots one at a time, as in Step 6 of the proof; after <span class="math notranslate nohighlight">\(n\)</span> divisions a constant, namely <span class="math notranslate nohighlight">\(a_n\)</span>, remains.</p></li>
+<li><p>For <span class="math notranslate nohighlight">\(p = 2\)</span> the theorem reads <span class="math notranslate nohighlight">\(x - 1 \equiv x - 1\)</span>, and <span class="math notranslate nohighlight">\((p-1)! = 1 \equiv -1 \pmod 2\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<ol class="arabic simple" start="13">
+<li><p>Euclid’s Lemma needs a prime modulus. For <span class="math notranslate nohighlight">\(n = 15\)</span>, <span class="math notranslate nohighlight">\(x = 4\)</span> is a root of <span class="math notranslate nohighlight">\(x^2 \equiv 1\)</span> with <span class="math notranslate nohighlight">\(x \not\equiv \pm 1\)</span>.</p></li>
+<li><p>False. <span class="math notranslate nohighlight">\(x^2 \equiv 0 \pmod{p^2}\)</span> has <span class="math notranslate nohighlight">\(p\)</span> roots: every multiple of <span class="math notranslate nohighlight">\(p\)</span>, which exceeds 2 when <span class="math notranslate nohighlight">\(p \ge 3\)</span>.</p></li>
+<li><p>True. Their difference has degree less than <span class="math notranslate nohighlight">\(p\)</span> and <span class="math notranslate nohighlight">\(p\)</span> roots, so by Corollary 5.1.3 all its coefficients are divisible by <span class="math notranslate nohighlight">\(p\)</span>.</p></li>
+<li><p>False. For <span class="math notranslate nohighlight">\(f(x) = x^2 - 1\)</span> with <span class="math notranslate nohighlight">\(m = 3\)</span>, <span class="math notranslate nohighlight">\(n = 5\)</span> there are 4 roots modulo 15 and 2 modulo 3, so the statement holds here, but it fails in general: take <span class="math notranslate nohighlight">\(f(x) = x^2 + 1\)</span>, <span class="math notranslate nohighlight">\(m = 5\)</span>, <span class="math notranslate nohighlight">\(n = 3\)</span>. Modulo 5 there are 2 roots, while modulo 15 there are none (there is no root modulo 3). A root modulo <span class="math notranslate nohighlight">\(m\)</span> need not lift to a root modulo <span class="math notranslate nohighlight">\(mn\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Hints for Python, Visualization, and Challenge problems</p>
+<p><strong>17.</strong> Use <code class="docutils literal notranslate"><span class="pre">len(roots_mod(coeffs,</span> <span class="pre">m))</span></code> and compare with the product of the counts modulo <span class="math notranslate nohighlight">\(m_1\)</span> and <span class="math notranslate nohighlight">\(m_2\)</span>.</p>
+<p><strong>18.</strong> Compare the primes with 2 roots for <span class="math notranslate nohighlight">\(x^2 + 1\)</span> with <span class="math notranslate nohighlight">\(p \bmod 4\)</span> (note <span class="math notranslate nohighlight">\(p = 2\)</span> has one root). Lecture 5.3 proves the pattern.</p>
+<p><strong>19.</strong> If a monic cubic has two distinct roots, the third root is also in <span class="math notranslate nohighlight">\(\mathbb{Z}_{13}\)</span> (divide out the two linear factors), so a count of 2 occurs only with a repeated root. Check this in your data.</p>
+<p><strong>20.</strong> The bound for <span class="math notranslate nohighlight">\(p = 100003\)</span> is <span class="math notranslate nohighlight">\(\deg D/100003\)</span>.</p>
+<p><strong>21.</strong> Use <code class="docutils literal notranslate"><span class="pre">[(x,</span> <span class="pre">(x**3</span> <span class="pre">+</span> <span class="pre">x</span> <span class="pre">+</span> <span class="pre">1)</span> <span class="pre">%</span> <span class="pre">31)</span> <span class="pre">for</span> <span class="pre">x</span> <span class="pre">in</span> <span class="pre">range(31)]</span></code>.</p>
+<p><strong>22.</strong> If <span class="math notranslate nohighlight">\(x_0^d \equiv a\)</span> then every solution is <span class="math notranslate nohighlight">\(x_0y\)</span> with <span class="math notranslate nohighlight">\(y^d \equiv 1\)</span>; by Exercise 10 the second equation has exactly <span class="math notranslate nohighlight">\(\gcd(d, p-1)\)</span> solutions (apply Exercise 10 with <span class="math notranslate nohighlight">\(\gcd(d, p-1)\)</span> in place of <span class="math notranslate nohighlight">\(d\)</span>, using <span class="math notranslate nohighlight">\(y^{p-1} \equiv 1\)</span>).</p>
+<p><strong>23.</strong> Corollary 5.1.3 applies to the polynomial after replacing every <span class="math notranslate nohighlight">\(x^k\)</span> with <span class="math notranslate nohighlight">\(k \ge p\)</span> by <span class="math notranslate nohighlight">\(x^{k - p + 1}\)</span> (valid for each integer <span class="math notranslate nohighlight">\(x\)</span> by Fermat’s theorem).</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>5.1.10 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>A root of <span class="math notranslate nohighlight">\(f(x) \equiv 0 \pmod m\)</span> is a residue class with <span class="math notranslate nohighlight">\(m \mid f(r)\)</span>. <strong>Lagrange’s theorem</strong>: modulo a prime <span class="math notranslate nohighlight">\(p\)</span>, a polynomial of degree <span class="math notranslate nohighlight">\(n\)</span> (with <span class="math notranslate nohighlight">\(p \nmid a_n\)</span>) has at most <span class="math notranslate nohighlight">\(n\)</span> roots, proved by induction from the factorization <span class="math notranslate nohighlight">\(f(x) \equiv (x - r_0)g(x)\)</span> and Euclid’s Lemma. Corollary: <span class="math notranslate nohighlight">\(x^{p-1} - 1 \equiv \prod_{a=1}^{p-1}(x - a)\)</span> and therefore Wilson’s theorem. Modulo a composite the bound fails, but the CRT reduces a congruence modulo <span class="math notranslate nohighlight">\(m_1\cdots m_k\)</span> to congruences modulo the <span class="math notranslate nohighlight">\(m_i\)</span>, multiplying the root counts. In polynomial string hashing, Lagrange’s theorem bounds the probability that two distinct strings collide under a random base by <span class="math notranslate nohighlight">\((L-1)/p\)</span>; in the simulated data every one of the 200 pairs obeyed the bound.</p>
+<div class="note admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>In 60 seconds, explain to a classmate why a polynomial of degree 2 can have 4 roots modulo 8 but never more than 2 roots modulo a prime. Use the words “Euclid’s Lemma” and “zero divisors”.</p>
+</div>
+<p><em>Parallel reading:</em> Burton, <em>Elementary Number Theory</em>, Chapter 4 (congruences) and Section 5.3 (Wilson’s Theorem); Rosen, <em>Elementary Number Theory and Its Applications</em>, Section 3.1 (Introduction to Congruences) and Section 5.1 (Wilson’s Theorem and Fermat’s Little Theorem). Higher-degree congruences are developed in Rosen’s chapters on primitive roots and quadratic residues (Sections 8.1 and 9.1).</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch05"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="00-overview.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Unit 5: Congruences of Higher Degree</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="02-prime-power-moduli.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">5.2 Prime Power Moduli</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#polynomial-congruences-and-their-roots">5.1.1 Polynomial congruences and their roots</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lagrange-s-theorem">5.1.2 Lagrange’s theorem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#two-consequences-x-p-1-1-and-wilson-s-theorem-again">5.1.3 Two consequences: <span class="math notranslate nohighlight">\(x^{p-1} - 1\)</span> and Wilson’s theorem again</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#composite-moduli">5.1.4 Composite moduli</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">5.1.5 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">5.1.6 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">5.1.7 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">5.1.8 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">5.1.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">5.1.10 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

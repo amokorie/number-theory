@@ -1,0 +1,1143 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>1.4 Linear Combinations &#8212; MTSC 317 Number Theory for Data Science</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "Q": "\\mathbb{Q}", "R": "\\mathbb{R}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch01/04-linear-combinations';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="1.5 Congruences" href="05-congruences.html" />
+    <link rel="prev" title="1.3 Euclid’s Algorithm" href="03-euclidean-algorithm.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">MTSC 317 Number Theory for Data Science</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    MTSC 317 Number Theory for Data Science
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Lecture Notes</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview.html">Unit 1: Divisibility</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01-gcd-lcm.html">1.1 GCD and LCM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-division-algorithm.html">1.2 The Division Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-euclidean-algorithm.html">1.3 Euclid’s Algorithm</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">1.4 Linear Combinations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-congruences.html">1.5 Congruences</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch02/00-overview.html">Unit 2: Prime Numbers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/01-fundamental-theorem.html">2.1 The Fundamental Theorem of Arithmetic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/02-unique-factorization.html">2.2 Unique Factorization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/03-infinitude-of-primes.html">2.3 The Infinitude of Primes</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch03/00-overview.html">Unit 3: Numerical Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/01-sum-of-divisors.html">3.1 The Sum of Divisors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/02-multiplicative-functions.html">3.2 Multiplicative Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/03-perfect-numbers.html">3.3 Perfect Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/04-mersenne-fermat.html">3.4 Mersenne and Fermat Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/05-euler-phi.html">3.5 Euler’s Phi Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/06-mobius-inversion.html">3.6 Möbius Inversion</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch04/00-overview.html">Unit 4: Congruence Classes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/01-linear-recurrences.html">4.1 Congruences and Solving Linear Recurrences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/02-chinese-remainder-theorem.html">4.2 The Chinese Remainder Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/03-fermats-little-theorem.html">4.3 Fermat’s Little Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/04-eulers-theorem.html">4.4 Euler’s Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/05-primality.html">4.5 Primality Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/06-public-key-cryptosystems.html">4.6 Public Key Cryptosystems</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch05/00-overview.html">Unit 5: Congruences of Higher Degree</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/01-polynomial-congruences.html">5.1 Polynomial Congruences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/02-prime-power-moduli.html">5.2 Prime Power Moduli</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/03-quadratic-residues.html">5.3 Quadratic Residues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/04-quadratic-reciprocity.html">5.4 Quadratic Reciprocity</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview.html">Unit 6: Theory over the Reals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/01-rational-and-irrational-numbers.html">6.1 Rational and Irrational Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/02-finite-continued-fractions.html">6.2 Finite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/03-infinite-continued-fractions.html">6.3 Infinite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/04-decimal-representation.html">6.4 Decimal Representation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/05-lagranges-theorem-and-primitive-roots.html">6.5 Lagrange’s Theorem and Primitive Roots</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview.html">Unit 7: Diophantine Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/01-pythagorean-triples.html">7.1 Pythagorean Triples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/02-sums-of-two-squares.html">7.2 Sums of Two Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/03-sums-of-four-squares.html">7.3 Sums of Four Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/04-sums-of-five-squares.html">7.4 Sums of Five Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/05-pells-equation.html">7.5 Pell’s Equation</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/amokorie/number-theory" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/ch01/04-linear-combinations.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>1.4 Linear Combinations</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-combinations">1.4.1 Why combinations?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-gcd-is-a-combination">1.4.2 The gcd is a combination</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand-running-euclid-backwards">1.4.3 Do it by hand: running Euclid backwards</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#consequences">1.4.4 Consequences</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-equation-ax-by-c">1.4.5 The equation <span class="math notranslate nohighlight">\(ax + by = c\)</span></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">1.4.6 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">1.4.7 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">1.4.8 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">1.4.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">1.4.10 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="linear-combinations">
+<h1>1.4 Linear Combinations<a class="headerlink" href="#linear-combinations" title="Link to this heading">#</a></h1>
+<p>A data pipeline can write rows in batches of 18 or in batches of 30. Can it deliver exactly 96 rows? Exactly 100? Can it ever deliver 42? These are questions about which numbers can be written as <span class="math notranslate nohighlight">\(18x + 30y\)</span> with whole numbers <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span>. The answer turns out to be governed entirely by <span class="math notranslate nohighlight">\(\gcd(18, 30)\)</span>. In this lecture we prove that the gcd of two numbers is itself a combination of them, show how to find that combination by running Euclid’s Algorithm backwards, and use it to settle exactly when equations like <span class="math notranslate nohighlight">\(ax + by = c\)</span> have integer solutions. Along the way we pay two debts from Lecture 1.1: we prove <span class="math notranslate nohighlight">\(\gcd(a,b)\cdot\operatorname{lcm}(a,b) = |ab|\)</span>, and we repair the false claim “if <span class="math notranslate nohighlight">\(a \mid c\)</span> and <span class="math notranslate nohighlight">\(b \mid c\)</span> then <span class="math notranslate nohighlight">\(ab \mid c\)</span>.”</p>
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>1.4.1 Why combinations?</p></li>
+<li><p>1.4.2 The gcd is a combination</p></li>
+<li><p>1.4.3 Do it by hand: running Euclid backwards</p></li>
+<li><p>1.4.4 Consequences</p></li>
+<li><p>1.4.5 The equation <span class="math notranslate nohighlight">\(ax + by = c\)</span></p></li>
+<li><p>1.4.6 Counterexamples and flawed proofs</p></li>
+<li><p>1.4.7 Now do it in Python</p></li>
+<li><p>1.4.8 Data science connection</p></li>
+<li><p>1.4.9 Exercises</p></li>
+<li><p>1.4.10 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-lecture admonition">
+<p class="admonition-title">Objectives for this lecture</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>that the set of numbers <span class="math notranslate nohighlight">\(ax + by\)</span> is not random: its smallest positive element is exactly <span class="math notranslate nohighlight">\(\gcd(a,b)\)</span>, and every other element is a multiple of it;</p></li>
+<li><p>that “the gcd is a combination” is an <em>existence</em> theorem, and that the extended Euclidean Algorithm is what actually <em>finds</em> the combination;</p></li>
+<li><p>that <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> are relatively prime exactly when some combination of them equals 1, and that this single fact powers Euclid’s Lemma and the repaired claim about <span class="math notranslate nohighlight">\(ab \mid c\)</span>;</p></li>
+<li><p>that <span class="math notranslate nohighlight">\(ax + by = c\)</span> has integer solutions exactly when <span class="math notranslate nohighlight">\(\gcd(a,b) \mid c\)</span>, and that when it does, there are infinitely many, spaced evenly along a line;</p></li>
+<li><p>that having an integer solution is not the same as having one with nonnegative values, and that this gap matters for real constraints such as batch sizes.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>state and prove that <span class="math notranslate nohighlight">\(\gcd(a,b)\)</span> is the smallest positive value of <span class="math notranslate nohighlight">\(ax + by\)</span>;</p></li>
+<li><p>compute <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span> with <span class="math notranslate nohighlight">\(ax + by = \gcd(a,b)\)</span> by hand, using back-substitution on the Euclidean Algorithm;</p></li>
+<li><p>prove Euclid’s Lemma, and prove that <span class="math notranslate nohighlight">\(a \mid c\)</span>, <span class="math notranslate nohighlight">\(b \mid c\)</span>, <span class="math notranslate nohighlight">\(\gcd(a,b) = 1\)</span> imply <span class="math notranslate nohighlight">\(ab \mid c\)</span>;</p></li>
+<li><p>prove <span class="math notranslate nohighlight">\(\gcd(a,b)\cdot\operatorname{lcm}(a,b) = |ab|\)</span>;</p></li>
+<li><p>decide whether <span class="math notranslate nohighlight">\(ax + by = c\)</span> is solvable, write all of its integer solutions, and find the nonnegative ones;</p></li>
+<li><p>use Python to compute extended gcds and to test which targets can be reached with two batch sizes.</p></li>
+</ul>
+</div>
+<section id="why-combinations">
+<h2>1.4.1 Why combinations?<a class="headerlink" href="#why-combinations" title="Link to this heading">#</a></h2>
+<p>An expression <span class="math notranslate nohighlight">\(ax + by\)</span> with integers <span class="math notranslate nohighlight">\(x, y\)</span> is called a <strong>linear combination</strong> of <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span>. We have already met them: Theorem 1.1.3 said a common divisor of <span class="math notranslate nohighlight">\(b\)</span> and <span class="math notranslate nohighlight">\(c\)</span> divides every combination <span class="math notranslate nohighlight">\(bx + cy\)</span>, and in Lecture 1.3 the remainder <span class="math notranslate nohighlight">\(r = a - qb\)</span> was a combination of <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span>. Now we ask the reverse question: <em>which numbers are combinations?</em></p>
+<p>Try <span class="math notranslate nohighlight">\(a = 6\)</span> and <span class="math notranslate nohighlight">\(b = 15\)</span>. Taking <span class="math notranslate nohighlight">\(x = 1, y = 0\)</span> gives 6. Taking <span class="math notranslate nohighlight">\(x = -2, y = 1\)</span> gives <span class="math notranslate nohighlight">\(-12 + 15 = 3\)</span>. Taking <span class="math notranslate nohighlight">\(x = 3, y = -1\)</span> gives <span class="math notranslate nohighlight">\(18 - 15 = 3\)</span>. Every value you try is a multiple of 3, and 3 itself appears. That is not an accident, and <span class="math notranslate nohighlight">\(\gcd(6, 15) = 3\)</span>.</p>
+</section>
+<section id="the-gcd-is-a-combination">
+<h2>1.4.2 The gcd is a combination<a class="headerlink" href="#the-gcd-is-a-combination" title="Link to this heading">#</a></h2>
+<div class="admonition-theorem-1-4-1-bezout-s-identity admonition">
+<p class="admonition-title">Theorem 1.4.1 (Bézout’s Identity)</p>
+<p>Let <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> be integers, not both zero, and let <span class="math notranslate nohighlight">\(d = \gcd(a, b)\)</span>. Then there exist integers <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span> with
+$<span class="math notranslate nohighlight">\(ax + by = d.\)</span><span class="math notranslate nohighlight">\(
+Moreover, \)</span>d<span class="math notranslate nohighlight">\( is the **smallest positive integer** that can be written in the form \)</span>ax + by$.</p>
+</div>
+<p><em>Two-column proof.</em> Let <span class="math notranslate nohighlight">\(d = \gcd(a, b)\)</span>. Prove there are integers <span class="math notranslate nohighlight">\(x, y\)</span> with <span class="math notranslate nohighlight">\(ax + by = d\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Let <span class="math notranslate nohighlight">\(S = \{au + bv &gt; 0 : u, v \in \mathbb{Z}\}\)</span></p></td>
+<td><p>Definition</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><span class="math notranslate nohighlight">\(S \ne \emptyset\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(a, b\)</span> not both zero, so <span class="math notranslate nohighlight">\(\lvert a \rvert\)</span> or <span class="math notranslate nohighlight">\(\lvert b \rvert\)</span> is in <span class="math notranslate nohighlight">\(S\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><span class="math notranslate nohighlight">\(S\)</span> has a smallest element <span class="math notranslate nohighlight">\(e = ax + by\)</span></p></td>
+<td><p>Well-Ordering Principle</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><span class="math notranslate nohighlight">\(a = qe + r\)</span> with <span class="math notranslate nohighlight">\(0 \le r &lt; e\)</span></p></td>
+<td><p>Division Algorithm</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p><span class="math notranslate nohighlight">\(r = a(1 - qx) + b(-qy)\)</span></p></td>
+<td><p>Substitute Step 3 into Step 4</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>If <span class="math notranslate nohighlight">\(r &gt; 0\)</span> then <span class="math notranslate nohighlight">\(r \in S\)</span> and <span class="math notranslate nohighlight">\(r &lt; e\)</span>, a contradiction</p></td>
+<td><p>Step 5 and minimality of <span class="math notranslate nohighlight">\(e\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p><span class="math notranslate nohighlight">\(r = 0\)</span>, so <span class="math notranslate nohighlight">\(e \mid a\)</span>; likewise <span class="math notranslate nohighlight">\(e \mid b\)</span></p></td>
+<td><p>Steps 4 and 6; same argument for <span class="math notranslate nohighlight">\(b\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p><span class="math notranslate nohighlight">\(e \le d\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(e\)</span> is a common divisor and <span class="math notranslate nohighlight">\(d\)</span> is the greatest</p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p><span class="math notranslate nohighlight">\(d \mid a\)</span> and <span class="math notranslate nohighlight">\(d \mid b\)</span>, so <span class="math notranslate nohighlight">\(d \mid (ax + by) = e\)</span></p></td>
+<td><p>Theorem 1.1.3</p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p><span class="math notranslate nohighlight">\(d \le e\)</span></p></td>
+<td><p>Step 9, Theorem 1.1.4</p></td>
+</tr>
+<tr class="row-even"><td><p>11</p></td>
+<td><p><span class="math notranslate nohighlight">\(e = d\)</span>, so <span class="math notranslate nohighlight">\(ax + by = d\)</span></p></td>
+<td><p>Steps 8 and 10 <span class="math notranslate nohighlight">\(\blacksquare\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Notice what the proof says about <em>all</em> combinations: since <span class="math notranslate nohighlight">\(d\)</span> divides <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span>, every combination <span class="math notranslate nohighlight">\(au + bv\)</span> is a multiple of <span class="math notranslate nohighlight">\(d\)</span>. And conversely, every multiple <span class="math notranslate nohighlight">\(kd\)</span> is a combination, namely <span class="math notranslate nohighlight">\(a(kx) + b(ky)\)</span>. So:
+$<span class="math notranslate nohighlight">\(\{\,au + bv : u, v \in \mathbb{Z}\,\} = \{\text{all multiples of } \gcd(a,b)\}.\)</span>$</p>
+</section>
+<section id="do-it-by-hand-running-euclid-backwards">
+<h2>1.4.3 Do it by hand: running Euclid backwards<a class="headerlink" href="#do-it-by-hand-running-euclid-backwards" title="Link to this heading">#</a></h2>
+<p>The proof shows that <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span> exist but does not say how to find them. For that, we run the Euclidean Algorithm from Lecture 1.3 and then substitute backwards, writing each remainder as a combination of the two numbers before it.</p>
+<p><strong>Example 1.4.1.</strong> Write <span class="math notranslate nohighlight">\(\gcd(240, 46)\)</span> as <span class="math notranslate nohighlight">\(240x + 46y\)</span>.</p>
+<p><em>Forward pass</em> (Euclid’s Algorithm):
+$<span class="math notranslate nohighlight">\(
+\begin{aligned}
+240 &amp;= 5\cdot 46 + 10\\
+46 &amp;= 4\cdot 10 + 6\\
+10 &amp;= 1\cdot 6 + 4\\
+6 &amp;= 1\cdot 4 + 2\\
+4 &amp;= 2\cdot 2 + 0
+\end{aligned}
+\)</span><span class="math notranslate nohighlight">\(
+So \)</span>\gcd(240, 46) = 2$.</p>
+<p><em>Backward pass.</em> Solve each equation for its remainder and substitute, always keeping the two <em>original</em> numbers 240 and 46 as the unknown “building blocks”:
+$<span class="math notranslate nohighlight">\(
+\begin{aligned}
+2 &amp;= 6 - 1\cdot 4\\
+&amp;= 6 - (10 - 1\cdot 6) = 2\cdot 6 - 10\\
+&amp;= 2(46 - 4\cdot 10) - 10 = 2\cdot 46 - 9\cdot 10\\
+&amp;= 2\cdot 46 - 9(240 - 5\cdot 46) = 47\cdot 46 - 9\cdot 240.
+\end{aligned}
+\)</span><span class="math notranslate nohighlight">\(
+So \)</span>2 = 240\cdot(-9) + 46\cdot 47<span class="math notranslate nohighlight">\(. *Check:* \)</span>-2160 + 2162 = 2$. ✓</p>
+<p><strong>Example 1.4.2.</strong> Write <span class="math notranslate nohighlight">\(\gcd(35, 18)\)</span> as <span class="math notranslate nohighlight">\(35x + 18y\)</span>. Euclid: <span class="math notranslate nohighlight">\(35 = 1\cdot 18 + 17\)</span>, <span class="math notranslate nohighlight">\(18 = 1\cdot 17 + 1\)</span>, so the gcd is 1. Back: <span class="math notranslate nohighlight">\(1 = 18 - 17 = 18 - (35 - 18) = 2\cdot 18 - 35\)</span>. So <span class="math notranslate nohighlight">\(1 = 35\cdot(-1) + 18\cdot 2\)</span>.</p>
+<p><strong>The combination is not unique.</strong> If <span class="math notranslate nohighlight">\(ax + by = d\)</span>, then also <span class="math notranslate nohighlight">\(a(x + b) + b(y - a) = d\)</span>, because the added terms <span class="math notranslate nohighlight">\(ab\)</span> and <span class="math notranslate nohighlight">\(-ab\)</span> cancel. Example 1.4.2 also has <span class="math notranslate nohighlight">\(35\cdot 17 + 18\cdot(-33) = 1\)</span>.</p>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>“<span class="math notranslate nohighlight">\(ax + by = 21\)</span> means <span class="math notranslate nohighlight">\(\gcd(a,b) = 21\)</span>.”</strong> No. For <span class="math notranslate nohighlight">\(a = 6\)</span> and <span class="math notranslate nohighlight">\(b = 15\)</span> we have <span class="math notranslate nohighlight">\(6\cdot 1 + 15\cdot 1 = 21\)</span>, but <span class="math notranslate nohighlight">\(\gcd(6, 15) = 3\)</span>. Writing a number as a combination only shows that the gcd <em>divides</em> it. The gcd is the <strong>smallest positive</strong> such number.</p>
+<p><strong>Substituting too early.</strong> In the backward pass, keep the original numbers (here 240 and 46) as symbols. If you replace them by their values partway through, you lose track of the coefficients.</p>
+<p><strong>Sign errors.</strong> Always check at the end by multiplying out: <span class="math notranslate nohighlight">\(240(-9) + 46(47)\)</span> must equal 2.</p>
+</div>
+<p><strong>Quick Check 1.</strong> Write <span class="math notranslate nohighlight">\(\gcd(14, 10)\)</span> as <span class="math notranslate nohighlight">\(14x + 10y\)</span>.</p>
+<p><strong>Quick Check 2.</strong> Is 12 a combination of 6 and 15? Is 10?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answers to Quick Checks</p>
+<p><strong>1.</strong> <span class="math notranslate nohighlight">\(14 = 1\cdot 10 + 4\)</span>, <span class="math notranslate nohighlight">\(10 = 2\cdot 4 + 2\)</span>, <span class="math notranslate nohighlight">\(4 = 2\cdot 2\)</span>, so the gcd is 2, and <span class="math notranslate nohighlight">\(2 = 10 - 2\cdot 4 = 10 - 2(14 - 10) = 3\cdot 10 - 2\cdot 14\)</span>. So <span class="math notranslate nohighlight">\(2 = 14\cdot(-2) + 10\cdot 3\)</span>.</p>
+<p><strong>2.</strong> The combinations of 6 and 15 are exactly the multiples of <span class="math notranslate nohighlight">\(\gcd(6,15) = 3\)</span>. Since <span class="math notranslate nohighlight">\(3 \mid 12\)</span>, yes: <span class="math notranslate nohighlight">\(12 = 6\cdot 2 + 15 \cdot 0\)</span>. Since <span class="math notranslate nohighlight">\(3 \nmid 10\)</span>, no.</p>
+</div>
+</section>
+<section id="consequences">
+<h2>1.4.4 Consequences<a class="headerlink" href="#consequences" title="Link to this heading">#</a></h2>
+<div class="admonition-theorem-1-4-2-relatively-prime-pairs admonition">
+<p class="admonition-title">Theorem 1.4.2 (Relatively prime pairs)</p>
+<p>Integers <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> are relatively prime if and only if there exist integers <span class="math notranslate nohighlight">\(x, y\)</span> with <span class="math notranslate nohighlight">\(ax + by = 1\)</span>.</p>
+</div>
+<p><em>Proof.</em> If <span class="math notranslate nohighlight">\(\gcd(a,b) = 1\)</span>, Theorem 1.4.1 gives <span class="math notranslate nohighlight">\(x, y\)</span> with <span class="math notranslate nohighlight">\(ax + by = 1\)</span>. Conversely, suppose <span class="math notranslate nohighlight">\(ax + by = 1\)</span> and let <span class="math notranslate nohighlight">\(d\)</span> be a positive common divisor of <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span>. Then <span class="math notranslate nohighlight">\(d \mid ax + by = 1\)</span>, so <span class="math notranslate nohighlight">\(d = 1\)</span>. Thus the only positive common divisor is 1, and <span class="math notranslate nohighlight">\(\gcd(a, b) = 1\)</span>. <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
+<p>The next result is the missing piece for the false claims of Lecture 1.1.</p>
+<div class="admonition-theorem-1-4-3-euclid-s-lemma admonition">
+<p class="admonition-title">Theorem 1.4.3 (Euclid’s Lemma)</p>
+<p>If <span class="math notranslate nohighlight">\(a \mid bc\)</span> and <span class="math notranslate nohighlight">\(\gcd(a, b) = 1\)</span>, then <span class="math notranslate nohighlight">\(a \mid c\)</span>.</p>
+</div>
+<p><em>Two-column proof.</em> Assume <span class="math notranslate nohighlight">\(a \mid bc\)</span> and <span class="math notranslate nohighlight">\(\gcd(a, b) = 1\)</span>. Prove <span class="math notranslate nohighlight">\(a \mid c\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><span class="math notranslate nohighlight">\(ax + by = 1\)</span> for some integers <span class="math notranslate nohighlight">\(x, y\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\gcd(a,b) = 1\)</span> and Bézout (Theorem 1.4.1)</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><span class="math notranslate nohighlight">\(c = acx + bcy\)</span></p></td>
+<td><p>Multiply Step 1 by <span class="math notranslate nohighlight">\(c\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><span class="math notranslate nohighlight">\(a \mid acx\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(a\)</span> is a factor</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><span class="math notranslate nohighlight">\(a \mid bc\)</span>, so <span class="math notranslate nohighlight">\(a \mid bcy\)</span></p></td>
+<td><p>Given</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p><span class="math notranslate nohighlight">\(a \mid (acx + bcy)\)</span></p></td>
+<td><p>Steps 3, 4, Theorem 1.1.3</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p><span class="math notranslate nohighlight">\(a \mid c\)</span></p></td>
+<td><p>Steps 2 and 5 <span class="math notranslate nohighlight">\(\blacksquare\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Recall the false claim “if <span class="math notranslate nohighlight">\(a \mid bc\)</span> then <span class="math notranslate nohighlight">\(a \mid b\)</span> or <span class="math notranslate nohighlight">\(a \mid c\)</span>” with <span class="math notranslate nohighlight">\(a = 6\)</span>, <span class="math notranslate nohighlight">\(b = 4\)</span>, <span class="math notranslate nohighlight">\(c = 3\)</span>. Euclid’s Lemma shows what was missing: <span class="math notranslate nohighlight">\(\gcd(6, 4) = 2 \ne 1\)</span>, so the lemma does not apply. If we assume <span class="math notranslate nohighlight">\(\gcd(a, b) = 1\)</span>, then <span class="math notranslate nohighlight">\(a \mid bc\)</span> forces <span class="math notranslate nohighlight">\(a \mid c\)</span>.</p>
+<div class="admonition-theorem-1-4-4-repairing-the-claim-from-lecture-1-1 admonition">
+<p class="admonition-title">Theorem 1.4.4 (Repairing the claim from Lecture 1.1)</p>
+<p>If <span class="math notranslate nohighlight">\(a \mid c\)</span>, <span class="math notranslate nohighlight">\(b \mid c\)</span>, and <span class="math notranslate nohighlight">\(\gcd(a, b) = 1\)</span>, then <span class="math notranslate nohighlight">\(ab \mid c\)</span>.</p>
+</div>
+<p><em>Proof.</em> Write <span class="math notranslate nohighlight">\(c = ak\)</span>. Since <span class="math notranslate nohighlight">\(b \mid c = ak\)</span> and <span class="math notranslate nohighlight">\(\gcd(b, a) = 1\)</span>, Euclid’s Lemma gives <span class="math notranslate nohighlight">\(b \mid k\)</span>, say <span class="math notranslate nohighlight">\(k = bm\)</span>. Then <span class="math notranslate nohighlight">\(c = abm\)</span>, so <span class="math notranslate nohighlight">\(ab \mid c\)</span>. <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
+<p>The counterexample <span class="math notranslate nohighlight">\(a = 4\)</span>, <span class="math notranslate nohighlight">\(b = 6\)</span>, <span class="math notranslate nohighlight">\(c = 12\)</span> from Lecture 1.1 fails the hypothesis, since <span class="math notranslate nohighlight">\(\gcd(4, 6) = 2\)</span>.</p>
+<p><strong>Paying our other debt: the gcd–lcm identity.</strong></p>
+<div class="admonition-theorem-1-4-5 admonition">
+<p class="admonition-title">Theorem 1.4.5</p>
+<p>For positive integers <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span>, <span class="math notranslate nohighlight">\(\gcd(a,b)\cdot \operatorname{lcm}(a,b) = ab\)</span>.</p>
+</div>
+<p><em>Two-column proof.</em> Prove <span class="math notranslate nohighlight">\(\gcd(a,b)\cdot\operatorname{lcm}(a,b) = ab\)</span> for positive <span class="math notranslate nohighlight">\(a, b\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><span class="math notranslate nohighlight">\(d = \gcd(a, b)\)</span>, <span class="math notranslate nohighlight">\(a = dr\)</span>, <span class="math notranslate nohighlight">\(b = ds\)</span></p></td>
+<td><p>Definition of gcd</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><span class="math notranslate nohighlight">\(d = ax + by = d(rx + sy)\)</span>, so <span class="math notranslate nohighlight">\(rx + sy = 1\)</span></p></td>
+<td><p>Bézout (Theorem 1.4.1)</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><span class="math notranslate nohighlight">\(\gcd(r, s) = 1\)</span></p></td>
+<td><p>Step 2, Theorem 1.4.2</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><span class="math notranslate nohighlight">\(m = ab/d = drs = as = br\)</span> is a positive common multiple</p></td>
+<td><p>Step 1</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>Let <span class="math notranslate nohighlight">\(c = au = bv\)</span> be any positive common multiple</p></td>
+<td><p>Setup</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p><span class="math notranslate nohighlight">\(dru = dsv\)</span>, so <span class="math notranslate nohighlight">\(ru = sv\)</span></p></td>
+<td><p>Step 1, cancel <span class="math notranslate nohighlight">\(d\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p><span class="math notranslate nohighlight">\(r \mid sv\)</span>, so <span class="math notranslate nohighlight">\(r \mid v\)</span>; write <span class="math notranslate nohighlight">\(v = rk\)</span></p></td>
+<td><p>Steps 3, 6, Euclid’s Lemma (Theorem 1.4.3)</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p><span class="math notranslate nohighlight">\(c = bv = ds\cdot rk = mk\)</span></p></td>
+<td><p>Steps 1 and 7</p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p><span class="math notranslate nohighlight">\(m \mid c\)</span>, so <span class="math notranslate nohighlight">\(m \le c\)</span></p></td>
+<td><p>Step 8, Theorem 1.1.4</p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p><span class="math notranslate nohighlight">\(\operatorname{lcm}(a, b) = m = ab/d\)</span></p></td>
+<td><p>Steps 4 and 9 <span class="math notranslate nohighlight">\(\blacksquare\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="the-equation-ax-by-c">
+<h2>1.4.5 The equation <span class="math notranslate nohighlight">\(ax + by = c\)</span><a class="headerlink" href="#the-equation-ax-by-c" title="Link to this heading">#</a></h2>
+<p>An equation to be solved in integers is called a <strong>Diophantine equation</strong>, after the ancient mathematician Diophantus. The simplest kind is <span class="math notranslate nohighlight">\(ax + by = c\)</span>.</p>
+<div class="admonition-theorem-1-4-6-linear-diophantine-equations admonition">
+<p class="admonition-title">Theorem 1.4.6 (Linear Diophantine equations)</p>
+<p>Let <span class="math notranslate nohighlight">\(a, b, c\)</span> be integers with <span class="math notranslate nohighlight">\(a, b\)</span> not both zero, and let <span class="math notranslate nohighlight">\(d = \gcd(a, b)\)</span>.</p>
+<ol class="arabic simple">
+<li><p>The equation <span class="math notranslate nohighlight">\(ax + by = c\)</span> has an integer solution if and only if <span class="math notranslate nohighlight">\(d \mid c\)</span>.</p></li>
+<li><p>If <span class="math notranslate nohighlight">\((x_0, y_0)\)</span> is one solution, then <strong>all</strong> integer solutions are
+$<span class="math notranslate nohighlight">\(x = x_0 + \frac{b}{d}\,t, \qquad y = y_0 - \frac{a}{d}\,t, \qquad t \in \mathbb{Z}.\)</span>$</p></li>
+</ol>
+</div>
+<p><em>Proof of (1).</em> If <span class="math notranslate nohighlight">\(ax + by = c\)</span> has a solution, then <span class="math notranslate nohighlight">\(d\)</span> divides <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span>, so <span class="math notranslate nohighlight">\(d \mid ax + by = c\)</span>. Conversely, if <span class="math notranslate nohighlight">\(c = dk\)</span>, take <span class="math notranslate nohighlight">\(x_1, y_1\)</span> with <span class="math notranslate nohighlight">\(ax_1 + by_1 = d\)</span> (Theorem 1.4.1). Then <span class="math notranslate nohighlight">\(a(kx_1) + b(ky_1) = dk = c\)</span>.</p>
+<p><em>Proof of (2).</em> Each pair in the formula is a solution: <span class="math notranslate nohighlight">\(a(x_0 + \tfrac bd t) + b(y_0 - \tfrac ad t) = ax_0 + by_0 + \tfrac{ab}{d}t - \tfrac{ab}{d}t = c\)</span>. Conversely, let <span class="math notranslate nohighlight">\((x, y)\)</span> be any solution. Subtracting <span class="math notranslate nohighlight">\(ax_0 + by_0 = c\)</span> gives <span class="math notranslate nohighlight">\(a(x - x_0) = -b(y - y_0)\)</span>. Divide by <span class="math notranslate nohighlight">\(d\)</span>:
+$<span class="math notranslate nohighlight">\(\tfrac{a}{d}(x - x_0) = -\tfrac{b}{d}(y - y_0).\)</span><span class="math notranslate nohighlight">\(
+Here \)</span>\gcd(\tfrac ad, \tfrac bd) = 1<span class="math notranslate nohighlight">\( (shown in the proof of Theorem 1.4.5). So \)</span>\tfrac{b}{d}<span class="math notranslate nohighlight">\( divides \)</span>\tfrac{a}{d}(x - x_0)<span class="math notranslate nohighlight">\( and is relatively prime to \)</span>\tfrac ad<span class="math notranslate nohighlight">\(; by Euclid's Lemma, \)</span>\tfrac bd \mid (x - x_0)<span class="math notranslate nohighlight">\(. Write \)</span>x - x_0 = \tfrac bd t<span class="math notranslate nohighlight">\(. Substituting back gives \)</span>y - y_0 = -\tfrac ad t<span class="math notranslate nohighlight">\(. \)</span>\blacksquare$</p>
+<p><strong>Example 1.4.3.</strong> Solve <span class="math notranslate nohighlight">\(18x + 30y = 96\)</span>.</p>
+<p><em>Step 1.</em> <span class="math notranslate nohighlight">\(\gcd(18, 30) = 6\)</span>, and <span class="math notranslate nohighlight">\(6 \mid 96\)</span> (since <span class="math notranslate nohighlight">\(96 = 6\cdot 16\)</span>), so solutions exist.</p>
+<p><em>Step 2.</em> Find a combination for 6: <span class="math notranslate nohighlight">\(30 = 1\cdot 18 + 12\)</span>, <span class="math notranslate nohighlight">\(18 = 1\cdot 12 + 6\)</span>, so <span class="math notranslate nohighlight">\(6 = 18 - 12 = 18 - (30 - 18) = 2\cdot 18 - 1\cdot 30\)</span>.</p>
+<p><em>Step 3.</em> Multiply by <span class="math notranslate nohighlight">\(96/6 = 16\)</span>: <span class="math notranslate nohighlight">\(96 = 18\cdot 32 + 30\cdot(-16)\)</span>. So <span class="math notranslate nohighlight">\((x_0, y_0) = (32, -16)\)</span>. <em>Check:</em> <span class="math notranslate nohighlight">\(576 - 480 = 96\)</span> ✓.</p>
+<p><em>Step 4.</em> All solutions: <span class="math notranslate nohighlight">\(x = 32 + 5t\)</span>, <span class="math notranslate nohighlight">\(y = -16 - 3t\)</span> (since <span class="math notranslate nohighlight">\(b/d = 5\)</span> and <span class="math notranslate nohighlight">\(a/d = 3\)</span>).</p>
+<p><strong>Nonnegative solutions.</strong> If <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span> count batches, they cannot be negative. We need <span class="math notranslate nohighlight">\(32 + 5t \ge 0\)</span>, that is <span class="math notranslate nohighlight">\(t \ge -6.4\)</span>, and <span class="math notranslate nohighlight">\(-16 - 3t \ge 0\)</span>, that is <span class="math notranslate nohighlight">\(t \le -5.33\)</span>. The only integer in this range is <span class="math notranslate nohighlight">\(t = -6\)</span>, giving <span class="math notranslate nohighlight">\((x, y) = (2, 2)\)</span>. <em>Check:</em> <span class="math notranslate nohighlight">\(36 + 60 = 96\)</span> ✓. So 96 rows can be written with exactly two batches of 18 and two of 30.</p>
+<p><strong>Example 1.4.4.</strong> Solve <span class="math notranslate nohighlight">\(18x + 30y = 100\)</span>. Since <span class="math notranslate nohighlight">\(\gcd(18, 30) = 6\)</span> and <span class="math notranslate nohighlight">\(6 \nmid 100\)</span>, there is <strong>no</strong> integer solution. (A quick sanity check: the left side is always a multiple of 6, and 100 is not.)</p>
+<p><strong>Example 1.4.5.</strong> Solve <span class="math notranslate nohighlight">\(7x + 11y = 100\)</span> in nonnegative integers. Here <span class="math notranslate nohighlight">\(\gcd = 1\)</span>. To find a solution, try <span class="math notranslate nohighlight">\(y = 0, 1, 2, \dots\)</span> until <span class="math notranslate nohighlight">\(100 - 11y\)</span> is a multiple of 7. For <span class="math notranslate nohighlight">\(y = 4\)</span> we get <span class="math notranslate nohighlight">\(100 - 44 = 56 = 7\cdot 8\)</span>, so <span class="math notranslate nohighlight">\((x_0, y_0) = (8, 4)\)</span>. All solutions: <span class="math notranslate nohighlight">\(x = 8 + 11t\)</span>, <span class="math notranslate nohighlight">\(y = 4 - 7t\)</span>. For <span class="math notranslate nohighlight">\(x \ge 0\)</span> we need <span class="math notranslate nohighlight">\(t \ge 0\)</span>, and for <span class="math notranslate nohighlight">\(y \ge 0\)</span> we need <span class="math notranslate nohighlight">\(t \le 0\)</span>, so <span class="math notranslate nohighlight">\(t = 0\)</span> and the only nonnegative solution is <span class="math notranslate nohighlight">\((8, 4)\)</span>.</p>
+<p><strong>Quick Check 3.</strong> For which of <span class="math notranslate nohighlight">\(c = 14, 20, 21, 35\)</span> does <span class="math notranslate nohighlight">\(6x + 15y = c\)</span> have integer solutions?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answer to Quick Check 3</p>
+<p><span class="math notranslate nohighlight">\(\gcd(6, 15) = 3\)</span> divides 21 only (and not 14, 20, or 35). So only <span class="math notranslate nohighlight">\(c = 21\)</span>.</p>
+</div>
+</section>
+<section id="counterexamples-and-flawed-proofs">
+<h2>1.4.6 Counterexamples and flawed proofs<a class="headerlink" href="#counterexamples-and-flawed-proofs" title="Link to this heading">#</a></h2>
+<p><strong>Example 1.4.6.</strong> <em>Claim: if <span class="math notranslate nohighlight">\(\gcd(a, b) = 1\)</span> and <span class="math notranslate nohighlight">\(\gcd(a, c) = 1\)</span>, then <span class="math notranslate nohighlight">\(\gcd(a, b + c) = 1\)</span>.</em> False. Take <span class="math notranslate nohighlight">\(a = 2\)</span>, <span class="math notranslate nohighlight">\(b = 1\)</span>, <span class="math notranslate nohighlight">\(c = 1\)</span>. Then <span class="math notranslate nohighlight">\(\gcd(2, 1) = 1\)</span>, <span class="math notranslate nohighlight">\(\gcd(2, 1) = 1\)</span>, but <span class="math notranslate nohighlight">\(\gcd(2, 1 + 1) = \gcd(2, 2) = 2\)</span>. (What <em>is</em> true: if <span class="math notranslate nohighlight">\(\gcd(a,b) = 1\)</span> and <span class="math notranslate nohighlight">\(\gcd(a,c) = 1\)</span> then <span class="math notranslate nohighlight">\(\gcd(a, bc) = 1\)</span>; see Exercise 10.)</p>
+<p><strong>Example 1.4.7.</strong> <em>Claim: if <span class="math notranslate nohighlight">\(a \mid bc\)</span> then <span class="math notranslate nohighlight">\(a \mid b\)</span> or <span class="math notranslate nohighlight">\(a \mid c\)</span>.</em> We disproved this in Lecture 1.1 with <span class="math notranslate nohighlight">\(a = 6\)</span>, <span class="math notranslate nohighlight">\(b = 4\)</span>, <span class="math notranslate nohighlight">\(c = 3\)</span>. Theorem 1.4.3 shows exactly which extra hypothesis rescues part of it.</p>
+<p>Here is an argument to examine.</p>
+<blockquote>
+<div><p><em>Claim:</em> If <span class="math notranslate nohighlight">\(a \mid bc\)</span> and <span class="math notranslate nohighlight">\(\gcd(a,b) = 1\)</span> then <span class="math notranslate nohighlight">\(a \mid c\)</span>. <em>“Proof”:</em> Since <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> share no common factor, all of <span class="math notranslate nohighlight">\(a\)</span> must go into <span class="math notranslate nohighlight">\(c\)</span>.</p>
+</div></blockquote>
+<div class="dropdown admonition">
+<p class="admonition-title">Where is the error?</p>
+<p>The idea is right, but the argument is not a proof. “All of <span class="math notranslate nohighlight">\(a\)</span> must go into <span class="math notranslate nohighlight">\(c\)</span>” is exactly what needs to be shown. The words “share no common factor” are used loosely, and the argument never uses the equation <span class="math notranslate nohighlight">\(ax + by = 1\)</span>, which is what makes the claim true. The real proof multiplies that equation by <span class="math notranslate nohighlight">\(c\)</span> (Theorem 1.4.3).</p>
+</div>
+</section>
+<section id="now-do-it-in-python">
+<h2>1.4.7 Now do it in Python<a class="headerlink" href="#now-do-it-in-python" title="Link to this heading">#</a></h2>
+<p><strong>Extended Euclidean Algorithm.</strong> We run the Euclidean Algorithm and keep track of the coefficients at every step, so that no backward pass is needed.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">ext_gcd</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return (g, x, y) with g = gcd(a, b) = a*x + b*y   (a, b &gt;= 0, not both 0)."""</span>
+    <span class="n">x0</span><span class="p">,</span> <span class="n">y0</span><span class="p">,</span> <span class="n">x1</span><span class="p">,</span> <span class="n">y1</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span>
+    <span class="k">while</span> <span class="n">b</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">q</span><span class="p">,</span> <span class="n">r</span> <span class="o">=</span> <span class="nb">divmod</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+        <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">b</span><span class="p">,</span> <span class="n">r</span>
+        <span class="n">x0</span><span class="p">,</span> <span class="n">x1</span> <span class="o">=</span> <span class="n">x1</span><span class="p">,</span> <span class="n">x0</span> <span class="o">-</span> <span class="n">q</span> <span class="o">*</span> <span class="n">x1</span>
+        <span class="n">y0</span><span class="p">,</span> <span class="n">y1</span> <span class="o">=</span> <span class="n">y1</span><span class="p">,</span> <span class="n">y0</span> <span class="o">-</span> <span class="n">q</span> <span class="o">*</span> <span class="n">y1</span>
+    <span class="k">return</span> <span class="n">a</span><span class="p">,</span> <span class="n">x0</span><span class="p">,</span> <span class="n">y0</span>
+
+<span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">1071</span><span class="p">,</span> <span class="mi">462</span><span class="p">),</span> <span class="p">(</span><span class="mi">12378</span><span class="p">,</span> <span class="mi">3054</span><span class="p">),</span> <span class="p">(</span><span class="mi">35</span><span class="p">,</span> <span class="mi">18</span><span class="p">),</span> <span class="p">(</span><span class="mi">240</span><span class="p">,</span> <span class="mi">46</span><span class="p">)]:</span>
+    <span class="n">g</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">ext_gcd</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"gcd(</span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="s2">,</span><span class="si">{</span><span class="n">b</span><span class="si">}</span><span class="s2">) = </span><span class="si">{</span><span class="n">g</span><span class="si">}</span><span class="s2"> = (</span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="s2">)(</span><span class="si">{</span><span class="n">x</span><span class="si">}</span><span class="s2">) + (</span><span class="si">{</span><span class="n">b</span><span class="si">}</span><span class="s2">)(</span><span class="si">{</span><span class="n">y</span><span class="si">}</span><span class="s2">)   check: </span><span class="si">{</span><span class="n">a</span><span class="o">*</span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="o">*</span><span class="n">y</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">g</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>gcd(1071,462) = 21 = (1071)(-3) + (462)(7)   check: True
+gcd(12378,3054) = 6 = (12378)(132) + (3054)(-535)   check: True
+gcd(35,18) = 1 = (35)(-1) + (18)(2)   check: True
+gcd(240,46) = 2 = (240)(-9) + (46)(47)   check: True
+</pre></div>
+</div>
+<p>The last two lines match Examples 1.4.1 and 1.4.2.</p>
+<p><strong>The smallest positive combination.</strong> Theorem 1.4.1 says the smallest positive value of <span class="math notranslate nohighlight">\(6x + 15y\)</span> is 3. We look at many values:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">15</span>
+<span class="n">combos</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">({</span><span class="n">a</span><span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="n">b</span><span class="o">*</span><span class="n">y</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="o">-</span><span class="mi">20</span><span class="p">,</span> <span class="mi">21</span><span class="p">)</span> <span class="k">for</span> <span class="n">y</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="o">-</span><span class="mi">20</span><span class="p">,</span> <span class="mi">21</span><span class="p">)</span> <span class="k">if</span> <span class="n">a</span><span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="n">b</span><span class="o">*</span><span class="n">y</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"smallest positive values of 6x + 15y:"</span><span class="p">,</span> <span class="n">combos</span><span class="p">[:</span><span class="mi">6</span><span class="p">],</span> <span class="s2">"| gcd(6,15) ="</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">gcd</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">15</span><span class="p">))</span>
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>smallest positive values of 6x + 15y: [3, 6, 9, 12, 15, 18] | gcd(6,15) = 3
+</pre></div>
+</div>
+<p>All values are multiples of 3, and every multiple of 3 shows up, just as the theorem says.</p>
+<p><strong>Solving <span class="math notranslate nohighlight">\(ax + by = c\)</span>.</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">solve_linear_diophantine</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""One solution (x0, y0) of ax + by = c, or None if gcd(a, b) does not divide c."""</span>
+    <span class="n">g</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">ext_gcd</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="nb">abs</span><span class="p">(</span><span class="n">b</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">c</span> <span class="o">%</span> <span class="n">g</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="n">c</span> <span class="o">//</span> <span class="n">g</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="n">k</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="k">if</span> <span class="n">a</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="k">else</span> <span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="n">y</span> <span class="o">*</span> <span class="n">k</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="k">if</span> <span class="n">b</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="k">else</span> <span class="o">-</span><span class="mi">1</span><span class="p">))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"18x + 30y = 96  -&gt;"</span><span class="p">,</span> <span class="n">solve_linear_diophantine</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">96</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"18x + 30y = 100 -&gt;"</span><span class="p">,</span> <span class="n">solve_linear_diophantine</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">100</span><span class="p">))</span>
+<span class="n">x0</span><span class="p">,</span> <span class="n">y0</span> <span class="o">=</span> <span class="n">solve_linear_diophantine</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">96</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"general solutions (t = -2..2):"</span><span class="p">,</span>
+      <span class="p">[(</span><span class="n">x0</span> <span class="o">+</span> <span class="p">(</span><span class="mi">30</span> <span class="o">//</span> <span class="mi">6</span><span class="p">)</span> <span class="o">*</span> <span class="n">t</span><span class="p">,</span> <span class="n">y0</span> <span class="o">-</span> <span class="p">(</span><span class="mi">18</span> <span class="o">//</span> <span class="mi">6</span><span class="p">)</span> <span class="o">*</span> <span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)])</span>
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>18x + 30y = 96  -&gt; (32, -16)
+18x + 30y = 100 -&gt; None
+general solutions (t = -2..2): [(22, -10), (27, -13), (32, -16), (37, -19), (42, -22)]
+</pre></div>
+</div>
+<p>This reproduces Example 1.4.3: the particular solution <span class="math notranslate nohighlight">\((32, -16)\)</span>, no solution for 100, and the family <span class="math notranslate nohighlight">\((32 + 5t, -16 - 3t)\)</span>.</p>
+<p><strong>Testing a repaired claim.</strong> Theorem 1.4.4 says that if <span class="math notranslate nohighlight">\(\gcd(a, b) = 1\)</span> and <span class="math notranslate nohighlight">\(a, b\)</span> both divide <span class="math notranslate nohighlight">\(c\)</span>, then <span class="math notranslate nohighlight">\(ab \mid c\)</span>. A search for violations:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">viol</span> <span class="o">=</span> <span class="p">[(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">400</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">gcd</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">c</span> <span class="o">%</span> <span class="n">a</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">c</span> <span class="o">%</span> <span class="n">b</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">c</span> <span class="o">%</span> <span class="p">(</span><span class="n">a</span> <span class="o">*</span> <span class="n">b</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"violations of 'coprime a,b dividing c =&gt; ab | c':"</span><span class="p">,</span> <span class="n">viol</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The output is <code class="docutils literal notranslate"><span class="pre">[]</span></code>. No violations among about 300,000 cases. This is evidence; Theorem 1.4.4 is the proof.</p>
+</section>
+<section id="data-science-connection">
+<h2>1.4.8 Data science connection<a class="headerlink" href="#data-science-connection" title="Link to this heading">#</a></h2>
+<p>A data loader can write rows only in batches of 18 or 30. Each of 200 simulated requests (file <code class="docutils literal notranslate"><span class="pre">batch_targets.csv</span></code>, columns <code class="docutils literal notranslate"><span class="pre">request_id</span></code> and <code class="docutils literal notranslate"><span class="pre">target_rows</span></code>, with values between 100 and 2000) asks for an exact total number of rows. For which requests is this possible?</p>
+<p><strong>Step 1: Use the gcd.</strong> Since <span class="math notranslate nohighlight">\(\gcd(18, 30) = 6\)</span>, a total <span class="math notranslate nohighlight">\(c\)</span> can be built with integer batch counts only if <span class="math notranslate nohighlight">\(6 \mid c\)</span>.</p>
+<p><strong>Step 2: Check nonnegative counts.</strong> Negative batch counts do not make sense, so we search for <span class="math notranslate nohighlight">\(x, y \ge 0\)</span> with <span class="math notranslate nohighlight">\(18x + 30y = c\)</span>, choosing the solution with the fewest total batches.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="o">,</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">req</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"../data/batch_targets.csv"</span><span class="p">)</span>
+<span class="n">A</span><span class="p">,</span> <span class="n">B</span> <span class="o">=</span> <span class="mi">18</span><span class="p">,</span> <span class="mi">30</span>
+<span class="n">g</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">gcd</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">)</span>
+<span class="n">req</span><span class="p">[</span><span class="s2">"solvable_int"</span><span class="p">]</span> <span class="o">=</span> <span class="n">req</span><span class="p">[</span><span class="s2">"target_rows"</span><span class="p">]</span> <span class="o">%</span> <span class="n">g</span> <span class="o">==</span> <span class="mi">0</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">nonneg_solution</span><span class="p">(</span><span class="n">c</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Smallest-batch-count solution with x, y &gt;= 0, or None."""</span>
+    <span class="n">best</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">c</span> <span class="o">//</span> <span class="n">A</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">rem</span> <span class="o">=</span> <span class="n">c</span> <span class="o">-</span> <span class="n">A</span> <span class="o">*</span> <span class="n">x</span>
+        <span class="k">if</span> <span class="n">rem</span> <span class="o">%</span> <span class="n">B</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">y</span> <span class="o">=</span> <span class="n">rem</span> <span class="o">//</span> <span class="n">B</span>
+            <span class="k">if</span> <span class="n">best</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">x</span> <span class="o">+</span> <span class="n">y</span> <span class="o">&lt;</span> <span class="n">best</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">best</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span>
+                <span class="n">best</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">best</span>
+
+<span class="n">req</span><span class="p">[</span><span class="s2">"nonneg"</span><span class="p">]</span> <span class="o">=</span> <span class="n">req</span><span class="p">[</span><span class="s2">"target_rows"</span><span class="p">]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">nonneg_solution</span><span class="p">)</span>
+<span class="n">req</span><span class="p">[</span><span class="s2">"feasible"</span><span class="p">]</span> <span class="o">=</span> <span class="n">req</span><span class="p">[</span><span class="s2">"nonneg"</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"gcd(18, 30) ="</span><span class="p">,</span> <span class="n">g</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"targets:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">req</span><span class="p">),</span> <span class="s2">"| divisible by gcd:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">req</span><span class="p">[</span><span class="s2">"solvable_int"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span>
+      <span class="s2">"| achievable with non-negative batch counts:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">req</span><span class="p">[</span><span class="s2">"feasible"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>gcd(18, 30) = 6
+targets: 200 | divisible by gcd: 37 | achievable with non-negative batch counts: 37
+</pre></div>
+</div>
+<p>Reading this result: only 37 of the 200 requests, about 18%, are multiples of 6, and all 37 can actually be delivered. The other 163 can never be delivered <em>exactly</em>, no matter how the loader is scheduled. That is close to the <span class="math notranslate nohighlight">\(1/6 \approx 17\%\)</span> we expect, since one in six integers is a multiple of 6.</p>
+<p>Do integer solutions always give nonnegative ones? Not for small totals:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">unreach</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span> <span class="k">if</span> <span class="n">nonneg_solution</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"multiples of 6 below 200 that cannot be formed:"</span><span class="p">,</span> <span class="n">unreach</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>multiples of 6 below 200 that cannot be formed: [6, 12, 24, 42]
+</pre></div>
+</div>
+<p>The totals 6, 12, 24, and 42 are multiples of 6 but cannot be built from batches of 18 and 30, because they are too small or fall in a gap. (Divide by 6: batches of <span class="math notranslate nohighlight">\(3\)</span> and <span class="math notranslate nohighlight">\(5\)</span> cannot make 1, 2, 4, or 7.) Every multiple of 6 from 48 up works. All requests in our data are at least 100, so the nonnegativity condition never bites here, but for small totals it matters.</p>
+<p><img alt="Integer solutions and remainders" src="../_images/fig_1_4_diophantine.png" /></p>
+<p><em>Figure 1.4. Left: the integer solutions of <span class="math notranslate nohighlight">\(18x + 30y = 96\)</span> and <span class="math notranslate nohighlight">\(18x + 30y = 90\)</span> lie on straight lines, evenly spaced. Right: the remainder of each target when divided by 6; only remainder 0 is solvable.</em></p>
+<p><strong>Looking ahead.</strong> In Lecture 1.5 we use the identity <span class="math notranslate nohighlight">\(ax + by = 1\)</span> to define <em>inverses</em> in modular arithmetic, which is what makes solving congruences such as <span class="math notranslate nohighlight">\(7x \equiv 3 \pmod{11}\)</span> possible.</p>
+</section>
+<section id="exercises">
+<h2>1.4.9 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Write <span class="math notranslate nohighlight">\(\gcd(14, 10)\)</span> as a combination <span class="math notranslate nohighlight">\(14x + 10y\)</span>.</p></li>
+<li><p>Is it true that every integer is a combination of 4 and 9? Why?</p></li>
+<li><p>Does <span class="math notranslate nohighlight">\(6x + 15y = 10\)</span> have an integer solution?</p></li>
+<li><p>If <span class="math notranslate nohighlight">\(ax + by = 1\)</span>, what is <span class="math notranslate nohighlight">\(\gcd(a, b)\)</span>?</p></li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="5">
+<li><p>Use the extended Euclidean Algorithm by hand to write <span class="math notranslate nohighlight">\(\gcd(99, 78)\)</span> as <span class="math notranslate nohighlight">\(99x + 78y\)</span>. Check by multiplying out.</p></li>
+<li><p>Solve <span class="math notranslate nohighlight">\(14x + 35y = 21\)</span> in integers, giving all solutions.</p></li>
+<li><p>Find all solutions of <span class="math notranslate nohighlight">\(7x + 11y = 100\)</span> in nonnegative integers.</p></li>
+<li><p>Does <span class="math notranslate nohighlight">\(24x + 36y = 100\)</span> have integer solutions? Does <span class="math notranslate nohighlight">\(24x + 36y = 108\)</span>?</p></li>
+</ol>
+</section>
+<section id="intermediate-practice">
+<h3>Intermediate Practice<a class="headerlink" href="#intermediate-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="9">
+<li><p>Prove that <span class="math notranslate nohighlight">\(\gcd(ka, kb) = k\gcd(a, b)\)</span> for every positive integer <span class="math notranslate nohighlight">\(k\)</span>. (Hint: use Theorem 1.4.1.)</p></li>
+<li><p>Prove that if <span class="math notranslate nohighlight">\(\gcd(a, b) = 1\)</span> and <span class="math notranslate nohighlight">\(\gcd(a, c) = 1\)</span>, then <span class="math notranslate nohighlight">\(\gcd(a, bc) = 1\)</span>. (Hint: multiply the two equations <span class="math notranslate nohighlight">\(ax + by = 1\)</span> and <span class="math notranslate nohighlight">\(au + cv = 1\)</span>.)</p></li>
+<li><p>Prove that <span class="math notranslate nohighlight">\(\gcd(n, n + 1) = 1\)</span> for every integer <span class="math notranslate nohighlight">\(n\)</span> using Theorem 1.4.2.</p></li>
+<li><p>Show that if <span class="math notranslate nohighlight">\(\gcd(a, b) = d\)</span>, then <span class="math notranslate nohighlight">\(\gcd(a/d, b/d) = 1\)</span>.</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="13">
+<li><p><strong>Valid or invalid?</strong> A student says: “I found <span class="math notranslate nohighlight">\(12\cdot 5 + 18 \cdot (-3) = 6\)</span>, so <span class="math notranslate nohighlight">\(\gcd(12, 18) = 6\)</span>.” Another says: “<span class="math notranslate nohighlight">\(12 \cdot 1 + 18\cdot 1 = 30\)</span>, so <span class="math notranslate nohighlight">\(\gcd(12, 18) = 30\)</span>.” Which conclusion is justified by the calculation, and what extra argument is needed for the first one?</p></li>
+<li><p><strong>Counterexample or proof?</strong> For each, prove it or give a counterexample.</p>
+<ul class="simple">
+<li><p>(a) If <span class="math notranslate nohighlight">\(a \mid bc\)</span> and <span class="math notranslate nohighlight">\(\gcd(a, c) = 1\)</span>, then <span class="math notranslate nohighlight">\(a \mid b\)</span>.</p></li>
+<li><p>(b) If <span class="math notranslate nohighlight">\(\gcd(a, b) = 1\)</span>, then <span class="math notranslate nohighlight">\(\gcd(a + b, ab) = 1\)</span>.</p></li>
+<li><p>(c) If <span class="math notranslate nohighlight">\(d \mid ax + by\)</span> for all integers <span class="math notranslate nohighlight">\(x, y\)</span>, then <span class="math notranslate nohighlight">\(d \mid \gcd(a, b)\)</span>.</p></li>
+</ul>
+</li>
+<li><p><strong>Is it true?</strong> For the coprime pairs <span class="math notranslate nohighlight">\((3, 5)\)</span>, <span class="math notranslate nohighlight">\((4, 7)\)</span>, and <span class="math notranslate nohighlight">\((5, 8)\)</span>, find the largest positive integer that is <em>not</em> of the form <span class="math notranslate nohighlight">\(ax + by\)</span> with <span class="math notranslate nohighlight">\(x, y \ge 0\)</span>. Conjecture a formula in terms of <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span>. Explain why finding it for three pairs does not prove it.</p></li>
+</ol>
+</section>
+<section id="python-practice">
+<h3>Python Practice<a class="headerlink" href="#python-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="16">
+<li><p>Test <code class="docutils literal notranslate"><span class="pre">ext_gcd</span></code> on 1,000 random pairs of numbers up to <span class="math notranslate nohighlight">\(10^6\)</span>. Count the cases where <span class="math notranslate nohighlight">\(ax + by = \gcd(a,b)\)</span> fails.</p></li>
+<li><p>Change the batch sizes to 12 and 20 in the batch-targets problem. What is the gcd, what fraction of the 200 targets is achievable, and what is the largest multiple of the gcd that cannot be formed?</p></li>
+<li><p>Write <code class="docutils literal notranslate"><span class="pre">all_nonneg_solutions(a,</span> <span class="pre">b,</span> <span class="pre">c)</span></code> that returns every pair <span class="math notranslate nohighlight">\((x, y)\)</span> with <span class="math notranslate nohighlight">\(x, y \ge 0\)</span> and <span class="math notranslate nohighlight">\(ax + by = c\)</span>. Use it to find how many ways there are to make <span class="math notranslate nohighlight">\(c = 300\)</span> from batches of 18 and 30.</p></li>
+</ol>
+</section>
+<section id="visualization-practice">
+<h3>Visualization Practice<a class="headerlink" href="#visualization-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="19">
+<li><p>For <span class="math notranslate nohighlight">\(a = 6\)</span> and <span class="math notranslate nohighlight">\(b = 15\)</span>, plot <span class="math notranslate nohighlight">\(ax + by\)</span> over a grid of <span class="math notranslate nohighlight">\(x, y \in \{-10, \dots, 10\}\)</span> as a heat map or scatter plot coloured by value. What pattern do you see among the values, and how is it explained by the gcd?</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="20">
+<li><p>Prove that if <span class="math notranslate nohighlight">\(\gcd(a, b) = 1\)</span>, then <span class="math notranslate nohighlight">\(\gcd(a + b, ab) = 1\)</span>. (Hint: first show <span class="math notranslate nohighlight">\(\gcd(a + b, a) = 1\)</span> and <span class="math notranslate nohighlight">\(\gcd(a+b, b) = 1\)</span>, then use Exercise 10.)</p></li>
+<li><p>For coprime <span class="math notranslate nohighlight">\(a, b\)</span>, the <em>Frobenius number</em> is the largest integer that cannot be written as <span class="math notranslate nohighlight">\(ax + by\)</span> with <span class="math notranslate nohighlight">\(x, y \ge 0\)</span>. Use code to compute it for all coprime pairs with <span class="math notranslate nohighlight">\(2 \le a &lt; b \le 12\)</span> and check your conjecture from Exercise 15.</p></li>
+</ol>
+</section>
+<section id="hints-and-solutions">
+<h3>Hints and Solutions<a class="headerlink" href="#hints-and-solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(2 = 14\cdot(-2) + 10\cdot 3\)</span> (see Quick Check 1 above).</p></li>
+<li><p>Yes. <span class="math notranslate nohighlight">\(\gcd(4, 9) = 1\)</span>, and the combinations of 4 and 9 are exactly the multiples of 1, which is every integer. For example, <span class="math notranslate nohighlight">\(1 = 4\cdot(-2) + 9\cdot 1\)</span>.</p></li>
+<li><p>No. <span class="math notranslate nohighlight">\(\gcd(6, 15) = 3 \nmid 10\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\gcd(a,b) = 1\)</span> (Theorem 1.4.2).</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<p><strong>5.</strong> <span class="math notranslate nohighlight">\(99 = 1\cdot 78 + 21\)</span>; <span class="math notranslate nohighlight">\(78 = 3\cdot 21 + 15\)</span>; <span class="math notranslate nohighlight">\(21 = 1\cdot 15 + 6\)</span>; <span class="math notranslate nohighlight">\(15 = 2\cdot 6 + 3\)</span>; <span class="math notranslate nohighlight">\(6 = 2\cdot 3 + 0\)</span>. So <span class="math notranslate nohighlight">\(\gcd = 3\)</span>. Back-substitute: <span class="math notranslate nohighlight">\(3 = 15 - 2\cdot 6 = 15 - 2(21 - 15) = 3\cdot 15 - 2\cdot 21 = 3(78 - 3\cdot 21) - 2\cdot 21 = 3\cdot 78 - 11\cdot 21 = 3\cdot 78 - 11(99 - 78) = 14\cdot 78 - 11\cdot 99\)</span>. So <span class="math notranslate nohighlight">\(3 = 99\cdot(-11) + 78\cdot 14\)</span>. Check: <span class="math notranslate nohighlight">\(-1089 + 1092 = 3\)</span> ✓.</p>
+<p><strong>6.</strong> <span class="math notranslate nohighlight">\(\gcd(14, 35) = 7\)</span> and <span class="math notranslate nohighlight">\(7 \mid 21\)</span>. Dividing by 7: <span class="math notranslate nohighlight">\(2x + 5y = 3\)</span>, which has the solution <span class="math notranslate nohighlight">\((-1, 1)\)</span>. In general <span class="math notranslate nohighlight">\(x = -1 + 5t\)</span>, <span class="math notranslate nohighlight">\(y = 1 - 2t\)</span> (check <span class="math notranslate nohighlight">\(t = 1\)</span>: <span class="math notranslate nohighlight">\((4, -1)\)</span>, and <span class="math notranslate nohighlight">\(56 - 35 = 21\)</span> ✓).</p>
+<p><strong>7.</strong> The only nonnegative solution is <span class="math notranslate nohighlight">\((x, y) = (8, 4)\)</span>; see Example 1.4.5.</p>
+<p><strong>8.</strong> <span class="math notranslate nohighlight">\(\gcd(24, 36) = 12\)</span>. Since <span class="math notranslate nohighlight">\(12 \nmid 100\)</span>, there is no integer solution for 100. Since <span class="math notranslate nohighlight">\(12 \mid 108\)</span> (because <span class="math notranslate nohighlight">\(108 = 12\cdot 9\)</span>), solutions exist for 108; the simplest is <span class="math notranslate nohighlight">\(x = 0\)</span>, <span class="math notranslate nohighlight">\(y = 3\)</span>, because <span class="math notranslate nohighlight">\(36\cdot 3 = 108\)</span>.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Intermediate Practice</p>
+<p><strong>9.</strong> By Theorem 1.4.1, <span class="math notranslate nohighlight">\(\gcd(ka, kb)\)</span> is the smallest positive value of <span class="math notranslate nohighlight">\(ka\cdot u + kb \cdot v = k(au + bv)\)</span>. The smallest positive value of this is <span class="math notranslate nohighlight">\(k\)</span> times the smallest positive value of <span class="math notranslate nohighlight">\(au + bv\)</span>, which is <span class="math notranslate nohighlight">\(k\gcd(a,b)\)</span>.</p>
+<p><strong>10.</strong> From <span class="math notranslate nohighlight">\(ax + by = 1\)</span> and <span class="math notranslate nohighlight">\(au + cv = 1\)</span>, multiply: <span class="math notranslate nohighlight">\(1 = (ax + by)(au + cv) = a(axu + xcv + byu) + bc(yv)\)</span>. So <span class="math notranslate nohighlight">\(1\)</span> is a combination of <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(bc\)</span>, and <span class="math notranslate nohighlight">\(\gcd(a, bc) = 1\)</span> by Theorem 1.4.2.</p>
+<p><strong>11.</strong> <span class="math notranslate nohighlight">\(1 = (n + 1)\cdot 1 + n\cdot(-1)\)</span>.</p>
+<p><strong>12.</strong> By Theorem 1.4.1, <span class="math notranslate nohighlight">\(d = ax + by = d\left(\tfrac ad x + \tfrac bd y\right)\)</span>, so <span class="math notranslate nohighlight">\(\tfrac ad x + \tfrac bd y = 1\)</span>, and Theorem 1.4.2 gives <span class="math notranslate nohighlight">\(\gcd(a/d, b/d) = 1\)</span>.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<p><strong>13.</strong> The first calculation shows <span class="math notranslate nohighlight">\(\gcd(12,18) \mid 6\)</span>. To conclude that it <em>equals</em> 6, we also need to know that 6 is the <em>smallest</em> positive combination, or that 6 divides both 12 and 18 (it does: <span class="math notranslate nohighlight">\(12 = 6\cdot 2\)</span>, <span class="math notranslate nohighlight">\(18 = 6\cdot 3\)</span>) so that 6 is a common divisor and <span class="math notranslate nohighlight">\(\gcd \ge 6\)</span>. Together with <span class="math notranslate nohighlight">\(\gcd \mid 6\)</span> this gives <span class="math notranslate nohighlight">\(\gcd = 6\)</span>. The second calculation shows only <span class="math notranslate nohighlight">\(\gcd \mid 30\)</span>, which proves nothing about the gcd being 30.</p>
+<p><strong>14.</strong> (a) True. Since <span class="math notranslate nohighlight">\(a \mid bc = cb\)</span> and <span class="math notranslate nohighlight">\(\gcd(a, c) = 1\)</span>, Euclid’s Lemma (with the roles of <span class="math notranslate nohighlight">\(b\)</span> and <span class="math notranslate nohighlight">\(c\)</span> swapped) gives <span class="math notranslate nohighlight">\(a \mid b\)</span>. (b) True; see Exercise 20. (c) True. Taking <span class="math notranslate nohighlight">\((x, y) = (1, 0)\)</span> and <span class="math notranslate nohighlight">\((0, 1)\)</span> shows <span class="math notranslate nohighlight">\(d \mid a\)</span> and <span class="math notranslate nohighlight">\(d \mid b\)</span>. Since <span class="math notranslate nohighlight">\(\gcd(a, b) = ax + by\)</span> for some integers <span class="math notranslate nohighlight">\(x, y\)</span> (Theorem 1.4.1), <span class="math notranslate nohighlight">\(d\)</span> divides <span class="math notranslate nohighlight">\(\gcd(a, b)\)</span>.</p>
+<p><strong>15.</strong> The largest non-representable positive integers: <span class="math notranslate nohighlight">\((3, 5) \to 7\)</span>, <span class="math notranslate nohighlight">\((4, 7) \to 17\)</span>, <span class="math notranslate nohighlight">\((5, 8) \to 27\)</span>. Conjecture: <span class="math notranslate nohighlight">\(ab - a - b\)</span> (check: <span class="math notranslate nohighlight">\(15 - 8 = 7\)</span>, <span class="math notranslate nohighlight">\(28 - 11 = 17\)</span>, <span class="math notranslate nohighlight">\(40 - 13 = 27\)</span>). Three examples do not prove a formula for all coprime pairs.</p>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Hints for Python, Visualization, and Challenge problems</p>
+<p><strong>16.</strong> Use <code class="docutils literal notranslate"><span class="pre">rng</span> <span class="pre">=</span> <span class="pre">np.random.default_rng(1)</span></code> and loop; the count of failures should be 0.</p>
+<p><strong>17.</strong> The gcd is 4, so only targets divisible by 4 can be formed; divide by 4 to get batches of 3 and 5 again, so the largest multiple of 4 that cannot be formed is <span class="math notranslate nohighlight">\(4\cdot 7 = 28\)</span>.</p>
+<p><strong>18.</strong> Loop over <span class="math notranslate nohighlight">\(x\)</span> from 0 to <span class="math notranslate nohighlight">\(c // a\)</span> and keep pairs where <span class="math notranslate nohighlight">\((c - ax)\)</span> is divisible by <span class="math notranslate nohighlight">\(b\)</span>.</p>
+<p><strong>19.</strong> Use <code class="docutils literal notranslate"><span class="pre">plt.scatter</span></code> with <code class="docutils literal notranslate"><span class="pre">c=values</span></code>; every value is a multiple of 3 and every multiple of 3 appears.</p>
+<p><strong>20.</strong> <span class="math notranslate nohighlight">\(\gcd(a + b, a) = \gcd(b, a) = 1\)</span> by Lemma 1.3.1 (or Exercise 11 style argument), similarly <span class="math notranslate nohighlight">\(\gcd(a+b, b) = 1\)</span>. Exercise 10 then gives <span class="math notranslate nohighlight">\(\gcd(a + b, ab) = 1\)</span>.</p>
+<p><strong>21.</strong> Compute the largest <span class="math notranslate nohighlight">\(c &lt; ab\)</span> that is not representable, for each coprime pair, and compare with <span class="math notranslate nohighlight">\(ab - a - b\)</span>.</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>1.4.10 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>The set of all combinations <span class="math notranslate nohighlight">\(ax + by\)</span> is exactly the set of multiples of <span class="math notranslate nohighlight">\(\gcd(a,b)\)</span>, and <span class="math notranslate nohighlight">\(\gcd(a, b)\)</span> is the smallest positive combination (<strong>Bézout’s Identity</strong>). The extended Euclidean Algorithm finds the coefficients by back-substituting through the divisions. Two numbers are relatively prime exactly when some combination equals 1, which gives <strong>Euclid’s Lemma</strong> (<span class="math notranslate nohighlight">\(a \mid bc\)</span> and <span class="math notranslate nohighlight">\(\gcd(a,b) = 1\)</span> imply <span class="math notranslate nohighlight">\(a \mid c\)</span>), the repaired claim (<span class="math notranslate nohighlight">\(a \mid c\)</span>, <span class="math notranslate nohighlight">\(b \mid c\)</span>, <span class="math notranslate nohighlight">\(\gcd(a,b)=1\)</span> imply <span class="math notranslate nohighlight">\(ab \mid c\)</span>), and the identity <span class="math notranslate nohighlight">\(\gcd(a,b)\operatorname{lcm}(a,b) = ab\)</span>. The equation <span class="math notranslate nohighlight">\(ax + by = c\)</span> has integer solutions exactly when <span class="math notranslate nohighlight">\(\gcd(a,b) \mid c\)</span>, and then the solutions form an evenly spaced family; nonnegative solutions need a separate check. In Python, <code class="docutils literal notranslate"><span class="pre">ext_gcd</span></code> produces the coefficients and a short loop finds nonnegative solutions. For batch sizes 18 and 30, only multiples of 6 are reachable, and even among those a few small totals (6, 12, 24, 42) are not.</p>
+<div class="note admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>In 60 seconds, explain to a classmate <em>why you cannot deliver exactly 100 rows using batches of 18 and 30</em>, and then explain why you <em>can</em> deliver exactly 96. Use the words “greatest common divisor” and “divides.”</p>
+</div>
+<p><em>Parallel reading:</em> Burton, <em>Elementary Number Theory</em>, Section 2.3 (Theorem 2.3 and its corollaries) and Section 2.5 (The Diophantine Equation <span class="math notranslate nohighlight">\(ax + by = c\)</span>); Rosen, <em>Elementary Number Theory and Its Applications</em>, Section 2.1 and Section 2.5 (Linear diophantine equations).</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch01"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="03-euclidean-algorithm.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">1.3 Euclid’s Algorithm</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="05-congruences.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">1.5 Congruences</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-combinations">1.4.1 Why combinations?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-gcd-is-a-combination">1.4.2 The gcd is a combination</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand-running-euclid-backwards">1.4.3 Do it by hand: running Euclid backwards</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#consequences">1.4.4 Consequences</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-equation-ax-by-c">1.4.5 The equation <span class="math notranslate nohighlight">\(ax + by = c\)</span></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">1.4.6 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">1.4.7 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">1.4.8 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">1.4.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">1.4.10 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

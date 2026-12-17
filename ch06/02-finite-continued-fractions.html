@@ -1,0 +1,1146 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>6.2 Finite Continued Fractions &#8212; MTSC 317 Number Theory for Data Science</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "Q": "\\mathbb{Q}", "R": "\\mathbb{R}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch06/02-finite-continued-fractions';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="6.3 Infinite Continued Fractions" href="03-infinite-continued-fractions.html" />
+    <link rel="prev" title="6.1 Rational and Irrational Numbers" href="01-rational-and-irrational-numbers.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">MTSC 317 Number Theory for Data Science</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    MTSC 317 Number Theory for Data Science
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Lecture Notes</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch01/00-overview.html">Unit 1: Divisibility</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/01-gcd-lcm.html">1.1 GCD and LCM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/02-division-algorithm.html">1.2 The Division Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/03-euclidean-algorithm.html">1.3 Euclid’s Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/04-linear-combinations.html">1.4 Linear Combinations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/05-congruences.html">1.5 Congruences</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch02/00-overview.html">Unit 2: Prime Numbers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/01-fundamental-theorem.html">2.1 The Fundamental Theorem of Arithmetic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/02-unique-factorization.html">2.2 Unique Factorization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/03-infinitude-of-primes.html">2.3 The Infinitude of Primes</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch03/00-overview.html">Unit 3: Numerical Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/01-sum-of-divisors.html">3.1 The Sum of Divisors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/02-multiplicative-functions.html">3.2 Multiplicative Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/03-perfect-numbers.html">3.3 Perfect Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/04-mersenne-fermat.html">3.4 Mersenne and Fermat Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/05-euler-phi.html">3.5 Euler’s Phi Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/06-mobius-inversion.html">3.6 Möbius Inversion</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch04/00-overview.html">Unit 4: Congruence Classes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/01-linear-recurrences.html">4.1 Congruences and Solving Linear Recurrences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/02-chinese-remainder-theorem.html">4.2 The Chinese Remainder Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/03-fermats-little-theorem.html">4.3 Fermat’s Little Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/04-eulers-theorem.html">4.4 Euler’s Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/05-primality.html">4.5 Primality Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/06-public-key-cryptosystems.html">4.6 Public Key Cryptosystems</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch05/00-overview.html">Unit 5: Congruences of Higher Degree</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/01-polynomial-congruences.html">5.1 Polynomial Congruences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/02-prime-power-moduli.html">5.2 Prime Power Moduli</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/03-quadratic-residues.html">5.3 Quadratic Residues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/04-quadratic-reciprocity.html">5.4 Quadratic Reciprocity</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview.html">Unit 6: Theory over the Reals</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01-rational-and-irrational-numbers.html">6.1 Rational and Irrational Numbers</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">6.2 Finite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-infinite-continued-fractions.html">6.3 Infinite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-decimal-representation.html">6.4 Decimal Representation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-lagranges-theorem-and-primitive-roots.html">6.5 Lagrange’s Theorem and Primitive Roots</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview.html">Unit 7: Diophantine Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/01-pythagorean-triples.html">7.1 Pythagorean Triples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/02-sums-of-two-squares.html">7.2 Sums of Two Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/03-sums-of-four-squares.html">7.3 Sums of Four Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/04-sums-of-five-squares.html">7.4 Sums of Five Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/05-pells-equation.html">7.5 Pell’s Equation</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/amokorie/number-theory" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/ch06/02-finite-continued-fractions.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>6.2 Finite Continued Fractions</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#continued-fractions-and-the-euclidean-algorithm">6.2.1 Continued fractions and the Euclidean algorithm</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#convergents-and-the-recurrence">6.2.2 Convergents and the recurrence</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-determinant-identity">6.2.3 The determinant identity</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rational-numbers-and-finite-continued-fractions">6.2.4 Rational numbers and finite continued fractions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#convergents-approximate">6.2.5 Convergents approximate</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">6.2.6 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">6.2.7 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">6.2.8 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">6.2.9 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">6.2.10 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">6.2.11 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="finite-continued-fractions">
+<h1>6.2 Finite Continued Fractions<a class="headerlink" href="#finite-continued-fractions" title="Link to this heading">#</a></h1>
+<p>Divide 62 by 23: the quotient is 2 and the remainder is 16. Divide 23 by 16, then 16 by 7, and so on. You have run the Euclidean algorithm, and the list of quotients <span class="math notranslate nohighlight">\(2, 1, 2, 3, 2\)</span> is not just bookkeeping. Written as a nested fraction
+$<span class="math notranslate nohighlight">\(\frac{62}{23} = 2 + \cfrac{1}{1 + \cfrac{1}{2 + \cfrac{1}{3 + \cfrac{1}{2}}}}\)</span><span class="math notranslate nohighlight">\(
+it is the **continued fraction** of \)</span>62/23<span class="math notranslate nohighlight">\(. Truncating this expression early gives a sequence of simple fractions, the **convergents** \)</span>2, 3, 8/3, 27/10, 62/23<span class="math notranslate nohighlight">\(, each of which is the best possible approximation of \)</span>62/23<span class="math notranslate nohighlight">\( for its denominator size. This lecture develops the theory for rational numbers, where everything terminates; Lecture 6.3 lets the expansion run forever. In the data application we use convergents to **recover the exact counts \)</span>k/n$ from a rounded proportion**, a problem that arises whenever a report publishes percentages but not the underlying counts.</p>
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>6.2.1 Continued fractions and the Euclidean algorithm</p></li>
+<li><p>6.2.2 Convergents and the recurrence</p></li>
+<li><p>6.2.3 The determinant identity</p></li>
+<li><p>6.2.4 Rational numbers and finite continued fractions</p></li>
+<li><p>6.2.5 Convergents approximate</p></li>
+<li><p>6.2.6 Do it by hand</p></li>
+<li><p>6.2.7 Counterexamples and flawed proofs</p></li>
+<li><p>6.2.8 Now do it in Python</p></li>
+<li><p>6.2.9 Data science connection</p></li>
+<li><p>6.2.10 Exercises</p></li>
+<li><p>6.2.11 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-lecture admonition">
+<p class="admonition-title">Objectives for this lecture</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>that the quotients of the Euclidean algorithm are the partial quotients of a continued fraction;</p></li>
+<li><p>how the convergents <span class="math notranslate nohighlight">\(p_k/q_k\)</span> are built by a two-term recurrence;</p></li>
+<li><p>why <span class="math notranslate nohighlight">\(p_kq_{k-1} - p_{k-1}q_k = (-1)^{k-1}\)</span>, and what it implies: convergents are in lowest terms, and they give a solution of a linear Diophantine equation;</p></li>
+<li><p>that every rational number has exactly two finite continued fractions;</p></li>
+<li><p>why consecutive convergents lie on alternate sides of the number and why <span class="math notranslate nohighlight">\(\left|x - \tfrac{p_k}{q_k}\right| &lt; \tfrac{1}{q_kq_{k+1}}\)</span>.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>compute the continued fraction and all convergents of a rational number by hand and in Python;</p></li>
+<li><p>write two-column proofs of the convergent formula and of the determinant identity by induction;</p></li>
+<li><p>use the convergents to find the Bézout coefficients and a modular inverse;</p></li>
+<li><p>convert a finite continued fraction back to a fraction;</p></li>
+<li><p>recover a fraction <span class="math notranslate nohighlight">\(k/n\)</span> from a rounded decimal value and decide when the recovery is guaranteed to be unique.</p></li>
+</ul>
+</div>
+<section id="continued-fractions-and-the-euclidean-algorithm">
+<h2>6.2.1 Continued fractions and the Euclidean algorithm<a class="headerlink" href="#continued-fractions-and-the-euclidean-algorithm" title="Link to this heading">#</a></h2>
+<div class="admonition-definition-6-2-1-finite-continued-fraction admonition">
+<p class="admonition-title">Definition 6.2.1 (Finite continued fraction)</p>
+<p>For an integer <span class="math notranslate nohighlight">\(a_0\)</span> and positive integers <span class="math notranslate nohighlight">\(a_1, \dots, a_n\)</span>, define
+$<span class="math notranslate nohighlight">\([a_0; a_1, \dots, a_n] = a_0 + \cfrac{1}{a_1 + \cfrac{1}{a_2 + \cfrac{1}{\ddots + \cfrac{1}{a_n}}}}.\)</span><span class="math notranslate nohighlight">\(
+The \)</span>a_i$ are the <strong>partial quotients</strong>.</p>
+</div>
+<p><strong>The algorithm.</strong> For a rational <span class="math notranslate nohighlight">\(x = a/b\)</span> with <span class="math notranslate nohighlight">\(b &gt; 0\)</span>, let <span class="math notranslate nohighlight">\(a_0 = \lfloor x \rfloor\)</span>. If <span class="math notranslate nohighlight">\(x \ne a_0\)</span>, put <span class="math notranslate nohighlight">\(x_1 = 1/(x - a_0) &gt; 1\)</span>, let <span class="math notranslate nohighlight">\(a_1 = \lfloor x_1 \rfloor\)</span>, and continue. In terms of integers this is exactly the Euclidean algorithm:
+$<span class="math notranslate nohighlight">\(a = a_0b + r_1,\quad b = a_1r_1 + r_2,\quad r_1 = a_2r_2 + r_3,\ \dots,\ r_{n-1} = a_nr_n\)</span><span class="math notranslate nohighlight">\(
+with \)</span>0 \le r_{i+1} &lt; r_i<span class="math notranslate nohighlight">\(, so the process stops after finitely many steps and the quotients are \)</span>a_0, a_1, \dots, a_n$.</p>
+<p><strong>Example 6.2.1.</strong> <span class="math notranslate nohighlight">\(62/23\)</span>: <span class="math notranslate nohighlight">\(62 = 2\cdot 23 + 16\)</span>; <span class="math notranslate nohighlight">\(23 = 1\cdot 16 + 7\)</span>; <span class="math notranslate nohighlight">\(16 = 2\cdot 7 + 2\)</span>; <span class="math notranslate nohighlight">\(7 = 3\cdot 2 + 1\)</span>; <span class="math notranslate nohighlight">\(2 = 2\cdot 1\)</span>. So <span class="math notranslate nohighlight">\(62/23 = [2; 1, 2, 3, 2]\)</span>.</p>
+</section>
+<section id="convergents-and-the-recurrence">
+<h2>6.2.2 Convergents and the recurrence<a class="headerlink" href="#convergents-and-the-recurrence" title="Link to this heading">#</a></h2>
+<p>The <span class="math notranslate nohighlight">\(k\)</span>-th <strong>convergent</strong> is <span class="math notranslate nohighlight">\(c_k = [a_0; a_1, \dots, a_k]\)</span>. Define integers by
+$<span class="math notranslate nohighlight">\(p_{-1} = 1,\ q_{-1} = 0,\quad p_0 = a_0,\ q_0 = 1,\quad p_k = a_kp_{k-1} + p_{k-2},\ \ q_k = a_kq_{k-1} + q_{k-2}\ (k \ge 1).\)</span>$</p>
+<div class="admonition-theorem-6-2-2-convergent-formula admonition">
+<p class="admonition-title">Theorem 6.2.2 (Convergent formula)</p>
+<p>For every <span class="math notranslate nohighlight">\(k \ge 0\)</span>, <span class="math notranslate nohighlight">\(\ [a_0; a_1, \dots, a_k] = \dfrac{p_k}{q_k}\)</span>. More generally, for any real <span class="math notranslate nohighlight">\(t &gt; 0\)</span> in place of <span class="math notranslate nohighlight">\(a_k\)</span>: <span class="math notranslate nohighlight">\(\ [a_0; a_1, \dots, a_{k-1}, t] = \dfrac{tp_{k-1} + p_{k-2}}{tq_{k-1} + q_{k-2}}\)</span> for <span class="math notranslate nohighlight">\(k \ge 1\)</span>.</p>
+</div>
+<p><em>Two-column proof (induction on <span class="math notranslate nohighlight">\(k\)</span> of the general statement).</em></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><strong>Base case <span class="math notranslate nohighlight">\(k = 1\)</span>.</strong> <span class="math notranslate nohighlight">\([a_0; t] = a_0 + 1/t = \dfrac{ta_0 + 1}{t} = \dfrac{tp_0 + p_{-1}}{tq_0 + q_{-1}}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(p_0 = a_0\)</span>, <span class="math notranslate nohighlight">\(p_{-1} = 1\)</span>, <span class="math notranslate nohighlight">\(q_0 = 1\)</span>, <span class="math notranslate nohighlight">\(q_{-1} = 0\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><strong>Inductive step.</strong> Assume the general statement for <span class="math notranslate nohighlight">\(k\)</span> (for every real <span class="math notranslate nohighlight">\(t &gt; 0\)</span>)</p></td>
+<td><p>Induction hypothesis</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><span class="math notranslate nohighlight">\([a_0; \dots, a_{k-1}, a_k, t'] = [a_0; \dots, a_{k-1}, a_k + 1/t']\)</span></p></td>
+<td><p>Definition of the nested fraction</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>Apply the hypothesis with <span class="math notranslate nohighlight">\(t = a_k + 1/t'\)</span>: <span class="math notranslate nohighlight">\(\ = \dfrac{(a_k + 1/t')p_{k-1} + p_{k-2}}{(a_k + 1/t')q_{k-1} + q_{k-2}}\)</span></p></td>
+<td><p>Step 2</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p><span class="math notranslate nohighlight">\(= \dfrac{(a_kp_{k-1} + p_{k-2}) + p_{k-1}/t'}{(a_kq_{k-1} + q_{k-2}) + q_{k-1}/t'} = \dfrac{p_k + p_{k-1}/t'}{q_k + q_{k-1}/t'}\)</span></p></td>
+<td><p>Recurrence for <span class="math notranslate nohighlight">\(p_k, q_k\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>Multiply numerator and denominator by <span class="math notranslate nohighlight">\(t'\)</span>: <span class="math notranslate nohighlight">\(\ = \dfrac{t'p_k + p_{k-1}}{t'q_k + q_{k-1}}\)</span></p></td>
+<td><p>Algebra</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>This is the statement for <span class="math notranslate nohighlight">\(k + 1\)</span>. Taking <span class="math notranslate nohighlight">\(t = a_k\)</span> gives <span class="math notranslate nohighlight">\([a_0; \dots, a_k] = p_k/q_k\)</span></p></td>
+<td><p>Steps 2 to 6</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="the-determinant-identity">
+<h2>6.2.3 The determinant identity<a class="headerlink" href="#the-determinant-identity" title="Link to this heading">#</a></h2>
+<div class="admonition-theorem-6-2-3-determinant-identity admonition">
+<p class="admonition-title">Theorem 6.2.3 (Determinant identity)</p>
+<p>For every <span class="math notranslate nohighlight">\(k \ge 0\)</span>: <span class="math notranslate nohighlight">\(\ p_kq_{k-1} - p_{k-1}q_k = (-1)^{k-1}\)</span>. Consequently <span class="math notranslate nohighlight">\(\gcd(p_k, q_k) = 1\)</span>.</p>
+</div>
+<p><em>Two-column proof.</em></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><strong>Base case <span class="math notranslate nohighlight">\(k = 0\)</span>.</strong> <span class="math notranslate nohighlight">\(p_0q_{-1} - p_{-1}q_0 = a_0\cdot 0 - 1\cdot 1 = -1 = (-1)^{-1}\)</span></p></td>
+<td><p>Initial values</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><strong>Inductive step.</strong> Assume <span class="math notranslate nohighlight">\(p_{k-1}q_{k-2} - p_{k-2}q_{k-1} = (-1)^{k-2}\)</span></p></td>
+<td><p>Induction hypothesis</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><span class="math notranslate nohighlight">\(p_kq_{k-1} - p_{k-1}q_k = (a_kp_{k-1} + p_{k-2})q_{k-1} - p_{k-1}(a_kq_{k-1} + q_{k-2})\)</span></p></td>
+<td><p>Recurrence</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><span class="math notranslate nohighlight">\(= p_{k-2}q_{k-1} - p_{k-1}q_{k-2}\)</span></p></td>
+<td><p>The <span class="math notranslate nohighlight">\(a_k\)</span> terms cancel</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p><span class="math notranslate nohighlight">\(= -(p_{k-1}q_{k-2} - p_{k-2}q_{k-1}) = -(-1)^{k-2} = (-1)^{k-1}\)</span></p></td>
+<td><p>Step 2</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>A common divisor of <span class="math notranslate nohighlight">\(p_k\)</span> and <span class="math notranslate nohighlight">\(q_k\)</span> divides <span class="math notranslate nohighlight">\(\pm 1\)</span>, so <span class="math notranslate nohighlight">\(\gcd(p_k, q_k) = 1\)</span></p></td>
+<td><p>Step 5 (a divisor of both terms divides the left side)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Application.</strong> If <span class="math notranslate nohighlight">\(x = a/b = [a_0; \dots, a_n]\)</span> with <span class="math notranslate nohighlight">\(\gcd(a, b) = 1\)</span>, then <span class="math notranslate nohighlight">\(p_n/q_n = a/b\)</span> in lowest terms with <span class="math notranslate nohighlight">\(q_n &gt; 0\)</span>, so <span class="math notranslate nohighlight">\(p_n = a\)</span> and <span class="math notranslate nohighlight">\(q_n = b\)</span> (uniqueness of lowest terms, Lecture 6.1). The identity with <span class="math notranslate nohighlight">\(k = n\)</span> reads
+$<span class="math notranslate nohighlight">\(a\,q_{n-1} - b\,p_{n-1} = (-1)^{n-1},\)</span><span class="math notranslate nohighlight">\(
+which solves \)</span>ax + by = \pm 1<span class="math notranslate nohighlight">\(, i.e., gives the **Bézout coefficients** and the **inverse** of \)</span>a<span class="math notranslate nohighlight">\( modulo \)</span>b<span class="math notranslate nohighlight">\( without back-substitution. For \)</span>62/23<span class="math notranslate nohighlight">\(: \)</span>62\cdot 10 - 23\cdot 27 = 620 - 621 = -1<span class="math notranslate nohighlight">\(, so \)</span>23\cdot 27 \equiv 1 \pmod{62}$: the inverse of 23 modulo 62 is 27.</p>
+</section>
+<section id="rational-numbers-and-finite-continued-fractions">
+<h2>6.2.4 Rational numbers and finite continued fractions<a class="headerlink" href="#rational-numbers-and-finite-continued-fractions" title="Link to this heading">#</a></h2>
+<div class="admonition-theorem-6-2-4-rationals-finite-continued-fractions admonition">
+<p class="admonition-title">Theorem 6.2.4 (Rationals = finite continued fractions)</p>
+<p>(a) Every finite continued fraction <span class="math notranslate nohighlight">\([a_0; a_1, \dots, a_n]\)</span> is a rational number.
+(b) Every rational number has a finite continued fraction, given by the Euclidean algorithm.
+(c) Every rational number has exactly two finite continued fractions: one with last term <span class="math notranslate nohighlight">\(a_n \ge 2\)</span> (when <span class="math notranslate nohighlight">\(n \ge 1\)</span>) and one ending in <span class="math notranslate nohighlight">\(1\)</span>, related by <span class="math notranslate nohighlight">\([a_0; \dots, a_n] = [a_0; \dots, a_n - 1, 1]\)</span>.</p>
+</div>
+<p><em>Proof.</em> (a) Induction on the length: <span class="math notranslate nohighlight">\([a_0] = a_0\)</span> and <span class="math notranslate nohighlight">\([a_0; a_1, \dots, a_n] = a_0 + 1/[a_1; \dots, a_n]\)</span> is a sum and quotient of rationals (Theorem 6.1.5). (b) The Euclidean algorithm terminates (Section 6.2.1). (c) The identity <span class="math notranslate nohighlight">\(a_n = (a_n - 1) + 1/1\)</span> gives the second form. Conversely, suppose <span class="math notranslate nohighlight">\([a_0; a_1, \dots, a_n] = [b_0; b_1, \dots, b_m]\)</span>. The integer part of a continued fraction <span class="math notranslate nohighlight">\([c_0; c_1, \dots]\)</span> with <span class="math notranslate nohighlight">\(c_1 \ge 1\)</span> is <span class="math notranslate nohighlight">\(c_0\)</span>, except when the expansion is <span class="math notranslate nohighlight">\([c_0; 1]\)</span> (value <span class="math notranslate nohighlight">\(c_0 + 1\)</span>); so <span class="math notranslate nohighlight">\(a_0 = b_0\)</span> (outside that one case, resolved by the identity above), and subtracting <span class="math notranslate nohighlight">\(a_0\)</span> and inverting leaves the same problem for <span class="math notranslate nohighlight">\([a_1; \dots]\)</span> and <span class="math notranslate nohighlight">\([b_1; \dots]\)</span>. Induction shows the partial quotients agree term by term up to the last-term ambiguity. <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
+<p><strong>Example 6.2.2.</strong> <span class="math notranslate nohighlight">\([2; 1, 2, 3, 2] = [2; 1, 2, 3, 1, 1]\)</span>, both equal to <span class="math notranslate nohighlight">\(62/23\)</span>.</p>
+</section>
+<section id="convergents-approximate">
+<h2>6.2.5 Convergents approximate<a class="headerlink" href="#convergents-approximate" title="Link to this heading">#</a></h2>
+<div class="admonition-theorem-6-2-5-approximation-by-convergents admonition">
+<p class="admonition-title">Theorem 6.2.5 (Approximation by convergents)</p>
+<p>Let <span class="math notranslate nohighlight">\(x = [a_0; a_1, \dots, a_n]\)</span> with convergents <span class="math notranslate nohighlight">\(c_k = p_k/q_k\)</span>. Then
+(a) <span class="math notranslate nohighlight">\(c_{k+1} - c_k = \dfrac{(-1)^k}{q_kq_{k+1}}\)</span> for <span class="math notranslate nohighlight">\(0 \le k &lt; n\)</span>;
+(b) <span class="math notranslate nohighlight">\(q_0 \le q_1 &lt; q_2 &lt; \cdots\)</span> (the denominators increase for <span class="math notranslate nohighlight">\(k \ge 1\)</span>), and <span class="math notranslate nohighlight">\(c_0 &lt; c_2 &lt; c_4 &lt; \cdots \le x \le \cdots &lt; c_3 &lt; c_1\)</span>;
+(c) <span class="math notranslate nohighlight">\(\left|x - c_k\right| &lt; \dfrac{1}{q_kq_{k+1}}\)</span> for <span class="math notranslate nohighlight">\(0 \le k \le n - 2\)</span>, and <span class="math notranslate nohighlight">\(\left|x - c_{n-1}\right| = \dfrac{1}{q_{n-1}q_n}\)</span>.</p>
+</div>
+<p><em>Two-column proof.</em></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><span class="math notranslate nohighlight">\(c_{k+1} - c_k = \dfrac{p_{k+1}q_k - p_kq_{k+1}}{q_kq_{k+1}}\)</span></p></td>
+<td><p>Common denominator</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>The numerator is <span class="math notranslate nohighlight">\((-1)^k\)</span></p></td>
+<td><p>Theorem 6.2.3 with <span class="math notranslate nohighlight">\(k + 1\)</span> in place of <span class="math notranslate nohighlight">\(k\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>So (a) holds</p></td>
+<td><p>Steps 1 and 2</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><span class="math notranslate nohighlight">\(q_{k} = a_kq_{k-1} + q_{k-2} \ge q_{k-1} + q_{k-2} &gt; q_{k-1}\)</span> for <span class="math notranslate nohighlight">\(k \ge 2\)</span> (as <span class="math notranslate nohighlight">\(q_{k-2} \ge 1\)</span>) and <span class="math notranslate nohighlight">\(q_1 = a_1 \ge 1 = q_0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(a_k \ge 1\)</span>, recurrence</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>From (a) the signs of <span class="math notranslate nohighlight">\(c_{k+1} - c_k\)</span> alternate, starting with <span class="math notranslate nohighlight">\(c_1 - c_0 &gt; 0\)</span></p></td>
+<td><p>(a)</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>The differences <span class="math notranslate nohighlight">\(c_{k+2} - c_k = a_{k+2}\dfrac{(-1)^k}{q_kq_{k+2}}\)</span> have the sign of <span class="math notranslate nohighlight">\((-1)^k\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(c_{k+2} - c_k = (c_{k+2} - c_{k+1}) + (c_{k+1} - c_k)\)</span> and the recurrence; so even convergents increase and odd ones decrease</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>Since every even convergent is below the adjacent odd one and <span class="math notranslate nohighlight">\(x = c_n\)</span> is the last, <span class="math notranslate nohighlight">\(x\)</span> lies between consecutive convergents <span class="math notranslate nohighlight">\(c_k, c_{k+1}\)</span></p></td>
+<td><p>Steps 5 and 6</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p>For <span class="math notranslate nohighlight">\(k \le n - 2\)</span>, <span class="math notranslate nohighlight">\(x = c_n\)</span> lies strictly between <span class="math notranslate nohighlight">\(c_k\)</span> and <span class="math notranslate nohighlight">\(c_{k+1}\)</span>, so $</p></td>
+<td><p>x - c_k</p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p>For <span class="math notranslate nohighlight">\(k = n - 1\)</span>, <span class="math notranslate nohighlight">\(x = c_n = c_{k+1}\)</span>, so $</p></td>
+<td><p>x - c_k</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="do-it-by-hand">
+<h2>6.2.6 Do it by hand<a class="headerlink" href="#do-it-by-hand" title="Link to this heading">#</a></h2>
+<p><strong>Example 6.2.3.</strong> The continued fraction and convergents of <span class="math notranslate nohighlight">\(\dfrac{415}{93}\)</span>. <span class="math notranslate nohighlight">\(415 = 4\cdot 93 + 43\)</span>; <span class="math notranslate nohighlight">\(93 = 2\cdot 43 + 7\)</span>; <span class="math notranslate nohighlight">\(43 = 6\cdot 7 + 1\)</span>; <span class="math notranslate nohighlight">\(7 = 7\cdot 1\)</span>. So <span class="math notranslate nohighlight">\([4; 2, 6, 7]\)</span>. Build the table:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p><span class="math notranslate nohighlight">\(k\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(-1\)</span></p></th>
+<th class="head"><p>0</p></th>
+<th class="head"><p>1</p></th>
+<th class="head"><p>2</p></th>
+<th class="head"><p>3</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(a_k\)</span></p></td>
+<td><p></p></td>
+<td><p>4</p></td>
+<td><p>2</p></td>
+<td><p>6</p></td>
+<td><p>7</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(p_k\)</span></p></td>
+<td><p>1</p></td>
+<td><p>4</p></td>
+<td><p>9</p></td>
+<td><p>58</p></td>
+<td><p>415</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(q_k\)</span></p></td>
+<td><p>0</p></td>
+<td><p>1</p></td>
+<td><p>2</p></td>
+<td><p>13</p></td>
+<td><p>93</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>(<span class="math notranslate nohighlight">\(p_2 = 6\cdot 9 + 4 = 58\)</span>, <span class="math notranslate nohighlight">\(q_2 = 6\cdot 2 + 1 = 13\)</span>, <span class="math notranslate nohighlight">\(p_3 = 7\cdot 58 + 9 = 415\)</span>, <span class="math notranslate nohighlight">\(q_3 = 7\cdot 13 + 2 = 93\)</span>.) The convergents are <span class="math notranslate nohighlight">\(4, \tfrac92, \tfrac{58}{13}, \tfrac{415}{93}\)</span>. Check the identity at <span class="math notranslate nohighlight">\(k = 3\)</span>: <span class="math notranslate nohighlight">\(415\cdot 13 - 58\cdot 93 = 5395 - 5394 = 1 = (-1)^2\)</span> ✓.</p>
+<p><strong>Example 6.2.4 (from a continued fraction to a fraction).</strong> <span class="math notranslate nohighlight">\([1; 2, 3] = 1 + \cfrac{1}{2 + \tfrac13} = 1 + \tfrac{3}{7} = \tfrac{10}{7}\)</span>. By the recurrence: <span class="math notranslate nohighlight">\(p_0 = 1, p_1 = 2\cdot 1 + 1 = 3, p_2 = 3\cdot 3 + 1 = 10\)</span>; <span class="math notranslate nohighlight">\(q_0 = 1, q_1 = 2, q_2 = 3\cdot 2 + 1 = 7\)</span> ✓.</p>
+<p><strong>Example 6.2.5 (negative numbers).</strong> <span class="math notranslate nohighlight">\(-\tfrac{17}{5} = -4 + \tfrac35\)</span> so <span class="math notranslate nohighlight">\(a_0 = -4\)</span>; <span class="math notranslate nohighlight">\(\tfrac53 = 1 + \tfrac23\)</span>; <span class="math notranslate nohighlight">\(\tfrac32 = 1 + \tfrac12\)</span>; <span class="math notranslate nohighlight">\(2 = 2\)</span>. So <span class="math notranslate nohighlight">\(-\tfrac{17}{5} = [-4; 1, 1, 2]\)</span>. Only <span class="math notranslate nohighlight">\(a_0\)</span> can be negative or zero.</p>
+<p><strong>Example 6.2.6 (Bézout).</strong> For <span class="math notranslate nohighlight">\(415/93\)</span>: <span class="math notranslate nohighlight">\(p_2q_3 - p_3q_2 = 58\cdot 93 - 415\cdot 13 = 5394 - 5395 = -1\)</span>. So <span class="math notranslate nohighlight">\(93\cdot 58 \equiv -1 \pmod{415}\)</span> and <span class="math notranslate nohighlight">\(93^{-1} \equiv -58 \equiv 357 \pmod{415}\)</span>.</p>
+<p><strong>Example 6.2.7 (what an approximation looks like).</strong> <span class="math notranslate nohighlight">\(\dfrac{415}{93} = 4.46236\ldots\)</span>. The convergent <span class="math notranslate nohighlight">\(\tfrac92 = 4.5\)</span> has error <span class="math notranslate nohighlight">\(0.0376\)</span>, which is less than <span class="math notranslate nohighlight">\(\tfrac{1}{q_1q_2} = \tfrac1{26} = 0.0385\)</span>. The convergent <span class="math notranslate nohighlight">\(\tfrac{58}{13} = 4.4615\ldots\)</span> is the last one before <span class="math notranslate nohighlight">\(x\)</span> itself (<span class="math notranslate nohighlight">\(k = n - 1\)</span>), so equality holds: <span class="math notranslate nohighlight">\(\tfrac{415}{93} - \tfrac{58}{13} = \tfrac{1}{13\cdot 93} \approx 0.000827\)</span>.</p>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Adding the quotients.</strong> <span class="math notranslate nohighlight">\([a_0; a_1, a_2]\)</span> is <em>not</em> <span class="math notranslate nohighlight">\(a_0 + a_1 + a_2\)</span>; each quotient sits inside the denominator of the previous one.</p>
+<p><strong>Wrong start of the recurrence.</strong> <span class="math notranslate nohighlight">\(p_1 = a_1p_0 + p_{-1}\)</span> uses <span class="math notranslate nohighlight">\(p_{-1} = 1\)</span> and <span class="math notranslate nohighlight">\(q_{-1} = 0\)</span>. Starting with <span class="math notranslate nohighlight">\(p_{-1} = 0\)</span> gives wrong numbers.</p>
+<p><strong>Forgetting that the expansion is not unique at the end.</strong> <span class="math notranslate nohighlight">\([2; 1, 2, 3, 2] = [2; 1, 2, 3, 1, 1]\)</span>.</p>
+<p><strong>Allowing a zero partial quotient.</strong> <span class="math notranslate nohighlight">\(a_i \ge 1\)</span> for <span class="math notranslate nohighlight">\(i \ge 1\)</span>; if a quotient were 0, the expansion would collapse.</p>
+<p><strong>Reading the Euclidean remainders instead of the quotients.</strong> The partial quotients are the quotients.</p>
+</div>
+<p><strong>Quick Check 1.</strong> Compute the continued fraction of <span class="math notranslate nohighlight">\(\tfrac{13}{5}\)</span>.</p>
+<p><strong>Quick Check 2.</strong> Evaluate <span class="math notranslate nohighlight">\([0; 2, 1, 3]\)</span>.</p>
+<p><strong>Quick Check 3.</strong> What is <span class="math notranslate nohighlight">\(q_1\)</span> for <span class="math notranslate nohighlight">\([3; 7, 15]\)</span>?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answers to Quick Checks</p>
+<p><strong>1.</strong> <span class="math notranslate nohighlight">\(13 = 2\cdot 5 + 3\)</span>, <span class="math notranslate nohighlight">\(5 = 1\cdot 3 + 2\)</span>, <span class="math notranslate nohighlight">\(3 = 1\cdot 2 + 1\)</span>, <span class="math notranslate nohighlight">\(2 = 2\cdot 1\)</span>: <span class="math notranslate nohighlight">\([2; 1, 1, 2]\)</span>.</p>
+<p><strong>2.</strong> <span class="math notranslate nohighlight">\([0; 2, 1, 3] = \cfrac{1}{2 + \cfrac{1}{1 + \tfrac13}} = \cfrac{1}{2 + \tfrac34} = \tfrac{4}{11}\)</span>.</p>
+<p><strong>3.</strong> <span class="math notranslate nohighlight">\(q_1 = a_1q_0 + q_{-1} = 7\cdot 1 + 0 = 7\)</span>.</p>
+</div>
+</section>
+<section id="counterexamples-and-flawed-proofs">
+<h2>6.2.7 Counterexamples and flawed proofs<a class="headerlink" href="#counterexamples-and-flawed-proofs" title="Link to this heading">#</a></h2>
+<div class="admonition-where-is-the-error admonition">
+<p class="admonition-title">Where is the error?</p>
+<p>A student claims: <em>“The convergents of a continued fraction increase: <span class="math notranslate nohighlight">\(c_0 &lt; c_1 &lt; c_2 &lt; \cdots\)</span>, so each one is a better lower bound.”</em></p>
+<p><strong>What is wrong?</strong> They <strong>alternate</strong>: even-indexed convergents increase and lie below <span class="math notranslate nohighlight">\(x\)</span>, odd-indexed convergents decrease and lie above <span class="math notranslate nohighlight">\(x\)</span>. For <span class="math notranslate nohighlight">\(415/93\)</span>: <span class="math notranslate nohighlight">\(4 &lt; 4.4624\)</span>, but <span class="math notranslate nohighlight">\(4.5 &gt; 4.4624\)</span> and <span class="math notranslate nohighlight">\(4.4615 &lt; 4.4624\)</span>. The error is <span class="math notranslate nohighlight">\(c_{k+1} - c_k = (-1)^k/(q_kq_{k+1})\)</span>: the sign alternates.</p>
+</div>
+<p><strong>Is it true?</strong> “Every convergent is in lowest terms.” True: Theorem 6.2.3 shows <span class="math notranslate nohighlight">\(\gcd(p_k, q_k) = 1\)</span>.</p>
+<p><strong>Is it true?</strong> “The convergent <span class="math notranslate nohighlight">\(c_k\)</span> is the closest fraction to <span class="math notranslate nohighlight">\(x\)</span> among all fractions with denominator at most <span class="math notranslate nohighlight">\(q_k\)</span>.” True in the strong sense of Lagrange (best approximations of the second kind); we only prove the weaker bound of Theorem 6.2.5 here. Treat the strong statement as a cited fact (see Burton, Chapter 15, and Rosen, Chapter 10).</p>
+</section>
+<section id="now-do-it-in-python">
+<h2>6.2.8 Now do it in Python<a class="headerlink" href="#now-do-it-in-python" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fractions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Fraction</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">cf_terms</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Continued fraction terms of a Fraction x (Euclidean algorithm)."""</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">Fraction</span><span class="p">(</span><span class="n">x</span><span class="p">);</span> <span class="n">terms</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">numerator</span><span class="p">,</span> <span class="n">x</span><span class="o">.</span><span class="n">denominator</span>
+    <span class="k">while</span> <span class="n">b</span><span class="p">:</span>
+        <span class="n">q</span><span class="p">,</span> <span class="n">r</span> <span class="o">=</span> <span class="nb">divmod</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>           <span class="c1"># floor division handles negative a</span>
+        <span class="n">terms</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">q</span><span class="p">);</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">b</span><span class="p">,</span> <span class="n">r</span>
+    <span class="k">return</span> <span class="n">terms</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">convergents</span><span class="p">(</span><span class="n">terms</span><span class="p">):</span>
+    <span class="n">p_prev</span><span class="p">,</span> <span class="n">q_prev</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">q</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">terms</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="mi">1</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">[(</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">)]</span>
+    <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">terms</span><span class="p">[</span><span class="mi">1</span><span class="p">:]:</span>
+        <span class="n">p_prev</span><span class="p">,</span> <span class="n">q_prev</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">q</span> <span class="o">=</span> <span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">a</span> <span class="o">*</span> <span class="n">p</span> <span class="o">+</span> <span class="n">p_prev</span><span class="p">,</span> <span class="n">a</span> <span class="o">*</span> <span class="n">q</span> <span class="o">+</span> <span class="n">q_prev</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">out</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">from_terms</span><span class="p">(</span><span class="n">terms</span><span class="p">):</span>
+    <span class="n">v</span> <span class="o">=</span> <span class="n">Fraction</span><span class="p">(</span><span class="n">terms</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+    <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">reversed</span><span class="p">(</span><span class="n">terms</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]):</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="n">a</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">v</span>
+    <span class="k">return</span> <span class="n">v</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"62/23:"</span><span class="p">,</span> <span class="n">cf_terms</span><span class="p">(</span><span class="n">Fraction</span><span class="p">(</span><span class="mi">62</span><span class="p">,</span> <span class="mi">23</span><span class="p">)),</span> <span class="n">convergents</span><span class="p">(</span><span class="n">cf_terms</span><span class="p">(</span><span class="n">Fraction</span><span class="p">(</span><span class="mi">62</span><span class="p">,</span> <span class="mi">23</span><span class="p">))))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"415/93:"</span><span class="p">,</span> <span class="n">cf_terms</span><span class="p">(</span><span class="n">Fraction</span><span class="p">(</span><span class="mi">415</span><span class="p">,</span> <span class="mi">93</span><span class="p">)),</span> <span class="n">convergents</span><span class="p">(</span><span class="n">cf_terms</span><span class="p">(</span><span class="n">Fraction</span><span class="p">(</span><span class="mi">415</span><span class="p">,</span> <span class="mi">93</span><span class="p">))))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"-17/5:"</span><span class="p">,</span> <span class="n">cf_terms</span><span class="p">(</span><span class="n">Fraction</span><span class="p">(</span><span class="o">-</span><span class="mi">17</span><span class="p">,</span> <span class="mi">5</span><span class="p">)),</span> <span class="s2">"| [1;2,3] ="</span><span class="p">,</span> <span class="n">from_terms</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]),</span> <span class="s2">"| [2;1,2,3,1,1] ="</span><span class="p">,</span> <span class="n">from_terms</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]))</span>
+
+<span class="n">rng</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">Random</span><span class="p">(</span><span class="mi">6202</span><span class="p">)</span>
+<span class="n">bad</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">det</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">lowest</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">alt</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">bound</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">inv</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">N</span> <span class="o">=</span> <span class="mi">3000</span>
+<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">N</span><span class="p">):</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5000</span><span class="p">);</span> <span class="n">a</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="o">-</span><span class="mi">5000</span><span class="p">,</span> <span class="mi">5000</span><span class="p">)</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">Fraction</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">cf_terms</span><span class="p">(</span><span class="n">x</span><span class="p">);</span> <span class="n">cv</span> <span class="o">=</span> <span class="n">convergents</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+    <span class="n">bad</span><span class="p">[</span><span class="s2">"value"</span><span class="p">]</span> <span class="o">+=</span> <span class="n">from_terms</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="o">!=</span> <span class="n">x</span>
+    <span class="n">bad</span><span class="p">[</span><span class="s2">"det"</span><span class="p">]</span> <span class="o">+=</span> <span class="nb">any</span><span class="p">(</span><span class="n">cv</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">cv</span><span class="p">[</span><span class="n">k</span> <span class="o">-</span> <span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="n">k</span> <span class="k">else</span> <span class="mi">0</span><span class="p">)</span> <span class="o">-</span> <span class="p">(</span><span class="n">cv</span><span class="p">[</span><span class="n">k</span> <span class="o">-</span> <span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">k</span> <span class="k">else</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">cv</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">**</span> <span class="p">(</span><span class="n">k</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">cv</span><span class="p">)))</span>
+    <span class="n">bad</span><span class="p">[</span><span class="s2">"lowest"</span><span class="p">]</span> <span class="o">+=</span> <span class="nb">any</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">gcd</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">cv</span><span class="p">)</span>
+    <span class="n">bad</span><span class="p">[</span><span class="s2">"alt"</span><span class="p">]</span> <span class="o">+=</span> <span class="nb">any</span><span class="p">((</span><span class="n">Fraction</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">x</span><span class="p">)</span> <span class="o">!=</span> <span class="p">(</span><span class="n">k</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">cv</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]))</span>
+    <span class="n">bad</span><span class="p">[</span><span class="s2">"bound"</span><span class="p">]</span> <span class="o">+=</span> <span class="nb">any</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">Fraction</span><span class="p">(</span><span class="n">cv</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="n">cv</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="mi">1</span><span class="p">]))</span> <span class="o">&gt;</span> <span class="n">Fraction</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">cv</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">cv</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">])</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">cv</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">denominator</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>                       <span class="c1"># Bezout / modular inverse from the last two convergents</span>
+        <span class="n">pn</span><span class="p">,</span> <span class="n">qn</span> <span class="o">=</span> <span class="n">cv</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">];</span> <span class="n">pm</span><span class="p">,</span> <span class="n">qm</span> <span class="o">=</span> <span class="n">cv</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span>
+        <span class="n">bad</span><span class="p">[</span><span class="s2">"inv"</span><span class="p">]</span> <span class="o">+=</span> <span class="p">(</span><span class="n">pn</span> <span class="o">*</span> <span class="n">qm</span> <span class="o">-</span> <span class="n">pm</span> <span class="o">*</span> <span class="n">qn</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"random fractions tested:"</span><span class="p">,</span> <span class="n">N</span><span class="p">,</span> <span class="s2">"| failures by property:"</span><span class="p">,</span> <span class="n">bad</span><span class="p">)</span>
+
+<span class="c1"># inverse of 23 mod 62 and of 93 mod 415 from convergents</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">inv_via_cf</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">m</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Inverse of a mod m (gcd = 1, a &gt; 1) from the convergents of m/a: p_n q_{n-1} - p_{n-1} q_n = (-1)^(n-1)</span>
+<span class="sd">    with p_n = m, q_n = a gives a * p_{n-1} = (-1)^n (mod m)."""</span>
+    <span class="n">cv</span> <span class="o">=</span> <span class="n">convergents</span><span class="p">(</span><span class="n">cf_terms</span><span class="p">(</span><span class="n">Fraction</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">a</span><span class="p">)))</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">cv</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="p">((</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">**</span> <span class="n">n</span> <span class="o">*</span> <span class="n">cv</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span> <span class="o">%</span> <span class="n">m</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"inverse of 23 mod 62 via convergents:"</span><span class="p">,</span> <span class="n">inv_via_cf</span><span class="p">(</span><span class="mi">23</span><span class="p">,</span> <span class="mi">62</span><span class="p">),</span> <span class="s2">"| check pow:"</span><span class="p">,</span> <span class="nb">pow</span><span class="p">(</span><span class="mi">23</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">62</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"inverse of 93 mod 415 via convergents:"</span><span class="p">,</span> <span class="n">inv_via_cf</span><span class="p">(</span><span class="mi">93</span><span class="p">,</span> <span class="mi">415</span><span class="p">),</span> <span class="s2">"| check pow:"</span><span class="p">,</span> <span class="nb">pow</span><span class="p">(</span><span class="mi">93</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">415</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>The Euclidean algorithm and the recurrence reproduce the hand work, and in 3,000 random fractions (positive and negative) all identities hold: the value of the continued fraction equals <span class="math notranslate nohighlight">\(x\)</span>, the determinant identity, the lowest-terms property, the alternation of the convergents around <span class="math notranslate nohighlight">\(x\)</span>, the bound <span class="math notranslate nohighlight">\(|x - c_k| \le 1/(q_kq_{k+1})\)</span>, and the Bézout relation for the last two convergents.</p>
+</section>
+<section id="data-science-connection">
+<h2>6.2.9 Data science connection<a class="headerlink" href="#data-science-connection" title="Link to this heading">#</a></h2>
+<p><strong>Recovering counts from rounded percentages.</strong> The simulated file <code class="docutils literal notranslate"><span class="pre">reported_rates.csv</span></code> has 300 sites. Each row has a true success count and trial count (<code class="docutils literal notranslate"><span class="pre">successes</span></code>, <code class="docutils literal notranslate"><span class="pre">trials</span></code>, with 5 to 60 trials), and a <code class="docutils literal notranslate"><span class="pre">reported_rate</span></code> equal to <span class="math notranslate nohighlight">\(k/n\)</span> <strong>rounded to 3 decimals</strong>. Suppose an analyst has only <code class="docutils literal notranslate"><span class="pre">reported_rate</span></code> and knows that <span class="math notranslate nohighlight">\(n \le N\)</span> with <span class="math notranslate nohighlight">\(N = 60\)</span>. Can the counts <span class="math notranslate nohighlight">\((k, n)\)</span> be recovered? The convergents of the reported value are the natural candidates. Two facts decide the answer.</p>
+<p><strong>Uniqueness lemma.</strong> Two different fractions <span class="math notranslate nohighlight">\(a/b \ne c/d\)</span> with <span class="math notranslate nohighlight">\(b, d \le N\)</span> differ by at least <span class="math notranslate nohighlight">\(1/(bd) \ge 1/N^2\)</span>, because <span class="math notranslate nohighlight">\(|a/b - c/d| = |ad - bc|/(bd)\)</span> and <span class="math notranslate nohighlight">\(|ad - bc|\)</span> is a positive integer. If a value <span class="math notranslate nohighlight">\(r\)</span> is within <span class="math notranslate nohighlight">\(\varepsilon\)</span> of <strong>two</strong> such fractions, then they differ by at most <span class="math notranslate nohighlight">\(2\varepsilon\)</span>. So if <span class="math notranslate nohighlight">\(1/N^2 &gt; 2\varepsilon\)</span>, at most one fraction with denominator <span class="math notranslate nohighlight">\(\le N\)</span> lies within <span class="math notranslate nohighlight">\(\varepsilon\)</span> of <span class="math notranslate nohighlight">\(r\)</span>.</p>
+<p>With rounding to 3 decimals, <span class="math notranslate nohighlight">\(\varepsilon = 0.0005\)</span>, and <span class="math notranslate nohighlight">\(1/N^2 &gt; 0.001\)</span> means <span class="math notranslate nohighlight">\(N \le 31\)</span>. So for <span class="math notranslate nohighlight">\(n \le 31\)</span> the recovery is <strong>guaranteed unique</strong>, but for <span class="math notranslate nohighlight">\(32 \le n \le 60\)</span> ambiguity is possible.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">rates</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"../data/reported_rates.csv"</span><span class="p">)</span>
+<span class="n">EPS</span> <span class="o">=</span> <span class="n">Fraction</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">10000</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">recover</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">N</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""All fractions with denominator &lt;= N within EPS of the reported rate r (found from convergents / best approximation)."""</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">Fraction</span><span class="p">(</span><span class="n">r</span><span class="p">)</span><span class="o">.</span><span class="n">limit_denominator</span><span class="p">(</span><span class="mi">1000</span><span class="p">)</span>       <span class="c1"># exact 3-decimal value</span>
+    <span class="n">cands</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">N</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">k</span> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span><span class="n">r</span> <span class="o">*</span> <span class="n">n</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">Fraction</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="o">-</span> <span class="n">r</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">EPS</span><span class="p">:</span> <span class="n">cands</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Fraction</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span>
+    <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">cands</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">best_by_convergents</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">N</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Last convergent of r with denominator &lt;= N (a convergent-based recovery)."""</span>
+    <span class="n">cv</span> <span class="o">=</span> <span class="n">convergents</span><span class="p">(</span><span class="n">cf_terms</span><span class="p">(</span><span class="n">Fraction</span><span class="p">(</span><span class="n">r</span><span class="p">)</span><span class="o">.</span><span class="n">limit_denominator</span><span class="p">(</span><span class="mi">1000</span><span class="p">)))</span>
+    <span class="n">ok</span> <span class="o">=</span> <span class="p">[(</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">cv</span> <span class="k">if</span> <span class="n">q</span> <span class="o">&lt;=</span> <span class="n">N</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">Fraction</span><span class="p">(</span><span class="o">*</span><span class="n">ok</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+
+<span class="n">rates</span><span class="p">[</span><span class="s2">"true"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">Fraction</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">k</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">n</span><span class="p">))</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">rates</span><span class="o">.</span><span class="n">successes</span><span class="p">,</span> <span class="n">rates</span><span class="o">.</span><span class="n">trials</span><span class="p">)]</span>
+<span class="n">rates</span><span class="p">[</span><span class="s2">"n_cands"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">recover</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">60</span><span class="p">))</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rates</span><span class="o">.</span><span class="n">reported_rate</span><span class="p">]</span>
+<span class="n">rates</span><span class="p">[</span><span class="s2">"cv_ok"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">best_by_convergents</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span> <span class="o">==</span> <span class="n">t</span> <span class="k">for</span> <span class="n">r</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">rates</span><span class="o">.</span><span class="n">reported_rate</span><span class="p">,</span> <span class="n">rates</span><span class="p">[</span><span class="s2">"true"</span><span class="p">])]</span>
+<span class="n">small</span> <span class="o">=</span> <span class="n">rates</span><span class="o">.</span><span class="n">trials</span> <span class="o">&lt;=</span> <span class="mi">31</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"sites:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">rates</span><span class="p">),</span> <span class="s2">"| trials &lt;= 31:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">small</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">"| trials 32..60:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">((</span><span class="o">~</span><span class="n">small</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"every true fraction is among the candidates:"</span><span class="p">,</span> <span class="nb">all</span><span class="p">(</span><span class="n">t</span> <span class="ow">in</span> <span class="n">recover</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">rates</span><span class="o">.</span><span class="n">reported_rate</span><span class="p">,</span> <span class="n">rates</span><span class="p">[</span><span class="s2">"true"</span><span class="p">])))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"sites with a unique candidate (N = 60):"</span><span class="p">,</span> <span class="nb">int</span><span class="p">((</span><span class="n">rates</span><span class="o">.</span><span class="n">n_cands</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">"| with &gt;= 2 candidates:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">((</span><span class="n">rates</span><span class="o">.</span><span class="n">n_cands</span> <span class="o">&gt;=</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"trials &lt;= 31: share with unique candidate (N = 31):"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">([</span><span class="nb">len</span><span class="p">(</span><span class="n">recover</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">31</span><span class="p">))</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rates</span><span class="o">.</span><span class="n">reported_rate</span><span class="p">[</span><span class="n">small</span><span class="p">]]))</span>
+<span class="n">uniq31</span> <span class="o">=</span> <span class="p">[</span><span class="n">recover</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">31</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rates</span><span class="o">.</span><span class="n">reported_rate</span><span class="p">[</span><span class="n">small</span><span class="p">]]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"trials &lt;= 31: the unique candidate equals the true fraction for"</span><span class="p">,</span> <span class="nb">sum</span><span class="p">(</span><span class="n">c</span> <span class="o">==</span> <span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">uniq31</span><span class="p">,</span> <span class="n">rates</span><span class="p">[</span><span class="s2">"true"</span><span class="p">][</span><span class="n">small</span><span class="p">])),</span> <span class="s2">"of"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">small</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">"sites"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"shortcut 'last convergent with q &lt;= N': correct for trials &lt;= 31:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">rates</span><span class="o">.</span><span class="n">cv_ok</span><span class="p">[</span><span class="n">small</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"| trials 32..60:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">rates</span><span class="o">.</span><span class="n">cv_ok</span><span class="p">[</span><span class="o">~</span><span class="n">small</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span> <span class="mi">3</span><span class="p">))</span>
+
+<span class="c1"># bound |x - c_k| &lt; 1/(q_k q_{k+1}) on the 300 reported rates</span>
+<span class="n">pts</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rates</span><span class="o">.</span><span class="n">reported_rate</span><span class="p">:</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">Fraction</span><span class="p">(</span><span class="n">r</span><span class="p">)</span><span class="o">.</span><span class="n">limit_denominator</span><span class="p">(</span><span class="mi">1000</span><span class="p">);</span> <span class="n">cv</span> <span class="o">=</span> <span class="n">convergents</span><span class="p">(</span><span class="n">cf_terms</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">cv</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">pts</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="nb">float</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">Fraction</span><span class="p">(</span><span class="o">*</span><span class="n">cv</span><span class="p">[</span><span class="n">k</span><span class="p">]))),</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="n">cv</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">cv</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">])))</span>
+<span class="n">pts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">pts</span> <span class="k">if</span> <span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"convergent approximations checked:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">pts</span><span class="p">),</span> <span class="s2">"| all within the bound:"</span><span class="p">,</span> <span class="nb">bool</span><span class="p">((</span><span class="n">pts</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">pts</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="mf">1e-12</span><span class="p">))</span><span class="o">.</span><span class="n">all</span><span class="p">()))</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">))</span>
+<span class="n">bins</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">15</span><span class="p">),</span> <span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">31</span><span class="p">),</span> <span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="mi">45</span><span class="p">),</span> <span class="p">(</span><span class="mi">46</span><span class="p">,</span> <span class="mi">60</span><span class="p">)]</span>
+<span class="n">share</span> <span class="o">=</span> <span class="p">[</span><span class="n">rates</span><span class="p">[(</span><span class="n">rates</span><span class="o">.</span><span class="n">trials</span> <span class="o">&gt;=</span> <span class="n">lo</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">rates</span><span class="o">.</span><span class="n">trials</span> <span class="o">&lt;=</span> <span class="n">hi</span><span class="p">)]</span><span class="o">.</span><span class="n">cv_ok</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="k">for</span> <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="ow">in</span> <span class="n">bins</span><span class="p">]</span>
+<span class="n">uniq</span> <span class="o">=</span> <span class="p">[(</span><span class="n">rates</span><span class="p">[(</span><span class="n">rates</span><span class="o">.</span><span class="n">trials</span> <span class="o">&gt;=</span> <span class="n">lo</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">rates</span><span class="o">.</span><span class="n">trials</span> <span class="o">&lt;=</span> <span class="n">hi</span><span class="p">)]</span><span class="o">.</span><span class="n">n_cands</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="k">for</span> <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="ow">in</span> <span class="n">bins</span><span class="p">]</span>
+<span class="n">xx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">xx</span> <span class="o">-</span> <span class="mf">0.2</span><span class="p">,</span> <span class="n">share</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"last convergent (q &lt;= 60) is correct"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#4C72B0"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">xx</span> <span class="o">+</span> <span class="mf">0.2</span><span class="p">,</span> <span class="n">uniq</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"unique candidate (N = 60)"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#C44E52"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">(</span><span class="n">xx</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xticklabels</span><span class="p">([</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">lo</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">hi</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="ow">in</span> <span class="n">bins</span><span class="p">]);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"number of trials n"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">1.05</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Recovery gets harder as n grows"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">pts</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">pts</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="s2">"."</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#4C72B0"</span><span class="p">)</span>
+<span class="n">lim</span> <span class="o">=</span> <span class="p">[</span><span class="n">pts</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="o">*</span> <span class="mf">0.8</span><span class="p">,</span> <span class="n">pts</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">*</span> <span class="mf">1.2</span><span class="p">]</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">lim</span><span class="p">,</span> <span class="n">lim</span><span class="p">,</span> <span class="s2">"k--"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"error = 1/(q_k q_{k+1})"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"1/(q_k q_{k+1})"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"|x - p_k/q_k|"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">();</span> <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Convergent errors stay below the bound"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span> <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"../figures/fig_6_2_recover.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">130</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><img alt="Figure 6.2" src="../_images/fig_6_2_recover.png" /></p>
+<p><em>Figure 6.2. Left: recovery of the exact counts from rounded rates, by number of trials (the red bars use the loose bound N = 60, so ambiguity already appears below 31; with N = 31 the candidate is always unique). Right: the error of each convergent of each reported rate against the bound of Theorem 6.2.5.</em></p>
+<p><strong>Reading the result.</strong> (Simulated data.) Of the 300 sites, 145 have <span class="math notranslate nohighlight">\(n \le 31\)</span> and 155 have <span class="math notranslate nohighlight">\(n \ge 32\)</span>. The true fraction is always among the candidates within the rounding error. For all 145 sites with <span class="math notranslate nohighlight">\(n \le 31\)</span> the candidate is unique and equals the truth, as the uniqueness lemma guarantees. With <span class="math notranslate nohighlight">\(N = 60\)</span>, 216 sites have a unique candidate and 84 have two or more, so for large samples the counts cannot be recovered with certainty. A warning about the shortcut “take the last convergent with denominator at most <span class="math notranslate nohighlight">\(N\)</span>”: it is right for 99.3% of the small samples and only 71.6% of the large ones, because the closest fraction with a bounded denominator can be an intermediate fraction (a <em>semiconvergent</em>), not a convergent. Two practical conclusions follow (opinion, supported by these numbers): when a report rounds a proportion to three decimals, the original counts can be reconstructed reliably only for samples of about 30 or fewer, and for larger samples one needs more decimals or the denominators; and the candidate search is safer than the convergent shortcut.</p>
+<p><strong>Looking ahead.</strong> Lecture 6.3 lets the continued fraction continue forever. The irrational numbers are exactly those with an infinite expansion, and convergents of <span class="math notranslate nohighlight">\(\sqrt 2\)</span>, <span class="math notranslate nohighlight">\(\pi\)</span>, and the golden ratio will explain gear ratios, calendars, and low-discrepancy sampling.</p>
+</section>
+<section id="exercises">
+<h2>6.2.10 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Write <span class="math notranslate nohighlight">\(\tfrac{7}{3}\)</span> as a continued fraction.</p></li>
+<li><p>Evaluate <span class="math notranslate nohighlight">\([1; 1, 1, 1]\)</span>.</p></li>
+<li><p>What are the first two convergents of <span class="math notranslate nohighlight">\([3; 7, 15, 1]\)</span>?</p></li>
+<li><p>How many finite continued fractions does <span class="math notranslate nohighlight">\(\tfrac12\)</span> have? Write them.</p></li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="5">
+<li><p>Find the continued fraction and the convergents of <span class="math notranslate nohighlight">\(\tfrac{89}{55}\)</span> and of <span class="math notranslate nohighlight">\(\tfrac{355}{113}\)</span>.</p></li>
+<li><p>Evaluate <span class="math notranslate nohighlight">\([2; 3, 4, 5]\)</span> as a fraction by the recurrence.</p></li>
+<li><p>Use the determinant identity to find an integer solution of <span class="math notranslate nohighlight">\(355x - 113y = 1\)</span> (hint: the last two convergents of <span class="math notranslate nohighlight">\(355/113\)</span>).</p></li>
+<li><p>Find the inverse of <span class="math notranslate nohighlight">\(17\)</span> modulo <span class="math notranslate nohighlight">\(43\)</span> using the continued fraction of <span class="math notranslate nohighlight">\(43/17\)</span>.</p></li>
+</ol>
+</section>
+<section id="intermediate-practice">
+<h3>Intermediate Practice<a class="headerlink" href="#intermediate-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="9">
+<li><p>Prove, as a two-column proof, that <span class="math notranslate nohighlight">\(q_k \ge F_{k+1}\)</span> for <span class="math notranslate nohighlight">\(k \ge 0\)</span>, where <span class="math notranslate nohighlight">\(F_1 = F_2 = 1, F_3 = 2, \dots\)</span> are the Fibonacci numbers, so the denominators grow at least exponentially. (Hint: induction using <span class="math notranslate nohighlight">\(q_k = a_kq_{k-1} + q_{k-2} \ge q_{k-1} + q_{k-2}\)</span>.)</p></li>
+<li><p>Prove that <span class="math notranslate nohighlight">\(c_{k+2} - c_k = \dfrac{(-1)^ka_{k+2}}{q_kq_{k+2}}\)</span>.</p></li>
+<li><p>Prove that for a rational <span class="math notranslate nohighlight">\(x = a/b &gt; 1\)</span> the continued fraction of <span class="math notranslate nohighlight">\(b/a\)</span> is <span class="math notranslate nohighlight">\([0; a_0, a_1, \dots]\)</span> where <span class="math notranslate nohighlight">\(x = [a_0; a_1, \dots]\)</span>.</p></li>
+<li><p>Prove that if <span class="math notranslate nohighlight">\([a_0; a_1, \dots, a_n] = a/b\)</span> in lowest terms, then <span class="math notranslate nohighlight">\([a_n; a_{n-1}, \dots, a_0] = a/q\)</span> where <span class="math notranslate nohighlight">\(q\)</span> is a certain denominator; specifically show <span class="math notranslate nohighlight">\(q_n/q_{n-1} = [a_n; a_{n-1}, \dots, a_1]\)</span>.</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="13">
+<li><p><strong>Valid or invalid?</strong> “Since <span class="math notranslate nohighlight">\(c_1 &gt; c_0\)</span> and <span class="math notranslate nohighlight">\(c_2 &gt; c_1\)</span>, every convergent is larger than the previous one.” Correct it.</p></li>
+<li><p><strong>Is it true?</strong> “If all partial quotients of a rational <span class="math notranslate nohighlight">\(x\)</span> are <span class="math notranslate nohighlight">\(1\)</span>, then <span class="math notranslate nohighlight">\(x\)</span> is a ratio of consecutive Fibonacci numbers.” Prove or disprove.</p></li>
+<li><p><strong>Counterexample or proof?</strong> “<span class="math notranslate nohighlight">\([a_0; a_1, \dots, a_n]\)</span> with some <span class="math notranslate nohighlight">\(a_i = 0\)</span> (<span class="math notranslate nohighlight">\(i \ge 1\)</span>) is still a valid continued fraction with the same properties.” Examine <span class="math notranslate nohighlight">\([1; 0, 2]\)</span>.</p></li>
+<li><p><strong>Where is the error?</strong> A student says <span class="math notranslate nohighlight">\(\tfrac{22}{7} = [3; 7]\)</span>, so its convergents are <span class="math notranslate nohighlight">\(3\)</span> and <span class="math notranslate nohighlight">\(\tfrac{22}{7}\)</span>, and concludes that <span class="math notranslate nohighlight">\(\tfrac{22}{7}\)</span> is the best approximation to <span class="math notranslate nohighlight">\(\pi\)</span> among fractions with denominator at most 100. What can and cannot be concluded? (Check by computer which fraction with denominator <span class="math notranslate nohighlight">\(\le 100\)</span> is closest to <span class="math notranslate nohighlight">\(\pi\)</span>.)</p></li>
+</ol>
+</section>
+<section id="python-practice">
+<h3>Python Practice<a class="headerlink" href="#python-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="17">
+<li><p>Write <code class="docutils literal notranslate"><span class="pre">cf_terms</span></code> and <code class="docutils literal notranslate"><span class="pre">convergents</span></code> (or reuse the lecture code) and verify <span class="math notranslate nohighlight">\(q_nq_{n-1}\)</span> bounds: for random fractions <span class="math notranslate nohighlight">\(a/b\)</span> with <span class="math notranslate nohighlight">\(b \le 10^4\)</span> confirm <span class="math notranslate nohighlight">\(q_n = b\)</span> and the number of terms is at most <span class="math notranslate nohighlight">\(\log_\phi(b) + 2\)</span>.</p></li>
+<li><p>Recover <span class="math notranslate nohighlight">\((k, n)\)</span> from the rounded rates in <code class="docutils literal notranslate"><span class="pre">reported_rates.csv</span></code> with the convergent method and compute the failure rate separately for <span class="math notranslate nohighlight">\(n \le 31\)</span> and <span class="math notranslate nohighlight">\(n &gt; 31\)</span>.</p></li>
+<li><p>Rerun the recovery experiment with rates rounded to 4 decimals. What is the new guaranteed range of <span class="math notranslate nohighlight">\(n\)</span> by the uniqueness lemma (find <span class="math notranslate nohighlight">\(N\)</span> with <span class="math notranslate nohighlight">\(1/N^2 &gt; 2\cdot 0.00005\)</span>)? Check it on simulated data.</p></li>
+<li><p>Write a function that converts a decimal string like <code class="docutils literal notranslate"><span class="pre">&quot;0.142857&quot;</span></code> to the simplest fraction with denominator at most 1000 within <span class="math notranslate nohighlight">\(5\cdot 10^{-7}\)</span>, using convergents.</p></li>
+</ol>
+</section>
+<section id="visualization-practice">
+<h3>Visualization Practice<a class="headerlink" href="#visualization-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="21">
+<li><p>Plot the convergents of <span class="math notranslate nohighlight">\(\tfrac{415}{93}\)</span> on a number line, alternating colors for even and odd <span class="math notranslate nohighlight">\(k\)</span>, to show they straddle <span class="math notranslate nohighlight">\(x\)</span>.</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="22">
+<li><p>Prove that if <span class="math notranslate nohighlight">\(|x - a/b| &lt; 1/(2b^2)\)</span> for a rational <span class="math notranslate nohighlight">\(x\)</span> and a fraction <span class="math notranslate nohighlight">\(a/b\)</span> in lowest terms, then <span class="math notranslate nohighlight">\(a/b\)</span> is a convergent of <span class="math notranslate nohighlight">\(x\)</span> (Legendre’s theorem; look up the standard proof in Burton, Chapter 15).</p></li>
+<li><p>Prove that for <span class="math notranslate nohighlight">\(a/b\)</span> in lowest terms with continued fraction of length <span class="math notranslate nohighlight">\(n + 1\)</span>, the Euclidean algorithm takes <span class="math notranslate nohighlight">\(n + 1\)</span> division steps, and the worst case among <span class="math notranslate nohighlight">\(b \le N\)</span> is when all <span class="math notranslate nohighlight">\(a_i = 1\)</span> (consecutive Fibonacci numbers).</p></li>
+</ol>
+</section>
+<section id="hints-and-solutions">
+<h3>Hints and Solutions<a class="headerlink" href="#hints-and-solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(7 = 2\cdot 3 + 1\)</span>, <span class="math notranslate nohighlight">\(3 = 3\cdot 1\)</span>: <span class="math notranslate nohighlight">\([2; 3]\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\([1; 1, 1, 1] = 1 + \cfrac{1}{1 + \cfrac{1}{2}} = 1 + \tfrac23 = \tfrac53\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(c_0 = 3\)</span>, <span class="math notranslate nohighlight">\(c_1 = 3 + \tfrac17 = \tfrac{22}{7}\)</span>.</p></li>
+<li><p>Two: <span class="math notranslate nohighlight">\([0; 2]\)</span> and <span class="math notranslate nohighlight">\([0; 1, 1]\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<ol class="arabic simple" start="5">
+<li><p><span class="math notranslate nohighlight">\(\tfrac{89}{55} = [1; 1, 1, 1, 1, 1, 1, 1, 2]\)</span> with convergents <span class="math notranslate nohighlight">\(1, 2, \tfrac32, \tfrac53, \tfrac85, \tfrac{13}{8}, \tfrac{21}{13}, \tfrac{34}{21}, \tfrac{89}{55}\)</span>. (Run <code class="docutils literal notranslate"><span class="pre">cf_terms</span></code> to confirm.) <span class="math notranslate nohighlight">\(\tfrac{355}{113} = [3; 7, 16]\)</span> with convergents <span class="math notranslate nohighlight">\(3, \tfrac{22}{7}, \tfrac{355}{113}\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(p\)</span>: <span class="math notranslate nohighlight">\(2, 7, 30, 157\)</span>; <span class="math notranslate nohighlight">\(q\)</span>: <span class="math notranslate nohighlight">\(1, 3, 13, 68\)</span>. So <span class="math notranslate nohighlight">\([2; 3, 4, 5] = \tfrac{157}{68}\)</span>.</p></li>
+<li><p>Convergents <span class="math notranslate nohighlight">\(\tfrac{22}{7}, \tfrac{355}{113}\)</span>: <span class="math notranslate nohighlight">\(355\cdot 7 - 22\cdot 113 = 2485 - 2486 = -1\)</span>, so <span class="math notranslate nohighlight">\(355\cdot(-7) - 113\cdot(-22) = 1\)</span>: <span class="math notranslate nohighlight">\(x = -7\)</span>, <span class="math notranslate nohighlight">\(y = -22\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\tfrac{43}{17} = [2; 1, 1, 8]\)</span>, convergents <span class="math notranslate nohighlight">\(2, 3, \tfrac52, \tfrac{43}{17}\)</span>. <span class="math notranslate nohighlight">\(43\cdot 2 - 17\cdot 5 = 86 - 85 = 1\)</span>… so <span class="math notranslate nohighlight">\(17\cdot(-5) \equiv 1 \pmod{43}\)</span>: the inverse is <span class="math notranslate nohighlight">\(-5 \equiv 38\)</span>. Check: <span class="math notranslate nohighlight">\(17\cdot 38 = 646 = 15\cdot 43 + 1\)</span> ✓.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Intermediate Practice</p>
+<ol class="arabic simple" start="9">
+<li><p>Base cases: <span class="math notranslate nohighlight">\(q_0 = 1 \ge F_1 = 1\)</span> and <span class="math notranslate nohighlight">\(q_1 = a_1 \ge 1 = F_2\)</span>. Inductive step for <span class="math notranslate nohighlight">\(k \ge 2\)</span>: <span class="math notranslate nohighlight">\(q_k \ge q_{k-1} + q_{k-2} \ge F_k + F_{k-1} = F_{k+1}\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(c_{k+2} - c_k = \dfrac{p_{k+2}q_k - p_kq_{k+2}}{q_kq_{k+2}}\)</span> and <span class="math notranslate nohighlight">\(p_{k+2}q_k - p_kq_{k+2} = (a_{k+2}p_{k+1} + p_k)q_k - p_k(a_{k+2}q_{k+1} + q_k) = a_{k+2}(p_{k+1}q_k - p_kq_{k+1}) = a_{k+2}(-1)^k\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(x = a_0 + \tfrac1{x_1}\)</span> with <span class="math notranslate nohighlight">\(a_0 \ge 1\)</span>, so <span class="math notranslate nohighlight">\(\tfrac1x = [0; a_0, \dots]\)</span> because <span class="math notranslate nohighlight">\(\tfrac1x &lt; 1\)</span> has integer part 0 and <span class="math notranslate nohighlight">\(1/(1/x) = x\)</span>.</p></li>
+<li><p>Reverse the recurrence: <span class="math notranslate nohighlight">\(q_k/q_{k-1} = a_k + q_{k-2}/q_{k-1}\)</span> and induct.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<ol class="arabic simple" start="13">
+<li><p>The convergents alternate: <span class="math notranslate nohighlight">\(c_0 &lt; c_2 &lt; \cdots \le x \le \cdots &lt; c_3 &lt; c_1\)</span>. In general <span class="math notranslate nohighlight">\(c_2 &lt; c_1\)</span>.</p></li>
+<li><p>True: with all <span class="math notranslate nohighlight">\(a_i = 1\)</span> the recurrences become Fibonacci recurrences, <span class="math notranslate nohighlight">\(p_k = F_{k+2}\)</span>, <span class="math notranslate nohighlight">\(q_k = F_{k+1}\)</span>, so <span class="math notranslate nohighlight">\(c_k = F_{k+2}/F_{k+1}\)</span>.</p></li>
+<li><p>Invalid: <span class="math notranslate nohighlight">\([1; 0, 2] = 1 + \cfrac{1}{0 + \tfrac12} = 3\)</span>, which equals <span class="math notranslate nohighlight">\([3]\)</span>; a zero quotient collapses neighbours and breaks uniqueness and the determinant identity’s use.</p></li>
+<li><p><span class="math notranslate nohighlight">\([3; 7]\)</span> is the continued fraction of <span class="math notranslate nohighlight">\(22/7\)</span>, not of <span class="math notranslate nohighlight">\(\pi\)</span>, so its convergents say nothing about <span class="math notranslate nohighlight">\(\pi\)</span>. The expansion of <span class="math notranslate nohighlight">\(\pi\)</span> is <span class="math notranslate nohighlight">\([3; 7, 15, 1, 292, \dots]\)</span> and <span class="math notranslate nohighlight">\(22/7\)</span> is its second convergent, but the next convergent <span class="math notranslate nohighlight">\(333/106\)</span> has denominator above 100. A direct search shows that the closest fraction to <span class="math notranslate nohighlight">\(\pi\)</span> with denominator at most 100 is <span class="math notranslate nohighlight">\(311/99\)</span> (error about <span class="math notranslate nohighlight">\(1.8\times 10^{-4}\)</span>, against <span class="math notranslate nohighlight">\(1.3\times 10^{-3}\)</span> for <span class="math notranslate nohighlight">\(22/7\)</span>). It is a <em>semiconvergent</em> (an intermediate fraction between the convergents <span class="math notranslate nohighlight">\(22/7\)</span> and <span class="math notranslate nohighlight">\(333/106\)</span>), not a convergent, so “last convergent with <span class="math notranslate nohighlight">\(q \le N\)</span>” is not always the best approximation with denominator at most <span class="math notranslate nohighlight">\(N\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Hints for Python, Visualization, and Challenge problems</p>
+<p><strong>17.</strong> Use <code class="docutils literal notranslate"><span class="pre">math.log(b,</span> <span class="pre">(1</span> <span class="pre">+</span> <span class="pre">5**0.5)</span> <span class="pre">/</span> <span class="pre">2)</span></code> for the bound (Lamé’s theorem).</p>
+<p><strong>18.</strong> Reuse <code class="docutils literal notranslate"><span class="pre">best_by_convergents</span></code>.</p>
+<p><strong>19.</strong> <span class="math notranslate nohighlight">\(1/N^2 &gt; 0.0001\)</span> gives <span class="math notranslate nohighlight">\(N \le 99\)</span>.</p>
+<p><strong>20.</strong> Use <code class="docutils literal notranslate"><span class="pre">Fraction(s)</span></code> and the convergents with <span class="math notranslate nohighlight">\(q \le 1000\)</span>, accept the last one within tolerance.</p>
+<p><strong>21.</strong> Plot <code class="docutils literal notranslate"><span class="pre">Fraction(p,</span> <span class="pre">q)</span></code> on a line using <code class="docutils literal notranslate"><span class="pre">plt.scatter(values,</span> <span class="pre">np.zeros_like(values),</span> <span class="pre">c=colors)</span></code>.</p>
+<p><strong>22.</strong> See Burton, Chapter 15, Theorem on convergents; the proof uses the determinant identity.</p>
+<p><strong>23.</strong> Each division step of the Euclidean algorithm produces one partial quotient; the Fibonacci case is Lamé’s theorem (Exercise 17).</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>6.2.11 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>The Euclidean algorithm applied to <span class="math notranslate nohighlight">\(a/b\)</span> produces the <strong>partial quotients</strong> of the continued fraction <span class="math notranslate nohighlight">\([a_0; a_1, \dots, a_n]\)</span>. The <strong>convergents</strong> <span class="math notranslate nohighlight">\(p_k/q_k\)</span> satisfy <span class="math notranslate nohighlight">\(p_k = a_kp_{k-1} + p_{k-2}\)</span>, <span class="math notranslate nohighlight">\(q_k = a_kq_{k-1} + q_{k-2}\)</span>, and <span class="math notranslate nohighlight">\(p_kq_{k-1} - p_{k-1}q_k = (-1)^{k-1}\)</span>, so they are in lowest terms and the last two give Bézout coefficients and modular inverses. A number is rational exactly when its continued fraction is finite, and each rational has exactly two such expansions. Convergents alternate around <span class="math notranslate nohighlight">\(x\)</span>, with <span class="math notranslate nohighlight">\(|x - p_k/q_k| &lt; 1/(q_kq_{k+1})\)</span> (equality at the last step). In data work, fractions with small denominators can be recovered from rounded values, uniquely when <span class="math notranslate nohighlight">\(N^2 &lt; 1/(2\varepsilon)\)</span>.</p>
+<div class="note admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>In 60 seconds, explain to a classmate how the Euclidean algorithm on 62 and 23 produces the numbers <span class="math notranslate nohighlight">\(2, 1, 2, 3, 2\)</span>, and how those numbers produce the fractions <span class="math notranslate nohighlight">\(2, 3, 8/3, 27/10, 62/23\)</span>.</p>
+</div>
+<p><em>Parallel reading:</em> Burton, <em>Elementary Number Theory</em>, Sections 15.2 (Finite Continued Fractions) and 2.4 (The Euclidean Algorithm); Rosen, <em>Elementary Number Theory and Its Applications</em>, Section 10.2 (Finite Continued Fractions) and Section 2.2 (The Euclidean Algorithm).</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch06"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="01-rational-and-irrational-numbers.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">6.1 Rational and Irrational Numbers</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="03-infinite-continued-fractions.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">6.3 Infinite Continued Fractions</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#continued-fractions-and-the-euclidean-algorithm">6.2.1 Continued fractions and the Euclidean algorithm</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#convergents-and-the-recurrence">6.2.2 Convergents and the recurrence</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-determinant-identity">6.2.3 The determinant identity</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rational-numbers-and-finite-continued-fractions">6.2.4 Rational numbers and finite continued fractions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#convergents-approximate">6.2.5 Convergents approximate</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">6.2.6 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">6.2.7 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">6.2.8 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">6.2.9 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">6.2.10 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">6.2.11 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

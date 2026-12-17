@@ -1,0 +1,1083 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>6.1 Rational and Irrational Numbers &#8212; MTSC 317 Number Theory for Data Science</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "Q": "\\mathbb{Q}", "R": "\\mathbb{R}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch06/01-rational-and-irrational-numbers';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="6.2 Finite Continued Fractions" href="02-finite-continued-fractions.html" />
+    <link rel="prev" title="Unit 6: Theory over the Reals" href="00-overview.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">MTSC 317 Number Theory for Data Science</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    MTSC 317 Number Theory for Data Science
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Lecture Notes</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch01/00-overview.html">Unit 1: Divisibility</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/01-gcd-lcm.html">1.1 GCD and LCM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/02-division-algorithm.html">1.2 The Division Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/03-euclidean-algorithm.html">1.3 Euclid’s Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/04-linear-combinations.html">1.4 Linear Combinations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/05-congruences.html">1.5 Congruences</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch02/00-overview.html">Unit 2: Prime Numbers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/01-fundamental-theorem.html">2.1 The Fundamental Theorem of Arithmetic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/02-unique-factorization.html">2.2 Unique Factorization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/03-infinitude-of-primes.html">2.3 The Infinitude of Primes</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch03/00-overview.html">Unit 3: Numerical Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/01-sum-of-divisors.html">3.1 The Sum of Divisors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/02-multiplicative-functions.html">3.2 Multiplicative Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/03-perfect-numbers.html">3.3 Perfect Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/04-mersenne-fermat.html">3.4 Mersenne and Fermat Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/05-euler-phi.html">3.5 Euler’s Phi Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/06-mobius-inversion.html">3.6 Möbius Inversion</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch04/00-overview.html">Unit 4: Congruence Classes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/01-linear-recurrences.html">4.1 Congruences and Solving Linear Recurrences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/02-chinese-remainder-theorem.html">4.2 The Chinese Remainder Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/03-fermats-little-theorem.html">4.3 Fermat’s Little Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/04-eulers-theorem.html">4.4 Euler’s Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/05-primality.html">4.5 Primality Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/06-public-key-cryptosystems.html">4.6 Public Key Cryptosystems</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch05/00-overview.html">Unit 5: Congruences of Higher Degree</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/01-polynomial-congruences.html">5.1 Polynomial Congruences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/02-prime-power-moduli.html">5.2 Prime Power Moduli</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/03-quadratic-residues.html">5.3 Quadratic Residues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/04-quadratic-reciprocity.html">5.4 Quadratic Reciprocity</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview.html">Unit 6: Theory over the Reals</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">6.1 Rational and Irrational Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02-finite-continued-fractions.html">6.2 Finite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-infinite-continued-fractions.html">6.3 Infinite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-decimal-representation.html">6.4 Decimal Representation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-lagranges-theorem-and-primitive-roots.html">6.5 Lagrange’s Theorem and Primitive Roots</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview.html">Unit 7: Diophantine Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/01-pythagorean-triples.html">7.1 Pythagorean Triples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/02-sums-of-two-squares.html">7.2 Sums of Two Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/03-sums-of-four-squares.html">7.3 Sums of Four Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/04-sums-of-five-squares.html">7.4 Sums of Five Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/05-pells-equation.html">7.5 Pell’s Equation</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/amokorie/number-theory" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/ch06/01-rational-and-irrational-numbers.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>6.1 Rational and Irrational Numbers</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">6.1.1 Rational and irrational numbers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#irrationality-of-sqrt-2-and-of-sqrt-n">6.1.2 Irrationality of <span class="math notranslate nohighlight">\(\sqrt 2\)</span> and of <span class="math notranslate nohighlight">\(\sqrt n\)</span></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-rational-root-theorem">6.1.3 The Rational Root Theorem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#more-irrationality-proofs">6.1.4 More irrationality proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">6.1.5 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">6.1.6 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">6.1.7 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">6.1.8 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">6.1.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">6.1.10 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="rational-and-irrational-numbers">
+<h1>6.1 Rational and Irrational Numbers<a class="headerlink" href="#rational-and-irrational-numbers" title="Link to this heading">#</a></h1>
+<p>Units 1 to 5 worked with integers. Unit 6 moves to the real line. The first question is the oldest one in number theory: which real numbers are <strong>fractions</strong> of integers, and which are not? The Greeks proved that the diagonal of a unit square, <span class="math notranslate nohighlight">\(\sqrt 2\)</span>, is not a fraction, and the proof is a model of how a number theorist argues: assume the opposite, reduce to lowest terms, and find a contradiction in the arithmetic of divisibility. We then prove a general test (the Rational Root Theorem) that decides when a polynomial equation has a fraction as a solution. The data application is immediate and practical: <strong>computers store numbers as fractions with a power of 2 in the denominator</strong>, so a price such as <span class="math notranslate nohighlight">\(0.10\)</span> is <em>not</em> stored exactly, and the arithmetic of rational numbers explains exactly which decimal numbers are safe.</p>
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>6.1.1 Rational and irrational numbers</p></li>
+<li><p>6.1.2 Irrationality of <span class="math notranslate nohighlight">\(\sqrt 2\)</span> and of <span class="math notranslate nohighlight">\(\sqrt n\)</span></p></li>
+<li><p>6.1.3 The Rational Root Theorem</p></li>
+<li><p>6.1.4 More irrationality proofs</p></li>
+<li><p>6.1.5 Do it by hand</p></li>
+<li><p>6.1.6 Counterexamples and flawed proofs</p></li>
+<li><p>6.1.7 Now do it in Python</p></li>
+<li><p>6.1.8 Data science connection</p></li>
+<li><p>6.1.9 Exercises</p></li>
+<li><p>6.1.10 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-lecture admonition">
+<p class="admonition-title">Objectives for this lecture</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>the definitions of rational and irrational numbers and why every rational number has a unique representation <span class="math notranslate nohighlight">\(a/b\)</span> in lowest terms with <span class="math notranslate nohighlight">\(b &gt; 0\)</span>;</p></li>
+<li><p>why a proof by contradiction that uses lowest terms shows <span class="math notranslate nohighlight">\(\sqrt 2\)</span> is irrational;</p></li>
+<li><p>why <span class="math notranslate nohighlight">\(\sqrt n\)</span> is irrational unless <span class="math notranslate nohighlight">\(n\)</span> is a perfect square;</p></li>
+<li><p>the Rational Root Theorem and why it restricts the possible rational solutions of a polynomial equation with integer coefficients;</p></li>
+<li><p>that a fraction <span class="math notranslate nohighlight">\(a/b\)</span> in lowest terms has a finite binary expansion exactly when <span class="math notranslate nohighlight">\(b\)</span> is a power of 2.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>write a two-column proof of the irrationality of <span class="math notranslate nohighlight">\(\sqrt 2\)</span> and of the Rational Root Theorem;</p></li>
+<li><p>list the candidate rational roots of a polynomial and test them;</p></li>
+<li><p>prove that sums and products of rational numbers are rational, and that a rational plus an irrational is irrational;</p></li>
+<li><p>show that <span class="math notranslate nohighlight">\(\log_2 3\)</span> and <span class="math notranslate nohighlight">\(\sqrt 2 + \sqrt 3\)</span> are irrational;</p></li>
+<li><p>explain why <code class="docutils literal notranslate"><span class="pre">0.1</span> <span class="pre">+</span> <span class="pre">0.2</span> <span class="pre">!=</span> <span class="pre">0.3</span></code> in Python and compute floating-point errors in a data set exactly with the <code class="docutils literal notranslate"><span class="pre">fractions</span></code> module.</p></li>
+</ul>
+</div>
+<section id="id1">
+<h2>6.1.1 Rational and irrational numbers<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<div class="admonition-definition-6-1-1-rational-and-irrational-numbers admonition">
+<p class="admonition-title">Definition 6.1.1 (Rational and irrational numbers)</p>
+<p>A real number <span class="math notranslate nohighlight">\(x\)</span> is <strong>rational</strong> if <span class="math notranslate nohighlight">\(x = a/b\)</span> for integers <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b \ne 0\)</span>. A real number that is not rational is <strong>irrational</strong>.</p>
+</div>
+<p><strong>Lowest terms.</strong> Every rational number has a representation <span class="math notranslate nohighlight">\(a/b\)</span> with <span class="math notranslate nohighlight">\(b &gt; 0\)</span> and <span class="math notranslate nohighlight">\(\gcd(a, b) = 1\)</span>, and this representation is unique. (Existence: divide numerator and denominator by <span class="math notranslate nohighlight">\(\gcd(a, b)\)</span>. Uniqueness: if <span class="math notranslate nohighlight">\(a/b = c/d\)</span> in lowest terms, then <span class="math notranslate nohighlight">\(ad = bc\)</span>, so <span class="math notranslate nohighlight">\(b \mid ad\)</span> and <span class="math notranslate nohighlight">\(\gcd(b, a) = 1\)</span> gives <span class="math notranslate nohighlight">\(b \mid d\)</span> by Euclid’s Lemma for gcd (Unit 2); symmetrically <span class="math notranslate nohighlight">\(d \mid b\)</span>, hence <span class="math notranslate nohighlight">\(b = d\)</span> and <span class="math notranslate nohighlight">\(a = c\)</span>.)</p>
+<p><strong>Example 6.1.1.</strong> <span class="math notranslate nohighlight">\(0.75 = 3/4\)</span>, <span class="math notranslate nohighlight">\(-2 = -2/1\)</span>, <span class="math notranslate nohighlight">\(0.\overline{3} = 1/3\)</span> are rational. <span class="math notranslate nohighlight">\(\sqrt 2\)</span>, <span class="math notranslate nohighlight">\(\pi\)</span>, <span class="math notranslate nohighlight">\(e\)</span> are irrational (we prove the first now; the others need analysis and are quoted).</p>
+</section>
+<section id="irrationality-of-sqrt-2-and-of-sqrt-n">
+<h2>6.1.2 Irrationality of <span class="math notranslate nohighlight">\(\sqrt 2\)</span> and of <span class="math notranslate nohighlight">\(\sqrt n\)</span><a class="headerlink" href="#irrationality-of-sqrt-2-and-of-sqrt-n" title="Link to this heading">#</a></h2>
+<div class="admonition-theorem-6-1-2-sqrt-2-is-irrational admonition">
+<p class="admonition-title">Theorem 6.1.2 (<span class="math notranslate nohighlight">\(\sqrt 2\)</span> is irrational)</p>
+<p>There is no rational number <span class="math notranslate nohighlight">\(x\)</span> with <span class="math notranslate nohighlight">\(x^2 = 2\)</span>.</p>
+</div>
+<p><em>Two-column proof (by contradiction).</em></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Suppose <span class="math notranslate nohighlight">\(\sqrt 2 = a/b\)</span> with <span class="math notranslate nohighlight">\(a, b\)</span> integers, <span class="math notranslate nohighlight">\(b &gt; 0\)</span>, <span class="math notranslate nohighlight">\(\gcd(a, b) = 1\)</span></p></td>
+<td><p>Assumption for contradiction; lowest terms exist</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><span class="math notranslate nohighlight">\(a^2 = 2b^2\)</span></p></td>
+<td><p>Square and clear the denominator</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><span class="math notranslate nohighlight">\(a^2\)</span> is even, so <span class="math notranslate nohighlight">\(a\)</span> is even</p></td>
+<td><p>The square of an odd number is odd</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>Write <span class="math notranslate nohighlight">\(a = 2c\)</span></p></td>
+<td><p>Definition of even</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p><span class="math notranslate nohighlight">\(4c^2 = 2b^2\)</span>, so <span class="math notranslate nohighlight">\(b^2 = 2c^2\)</span></p></td>
+<td><p>Steps 2 and 4</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p><span class="math notranslate nohighlight">\(b^2\)</span> is even, so <span class="math notranslate nohighlight">\(b\)</span> is even</p></td>
+<td><p>Same argument as Step 3</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p><span class="math notranslate nohighlight">\(2 \mid a\)</span> and <span class="math notranslate nohighlight">\(2 \mid b\)</span>, so <span class="math notranslate nohighlight">\(\gcd(a, b) \ge 2\)</span></p></td>
+<td><p>Steps 3 and 6</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p>This contradicts <span class="math notranslate nohighlight">\(\gcd(a, b) = 1\)</span></p></td>
+<td><p>Steps 1 and 7</p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p>Hence <span class="math notranslate nohighlight">\(\sqrt 2\)</span> is irrational</p></td>
+<td><p>Steps 1 to 8</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition-theorem-6-1-3-sqrt-n-is-irrational-unless-n-is-a-perfect-square admonition">
+<p class="admonition-title">Theorem 6.1.3 (<span class="math notranslate nohighlight">\(\sqrt n\)</span> is irrational unless <span class="math notranslate nohighlight">\(n\)</span> is a perfect square)</p>
+<p>Let <span class="math notranslate nohighlight">\(n\)</span> be a positive integer. If <span class="math notranslate nohighlight">\(\sqrt n\)</span> is rational, then <span class="math notranslate nohighlight">\(n\)</span> is a perfect square.</p>
+</div>
+<p><em>Two-column proof.</em></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Suppose <span class="math notranslate nohighlight">\(\sqrt n = a/b\)</span> in lowest terms, <span class="math notranslate nohighlight">\(b &gt; 0\)</span></p></td>
+<td><p>Assumption</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><span class="math notranslate nohighlight">\(a^2 = nb^2\)</span></p></td>
+<td><p>Square and clear the denominator</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>Let <span class="math notranslate nohighlight">\(p\)</span> be a prime dividing <span class="math notranslate nohighlight">\(b\)</span>. Then <span class="math notranslate nohighlight">\(p \mid a^2\)</span>, so <span class="math notranslate nohighlight">\(p \mid a\)</span></p></td>
+<td><p>Step 2 and Euclid’s Lemma</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>Then <span class="math notranslate nohighlight">\(p \mid \gcd(a, b) = 1\)</span>, a contradiction</p></td>
+<td><p>Steps 1 and 3</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>So <span class="math notranslate nohighlight">\(b\)</span> has no prime divisor, i.e., <span class="math notranslate nohighlight">\(b = 1\)</span></p></td>
+<td><p>Every integer greater than 1 has a prime divisor</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>Then <span class="math notranslate nohighlight">\(n = a^2\)</span> is a perfect square</p></td>
+<td><p>Steps 2 and 5</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>(For <span class="math notranslate nohighlight">\(n = 2\)</span> the proof shows again that no integer <span class="math notranslate nohighlight">\(a\)</span> satisfies <span class="math notranslate nohighlight">\(a^2 = 2\)</span>.)</p>
+</section>
+<section id="the-rational-root-theorem">
+<h2>6.1.3 The Rational Root Theorem<a class="headerlink" href="#the-rational-root-theorem" title="Link to this heading">#</a></h2>
+<div class="admonition-theorem-6-1-4-rational-root-theorem admonition">
+<p class="admonition-title">Theorem 6.1.4 (Rational Root Theorem)</p>
+<p>Let <span class="math notranslate nohighlight">\(f(x) = c_nx^n + \cdots + c_1x + c_0\)</span> have integer coefficients with <span class="math notranslate nohighlight">\(c_n \ne 0\)</span> and <span class="math notranslate nohighlight">\(c_0 \ne 0\)</span>. If <span class="math notranslate nohighlight">\(r = a/b\)</span> in lowest terms satisfies <span class="math notranslate nohighlight">\(f(r) = 0\)</span>, then <span class="math notranslate nohighlight">\(a \mid c_0\)</span> and <span class="math notranslate nohighlight">\(b \mid c_n\)</span>.</p>
+</div>
+<p><em>Two-column proof.</em></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><span class="math notranslate nohighlight">\(c_n(a/b)^n + c_{n-1}(a/b)^{n-1} + \cdots + c_0 = 0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(f(a/b) = 0\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>Multiply by <span class="math notranslate nohighlight">\(b^n\)</span>: <span class="math notranslate nohighlight">\(c_na^n + c_{n-1}a^{n-1}b + \cdots + c_0b^n = 0\)</span></p></td>
+<td><p>Algebra</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><span class="math notranslate nohighlight">\(c_na^n = -b\,(c_{n-1}a^{n-1} + \cdots + c_0b^{n-1})\)</span>, so <span class="math notranslate nohighlight">\(b \mid c_na^n\)</span></p></td>
+<td><p>Step 2</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><span class="math notranslate nohighlight">\(\gcd(b, a^n) = 1\)</span>, so <span class="math notranslate nohighlight">\(b \mid c_n\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\gcd(a, b) = 1\)</span> and Euclid’s Lemma</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p><span class="math notranslate nohighlight">\(c_0b^n = -a\,(c_na^{n-1} + \cdots + c_1b^{n-1})\)</span>, so <span class="math notranslate nohighlight">\(a \mid c_0b^n\)</span></p></td>
+<td><p>Step 2</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p><span class="math notranslate nohighlight">\(\gcd(a, b^n) = 1\)</span>, so <span class="math notranslate nohighlight">\(a \mid c_0\)</span></p></td>
+<td><p>Same argument</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Consequence.</strong> If <span class="math notranslate nohighlight">\(f\)</span> is <strong>monic</strong> (<span class="math notranslate nohighlight">\(c_n = 1\)</span>), every rational root is an integer dividing <span class="math notranslate nohighlight">\(c_0\)</span>. Theorem 6.1.3 is the special case <span class="math notranslate nohighlight">\(f(x) = x^2 - n\)</span>: a rational root is an integer dividing <span class="math notranslate nohighlight">\(n\)</span> whose square is <span class="math notranslate nohighlight">\(n\)</span>.</p>
+</section>
+<section id="more-irrationality-proofs">
+<h2>6.1.4 More irrationality proofs<a class="headerlink" href="#more-irrationality-proofs" title="Link to this heading">#</a></h2>
+<div class="admonition-theorem-6-1-5-arithmetic-with-rationals-and-irrationals admonition">
+<p class="admonition-title">Theorem 6.1.5 (Arithmetic with rationals and irrationals)</p>
+<p>(a) Sums, differences, products, and quotients (nonzero denominator) of rationals are rational.
+(b) If <span class="math notranslate nohighlight">\(x\)</span> is rational and <span class="math notranslate nohighlight">\(y\)</span> is irrational, then <span class="math notranslate nohighlight">\(x + y\)</span> is irrational, and <span class="math notranslate nohighlight">\(xy\)</span> is irrational if <span class="math notranslate nohighlight">\(x \ne 0\)</span>.</p>
+</div>
+<p><em>Proof.</em> (a) <span class="math notranslate nohighlight">\(\tfrac ab \pm \tfrac cd = \tfrac{ad \pm bc}{bd}\)</span>, <span class="math notranslate nohighlight">\(\tfrac ab\cdot\tfrac cd = \tfrac{ac}{bd}\)</span>, <span class="math notranslate nohighlight">\(\tfrac ab \big/ \tfrac cd = \tfrac{ad}{bc}\)</span>. (b) If <span class="math notranslate nohighlight">\(x + y = r\)</span> were rational, then <span class="math notranslate nohighlight">\(y = r - x\)</span> would be rational by (a), a contradiction. Likewise <span class="math notranslate nohighlight">\(y = r/x\)</span>. <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
+<div class="admonition-theorem-6-1-6-log-2-3-is-irrational admonition">
+<p class="admonition-title">Theorem 6.1.6 (<span class="math notranslate nohighlight">\(\log_2 3\)</span> is irrational)</p>
+<p>The number <span class="math notranslate nohighlight">\(\log_2 3\)</span> is irrational.</p>
+</div>
+<p><em>Two-column proof.</em></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Suppose <span class="math notranslate nohighlight">\(\log_2 3 = a/b\)</span> with integers <span class="math notranslate nohighlight">\(a, b &gt; 0\)</span></p></td>
+<td><p>Assumption; <span class="math notranslate nohighlight">\(\log_2 3 &gt; 0\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><span class="math notranslate nohighlight">\(2^{a/b} = 3\)</span>, so <span class="math notranslate nohighlight">\(2^a = 3^b\)</span></p></td>
+<td><p>Definition of the logarithm, raise to the <span class="math notranslate nohighlight">\(b\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><span class="math notranslate nohighlight">\(2^a\)</span> is even (as <span class="math notranslate nohighlight">\(a \ge 1\)</span>)</p></td>
+<td><p>Definition</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><span class="math notranslate nohighlight">\(3^b\)</span> is odd</p></td>
+<td><p>A product of odd numbers is odd</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>An integer cannot be both even and odd: contradiction</p></td>
+<td><p>Steps 2 to 4</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>(The same idea, using the Fundamental Theorem of Arithmetic, shows that <span class="math notranslate nohighlight">\(\log_{10} 2\)</span> is irrational; see Exercise 12.)</p>
+<p><strong>Example 6.1.2.</strong> <span class="math notranslate nohighlight">\(\sqrt 2 + \sqrt 3\)</span> is irrational. Suppose <span class="math notranslate nohighlight">\(\sqrt 2 + \sqrt 3 = r\)</span> is rational. Squaring gives <span class="math notranslate nohighlight">\(5 + 2\sqrt 6 = r^2\)</span>, so <span class="math notranslate nohighlight">\(\sqrt 6 = (r^2 - 5)/2\)</span> is rational, contradicting Theorem 6.1.3 since 6 is not a perfect square.</p>
+</section>
+<section id="do-it-by-hand">
+<h2>6.1.5 Do it by hand<a class="headerlink" href="#do-it-by-hand" title="Link to this heading">#</a></h2>
+<p><strong>Example 6.1.3 (rational roots).</strong> Find all rational roots of <span class="math notranslate nohighlight">\(2x^3 - x^2 - 2x + 1 = 0\)</span>. Candidates <span class="math notranslate nohighlight">\(a/b\)</span> with <span class="math notranslate nohighlight">\(a \mid 1\)</span> and <span class="math notranslate nohighlight">\(b \mid 2\)</span>: <span class="math notranslate nohighlight">\(\pm 1, \pm \tfrac12\)</span>. Test: <span class="math notranslate nohighlight">\(f(1) = 0\)</span>, <span class="math notranslate nohighlight">\(f(-1) = -2 - 1 + 2 + 1 = 0\)</span>, <span class="math notranslate nohighlight">\(f(\tfrac12) = \tfrac14 - \tfrac14 - 1 + 1 = 0\)</span>, <span class="math notranslate nohighlight">\(f(-\tfrac12) = -\tfrac14 - \tfrac14 + 1 + 1 = \tfrac32 \ne 0\)</span>. The three roots are <span class="math notranslate nohighlight">\(1, -1, \tfrac12\)</span> (indeed <span class="math notranslate nohighlight">\(f(x) = (x^2 - 1)(2x - 1)\)</span>).</p>
+<p><strong>Example 6.1.4 (no rational roots).</strong> <span class="math notranslate nohighlight">\(x^3 - 3x - 1 = 0\)</span>: monic, so rational roots are integers dividing <span class="math notranslate nohighlight">\(-1\)</span>: <span class="math notranslate nohighlight">\(f(1) = -3\)</span>, <span class="math notranslate nohighlight">\(f(-1) = 1\)</span>, neither is 0. Hence every real root of <span class="math notranslate nohighlight">\(x^3 - 3x - 1\)</span> is irrational (this cubic has the root <span class="math notranslate nohighlight">\(2\cos 40^\circ\)</span>).</p>
+<p><strong>Example 6.1.5.</strong> Show <span class="math notranslate nohighlight">\(\sqrt[3]{2}\)</span> is irrational: it is a root of the monic polynomial <span class="math notranslate nohighlight">\(x^3 - 2\)</span>, whose only candidates are <span class="math notranslate nohighlight">\(\pm 1, \pm 2\)</span>: <span class="math notranslate nohighlight">\(1, -1, 8, -8\)</span> are not equal to 2. So no rational root.</p>
+<p><strong>Example 6.1.6.</strong> Is <span class="math notranslate nohighlight">\(\sqrt{12}\)</span> rational? 12 is not a perfect square, so no. (But <span class="math notranslate nohighlight">\(\sqrt{12} = 2\sqrt 3\)</span> and Theorem 6.1.5(b) agree.)</p>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>“Both numbers are irrational, so their sum is irrational.”</strong> False: <span class="math notranslate nohighlight">\(\sqrt 2 + (-\sqrt 2) = 0\)</span>. Likewise <span class="math notranslate nohighlight">\(\sqrt 2\cdot\sqrt 2 = 2\)</span>.</p>
+<p><strong>Forgetting lowest terms.</strong> The step “<span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> are both even” is a contradiction <em>only</em> because the fraction was in lowest terms.</p>
+<p><strong>Testing too few candidates.</strong> The Rational Root Theorem lists <em>candidates</em>; each must be checked in the polynomial.</p>
+<p><strong>Believing a decimal that looks periodic proves rationality.</strong> A finite stretch of digits proves nothing; periodicity of the <em>whole</em> expansion does (Lecture 6.4).</p>
+<p><strong>Believing that a floating-point number is the decimal it was typed as.</strong> <code class="docutils literal notranslate"><span class="pre">0.1</span></code> is stored as the fraction <span class="math notranslate nohighlight">\(3602879701896397/36028797018963968\)</span>, not <span class="math notranslate nohighlight">\(1/10\)</span>.</p>
+</div>
+<p><strong>Quick Check 1.</strong> Is <span class="math notranslate nohighlight">\(\sqrt{49}\)</span> rational? Is <span class="math notranslate nohighlight">\(\sqrt{50}\)</span>?</p>
+<p><strong>Quick Check 2.</strong> List the candidate rational roots of <span class="math notranslate nohighlight">\(3x^2 + 5x - 2\)</span>.</p>
+<p><strong>Quick Check 3.</strong> Is <span class="math notranslate nohighlight">\(\pi + 1\)</span> irrational, given that <span class="math notranslate nohighlight">\(\pi\)</span> is?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answers to Quick Checks</p>
+<p><strong>1.</strong> <span class="math notranslate nohighlight">\(\sqrt{49} = 7\)</span> is rational; <span class="math notranslate nohighlight">\(\sqrt{50}\)</span> is irrational (50 is not a perfect square).</p>
+<p><strong>2.</strong> <span class="math notranslate nohighlight">\(a \mid 2\)</span> and <span class="math notranslate nohighlight">\(b \mid 3\)</span>: <span class="math notranslate nohighlight">\(\pm 1, \pm 2, \pm \tfrac13, \pm \tfrac23\)</span>. (The actual roots are <span class="math notranslate nohighlight">\(\tfrac13\)</span> and <span class="math notranslate nohighlight">\(-2\)</span>.)</p>
+<p><strong>3.</strong> Yes, by Theorem 6.1.5(b).</p>
+</div>
+</section>
+<section id="counterexamples-and-flawed-proofs">
+<h2>6.1.6 Counterexamples and flawed proofs<a class="headerlink" href="#counterexamples-and-flawed-proofs" title="Link to this heading">#</a></h2>
+<div class="admonition-where-is-the-error admonition">
+<p class="admonition-title">Where is the error?</p>
+<p>A student “proves” that <span class="math notranslate nohighlight">\(\sqrt 4\)</span> is irrational by copying the proof for <span class="math notranslate nohighlight">\(\sqrt 2\)</span>: <em>“Suppose <span class="math notranslate nohighlight">\(\sqrt 4 = a/b\)</span> in lowest terms. Then <span class="math notranslate nohighlight">\(a^2 = 4b^2\)</span>, so <span class="math notranslate nohighlight">\(a^2\)</span> is even, so <span class="math notranslate nohighlight">\(a\)</span> is even, <span class="math notranslate nohighlight">\(a = 2c\)</span>, and <span class="math notranslate nohighlight">\(4c^2 = 4b^2\)</span>, so <span class="math notranslate nohighlight">\(b = c\)</span>…”</em> and then stops, claiming a contradiction.</p>
+<p><strong>What is wrong?</strong> No contradiction arises: <span class="math notranslate nohighlight">\(\sqrt 4 = 2 = 2/1\)</span>. In the <span class="math notranslate nohighlight">\(\sqrt 2\)</span> proof, Step 5 gives <span class="math notranslate nohighlight">\(b^2 = 2c^2\)</span> which forces <span class="math notranslate nohighlight">\(b\)</span> to be even; here Step 5 gives <span class="math notranslate nohighlight">\(b^2 = c^2\)</span>, which says nothing about parity. The proof of Theorem 6.1.3 shows exactly what is needed: <span class="math notranslate nohighlight">\(n\)</span> must have a prime factor that appears to an odd power for the contradiction to appear.</p>
+</div>
+<p><strong>Is it true?</strong> “The sum of two irrational numbers is irrational.” False: <span class="math notranslate nohighlight">\(\sqrt 2 + (2 - \sqrt 2) = 2\)</span>.</p>
+<p><strong>Is it true?</strong> “If <span class="math notranslate nohighlight">\(x^2\)</span> is rational then <span class="math notranslate nohighlight">\(x\)</span> is rational.” False: <span class="math notranslate nohighlight">\(x = \sqrt 2\)</span>.</p>
+<p><strong>Is it true?</strong> “Between any two distinct real numbers there is a rational number.” True: choose an integer <span class="math notranslate nohighlight">\(q &gt; 1/(y - x)\)</span>; then some multiple <span class="math notranslate nohighlight">\(p/q\)</span> lies in <span class="math notranslate nohighlight">\((x, y)\)</span> since the grid <span class="math notranslate nohighlight">\(\tfrac1q\mathbb{Z}\)</span> has spacing less than <span class="math notranslate nohighlight">\(y - x\)</span>.</p>
+</section>
+<section id="now-do-it-in-python">
+<h2>6.1.7 Now do it in Python<a class="headerlink" href="#now-do-it-in-python" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fractions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Fraction</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">decimal</span><span class="w"> </span><span class="kn">import</span> <span class="n">Decimal</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Fraction(0.1) ="</span><span class="p">,</span> <span class="n">Fraction</span><span class="p">(</span><span class="mf">0.1</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"0.1 + 0.2 == 0.3:"</span><span class="p">,</span> <span class="mf">0.1</span> <span class="o">+</span> <span class="mf">0.2</span> <span class="o">==</span> <span class="mf">0.3</span><span class="p">,</span> <span class="s2">"| 0.1 + 0.2 ="</span><span class="p">,</span> <span class="nb">repr</span><span class="p">(</span><span class="mf">0.1</span> <span class="o">+</span> <span class="mf">0.2</span><span class="p">),</span> <span class="s2">"| exact Decimal(0.1) ="</span><span class="p">,</span> <span class="n">Decimal</span><span class="p">(</span><span class="mf">0.1</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"denominator of Fraction(0.1) is a power of two:"</span><span class="p">,</span> <span class="n">Fraction</span><span class="p">(</span><span class="mf">0.1</span><span class="p">)</span><span class="o">.</span><span class="n">denominator</span> <span class="o">==</span> <span class="mi">2</span><span class="o">**</span><span class="mi">55</span><span class="p">)</span>
+
+<span class="c1"># Which k/100 are exactly representable as binary floats? (Theorem: iff reduced denominator is a power of 2)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">power_of_two</span><span class="p">(</span><span class="n">n</span><span class="p">):</span> <span class="k">return</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">n</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+<span class="n">exact</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span> <span class="k">if</span> <span class="n">Fraction</span><span class="p">(</span><span class="n">c</span> <span class="o">/</span> <span class="mi">100</span><span class="p">)</span> <span class="o">==</span> <span class="n">Fraction</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="mi">100</span><span class="p">)]</span>
+<span class="n">pred</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span> <span class="k">if</span> <span class="n">power_of_two</span><span class="p">(</span><span class="n">Fraction</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span><span class="o">.</span><span class="n">denominator</span><span class="p">)]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"k/100 exactly representable for k ="</span><span class="p">,</span> <span class="n">exact</span><span class="p">,</span> <span class="s2">"| theorem predicts the same set:"</span><span class="p">,</span> <span class="n">exact</span> <span class="o">==</span> <span class="n">pred</span><span class="p">)</span>
+
+<span class="c1"># Rational Root Theorem: all rational roots of random integer polynomials lie among the candidates</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">divisors</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">n</span><span class="p">);</span> <span class="k">return</span> <span class="p">[</span><span class="n">d</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="n">d</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">candidates</span><span class="p">(</span><span class="n">coeffs</span><span class="p">):</span>                      <span class="c1"># coeffs = [c0, c1, ..., cn]</span>
+    <span class="n">c0</span><span class="p">,</span> <span class="n">cn</span> <span class="o">=</span> <span class="n">coeffs</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">coeffs</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+    <span class="k">return</span> <span class="p">{</span><span class="n">Fraction</span><span class="p">(</span><span class="n">s</span> <span class="o">*</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">divisors</span><span class="p">(</span><span class="n">c0</span><span class="p">)</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">divisors</span><span class="p">(</span><span class="n">cn</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)}</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">f_at</span><span class="p">(</span><span class="n">coeffs</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span> <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">c</span> <span class="o">*</span> <span class="n">x</span><span class="o">**</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">coeffs</span><span class="p">))</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">Random</span><span class="p">(</span><span class="mi">6101</span><span class="p">)</span>
+<span class="n">tested</span> <span class="o">=</span> <span class="n">missed</span> <span class="o">=</span> <span class="n">withroots</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3000</span><span class="p">):</span>
+    <span class="n">deg</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+    <span class="n">coeffs</span> <span class="o">=</span> <span class="p">[</span><span class="n">rng</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="o">-</span><span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">deg</span><span class="p">)]</span> <span class="o">+</span> <span class="p">[</span><span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">])]</span>
+    <span class="k">if</span> <span class="n">coeffs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span> <span class="k">continue</span>
+    <span class="n">found</span> <span class="o">=</span> <span class="p">{</span><span class="n">Fraction</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="o">-</span><span class="mi">30</span><span class="p">,</span> <span class="mi">31</span><span class="p">)</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">31</span><span class="p">)</span> <span class="k">if</span> <span class="n">f_at</span><span class="p">(</span><span class="n">coeffs</span><span class="p">,</span> <span class="n">Fraction</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">))</span> <span class="o">==</span> <span class="mi">0</span><span class="p">}</span>
+    <span class="n">tested</span> <span class="o">+=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">withroots</span> <span class="o">+=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">found</span><span class="p">)</span>
+    <span class="n">missed</span> <span class="o">+=</span> <span class="ow">not</span> <span class="n">found</span> <span class="o">&lt;=</span> <span class="n">candidates</span><span class="p">(</span><span class="n">coeffs</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"polynomials tested:"</span><span class="p">,</span> <span class="n">tested</span><span class="p">,</span> <span class="s2">"| with a rational root:"</span><span class="p">,</span> <span class="n">withroots</span><span class="p">,</span> <span class="s2">"| roots outside the candidate list:"</span><span class="p">,</span> <span class="n">missed</span><span class="p">)</span>
+
+<span class="c1"># sqrt(n) rational only for squares: search fractions p/q with q &lt;= 400 for n &lt;= 60</span>
+<span class="n">hits</span> <span class="o">=</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">61</span><span class="p">)</span> <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">p</span> <span class="o">*</span> <span class="n">p</span> <span class="o">==</span> <span class="n">n</span> <span class="o">*</span> <span class="n">q</span> <span class="o">*</span> <span class="n">q</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">401</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">q</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">isqrt</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="n">q</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">isqrt</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">+</span> <span class="n">q</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"n &lt;= 60 with a rational square root found:"</span><span class="p">,</span> <span class="n">hits</span><span class="p">,</span> <span class="s2">"| perfect squares:"</span><span class="p">,</span> <span class="p">[</span><span class="n">k</span> <span class="o">*</span> <span class="n">k</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">8</span><span class="p">)])</span>
+</pre></div>
+</div>
+<p>The output confirms: <code class="docutils literal notranslate"><span class="pre">0.1</span></code> is stored with denominator <span class="math notranslate nohighlight">\(2^{55}\)</span>; <code class="docutils literal notranslate"><span class="pre">0.1</span> <span class="pre">+</span> <span class="pre">0.2</span> <span class="pre">!=</span> <span class="pre">0.3</span></code>; of the fractions <span class="math notranslate nohighlight">\(k/100\)</span> only <span class="math notranslate nohighlight">\(k = 0, 25, 50, 75\)</span> are exactly representable (reduced denominators <span class="math notranslate nohighlight">\(1, 4, 2, 4\)</span>), matching the theorem that a fraction has a finite binary expansion iff its reduced denominator is a power of 2; no rational root of any tested polynomial lies outside the candidate list of the Rational Root Theorem; and the only <span class="math notranslate nohighlight">\(n \le 60\)</span> with a rational <span class="math notranslate nohighlight">\(\sqrt n\)</span> are the perfect squares.</p>
+</section>
+<section id="data-science-connection">
+<h2>6.1.8 Data science connection<a class="headerlink" href="#data-science-connection" title="Link to this heading">#</a></h2>
+<p><strong>Money in floating point.</strong> A table has 5,000 simulated transaction prices, stored as integer cents (<code class="docutils literal notranslate"><span class="pre">prices.csv</span></code>, column <code class="docutils literal notranslate"><span class="pre">price_cents</span></code>). An analyst who converts to dollars with <code class="docutils literal notranslate"><span class="pre">cents</span> <span class="pre">/</span> <span class="pre">100</span></code> and sums the floats is adding <strong>fractions with denominator <span class="math notranslate nohighlight">\(2^k\)</span></strong> that only approximate the true prices. Rational arithmetic tells us exactly which prices are safe (those with cents in <span class="math notranslate nohighlight">\(\{0, 25, 50, 75\}\)</span>) and lets us measure the damage for the rest, using the exact total from integer cents.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">prices</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"../data/prices.csv"</span><span class="p">)</span>
+<span class="n">cents</span> <span class="o">=</span> <span class="n">prices</span><span class="o">.</span><span class="n">price_cents</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+<span class="n">exact_total</span> <span class="o">=</span> <span class="n">Fraction</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">cents</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="mi">100</span><span class="p">)</span>
+<span class="n">float_total</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">c</span> <span class="o">/</span> <span class="mi">100</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cents</span><span class="p">)</span>             <span class="c1"># naive left-to-right float sum</span>
+<span class="n">fsum_total</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">fsum</span><span class="p">(</span><span class="n">c</span> <span class="o">/</span> <span class="mi">100</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cents</span><span class="p">)</span>        <span class="c1"># correctly rounded sum of the stored floats</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"transactions:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">cents</span><span class="p">),</span> <span class="s2">"| exact total (cents/100):"</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">exact_total</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"naive float sum error:"</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">Fraction</span><span class="p">(</span><span class="n">float_total</span><span class="p">)</span> <span class="o">-</span> <span class="n">exact_total</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"math.fsum error:      "</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">Fraction</span><span class="p">(</span><span class="n">fsum_total</span><span class="p">)</span> <span class="o">-</span> <span class="n">exact_total</span><span class="p">))</span>
+<span class="n">safe</span> <span class="o">=</span> <span class="p">(</span><span class="n">cents</span> <span class="o">%</span> <span class="mi">25</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"prices exactly representable (cents multiple of 25):"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">safe</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="mi">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">safe</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">%)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"max |stored price - true price|:"</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">Fraction</span><span class="p">(</span><span class="n">c</span> <span class="o">/</span> <span class="mi">100</span><span class="p">)</span> <span class="o">-</span> <span class="n">Fraction</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">c</span><span class="p">),</span> <span class="mi">100</span><span class="p">)))</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cents</span><span class="p">))</span>
+
+<span class="c1"># running error of the naive sum against the exact running total</span>
+<span class="n">run</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">;</span> <span class="n">errs</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">cents</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+    <span class="n">run</span> <span class="o">+=</span> <span class="n">c</span> <span class="o">/</span> <span class="mi">100</span>
+    <span class="n">errs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">Fraction</span><span class="p">(</span><span class="n">run</span><span class="p">)</span> <span class="o">-</span> <span class="n">Fraction</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">cents</span><span class="p">[:</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="mi">100</span><span class="p">)))</span>
+<span class="n">errs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">errs</span><span class="p">)</span>
+
+<span class="c1"># equality test: does c1/100 + c2/100 == (c1 + c2)/100 hold for random pairs?</span>
+<span class="n">idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">cents</span><span class="p">),</span> <span class="p">(</span><span class="mi">20000</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="n">eq</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">([(</span><span class="n">cents</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">/</span> <span class="mi">100</span> <span class="o">+</span> <span class="n">cents</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">/</span> <span class="mi">100</span><span class="p">)</span> <span class="o">==</span> <span class="p">((</span><span class="nb">int</span><span class="p">(</span><span class="n">cents</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="o">+</span> <span class="nb">int</span><span class="p">(</span><span class="n">cents</span><span class="p">[</span><span class="n">j</span><span class="p">]))</span> <span class="o">/</span> <span class="mi">100</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">idx</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"share of random price pairs where float(a)+float(b) == float(a+b):"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">eq</span><span class="p">),</span> <span class="mi">4</span><span class="p">))</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">))</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">errs</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="n">errs</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#C44E52"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"number of transactions summed"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"naive float sum minus exact total (dollars)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Error of a running float sum"</span><span class="p">)</span>
+<span class="n">endings</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">cents</span> <span class="o">%</span> <span class="mi">100</span><span class="p">)</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">sort_index</span><span class="p">()</span>
+<span class="n">colors</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"#4C72B0"</span> <span class="k">if</span> <span class="n">e</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">75</span><span class="p">)</span> <span class="k">else</span> <span class="s2">"#999999"</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">endings</span><span class="o">.</span><span class="n">index</span><span class="p">]</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">endings</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">),</span> <span class="n">endings</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">colors</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"cents part of the price"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"number of transactions"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Blue: stored exactly; grey: stored approximately"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span> <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"../figures/fig_6_1_float.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">130</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><img alt="Figure 6.1" src="../_images/fig_6_1_float.png" /></p>
+<p><em>Figure 6.1. Left: the error of the running float sum compared with the exact total in cents. Right: the cents endings in the simulated data; only the blue ones are exactly representable in binary.</em></p>
+<p><strong>Reading the result.</strong> (Simulated data.) Only 1,818 of the 5,000 prices (36.4%) are stored exactly, yet the naive float sum of the 5,000 prices differs from the exact total of $509,483.67 by only about <span class="math notranslate nohighlight">\(4.6\times 10^{-9}\)</span> dollars, far below one cent, and <code class="docutils literal notranslate"><span class="pre">math.fsum</span></code> reduces the error to about <span class="math notranslate nohighlight">\(1.6\times 10^{-11}\)</span>. So for reporting totals the float sum is harmless here. The important point is different: for about 12% of random price pairs (the share of pairs where <code class="docutils literal notranslate"><span class="pre">float(a)</span> <span class="pre">+</span> <span class="pre">float(b)</span> <span class="pre">==</span> <span class="pre">float(a</span> <span class="pre">+</span> <span class="pre">b)</span></code> is 0.8796) the equality test fails, and a program that groups or compares dollar amounts by float equality can silently split or merge records. The safe practice (a recommendation, not a theorem): store money as integers (cents) or <code class="docutils literal notranslate"><span class="pre">Decimal</span></code>, and compare integers.</p>
+<p><strong>Looking ahead.</strong> Lecture 6.2 shows how the Euclidean algorithm, applied to a fraction, produces its <em>continued fraction</em>, and how to go in the other direction: from a decimal value to the simplest fraction nearby.</p>
+</section>
+<section id="exercises">
+<h2>6.1.9 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Write <span class="math notranslate nohighlight">\(0.375\)</span> in lowest terms.</p></li>
+<li><p>Is <span class="math notranslate nohighlight">\(\sqrt{18}\)</span> rational?</p></li>
+<li><p>True or false: the product of two irrational numbers is irrational.</p></li>
+<li><p>Which of <span class="math notranslate nohighlight">\(1/8\)</span>, <span class="math notranslate nohighlight">\(1/10\)</span>, <span class="math notranslate nohighlight">\(3/16\)</span> have a finite binary expansion?</p></li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="5">
+<li><p>List all candidate rational roots of <span class="math notranslate nohighlight">\(6x^3 - 5x^2 - 3x + 2\)</span> and find the actual rational roots.</p></li>
+<li><p>Show that <span class="math notranslate nohighlight">\(\sqrt 3\)</span> is irrational by imitating the proof for <span class="math notranslate nohighlight">\(\sqrt 2\)</span> (use divisibility by 3).</p></li>
+<li><p>Show that <span class="math notranslate nohighlight">\(x^2 - 7x + 3\)</span> has no rational roots by using the discriminant, and then by the Rational Root Theorem.</p></li>
+<li><p>Express <span class="math notranslate nohighlight">\(0.\overline{27}\)</span> as a fraction in lowest terms.</p></li>
+</ol>
+</section>
+<section id="intermediate-practice">
+<h3>Intermediate Practice<a class="headerlink" href="#intermediate-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="9">
+<li><p>Prove, as a two-column proof, that <span class="math notranslate nohighlight">\(\sqrt 6\)</span> is irrational (use Theorem 6.1.3 or imitate Theorem 6.1.2 with the primes 2 and 3).</p></li>
+<li><p>Prove that <span class="math notranslate nohighlight">\(\sqrt 2 + \sqrt 5\)</span> is irrational.</p></li>
+<li><p>Prove that if <span class="math notranslate nohighlight">\(x\)</span> is a root of a monic polynomial with integer coefficients and <span class="math notranslate nohighlight">\(x\)</span> is rational, then <span class="math notranslate nohighlight">\(x\)</span> is an integer.</p></li>
+<li><p>Prove that <span class="math notranslate nohighlight">\(\log_{10} 2\)</span> is irrational.</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="13">
+<li><p><strong>Valid or invalid?</strong> “<span class="math notranslate nohighlight">\(\sqrt 2\)</span> is irrational because its decimal expansion <span class="math notranslate nohighlight">\(1.41421356\ldots\)</span> never seems to repeat.” Explain what a valid proof needs.</p></li>
+<li><p><strong>Is it true?</strong> “If <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span> are irrational and <span class="math notranslate nohighlight">\(x + y\)</span> is rational then <span class="math notranslate nohighlight">\(x - y\)</span> is irrational.” Prove or disprove.</p></li>
+<li><p><strong>Counterexample or proof?</strong> “Every irrational number is a root of an integer polynomial.” Use <span class="math notranslate nohighlight">\(\sqrt 2\)</span> and <span class="math notranslate nohighlight">\(\pi\)</span> to decide what you can and cannot claim from this lecture.</p></li>
+<li><p><strong>Where is the error?</strong> “<span class="math notranslate nohighlight">\(\sqrt 9 = a/b\)</span> in lowest terms, so <span class="math notranslate nohighlight">\(a^2 = 9b^2\)</span>, so <span class="math notranslate nohighlight">\(3 \mid a\)</span>, <span class="math notranslate nohighlight">\(a = 3c\)</span>, <span class="math notranslate nohighlight">\(c^2 = b^2\)</span>, so <span class="math notranslate nohighlight">\(3 \mid b\)</span>.” Find the error.</p></li>
+</ol>
+</section>
+<section id="python-practice">
+<h3>Python Practice<a class="headerlink" href="#python-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="17">
+<li><p>Add <span class="math notranslate nohighlight">\(0.1\)</span> ten times in a <code class="docutils literal notranslate"><span class="pre">for</span></code> loop and show the result is not <span class="math notranslate nohighlight">\(1.0\)</span> in floats, but that ten copies of <code class="docutils literal notranslate"><span class="pre">Fraction(1,</span> <span class="pre">10)</span></code> add to exactly 1. Compute the error of the stored value <span class="math notranslate nohighlight">\(0.1\)</span> exactly with <code class="docutils literal notranslate"><span class="pre">Fraction(0.1)</span> <span class="pre">-</span> <span class="pre">Fraction(1,</span> <span class="pre">10)</span></code>. (Python 3.12 and later use compensated summation in the built-in <code class="docutils literal notranslate"><span class="pre">sum</span></code>, so use a loop.)</p></li>
+<li><p>For <span class="math notranslate nohighlight">\(n = 1, \dots, 100\)</span>, test with <code class="docutils literal notranslate"><span class="pre">math.isqrt</span></code> which <span class="math notranslate nohighlight">\(\sqrt n\)</span> are rational, and confirm that this agrees with Theorem 6.1.3.</p></li>
+<li><p>For the data in <code class="docutils literal notranslate"><span class="pre">prices.csv</span></code>, find the share of prices whose float value differs from the exact value, and verify that it equals one minus the share with cents in <span class="math notranslate nohighlight">\(\{0, 25, 50, 75\}\)</span> (the lecture found 36.4% exact).</p></li>
+<li><p>Write a function <code class="docutils literal notranslate"><span class="pre">is_exact(x_str)</span></code> that decides whether a decimal string such as <code class="docutils literal notranslate"><span class="pre">&quot;0.375&quot;</span></code> is exactly representable in binary (use <code class="docutils literal notranslate"><span class="pre">Fraction</span></code> and the power-of-2 criterion).</p></li>
+</ol>
+</section>
+<section id="visualization-practice">
+<h3>Visualization Practice<a class="headerlink" href="#visualization-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="21">
+<li><p>Plot the exact error <span class="math notranslate nohighlight">\(|\mathrm{float}(k/100) - k/100|\)</span> for <span class="math notranslate nohighlight">\(k = 0, \dots, 99\)</span> as a bar chart and mark the exact cases.</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="22">
+<li><p>Prove that the set of rational numbers in <span class="math notranslate nohighlight">\((0, 1)\)</span> can be listed as a sequence, by listing the reduced fractions <span class="math notranslate nohighlight">\(a/b\)</span> in order of increasing <span class="math notranslate nohighlight">\(b\)</span>, and then for each <span class="math notranslate nohighlight">\(b\)</span> increasing <span class="math notranslate nohighlight">\(a\)</span>. How many are listed with denominator at most <span class="math notranslate nohighlight">\(n\)</span>? (Hint: Euler’s <span class="math notranslate nohighlight">\(\varphi\)</span>.)</p></li>
+<li><p>Prove that <span class="math notranslate nohighlight">\(\sum_{n \ge 0} 10^{-n!}\)</span> (Liouville’s number <span class="math notranslate nohighlight">\(0.110001000000000000000001\ldots\)</span>) is irrational: if it were <span class="math notranslate nohighlight">\(a/b\)</span>, then for large <span class="math notranslate nohighlight">\(N\)</span> the partial sum <span class="math notranslate nohighlight">\(s_N\)</span> has denominator <span class="math notranslate nohighlight">\(10^{N!}\)</span> and <span class="math notranslate nohighlight">\(0 &lt; |a/b - s_N| &lt; 2\cdot 10^{-(N+1)!}\)</span>; derive a contradiction.</p></li>
+</ol>
+</section>
+<section id="hints-and-solutions">
+<h3>Hints and Solutions<a class="headerlink" href="#hints-and-solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(0.375 = 375/1000 = 3/8\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\sqrt{18} = 3\sqrt 2\)</span> is irrational (18 is not a perfect square).</p></li>
+<li><p>False: <span class="math notranslate nohighlight">\(\sqrt 2\cdot\sqrt 2 = 2\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(1/8\)</span> and <span class="math notranslate nohighlight">\(3/16\)</span> (denominators 8, 16 are powers of 2). Not <span class="math notranslate nohighlight">\(1/10\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<ol class="arabic simple" start="5">
+<li><p>Candidates <span class="math notranslate nohighlight">\(a/b\)</span> with <span class="math notranslate nohighlight">\(a \mid 2\)</span>, <span class="math notranslate nohighlight">\(b \mid 6\)</span>: <span class="math notranslate nohighlight">\(\pm 1, \pm 2, \pm\tfrac12, \pm\tfrac13, \pm\tfrac23, \pm\tfrac16\)</span>. Testing: <span class="math notranslate nohighlight">\(f(1) = 0\)</span>, <span class="math notranslate nohighlight">\(f(\tfrac12) = \tfrac34 - \tfrac54 - \tfrac32 + 2 = 0\)</span>, <span class="math notranslate nohighlight">\(f(-\tfrac23) = -\tfrac{16}{9} - \tfrac{20}{9} + 2 + 2 = 0\)</span>. So the roots are <span class="math notranslate nohighlight">\(1, \tfrac12, -\tfrac23\)</span> (indeed <span class="math notranslate nohighlight">\(f(x) = (x - 1)(2x - 1)(3x + 2)\)</span>).</p></li>
+<li><p>Suppose <span class="math notranslate nohighlight">\(\sqrt 3 = a/b\)</span> in lowest terms; <span class="math notranslate nohighlight">\(a^2 = 3b^2\)</span>, so <span class="math notranslate nohighlight">\(3 \mid a^2\)</span>, so <span class="math notranslate nohighlight">\(3 \mid a\)</span> (Euclid’s Lemma); <span class="math notranslate nohighlight">\(a = 3c\)</span> gives <span class="math notranslate nohighlight">\(b^2 = 3c^2\)</span>, so <span class="math notranslate nohighlight">\(3 \mid b\)</span>: contradiction with lowest terms.</p></li>
+<li><p><span class="math notranslate nohighlight">\(D = 49 - 12 = 37\)</span> is not a perfect square, so the roots <span class="math notranslate nohighlight">\((7 \pm \sqrt{37})/2\)</span> are irrational. Rational Root Theorem: candidates <span class="math notranslate nohighlight">\(\pm 1, \pm 3\)</span>; <span class="math notranslate nohighlight">\(f(1) = -3\)</span>, <span class="math notranslate nohighlight">\(f(-1) = 11\)</span>, <span class="math notranslate nohighlight">\(f(3) = -9\)</span>, <span class="math notranslate nohighlight">\(f(-3) = 33\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(x = 0.\overline{27}\)</span>: <span class="math notranslate nohighlight">\(100x - x = 27\)</span>, so <span class="math notranslate nohighlight">\(x = 27/99 = 3/11\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Intermediate Practice</p>
+<ol class="arabic simple" start="9">
+<li><p>By Theorem 6.1.3, <span class="math notranslate nohighlight">\(\sqrt 6\)</span> is rational only if 6 is a perfect square; it is not.</p></li>
+<li><p>If <span class="math notranslate nohighlight">\(\sqrt 2 + \sqrt 5 = r\)</span>, squaring gives <span class="math notranslate nohighlight">\(7 + 2\sqrt{10} = r^2\)</span>, so <span class="math notranslate nohighlight">\(\sqrt{10}\)</span> is rational: contradiction with Theorem 6.1.3.</p></li>
+<li><p>By Theorem 6.1.4 with <span class="math notranslate nohighlight">\(c_n = 1\)</span>, <span class="math notranslate nohighlight">\(b \mid 1\)</span>, so <span class="math notranslate nohighlight">\(b = 1\)</span>.</p></li>
+<li><p>If <span class="math notranslate nohighlight">\(\log_{10} 2 = a/b\)</span> then <span class="math notranslate nohighlight">\(10^a = 2^b\)</span>, so <span class="math notranslate nohighlight">\(2^a5^a = 2^b\)</span>; for <span class="math notranslate nohighlight">\(a \ge 1\)</span> the left side has the prime factor 5, the right does not. Contradiction by unique factorization.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<ol class="arabic simple" start="13">
+<li><p>A pattern in finitely many digits proves nothing. A valid proof is Theorem 6.1.2 (or, via Lecture 6.4, showing the expansion is not eventually periodic, which requires first knowing that rational numbers have eventually periodic expansions).</p></li>
+<li><p>True: <span class="math notranslate nohighlight">\(x - y = (x + y) - 2y\)</span>; if it were rational then <span class="math notranslate nohighlight">\(2y = (x + y) - (x - y)\)</span> would be rational, so <span class="math notranslate nohighlight">\(y\)</span> would be rational, contradiction.</p></li>
+<li><p>False for <span class="math notranslate nohighlight">\(\pi\)</span> (it is <em>transcendental</em>, a deep theorem of Lindemann, not proved here). True for <span class="math notranslate nohighlight">\(\sqrt 2\)</span> (root of <span class="math notranslate nohighlight">\(x^2 - 2\)</span>). So the statement is false, but proving it false requires a theorem beyond this lecture.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\sqrt 9 = 3 = 3/1\)</span> is rational. The argument stops being a contradiction at “<span class="math notranslate nohighlight">\(3 \mid b\)</span>”: <span class="math notranslate nohighlight">\(c^2 = b^2\)</span> gives no new fact. The proof only works for <span class="math notranslate nohighlight">\(n\)</span> not a perfect square.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Hints for Python, Visualization, and Challenge problems</p>
+<p><strong>17.</strong> The loop <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">+=</span> <span class="pre">0.1</span></code> ten times gives <span class="math notranslate nohighlight">\(0.9999999999999999\)</span>. The quantity <code class="docutils literal notranslate"><span class="pre">Fraction(0.1)</span> <span class="pre">*</span> <span class="pre">10</span> <span class="pre">-</span> <span class="pre">1</span></code> equals <span class="math notranslate nohighlight">\(1/2^{54}\)</span>, the exact error of ten stored copies of 0.1.</p>
+<p><strong>18.</strong> <code class="docutils literal notranslate"><span class="pre">math.isqrt(n)</span> <span class="pre">**</span> <span class="pre">2</span> <span class="pre">==</span> <span class="pre">n</span></code>.</p>
+<p><strong>19.</strong> Compare <code class="docutils literal notranslate"><span class="pre">np.mean([Fraction(c</span> <span class="pre">/</span> <span class="pre">100)</span> <span class="pre">!=</span> <span class="pre">Fraction(int(c),</span> <span class="pre">100)</span> <span class="pre">for</span> <span class="pre">c</span> <span class="pre">in</span> <span class="pre">cents])</span></code> with <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">-</span> <span class="pre">safe.mean()</span></code> (63.6%).</p>
+<p><strong>20.</strong> <code class="docutils literal notranslate"><span class="pre">Fraction(x_str).denominator</span></code> is a power of two iff exactly representable.</p>
+<p><strong>21.</strong> Use <code class="docutils literal notranslate"><span class="pre">abs(Fraction(k</span> <span class="pre">/</span> <span class="pre">100)</span> <span class="pre">-</span> <span class="pre">Fraction(k,</span> <span class="pre">100))</span></code> converted to float.</p>
+<p><strong>22.</strong> The number of reduced fractions in <span class="math notranslate nohighlight">\((0, 1)\)</span> with denominator at most <span class="math notranslate nohighlight">\(n\)</span> is <span class="math notranslate nohighlight">\(\sum_{b=2}^n \varphi(b)\)</span>.</p>
+<p><strong>23.</strong> The denominator of <span class="math notranslate nohighlight">\(s_N\)</span> is <span class="math notranslate nohighlight">\(10^{N!}\)</span>. If <span class="math notranslate nohighlight">\(a/b \ne s_N\)</span> then <span class="math notranslate nohighlight">\(|a/b - s_N| \ge 1/(b\cdot 10^{N!})\)</span>, which is greater than <span class="math notranslate nohighlight">\(2\cdot 10^{-(N+1)!}\)</span> for large <span class="math notranslate nohighlight">\(N\)</span>.</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>6.1.10 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>A real number is <strong>rational</strong> if it equals <span class="math notranslate nohighlight">\(a/b\)</span> with integers <span class="math notranslate nohighlight">\(a, b\)</span>, <span class="math notranslate nohighlight">\(b \ne 0\)</span>; every rational has a unique representation in lowest terms. The irrationality of <span class="math notranslate nohighlight">\(\sqrt 2\)</span> is proved by contradiction from lowest terms and parity; the same proof, using Euclid’s Lemma, shows <span class="math notranslate nohighlight">\(\sqrt n\)</span> is irrational unless <span class="math notranslate nohighlight">\(n\)</span> is a perfect square. The <strong>Rational Root Theorem</strong> says that a rational root <span class="math notranslate nohighlight">\(a/b\)</span> of <span class="math notranslate nohighlight">\(c_nx^n + \cdots + c_0\)</span> has <span class="math notranslate nohighlight">\(a \mid c_0\)</span> and <span class="math notranslate nohighlight">\(b \mid c_n\)</span>, so monic polynomials have only integer rational roots. <span class="math notranslate nohighlight">\(\log_2 3\)</span> is irrational by parity. In computing, a number is stored exactly in binary floating point exactly when its reduced denominator is a power of 2, so decimal prices such as <span class="math notranslate nohighlight">\(0.10\)</span> are only approximated; exact money arithmetic uses integers or rationals.</p>
+<div class="note admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>In 60 seconds, explain to a classmate why “<span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> are both even” is a contradiction in the proof that <span class="math notranslate nohighlight">\(\sqrt 2\)</span> is irrational, and why the same argument does not work for <span class="math notranslate nohighlight">\(\sqrt 4\)</span>.</p>
+</div>
+<p><em>Parallel reading:</em> Burton, <em>Elementary Number Theory</em>, Chapter 2 (divisibility and the Division Algorithm) and Section 3.1 (the Fundamental Theorem of Arithmetic) for the tools used here; Rosen, <em>Elementary Number Theory and Its Applications</em>, Section 2.3 (the Fundamental Theorem of Arithmetic) and Chapter 10 (decimal fractions and continued fractions). I cannot confirm that either text proves the Rational Root Theorem in the form stated; check the index under “irrational numbers”.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch06"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="00-overview.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Unit 6: Theory over the Reals</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="02-finite-continued-fractions.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">6.2 Finite Continued Fractions</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">6.1.1 Rational and irrational numbers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#irrationality-of-sqrt-2-and-of-sqrt-n">6.1.2 Irrationality of <span class="math notranslate nohighlight">\(\sqrt 2\)</span> and of <span class="math notranslate nohighlight">\(\sqrt n\)</span></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-rational-root-theorem">6.1.3 The Rational Root Theorem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#more-irrationality-proofs">6.1.4 More irrationality proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">6.1.5 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">6.1.6 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">6.1.7 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">6.1.8 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">6.1.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">6.1.10 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

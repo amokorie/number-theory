@@ -1,0 +1,1045 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>5.2 Prime Power Moduli &#8212; MTSC 317 Number Theory for Data Science</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "Q": "\\mathbb{Q}", "R": "\\mathbb{R}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch05/02-prime-power-moduli';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="5.3 Quadratic Residues" href="03-quadratic-residues.html" />
+    <link rel="prev" title="5.1 Polynomial Congruences" href="01-polynomial-congruences.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">MTSC 317 Number Theory for Data Science</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    MTSC 317 Number Theory for Data Science
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Lecture Notes</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch01/00-overview.html">Unit 1: Divisibility</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/01-gcd-lcm.html">1.1 GCD and LCM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/02-division-algorithm.html">1.2 The Division Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/03-euclidean-algorithm.html">1.3 Euclid’s Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/04-linear-combinations.html">1.4 Linear Combinations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/05-congruences.html">1.5 Congruences</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch02/00-overview.html">Unit 2: Prime Numbers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/01-fundamental-theorem.html">2.1 The Fundamental Theorem of Arithmetic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/02-unique-factorization.html">2.2 Unique Factorization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/03-infinitude-of-primes.html">2.3 The Infinitude of Primes</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch03/00-overview.html">Unit 3: Numerical Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/01-sum-of-divisors.html">3.1 The Sum of Divisors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/02-multiplicative-functions.html">3.2 Multiplicative Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/03-perfect-numbers.html">3.3 Perfect Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/04-mersenne-fermat.html">3.4 Mersenne and Fermat Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/05-euler-phi.html">3.5 Euler’s Phi Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/06-mobius-inversion.html">3.6 Möbius Inversion</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch04/00-overview.html">Unit 4: Congruence Classes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/01-linear-recurrences.html">4.1 Congruences and Solving Linear Recurrences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/02-chinese-remainder-theorem.html">4.2 The Chinese Remainder Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/03-fermats-little-theorem.html">4.3 Fermat’s Little Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/04-eulers-theorem.html">4.4 Euler’s Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/05-primality.html">4.5 Primality Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch04/06-public-key-cryptosystems.html">4.6 Public Key Cryptosystems</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview.html">Unit 5: Congruences of Higher Degree</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01-polynomial-congruences.html">5.1 Polynomial Congruences</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">5.2 Prime Power Moduli</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-quadratic-residues.html">5.3 Quadratic Residues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-quadratic-reciprocity.html">5.4 Quadratic Reciprocity</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview.html">Unit 6: Theory over the Reals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/01-rational-and-irrational-numbers.html">6.1 Rational and Irrational Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/02-finite-continued-fractions.html">6.2 Finite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/03-infinite-continued-fractions.html">6.3 Infinite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/04-decimal-representation.html">6.4 Decimal Representation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/05-lagranges-theorem-and-primitive-roots.html">6.5 Lagrange’s Theorem and Primitive Roots</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview.html">Unit 7: Diophantine Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/01-pythagorean-triples.html">7.1 Pythagorean Triples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/02-sums-of-two-squares.html">7.2 Sums of Two Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/03-sums-of-four-squares.html">7.3 Sums of Four Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/04-sums-of-five-squares.html">7.4 Sums of Five Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/05-pells-equation.html">7.5 Pell’s Equation</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/amokorie/number-theory" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/ch05/02-prime-power-moduli.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>5.2 Prime Power Moduli</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lifting-a-root-from-p-to-p-2">5.2.1 Lifting a root from <span class="math notranslate nohighlight">\(p\)</span> to <span class="math notranslate nohighlight">\(p^2\)</span></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hensel-s-lemma">5.2.2 Hensel’s lemma</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-happens-when-f-r-equiv-0-pmod-p">5.2.3 What happens when <span class="math notranslate nohighlight">\(f'(r) \equiv 0 \pmod p\)</span></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-case-p-2">5.2.4 The case <span class="math notranslate nohighlight">\(p = 2\)</span></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">5.2.5 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">5.2.6 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">5.2.7 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">5.2.8 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">5.2.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">5.2.10 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="prime-power-moduli">
+<h1>5.2 Prime Power Moduli<a class="headerlink" href="#prime-power-moduli" title="Link to this heading">#</a></h1>
+<p>Lecture 5.1 reduced a congruence modulo <span class="math notranslate nohighlight">\(n\)</span> to congruences modulo prime powers <span class="math notranslate nohighlight">\(p^k\)</span>. Here we finish the recipe. The idea is the same as Newton’s method in calculus: from an approximate root, correct it to a better one. If <span class="math notranslate nohighlight">\(r\)</span> is a root modulo <span class="math notranslate nohighlight">\(p\)</span>, <strong>Hensel’s lemma</strong> tells us how to improve it to a root modulo <span class="math notranslate nohighlight">\(p^2\)</span>, then <span class="math notranslate nohighlight">\(p^3\)</span>, and so on, provided the derivative does not vanish. When it does vanish, new behavior appears (for example, <span class="math notranslate nohighlight">\(x^2 \equiv 1 \pmod{2^k}\)</span> has four roots). In the data application, Newton’s iteration <span class="math notranslate nohighlight">\(x \leftarrow x(2 - ax)\)</span> computes the inverse of an odd number modulo <span class="math notranslate nohighlight">\(2^{64}\)</span> in five steps, which is how reversible integer scramblers and multiplicative hashes are inverted.</p>
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>5.2.1 Lifting a root from <span class="math notranslate nohighlight">\(p\)</span> to <span class="math notranslate nohighlight">\(p^2\)</span></p></li>
+<li><p>5.2.2 Hensel’s lemma</p></li>
+<li><p>5.2.3 When the derivative vanishes</p></li>
+<li><p>5.2.4 The case <span class="math notranslate nohighlight">\(p = 2\)</span></p></li>
+<li><p>5.2.5 Do it by hand</p></li>
+<li><p>5.2.6 Counterexamples and flawed proofs</p></li>
+<li><p>5.2.7 Now do it in Python</p></li>
+<li><p>5.2.8 Data science connection</p></li>
+<li><p>5.2.9 Exercises</p></li>
+<li><p>5.2.10 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-lecture admonition">
+<p class="admonition-title">Objectives for this lecture</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>how a root modulo <span class="math notranslate nohighlight">\(p^k\)</span> can be lifted to a root modulo <span class="math notranslate nohighlight">\(p^{k+1}\)</span> using the derivative <span class="math notranslate nohighlight">\(f'\)</span>;</p></li>
+<li><p>why the condition <span class="math notranslate nohighlight">\(f'(r) \not\equiv 0 \pmod p\)</span> gives exactly one lift and why the condition cannot be dropped;</p></li>
+<li><p>that a root modulo <span class="math notranslate nohighlight">\(p\)</span> with <span class="math notranslate nohighlight">\(f'(r) \not\equiv 0\)</span> gives exactly one root modulo <span class="math notranslate nohighlight">\(p^k\)</span> for every <span class="math notranslate nohighlight">\(k\)</span>;</p></li>
+<li><p>why <span class="math notranslate nohighlight">\(x^2 \equiv 1 \pmod{2^k}\)</span> has 1, 2, 4, 4, … roots;</p></li>
+<li><p>that Newton’s iteration doubles the number of correct bits when computing an inverse modulo <span class="math notranslate nohighlight">\(2^k\)</span>.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>lift a root from modulo <span class="math notranslate nohighlight">\(p\)</span> to modulo <span class="math notranslate nohighlight">\(p^2\)</span> and <span class="math notranslate nohighlight">\(p^3\)</span> by hand;</p></li>
+<li><p>write a two-column proof of Hensel’s lemma and of the doubling property of Newton’s inverse iteration;</p></li>
+<li><p>count the roots of a polynomial congruence modulo any <span class="math notranslate nohighlight">\(n\)</span> by combining Hensel’s lemma and the CRT;</p></li>
+<li><p>find the four roots of <span class="math notranslate nohighlight">\(x^2 \equiv 1 \pmod{2^k}\)</span>, <span class="math notranslate nohighlight">\(k \ge 3\)</span>;</p></li>
+<li><p>compute the inverse of an odd integer modulo <span class="math notranslate nohighlight">\(2^{64}\)</span> in Python with five Newton steps and verify it.</p></li>
+</ul>
+</div>
+<section id="lifting-a-root-from-p-to-p-2">
+<h2>5.2.1 Lifting a root from <span class="math notranslate nohighlight">\(p\)</span> to <span class="math notranslate nohighlight">\(p^2\)</span><a class="headerlink" href="#lifting-a-root-from-p-to-p-2" title="Link to this heading">#</a></h2>
+<p>Suppose <span class="math notranslate nohighlight">\(f(r) \equiv 0 \pmod p\)</span>. We look for a root modulo <span class="math notranslate nohighlight">\(p^2\)</span> of the form <span class="math notranslate nohighlight">\(r + tp\)</span> with <span class="math notranslate nohighlight">\(t \in \{0, \dots, p-1\}\)</span> (any root modulo <span class="math notranslate nohighlight">\(p^2\)</span> that reduces to <span class="math notranslate nohighlight">\(r\)</span> modulo <span class="math notranslate nohighlight">\(p\)</span> has this form). Expand with the Binomial Theorem: each power <span class="math notranslate nohighlight">\((r + tp)^j = r^j + j r^{j-1}tp + (\text{multiple of } p^2)\)</span>. Therefore
+$<span class="math notranslate nohighlight">\(f(r + tp) \equiv f(r) + tp\,f'(r) \pmod{p^2},\)</span><span class="math notranslate nohighlight">\(
+where \)</span>f’<span class="math notranslate nohighlight">\( is the derivative: \)</span>f’(x) = \sum j a_j x^{j-1}<span class="math notranslate nohighlight">\( (computed formally, no limits needed). Since \)</span>p \mid f(r)<span class="math notranslate nohighlight">\(, divide by \)</span>p<span class="math notranslate nohighlight">\(: we need
+\)</span><span class="math notranslate nohighlight">\(\frac{f(r)}{p} + t\,f'(r) \equiv 0 \pmod p.\)</span><span class="math notranslate nohighlight">\(
+This is a **linear** congruence in \)</span>t<span class="math notranslate nohighlight">\(. If \)</span>f’(r) \not\equiv 0 \pmod p<span class="math notranslate nohighlight">\(, it has exactly one solution \)</span>t$.</p>
+<p><strong>Example 5.2.1.</strong> Solve <span class="math notranslate nohighlight">\(x^2 \equiv 2 \pmod{49}\)</span>. Modulo 7, <span class="math notranslate nohighlight">\(3^2 = 9 \equiv 2\)</span>, so <span class="math notranslate nohighlight">\(r = 3\)</span> is a root (<span class="math notranslate nohighlight">\(4\)</span> is the other). Here <span class="math notranslate nohighlight">\(f(x) = x^2 - 2\)</span>, <span class="math notranslate nohighlight">\(f'(x) = 2x\)</span>, <span class="math notranslate nohighlight">\(f(3) = 7\)</span>, <span class="math notranslate nohighlight">\(f'(3) = 6\)</span>. We need <span class="math notranslate nohighlight">\(7/7 + 6t \equiv 0 \pmod 7\)</span>, i.e., <span class="math notranslate nohighlight">\(6t \equiv -1 \equiv 6\)</span>, so <span class="math notranslate nohighlight">\(t = 1\)</span> and <span class="math notranslate nohighlight">\(r + 7t = 10\)</span>. Check: <span class="math notranslate nohighlight">\(10^2 = 100 = 2\cdot 49 + 2\)</span>. ✓ The other root is <span class="math notranslate nohighlight">\(-10 \equiv 39 \pmod{49}\)</span>.</p>
+</section>
+<section id="hensel-s-lemma">
+<h2>5.2.2 Hensel’s lemma<a class="headerlink" href="#hensel-s-lemma" title="Link to this heading">#</a></h2>
+<div class="admonition-theorem-5-2-2-hensel-s-lemma admonition">
+<p class="admonition-title">Theorem 5.2.2 (Hensel’s lemma)</p>
+<p>Let <span class="math notranslate nohighlight">\(f\)</span> have integer coefficients, <span class="math notranslate nohighlight">\(p\)</span> prime, <span class="math notranslate nohighlight">\(k \ge 1\)</span>. Suppose <span class="math notranslate nohighlight">\(f(r) \equiv 0 \pmod{p^k}\)</span> and <span class="math notranslate nohighlight">\(f'(r) \not\equiv 0 \pmod p\)</span>. Then there is exactly one residue class <span class="math notranslate nohighlight">\(r' \pmod{p^{k+1}}\)</span> with <span class="math notranslate nohighlight">\(r' \equiv r \pmod{p^k}\)</span> and <span class="math notranslate nohighlight">\(f(r') \equiv 0 \pmod{p^{k+1}}\)</span>. It is <span class="math notranslate nohighlight">\(r' = r + tp^k\)</span>, where <span class="math notranslate nohighlight">\(t\)</span> is the unique solution modulo <span class="math notranslate nohighlight">\(p\)</span> of
+$<span class="math notranslate nohighlight">\(\frac{f(r)}{p^k} + t\,f'(r) \equiv 0 \pmod p.\)</span>$</p>
+</div>
+<p><em>Two-column proof.</em></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Every <span class="math notranslate nohighlight">\(r'\)</span> with <span class="math notranslate nohighlight">\(r' \equiv r \pmod{p^k}\)</span> has the form <span class="math notranslate nohighlight">\(r + tp^k\)</span>, and <span class="math notranslate nohighlight">\(t\)</span> matters only modulo <span class="math notranslate nohighlight">\(p\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(r' \bmod p^{k+1}\)</span> is determined by <span class="math notranslate nohighlight">\(t \bmod p\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><span class="math notranslate nohighlight">\((r + tp^k)^j = r^j + j r^{j-1}tp^k + (\text{multiple of } p^{2k})\)</span></p></td>
+<td><p>Binomial Theorem</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><span class="math notranslate nohighlight">\(2k \ge k + 1\)</span> because <span class="math notranslate nohighlight">\(k \ge 1\)</span>, so the last term is <span class="math notranslate nohighlight">\(\equiv 0 \pmod{p^{k+1}}\)</span></p></td>
+<td><p>Arithmetic</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><span class="math notranslate nohighlight">\(f(r + tp^k) \equiv f(r) + tp^k f'(r) \pmod{p^{k+1}}\)</span></p></td>
+<td><p>Add Step 2 over all terms of <span class="math notranslate nohighlight">\(f\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p><span class="math notranslate nohighlight">\(p^k \mid f(r)\)</span>, so write <span class="math notranslate nohighlight">\(f(r) = p^k c\)</span></p></td>
+<td><p>Hypothesis</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p><span class="math notranslate nohighlight">\(f(r + tp^k) \equiv 0 \pmod{p^{k+1}}\)</span> iff <span class="math notranslate nohighlight">\(p^k(c + tf'(r)) \equiv 0 \pmod{p^{k+1}}\)</span></p></td>
+<td><p>Steps 4 and 5</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>iff <span class="math notranslate nohighlight">\(c + t f'(r) \equiv 0 \pmod p\)</span></p></td>
+<td><p>Divide by <span class="math notranslate nohighlight">\(p^k\)</span> (Theorem 4.1.5)</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p><span class="math notranslate nohighlight">\(p \nmid f'(r)\)</span>, so this linear congruence in <span class="math notranslate nohighlight">\(t\)</span> has exactly one solution modulo <span class="math notranslate nohighlight">\(p\)</span></p></td>
+<td><p>Theorem 4.1.4</p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p>Hence exactly one lift <span class="math notranslate nohighlight">\(r' \pmod{p^{k+1}}\)</span> exists</p></td>
+<td><p>Steps 1, 7, 8</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Repeating the lemma from <span class="math notranslate nohighlight">\(k = 1\)</span> shows: <strong>if <span class="math notranslate nohighlight">\(f(r) \equiv 0 \pmod p\)</span> and <span class="math notranslate nohighlight">\(f'(r) \not\equiv 0 \pmod p\)</span>, then there is exactly one root modulo <span class="math notranslate nohighlight">\(p^k\)</span> congruent to <span class="math notranslate nohighlight">\(r\)</span> modulo <span class="math notranslate nohighlight">\(p\)</span>, for every <span class="math notranslate nohighlight">\(k\)</span>.</strong> Because <span class="math notranslate nohighlight">\(f'(r')\equiv f'(r) \pmod p\)</span> for a lift <span class="math notranslate nohighlight">\(r' \equiv r \pmod p\)</span>, the hypothesis is preserved at every step.</p>
+<div class="admonition-theorem-5-2-3-counting-roots-modulo-a-prime-power admonition">
+<p class="admonition-title">Theorem 5.2.3 (Counting roots modulo a prime power)</p>
+<p>Let <span class="math notranslate nohighlight">\(p\)</span> be prime and suppose every root <span class="math notranslate nohighlight">\(r\)</span> of <span class="math notranslate nohighlight">\(f(x) \equiv 0 \pmod p\)</span> satisfies <span class="math notranslate nohighlight">\(f'(r) \not\equiv 0 \pmod p\)</span>. Then for every <span class="math notranslate nohighlight">\(k \ge 1\)</span> the number of roots of <span class="math notranslate nohighlight">\(f(x) \equiv 0 \pmod{p^k}\)</span> equals the number of roots modulo <span class="math notranslate nohighlight">\(p\)</span>.</p>
+</div>
+<p><em>Proof.</em> Every root modulo <span class="math notranslate nohighlight">\(p^k\)</span> reduces to a root modulo <span class="math notranslate nohighlight">\(p\)</span> (reduce the congruence modulo <span class="math notranslate nohighlight">\(p\)</span>), and by Hensel’s lemma each root modulo <span class="math notranslate nohighlight">\(p\)</span> has exactly one lift to modulo <span class="math notranslate nohighlight">\(p^k\)</span>. So the map “reduce modulo <span class="math notranslate nohighlight">\(p\)</span>” is a bijection between roots modulo <span class="math notranslate nohighlight">\(p^k\)</span> and roots modulo <span class="math notranslate nohighlight">\(p\)</span>. <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
+<p><strong>Example 5.2.2.</strong> For <span class="math notranslate nohighlight">\(x^2 \equiv 2 \pmod{7^k}\)</span>, both roots modulo 7 have <span class="math notranslate nohighlight">\(f'(r) = 2r \not\equiv 0\)</span>, so there are exactly two roots for every <span class="math notranslate nohighlight">\(k\)</span>. Modulo <span class="math notranslate nohighlight">\(343\)</span> they are <span class="math notranslate nohighlight">\(108\)</span> and <span class="math notranslate nohighlight">\(235\)</span> (check: <span class="math notranslate nohighlight">\(108^2 = 11664 = 34\cdot 343 + 2\)</span>).</p>
+<p>Combined with the CRT, Theorem 5.2.3 solves many congruences completely.</p>
+<p><strong>Example 5.2.3.</strong> Solve <span class="math notranslate nohighlight">\(x^2 \equiv 2 \pmod{7^3\cdot 17}\)</span>. Modulo <span class="math notranslate nohighlight">\(17\)</span>: <span class="math notranslate nohighlight">\(6^2 = 36 \equiv 2\)</span>, so the roots are <span class="math notranslate nohighlight">\(6, 11\)</span> (two roots; <span class="math notranslate nohighlight">\(f' = 2x \not\equiv 0\)</span>). Modulo <span class="math notranslate nohighlight">\(343\)</span> two roots. CRT gives <span class="math notranslate nohighlight">\(2\cdot 2 = 4\)</span> roots modulo <span class="math notranslate nohighlight">\(5831\)</span>.</p>
+</section>
+<section id="what-happens-when-f-r-equiv-0-pmod-p">
+<h2>5.2.3 What happens when <span class="math notranslate nohighlight">\(f'(r) \equiv 0 \pmod p\)</span><a class="headerlink" href="#what-happens-when-f-r-equiv-0-pmod-p" title="Link to this heading">#</a></h2>
+<p>If <span class="math notranslate nohighlight">\(f'(r) \equiv 0 \pmod p\)</span>, the linear congruence in the proof becomes <span class="math notranslate nohighlight">\(c \equiv 0 \pmod p\)</span>. Then <strong>either every</strong> <span class="math notranslate nohighlight">\(t \in \{0, \dots, p-1\}\)</span> <strong>works</strong> (when <span class="math notranslate nohighlight">\(p \mid c\)</span>, i.e., <span class="math notranslate nohighlight">\(p^{k+1} \mid f(r)\)</span>) <strong>or none does</strong>. So a root can have <span class="math notranslate nohighlight">\(p\)</span> lifts or none.</p>
+<p><strong>Example 5.2.4.</strong> Take <span class="math notranslate nohighlight">\(f(x) = x^2\)</span> modulo <span class="math notranslate nohighlight">\(p^2\)</span>: <span class="math notranslate nohighlight">\(r = 0\)</span> has <span class="math notranslate nohighlight">\(f'(0) = 0\)</span> and <span class="math notranslate nohighlight">\(f(0) = 0\)</span>, so <em>all</em> <span class="math notranslate nohighlight">\(t\)</span> work: <span class="math notranslate nohighlight">\(x = tp\)</span> for <span class="math notranslate nohighlight">\(t = 0, \dots, p-1\)</span>, giving <span class="math notranslate nohighlight">\(p\)</span> roots, not 1 (compare Common Mistakes in 5.1).</p>
+</section>
+<section id="the-case-p-2">
+<h2>5.2.4 The case <span class="math notranslate nohighlight">\(p = 2\)</span><a class="headerlink" href="#the-case-p-2" title="Link to this heading">#</a></h2>
+<p>For <span class="math notranslate nohighlight">\(p = 2\)</span> the derivative of <span class="math notranslate nohighlight">\(x^2 - a\)</span> is <span class="math notranslate nohighlight">\(2x\)</span>, always even, so Hensel’s lemma never applies to squares modulo <span class="math notranslate nohighlight">\(2^k\)</span>. We analyze <span class="math notranslate nohighlight">\(x^2 \equiv 1 \pmod{2^k}\)</span> directly.</p>
+<div class="admonition-theorem-5-2-4-square-roots-of-1-modulo-2-k admonition">
+<p class="admonition-title">Theorem 5.2.4 (Square roots of 1 modulo <span class="math notranslate nohighlight">\(2^k\)</span>)</p>
+<p>The congruence <span class="math notranslate nohighlight">\(x^2 \equiv 1 \pmod{2^k}\)</span> has 1 root for <span class="math notranslate nohighlight">\(k = 1\)</span>, 2 roots for <span class="math notranslate nohighlight">\(k = 2\)</span>, and exactly 4 roots for every <span class="math notranslate nohighlight">\(k \ge 3\)</span>, namely <span class="math notranslate nohighlight">\(\pm 1\)</span> and <span class="math notranslate nohighlight">\(\pm 1 + 2^{k-1}\)</span>.</p>
+</div>
+<p><em>Two-column proof for <span class="math notranslate nohighlight">\(k \ge 3\)</span>.</em></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Suppose <span class="math notranslate nohighlight">\(x^2 \equiv 1 \pmod{2^k}\)</span>, i.e., <span class="math notranslate nohighlight">\(2^k \mid (x-1)(x+1)\)</span></p></td>
+<td><p>Definition</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><span class="math notranslate nohighlight">\(x\)</span> is odd, so <span class="math notranslate nohighlight">\(x - 1\)</span> and <span class="math notranslate nohighlight">\(x + 1\)</span> are both even</p></td>
+<td><p><span class="math notranslate nohighlight">\(x^2\)</span> odd</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>Their difference is 2, so <span class="math notranslate nohighlight">\(\gcd(x-1, x+1) = 2\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\gcd(a, a+2) \mid 2\)</span> and both even</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>So exactly one of <span class="math notranslate nohighlight">\(x - 1\)</span>, <span class="math notranslate nohighlight">\(x + 1\)</span> is <span class="math notranslate nohighlight">\(\equiv 2 \pmod 4\)</span>, that is, has exactly one factor 2</p></td>
+<td><p>Two consecutive even numbers: one is <span class="math notranslate nohighlight">\(2 \bmod 4\)</span>, the other <span class="math notranslate nohighlight">\(0 \bmod 4\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>The other factor must be divisible by <span class="math notranslate nohighlight">\(2^{k-1}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(2^k \mid\)</span> product and Step 4</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>So <span class="math notranslate nohighlight">\(x \equiv \pm 1 \pmod{2^{k-1}}\)</span></p></td>
+<td><p>Step 5</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>Modulo <span class="math notranslate nohighlight">\(2^k\)</span> this gives the four classes <span class="math notranslate nohighlight">\(1,\ -1,\ 1 + 2^{k-1},\ -1 + 2^{k-1}\)</span></p></td>
+<td><p>Each class modulo <span class="math notranslate nohighlight">\(2^{k-1}\)</span> splits into 2 classes modulo <span class="math notranslate nohighlight">\(2^k\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p>All four satisfy <span class="math notranslate nohighlight">\(x^2 \equiv 1\)</span>: <span class="math notranslate nohighlight">\((\pm 1 + 2^{k-1})^2 = 1 \pm 2^k + 2^{2k-2} \equiv 1\)</span> since <span class="math notranslate nohighlight">\(2k - 2 \ge k\)</span> for <span class="math notranslate nohighlight">\(k \ge 2\)</span></p></td>
+<td><p>Expansion</p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p>The four classes are distinct modulo <span class="math notranslate nohighlight">\(2^k\)</span> when <span class="math notranslate nohighlight">\(k \ge 3\)</span> (since <span class="math notranslate nohighlight">\(2^{k-1} \ne 2\)</span> and <span class="math notranslate nohighlight">\(1 \not\equiv -1\)</span>)</p></td>
+<td><p><span class="math notranslate nohighlight">\(k \ge 3\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For <span class="math notranslate nohighlight">\(k = 1\)</span>: only <span class="math notranslate nohighlight">\(x = 1\)</span>. For <span class="math notranslate nohighlight">\(k = 2\)</span>: <span class="math notranslate nohighlight">\(x = 1, 3\)</span>.</p>
+</section>
+<section id="do-it-by-hand">
+<h2>5.2.5 Do it by hand<a class="headerlink" href="#do-it-by-hand" title="Link to this heading">#</a></h2>
+<p><strong>Example 5.2.5.</strong> Solve <span class="math notranslate nohighlight">\(x^2 + x + 7 \equiv 0 \pmod{27}\)</span>. Modulo 3: <span class="math notranslate nohighlight">\(f(0) = 7 \equiv 1\)</span>, <span class="math notranslate nohighlight">\(f(1) = 9 \equiv 0\)</span>, <span class="math notranslate nohighlight">\(f(2) = 13 \equiv 1\)</span>. Only <span class="math notranslate nohighlight">\(r = 1\)</span>. <span class="math notranslate nohighlight">\(f'(x) = 2x + 1\)</span>, <span class="math notranslate nohighlight">\(f'(1) = 3 \equiv 0 \pmod 3\)</span>. The derivative vanishes, so Hensel’s lemma does not apply directly. Check modulo 9: <span class="math notranslate nohighlight">\(r = 1 + 3t\)</span>: <span class="math notranslate nohighlight">\(f(1) = 9 \equiv 0 \pmod 9\)</span>, so all <span class="math notranslate nohighlight">\(t \in \{0, 1, 2\}\)</span> work: <span class="math notranslate nohighlight">\(1, 4, 7\)</span> are roots modulo 9 (<span class="math notranslate nohighlight">\(f(4) = 27\)</span>, <span class="math notranslate nohighlight">\(f(7) = 63 = 7\cdot 9\)</span>). Modulo 27: <span class="math notranslate nohighlight">\(f(1) = 9\)</span>, <span class="math notranslate nohighlight">\(f(4) = 27 \equiv 0\)</span>, <span class="math notranslate nohighlight">\(f(7) = 63 \equiv 9\)</span>, and lifts <span class="math notranslate nohighlight">\(r + 9s\)</span>: <span class="math notranslate nohighlight">\(f(4 + 9s) \equiv 27 + 9s\cdot 9 \equiv 0 \pmod{27}\)</span> for all <span class="math notranslate nohighlight">\(s\)</span>, so <span class="math notranslate nohighlight">\(4, 13, 22\)</span> are roots; <span class="math notranslate nohighlight">\(1\)</span> and <span class="math notranslate nohighlight">\(7\)</span> lift to nothing. The roots modulo 27 are <span class="math notranslate nohighlight">\(4, 13, 22\)</span>: three roots from one root modulo 3.</p>
+<p><strong>Example 5.2.6.</strong> Solve <span class="math notranslate nohighlight">\(x^2 \equiv 1 \pmod{120}\)</span>. <span class="math notranslate nohighlight">\(120 = 8\cdot 3\cdot 5\)</span>. Modulo 8: 4 roots; modulo 3: 2; modulo 5: 2. Total <span class="math notranslate nohighlight">\(4\cdot 2\cdot 2 = 16\)</span> roots.</p>
+<p><strong>Example 5.2.7 (inverse modulo a prime power by Hensel).</strong> The inverse of <span class="math notranslate nohighlight">\(a\)</span> modulo <span class="math notranslate nohighlight">\(p^k\)</span> is the root of <span class="math notranslate nohighlight">\(f(x) = ax - 1\)</span>, <span class="math notranslate nohighlight">\(f' = a\)</span>. If <span class="math notranslate nohighlight">\(p \nmid a\)</span>, Hensel applies at every step. The Newton form of the step is <span class="math notranslate nohighlight">\(x \leftarrow x(2 - ax)\)</span>, derived next.</p>
+</section>
+<section id="counterexamples-and-flawed-proofs">
+<h2>5.2.6 Counterexamples and flawed proofs<a class="headerlink" href="#counterexamples-and-flawed-proofs" title="Link to this heading">#</a></h2>
+<div class="admonition-where-is-the-error admonition">
+<p class="admonition-title">Where is the error?</p>
+<p>A student claims: <em>“<span class="math notranslate nohighlight">\(f(x) = x^2 - 1\)</span> has the root <span class="math notranslate nohighlight">\(r = 1\)</span> modulo 8. Since <span class="math notranslate nohighlight">\(f'(1) = 2\)</span>, Hensel’s lemma says <span class="math notranslate nohighlight">\(r\)</span> has exactly one lift to modulo 16, so <span class="math notranslate nohighlight">\(x^2 \equiv 1 \pmod{16}\)</span> has exactly two roots.”</em></p>
+<p><strong>What is wrong?</strong> Hensel’s lemma requires <span class="math notranslate nohighlight">\(f'(r) \not\equiv 0 \pmod p\)</span>. Here <span class="math notranslate nohighlight">\(p = 2\)</span> and <span class="math notranslate nohighlight">\(f'(1) = 2 \equiv 0 \pmod 2\)</span>. The condition fails and <span class="math notranslate nohighlight">\(x^2 \equiv 1 \pmod{16}\)</span> has four roots: <span class="math notranslate nohighlight">\(1, 7, 9, 15\)</span> (Theorem 5.2.4).</p>
+</div>
+<p><strong>Is it true?</strong> “A root modulo <span class="math notranslate nohighlight">\(p\)</span> always lifts to a root modulo <span class="math notranslate nohighlight">\(p^2\)</span>.” False. A counterexample needs <span class="math notranslate nohighlight">\(f'(r) \equiv 0 \pmod p\)</span> and <span class="math notranslate nohighlight">\(p^2 \nmid f(r)\)</span>. For <span class="math notranslate nohighlight">\(f(x) = x^2 + 3\)</span> modulo 3: <span class="math notranslate nohighlight">\(r = 0\)</span> is a root, <span class="math notranslate nohighlight">\(f'(0) = 0\)</span>, and <span class="math notranslate nohighlight">\(f(0 + 3t) = 9t^2 + 3 \equiv 3 \not\equiv 0 \pmod 9\)</span>. So <span class="math notranslate nohighlight">\(r = 0\)</span> has no lift to modulo 9.</p>
+</section>
+<section id="now-do-it-in-python">
+<h2>5.2.7 Now do it in Python<a class="headerlink" href="#now-do-it-in-python" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">x</span><span class="p">):</span> <span class="k">return</span> <span class="n">x</span> <span class="o">*</span> <span class="n">x</span> <span class="o">-</span> <span class="mi">2</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">df</span><span class="p">(</span><span class="n">x</span><span class="p">):</span> <span class="k">return</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">x</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">hensel_lift</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">df</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">k</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Lift a root r mod p^k to a root mod p^(k+1) when df(r) is not divisible by p."""</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="o">//</span> <span class="n">p</span><span class="o">**</span><span class="n">k</span><span class="p">)</span> <span class="o">%</span> <span class="n">p</span>
+    <span class="n">inv</span> <span class="o">=</span> <span class="nb">pow</span><span class="p">(</span><span class="n">df</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="o">%</span> <span class="n">p</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="p">(</span><span class="o">-</span><span class="n">c</span> <span class="o">*</span> <span class="n">inv</span><span class="p">)</span> <span class="o">%</span> <span class="n">p</span>
+    <span class="k">return</span> <span class="n">r</span> <span class="o">+</span> <span class="n">t</span> <span class="o">*</span> <span class="n">p</span><span class="o">**</span><span class="n">k</span>
+
+<span class="k">for</span> <span class="n">r0</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]:</span>
+    <span class="n">r</span><span class="p">,</span> <span class="n">p</span> <span class="o">=</span> <span class="n">r0</span><span class="p">,</span> <span class="mi">7</span>
+    <span class="n">chain</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">):</span>
+        <span class="n">r</span> <span class="o">=</span> <span class="n">hensel_lift</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">df</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span>
+        <span class="n">chain</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">r</span> <span class="o">%</span> <span class="n">p</span><span class="o">**</span><span class="p">(</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"start"</span><span class="p">,</span> <span class="n">r0</span><span class="p">,</span> <span class="s2">"-&gt; roots mod 7, 7^2, ...:"</span><span class="p">,</span> <span class="n">chain</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">count_roots_pk</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">k</span><span class="p">):</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">p</span><span class="o">**</span><span class="n">k</span>
+    <span class="k">return</span> <span class="nb">sum</span><span class="p">((</span><span class="n">x</span> <span class="o">*</span> <span class="n">x</span> <span class="o">-</span> <span class="mi">2</span><span class="p">)</span> <span class="o">%</span> <span class="n">m</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">m</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"number of roots of x^2 = 2 mod 7^k, k = 1..4:"</span><span class="p">,</span> <span class="p">[</span><span class="n">count_roots_pk</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">)])</span>
+
+<span class="c1"># vanishing derivative examples</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"x^2+x+7 mod 27:"</span><span class="p">,</span> <span class="p">[</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">27</span><span class="p">)</span> <span class="k">if</span> <span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="n">x</span> <span class="o">+</span> <span class="n">x</span> <span class="o">+</span> <span class="mi">7</span><span class="p">)</span> <span class="o">%</span> <span class="mi">27</span> <span class="o">==</span> <span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"x^2-1 mod 2^k, k = 1..8:"</span><span class="p">,</span> <span class="p">[</span><span class="nb">sum</span><span class="p">((</span><span class="n">x</span> <span class="o">*</span> <span class="n">x</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="mi">2</span><span class="o">**</span><span class="n">k</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="o">**</span><span class="n">k</span><span class="p">))</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">9</span><span class="p">)])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"x^2-1 mod 16:"</span><span class="p">,</span> <span class="p">[</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">16</span><span class="p">)</span> <span class="k">if</span> <span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="n">x</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="mi">16</span> <span class="o">==</span> <span class="mi">0</span><span class="p">],</span> <span class="s2">"| mod 120 count:"</span><span class="p">,</span> <span class="nb">sum</span><span class="p">((</span><span class="n">x</span> <span class="o">*</span> <span class="n">x</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="mi">120</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">120</span><span class="p">)))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"x^2+3 mod 3 and mod 9:"</span><span class="p">,</span> <span class="p">[</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span> <span class="k">if</span> <span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="n">x</span> <span class="o">+</span> <span class="mi">3</span><span class="p">)</span> <span class="o">%</span> <span class="mi">3</span> <span class="o">==</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">9</span><span class="p">)</span> <span class="k">if</span> <span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="n">x</span> <span class="o">+</span> <span class="mi">3</span><span class="p">)</span> <span class="o">%</span> <span class="mi">9</span> <span class="o">==</span> <span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"x^2 = 2 mod 5831 (7^3 * 17): count ="</span><span class="p">,</span> <span class="nb">sum</span><span class="p">((</span><span class="n">x</span> <span class="o">*</span> <span class="n">x</span> <span class="o">-</span> <span class="mi">2</span><span class="p">)</span> <span class="o">%</span> <span class="mi">5831</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5831</span><span class="p">)))</span>
+</pre></div>
+</div>
+<p>The chain for start 3 shows <span class="math notranslate nohighlight">\(3, 10, 108, \dots\)</span>, and the chain for start 4 gives the negatives (<span class="math notranslate nohighlight">\(4\)</span>, <span class="math notranslate nohighlight">\(39 = 49 - 10\)</span>, <span class="math notranslate nohighlight">\(235 = 343 - 108\)</span>, …) modulo each power. The number of roots of <span class="math notranslate nohighlight">\(x^2 \equiv 2 \pmod{7^k}\)</span> is 2 for every <span class="math notranslate nohighlight">\(k\)</span> tested (Theorem 5.2.3). The congruence <span class="math notranslate nohighlight">\(x^2 + x + 7 \equiv 0 \pmod{27}\)</span> has roots <span class="math notranslate nohighlight">\(4, 13, 22\)</span>. The counts for <span class="math notranslate nohighlight">\(x^2 \equiv 1 \pmod{2^k}\)</span> are <span class="math notranslate nohighlight">\(1, 2, 4, 4, \dots\)</span> as Theorem 5.2.4 says, and modulo 120 there are 16 roots.</p>
+</section>
+<section id="data-science-connection">
+<h2>5.2.8 Data science connection<a class="headerlink" href="#data-science-connection" title="Link to this heading">#</a></h2>
+<p><strong>Inverting a scrambler modulo <span class="math notranslate nohighlight">\(2^{64}\)</span>.</strong> Computers do integer arithmetic modulo <span class="math notranslate nohighlight">\(2^{64}\)</span> automatically. Multiplying a 64-bit ID by an <strong>odd</strong> constant <span class="math notranslate nohighlight">\(a\)</span> is a bijection modulo <span class="math notranslate nohighlight">\(2^{64}\)</span> because <span class="math notranslate nohighlight">\(\gcd(a, 2^{64}) = 1\)</span>: it scrambles sequential IDs (useful for hiding order, and in multiplicative hashing) while remaining reversible. To reverse it we need <span class="math notranslate nohighlight">\(a^{-1} \bmod 2^{64}\)</span>. The Extended Euclidean Algorithm works, but <strong>Newton’s iteration</strong> is faster and uses only multiplications. Take <span class="math notranslate nohighlight">\(f(x) = ax - 1\)</span> and iterate
+$<span class="math notranslate nohighlight">\(x_{j+1} = x_j(2 - a x_j) \pmod{2^{64}}.\)</span>$</p>
+<div class="admonition-theorem-5-2-5-newton-s-iteration-doubles-the-correct-bits admonition">
+<p class="admonition-title">Theorem 5.2.5 (Newton’s iteration doubles the correct bits)</p>
+<p>Let <span class="math notranslate nohighlight">\(a\)</span> be odd. If <span class="math notranslate nohighlight">\(a x \equiv 1 \pmod{2^k}\)</span> then <span class="math notranslate nohighlight">\(x' = x(2 - ax)\)</span> satisfies <span class="math notranslate nohighlight">\(ax' \equiv 1 \pmod{2^{2k}}\)</span>. Moreover <span class="math notranslate nohighlight">\(x_0 = a\)</span> satisfies <span class="math notranslate nohighlight">\(a x_0 \equiv 1 \pmod 8\)</span>.</p>
+</div>
+<p><em>Two-column proof.</em></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Write <span class="math notranslate nohighlight">\(ax = 1 + u2^k\)</span> for an integer <span class="math notranslate nohighlight">\(u\)</span></p></td>
+<td><p>Hypothesis</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><span class="math notranslate nohighlight">\(ax' = ax(2 - ax) = (1 + u2^k)(1 - u2^k)\)</span></p></td>
+<td><p>Substitute <span class="math notranslate nohighlight">\(2 - ax = 1 - u2^k\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><span class="math notranslate nohighlight">\(ax' = 1 - u^2 2^{2k}\)</span></p></td>
+<td><p>Difference of squares</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>So <span class="math notranslate nohighlight">\(ax' \equiv 1 \pmod{2^{2k}}\)</span></p></td>
+<td><p>Step 3</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>For odd <span class="math notranslate nohighlight">\(a\)</span>, <span class="math notranslate nohighlight">\(a^2 \equiv 1 \pmod 8\)</span></p></td>
+<td><p>Odd squares are <span class="math notranslate nohighlight">\(1 \bmod 8\)</span> (Theorem 5.2.4 type argument: <span class="math notranslate nohighlight">\((2m+1)^2 = 4m(m+1) + 1\)</span>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>So <span class="math notranslate nohighlight">\(a\cdot a \equiv 1 \pmod 8\)</span>, i.e., <span class="math notranslate nohighlight">\(x_0 = a\)</span> is correct to <span class="math notranslate nohighlight">\(3\)</span> bits</p></td>
+<td><p>Step 5</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Starting from 3 correct bits, the numbers of correct bits are <span class="math notranslate nohighlight">\(3, 6, 12, 24, 48, 96\)</span>: <strong>five iterations</strong> reach 64 bits. This is exactly the Hensel step, with the correction written as a multiplication.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">MASK</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="mi">64</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">inv_newton</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">iters</span><span class="o">=</span><span class="mi">5</span><span class="p">):</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">a</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">iters</span><span class="p">):</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="p">(</span><span class="mi">2</span> <span class="o">-</span> <span class="n">a</span> <span class="o">*</span> <span class="n">x</span><span class="p">))</span> <span class="o">&amp;</span> <span class="n">MASK</span>
+    <span class="k">return</span> <span class="n">x</span>
+
+<span class="n">rng</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">Random</span><span class="p">(</span><span class="mi">5202</span><span class="p">)</span>
+<span class="n">odds</span> <span class="o">=</span> <span class="p">[</span><span class="n">rng</span><span class="o">.</span><span class="n">getrandbits</span><span class="p">(</span><span class="mi">64</span><span class="p">)</span> <span class="o">|</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10000</span><span class="p">)]</span>
+<span class="n">ok</span> <span class="o">=</span> <span class="nb">all</span><span class="p">((</span><span class="n">a</span> <span class="o">*</span> <span class="n">inv_newton</span><span class="p">(</span><span class="n">a</span><span class="p">))</span> <span class="o">&amp;</span> <span class="n">MASK</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">odds</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"odd 64-bit multipliers tested:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">odds</span><span class="p">),</span> <span class="s2">"| all inverses correct after 5 iterations:"</span><span class="p">,</span> <span class="n">ok</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"agree with pow(a, -1, 2**64):"</span><span class="p">,</span> <span class="nb">all</span><span class="p">(</span><span class="n">inv_newton</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">==</span> <span class="nb">pow</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="mi">64</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">odds</span><span class="p">[:</span><span class="mi">1000</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"after 4 iterations (should fail for some):"</span><span class="p">,</span> <span class="nb">sum</span><span class="p">((</span><span class="n">a</span> <span class="o">*</span> <span class="n">inv_newton</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span> <span class="o">&amp;</span> <span class="n">MASK</span> <span class="o">!=</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">odds</span><span class="p">),</span> <span class="s2">"of"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">odds</span><span class="p">))</span>
+
+<span class="c1"># number of correct low bits after each iteration</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">correct_bits</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="p">(</span><span class="n">a</span> <span class="o">*</span> <span class="n">x</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">MASK</span>
+    <span class="k">return</span> <span class="mi">64</span> <span class="k">if</span> <span class="n">d</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="p">(</span><span class="n">d</span> <span class="o">&amp;</span> <span class="o">-</span><span class="n">d</span><span class="p">)</span><span class="o">.</span><span class="n">bit_length</span><span class="p">()</span> <span class="o">-</span> <span class="mi">1</span>
+<span class="n">bits</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="n">correct_bits</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">inv_newton</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">j</span><span class="p">))</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="p">)]</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">odds</span><span class="p">[:</span><span class="mi">2000</span><span class="p">]])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"minimum correct bits after 0..5 iterations:"</span><span class="p">,</span> <span class="n">bits</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"mean correct bits after 0..5 iterations:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">bits</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+
+<span class="c1"># scrambling IDs: multiply by an odd constant, then unscramble</span>
+<span class="n">A</span> <span class="o">=</span> <span class="mh">0x9E3779B97F4A7C15</span>            <span class="c1"># an odd 64-bit constant (the golden-ratio constant used in multiplicative hashing)</span>
+<span class="n">ids</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">100001</span><span class="p">))</span>
+<span class="n">scr</span> <span class="o">=</span> <span class="p">[(</span><span class="n">A</span> <span class="o">*</span> <span class="n">i</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">MASK</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">ids</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"A is odd:"</span><span class="p">,</span> <span class="n">A</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"| 100,000 sequential IDs map to distinct values:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">scr</span><span class="p">))</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">ids</span><span class="p">))</span>
+<span class="n">Ainv</span> <span class="o">=</span> <span class="n">inv_newton</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"unscrambled correctly:"</span><span class="p">,</span> <span class="nb">all</span><span class="p">((</span><span class="n">s</span> <span class="o">*</span> <span class="n">Ainv</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">MASK</span> <span class="o">==</span> <span class="n">i</span> <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">scr</span><span class="p">,</span> <span class="n">ids</span><span class="p">)))</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">))</span>
+<span class="n">js</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">js</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="mi">3</span> <span class="o">*</span> <span class="mf">2.0</span><span class="o">**</span><span class="n">js</span><span class="p">,</span> <span class="mi">64</span><span class="p">),</span> <span class="s2">"k--"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"guaranteed: 3 * 2^j (capped at 64)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">js</span><span class="p">,</span> <span class="n">bits</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="s2">"o-"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#4C72B0"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"mean over 2,000 random odd a"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">js</span><span class="p">,</span> <span class="n">bits</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="s2">"s-"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#C44E52"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"minimum over 2,000 random odd a"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Newton iterations j"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"correct low bits of the inverse"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">7</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Bits of accuracy double each step"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">ids</span><span class="p">[:</span><span class="mi">300</span><span class="p">],</span> <span class="p">[</span><span class="n">s</span> <span class="o">/</span> <span class="mi">2</span><span class="o">**</span><span class="mi">64</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">scr</span><span class="p">[:</span><span class="mi">300</span><span class="p">]],</span> <span class="n">s</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#4C72B0"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"sequential ID i"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"(A * i mod 2^64) / 2^64"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Scrambled IDs: reversible, but lattice-like"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span> <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"../figures/fig_5_2_newton.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">130</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><img alt="Figure 5.2" src="../_images/fig_5_2_newton.png" /></p>
+<p><em>Figure 5.2. Left: the number of correct low bits after each Newton iteration, compared with the guaranteed <span class="math notranslate nohighlight">\(3\cdot 2^j\)</span>. Right: the first 300 sequential IDs after multiplication by an odd 64-bit constant, plotted as fractions of <span class="math notranslate nohighlight">\(2^{64}\)</span>. The points fall on a visible lattice.</em></p>
+<p><strong>Reading the result.</strong> The theorem says that five iterations always suffice, and in the simulation all 10,000 random odd multipliers were inverted correctly. The minimum number of correct bits never fell below the guaranteed <span class="math notranslate nohighlight">\(3\cdot 2^j\)</span>; on average the number of correct bits is about <span class="math notranslate nohighlight">\(4\cdot 2^j\)</span> (3.99, 7.97, 15.95, 31.68, 56.02, 64), one bit better than the guarantee, because <span class="math notranslate nohighlight">\(a^2 \equiv 1 \pmod{16}\)</span> for about half of the odd <span class="math notranslate nohighlight">\(a\)</span> and the extra bit doubles at each step. Four iterations are not enough for about half of the multipliers (4,997 of 10,000 failed), so five is the right count. The scrambling of IDs is a permutation, so no two IDs collide, and it is undone by one multiplication with <span class="math notranslate nohighlight">\(A^{-1}\)</span>. Figure 5.2 (right) also shows that the scrambled values are far from random: consecutive IDs fall on a regular lattice, which is why this map is a reasonable hash for tables but not a random-looking identifier. A caution (opinion, not a theorem): this scrambler is <em>not</em> a security mechanism; anyone who sees a few pairs <span class="math notranslate nohighlight">\((i, A i)\)</span> can recover <span class="math notranslate nohighlight">\(A\)</span> with one inversion, as we did. (These numbers come from simulated data.)</p>
+<p><strong>Looking ahead.</strong> Lecture 5.3 studies quadratic congruences <span class="math notranslate nohighlight">\(x^2 \equiv a \pmod p\)</span>: which <span class="math notranslate nohighlight">\(a\)</span> have square roots at all.</p>
+</section>
+<section id="exercises">
+<h2>5.2.9 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>State the hypothesis of Hensel’s lemma.</p></li>
+<li><p>How many roots does <span class="math notranslate nohighlight">\(x^2 \equiv 1 \pmod{32}\)</span> have?</p></li>
+<li><p>True or false: every root modulo <span class="math notranslate nohighlight">\(p\)</span> lifts to a root modulo <span class="math notranslate nohighlight">\(p^2\)</span>.</p></li>
+<li><p>Why is multiplication by an odd number a bijection modulo <span class="math notranslate nohighlight">\(2^{64}\)</span>?</p></li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="5">
+<li><p>Lift the root <span class="math notranslate nohighlight">\(x \equiv 2\)</span> of <span class="math notranslate nohighlight">\(x^2 + 1 \equiv 0 \pmod 5\)</span> to a root modulo 25 and modulo 125.</p></li>
+<li><p>Solve <span class="math notranslate nohighlight">\(x^2 \equiv 2 \pmod{49}\)</span> completely.</p></li>
+<li><p>Solve <span class="math notranslate nohighlight">\(x^3 \equiv 2 \pmod{25}\)</span> (hint: first modulo 5).</p></li>
+<li><p>Find all roots of <span class="math notranslate nohighlight">\(x^2 \equiv 1 \pmod{48}\)</span>.</p></li>
+</ol>
+</section>
+<section id="intermediate-practice">
+<h3>Intermediate Practice<a class="headerlink" href="#intermediate-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="9">
+<li><p>Prove, as a two-column proof, that <span class="math notranslate nohighlight">\((r + tp^k)^j \equiv r^j + jr^{j-1}tp^k \pmod{p^{2k}}\)</span>.</p></li>
+<li><p>Prove that <span class="math notranslate nohighlight">\(x^2 \equiv a \pmod{2^k}\)</span>, <span class="math notranslate nohighlight">\(k \ge 3\)</span>, has exactly four roots if <span class="math notranslate nohighlight">\(a \equiv 1 \pmod 8\)</span> and none if <span class="math notranslate nohighlight">\(a\)</span> is odd and <span class="math notranslate nohighlight">\(a \not\equiv 1 \pmod 8\)</span>. (Hint: for <span class="math notranslate nohighlight">\(k = 3\)</span> check the odd squares; then use induction with <span class="math notranslate nohighlight">\(r + 2^{k-1}t\)</span>.)</p></li>
+<li><p>Show that the number of roots of <span class="math notranslate nohighlight">\(x^2 \equiv 0 \pmod{p^k}\)</span> is <span class="math notranslate nohighlight">\(p^{\lfloor k/2 \rfloor}\)</span>.</p></li>
+<li><p>Prove that if <span class="math notranslate nohighlight">\(x_0 \equiv a^{-1} \pmod{p}\)</span> for an odd prime <span class="math notranslate nohighlight">\(p\)</span> with <span class="math notranslate nohighlight">\(p \nmid a\)</span>, then Newton’s step <span class="math notranslate nohighlight">\(x_1 = x_0(2 - ax_0)\)</span> satisfies <span class="math notranslate nohighlight">\(ax_1 \equiv 1 \pmod{p^2}\)</span>.</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="13">
+<li><p><strong>Valid or invalid?</strong> “<span class="math notranslate nohighlight">\(f'(r) \equiv 0 \pmod p\)</span> implies <span class="math notranslate nohighlight">\(f\)</span> has no root modulo <span class="math notranslate nohighlight">\(p^2\)</span> above <span class="math notranslate nohighlight">\(r\)</span>.” Decide and give a counterexample if invalid (use Example 5.2.5).</p></li>
+<li><p><strong>Is it true?</strong> “If <span class="math notranslate nohighlight">\(x^2 \equiv a \pmod p\)</span> has two roots, then <span class="math notranslate nohighlight">\(x^2 \equiv a \pmod{p^k}\)</span> has two roots for <span class="math notranslate nohighlight">\(p\)</span> an odd prime not dividing <span class="math notranslate nohighlight">\(a\)</span>.” Prove or disprove.</p></li>
+<li><p><strong>Is it true?</strong> “<span class="math notranslate nohighlight">\(x^2 \equiv 1 \pmod{2^k}\)</span> has the roots <span class="math notranslate nohighlight">\(\pm 1\)</span> only.” Find the counterexample.</p></li>
+<li><p><strong>Where is the error?</strong> A student computes the inverse of 7 modulo 16 by Newton: <span class="math notranslate nohighlight">\(x_0 = 7\)</span>, <span class="math notranslate nohighlight">\(x_1 = 7(2 - 49) = -329 \equiv 7 \pmod{16}\)</span>, and concludes that Newton’s method fails. Find the error.</p></li>
+</ol>
+</section>
+<section id="python-practice">
+<h3>Python Practice<a class="headerlink" href="#python-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="17">
+<li><p>Implement Hensel lifting for <span class="math notranslate nohighlight">\(f(x) = x^3 - 2\)</span> modulo 5 up to <span class="math notranslate nohighlight">\(5^6\)</span> and confirm that your lifted root satisfies the congruence.</p></li>
+<li><p>For primes <span class="math notranslate nohighlight">\(p &lt; 40\)</span> and <span class="math notranslate nohighlight">\(k = 1, 2, 3\)</span>, count the roots of <span class="math notranslate nohighlight">\(x^2 + x + 1\)</span> modulo <span class="math notranslate nohighlight">\(p^k\)</span>. Verify Theorem 5.2.3 (the count does not depend on <span class="math notranslate nohighlight">\(k\)</span> when <span class="math notranslate nohighlight">\(f'\)</span> does not vanish at any root).</p></li>
+<li><p>Compute inverses of 1,000 random odd 32-bit numbers modulo <span class="math notranslate nohighlight">\(2^{32}\)</span> with Newton’s iteration and find the smallest number of iterations that always works.</p></li>
+<li><p>Using <span class="math notranslate nohighlight">\(A\)</span> from the lecture, scramble IDs <span class="math notranslate nohighlight">\(1, \dots, 10^6\)</span> and test the distribution of the top 8 bits of the outputs, counting how many land in each of the 256 buckets.</p></li>
+</ol>
+</section>
+<section id="visualization-practice">
+<h3>Visualization Practice<a class="headerlink" href="#visualization-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="21">
+<li><p>Plot, for <span class="math notranslate nohighlight">\(k = 1, \dots, 12\)</span>, the number of roots of <span class="math notranslate nohighlight">\(x^2 \equiv 1 \pmod{2^k}\)</span> and the number of roots of <span class="math notranslate nohighlight">\(x^2 \equiv 1 \pmod{3^k}\)</span> on one chart.</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="22">
+<li><p>Prove that for an odd prime <span class="math notranslate nohighlight">\(p\)</span> and <span class="math notranslate nohighlight">\(p \nmid a\)</span>, if <span class="math notranslate nohighlight">\(x^2 \equiv a \pmod p\)</span> is solvable, then <span class="math notranslate nohighlight">\(x^2 \equiv a \pmod{p^k}\)</span> has exactly two solutions for every <span class="math notranslate nohighlight">\(k\)</span>.</p></li>
+<li><p>Prove that the product of all residues <span class="math notranslate nohighlight">\(x\)</span> modulo <span class="math notranslate nohighlight">\(2^k\)</span> with <span class="math notranslate nohighlight">\(x\)</span> odd and <span class="math notranslate nohighlight">\(x^2 \equiv 1\)</span> is congruent to <span class="math notranslate nohighlight">\(1\)</span> modulo <span class="math notranslate nohighlight">\(2^k\)</span> for <span class="math notranslate nohighlight">\(k \ge 3\)</span>, using the four roots.</p></li>
+</ol>
+</section>
+<section id="hints-and-solutions">
+<h3>Hints and Solutions<a class="headerlink" href="#hints-and-solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(f(r) \equiv 0 \pmod{p^k}\)</span> and <span class="math notranslate nohighlight">\(f'(r) \not\equiv 0 \pmod p\)</span>.</p></li>
+<li><p>Four roots: <span class="math notranslate nohighlight">\(1, 15, 17, 31\)</span>.</p></li>
+<li><p>False; Example 5.2.5 (<span class="math notranslate nohighlight">\(r = 1\)</span> for <span class="math notranslate nohighlight">\(x^2 + x + 7\)</span> lifts for no <span class="math notranslate nohighlight">\(t\)</span> modulo 27 although it lifts modulo 9) and Section 5.2.6 (<span class="math notranslate nohighlight">\(x^2 + 3\)</span> modulo 3).</p></li>
+<li><p>An odd number is coprime to <span class="math notranslate nohighlight">\(2^{64}\)</span>, so it has an inverse and multiplication is reversible.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<ol class="arabic simple" start="5">
+<li><p><span class="math notranslate nohighlight">\(f(2) = 5\)</span>, <span class="math notranslate nohighlight">\(f'(2) = 4\)</span>. <span class="math notranslate nohighlight">\(5/5 + 4t \equiv 0 \pmod 5\)</span>, <span class="math notranslate nohighlight">\(4t \equiv 4\)</span>, <span class="math notranslate nohighlight">\(t = 1\)</span>, <span class="math notranslate nohighlight">\(r = 7\)</span> (check: <span class="math notranslate nohighlight">\(49 + 1 = 50\)</span>). Next: <span class="math notranslate nohighlight">\(f(7) = 50\)</span>, <span class="math notranslate nohighlight">\(f'(7) = 14 \equiv 4\)</span>; <span class="math notranslate nohighlight">\(50/25 + 4t \equiv 0 \pmod 5\)</span> gives <span class="math notranslate nohighlight">\(2 + 4t \equiv 0\)</span>, <span class="math notranslate nohighlight">\(t = 2\)</span>, <span class="math notranslate nohighlight">\(r = 7 + 25\cdot 2 = 57\)</span> (check: <span class="math notranslate nohighlight">\(57^2 + 1 = 3250 = 26\cdot 125\)</span>).</p></li>
+<li><p><span class="math notranslate nohighlight">\(x \equiv 10\)</span> and <span class="math notranslate nohighlight">\(x \equiv 39 \pmod{49}\)</span>.</p></li>
+<li><p>Modulo 5: cubing is a bijection (<span class="math notranslate nohighlight">\(\gcd(3, 4) = 1\)</span>): <span class="math notranslate nohighlight">\(3^3 = 27 \equiv 2\)</span>, so <span class="math notranslate nohighlight">\(r = 3\)</span>. <span class="math notranslate nohighlight">\(f' = 3x^2\)</span>, <span class="math notranslate nohighlight">\(f'(3) = 27 \equiv 2 \ne 0\)</span>. Here <span class="math notranslate nohighlight">\(f(3) = 25\)</span> is already divisible by 25, so <span class="math notranslate nohighlight">\(c = f(3)/5 = 5 \equiv 0 \pmod 5\)</span>, which gives <span class="math notranslate nohighlight">\(t = 0\)</span>: the unique root modulo 25 is <span class="math notranslate nohighlight">\(x \equiv 3\)</span> (check: <span class="math notranslate nohighlight">\(27 - 2 = 25\)</span>).</p></li>
+<li><p><span class="math notranslate nohighlight">\(48 = 16\cdot 3\)</span>: 4 roots modulo 16, 2 modulo 3, so 8 roots: <span class="math notranslate nohighlight">\(1, 7, 17, 23, 25, 31, 41, 47\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Intermediate Practice</p>
+<ol class="arabic simple" start="9">
+<li><p>Binomial Theorem: all terms with <span class="math notranslate nohighlight">\((tp^k)^i\)</span>, <span class="math notranslate nohighlight">\(i \ge 2\)</span>, are multiples of <span class="math notranslate nohighlight">\(p^{2k}\)</span>.</p></li>
+<li><p>Odd squares are <span class="math notranslate nohighlight">\(\equiv 1 \pmod 8\)</span>. If <span class="math notranslate nohighlight">\(a \equiv 1 \pmod 8\)</span>, one root exists modulo 8 and Theorem 5.2.4-style lifting adds <span class="math notranslate nohighlight">\(2^{k-1}\)</span> choices; in total four roots.</p></li>
+<li><p><span class="math notranslate nohighlight">\(p^k \mid x^2\)</span> iff <span class="math notranslate nohighlight">\(p^{\lceil k/2 \rceil} \mid x\)</span>, so <span class="math notranslate nohighlight">\(x\)</span> ranges over multiples of <span class="math notranslate nohighlight">\(p^{\lceil k/2\rceil}\)</span> modulo <span class="math notranslate nohighlight">\(p^k\)</span>, giving <span class="math notranslate nohighlight">\(p^{k - \lceil k/2 \rceil} = p^{\lfloor k/2 \rfloor}\)</span> roots.</p></li>
+<li><p>Same two-column proof as Theorem 5.2.5 with <span class="math notranslate nohighlight">\(2^k\)</span> replaced by <span class="math notranslate nohighlight">\(p\)</span> and <span class="math notranslate nohighlight">\(2^{2k}\)</span> by <span class="math notranslate nohighlight">\(p^2\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<ol class="arabic simple" start="13">
+<li><p>Invalid. For <span class="math notranslate nohighlight">\(x^2 + x + 7\)</span>, <span class="math notranslate nohighlight">\(r = 4\)</span> has <span class="math notranslate nohighlight">\(f'(4) = 9 \equiv 0 \pmod 3\)</span> yet lifts to <span class="math notranslate nohighlight">\(4, 13, 22\)</span> modulo 27. The lift exists or not depending on <span class="math notranslate nohighlight">\(f(r)/p^k\)</span>.</p></li>
+<li><p>True; Hensel applies since <span class="math notranslate nohighlight">\(f'(r) = 2r \not\equiv 0\)</span> (both roots are nonzero because <span class="math notranslate nohighlight">\(p \nmid a\)</span> and <span class="math notranslate nohighlight">\(p\)</span> is odd).</p></li>
+<li><p>False; there are four roots for <span class="math notranslate nohighlight">\(k \ge 3\)</span> (e.g., <span class="math notranslate nohighlight">\(x = 3\)</span> modulo 8).</p></li>
+<li><p>Newton’s step from <span class="math notranslate nohighlight">\(x_0 = 7\)</span>: <span class="math notranslate nohighlight">\(7\cdot 7 = 49 \equiv 1 \pmod{16}\)</span>, so <span class="math notranslate nohighlight">\(7\)</span> is <em>already</em> its own inverse modulo 16 and the iteration correctly stays at 7. A fixed point is success, not failure.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Hints for Python, Visualization, and Challenge problems</p>
+<p><strong>17.</strong> <span class="math notranslate nohighlight">\(f' = 3x^2\)</span>; at <span class="math notranslate nohighlight">\(r\)</span> (cube root of 2 modulo 5 is 3), <span class="math notranslate nohighlight">\(f'(3) = 27 \not\equiv 0\)</span>.</p>
+<p><strong>18.</strong> Reuse <code class="docutils literal notranslate"><span class="pre">hensel_lift</span></code> or brute force for small moduli.</p>
+<p><strong>19.</strong> Starting from <span class="math notranslate nohighlight">\(x_0 = a\)</span> (3 bits) you need <span class="math notranslate nohighlight">\(3\cdot 2^j \ge 32\)</span>, so <span class="math notranslate nohighlight">\(j = 4\)</span>.</p>
+<p><strong>20.</strong> Use <code class="docutils literal notranslate"><span class="pre">s</span> <span class="pre">&gt;&gt;</span> <span class="pre">56</span></code> as the bucket and <code class="docutils literal notranslate"><span class="pre">collections.Counter</span></code>.</p>
+<p><strong>21.</strong> Use the brute force counters from the lecture.</p>
+<p><strong>22.</strong> This is Theorem 5.2.3 applied to <span class="math notranslate nohighlight">\(f(x) = x^2 - a\)</span>.</p>
+<p><strong>23.</strong> The product of the four roots is <span class="math notranslate nohighlight">\(1\cdot(-1)(1 + 2^{k-1})(-1 + 2^{k-1}) = -(2^{2k-2} - 1) = 1 - 2^{2k-2}\)</span>; since <span class="math notranslate nohighlight">\(2k - 2 \ge k\)</span> for <span class="math notranslate nohighlight">\(k \ge 2\)</span>, this is <span class="math notranslate nohighlight">\(\equiv 1\)</span>.</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>5.2.10 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>Hensel’s lemma: a root <span class="math notranslate nohighlight">\(r\)</span> of <span class="math notranslate nohighlight">\(f\)</span> modulo <span class="math notranslate nohighlight">\(p^k\)</span> with <span class="math notranslate nohighlight">\(f'(r) \not\equiv 0 \pmod p\)</span> lifts to exactly one root modulo <span class="math notranslate nohighlight">\(p^{k+1}\)</span>, found by solving a linear congruence <span class="math notranslate nohighlight">\(f(r)/p^k + tf'(r) \equiv 0 \pmod p\)</span>. If the derivative never vanishes at the roots modulo <span class="math notranslate nohighlight">\(p\)</span>, the number of roots modulo <span class="math notranslate nohighlight">\(p^k\)</span> is the same for all <span class="math notranslate nohighlight">\(k\)</span>. When <span class="math notranslate nohighlight">\(f'(r) \equiv 0\)</span> a root has either <span class="math notranslate nohighlight">\(p\)</span> lifts or none (e.g., <span class="math notranslate nohighlight">\(x^2 + x + 7\)</span> modulo 27). For <span class="math notranslate nohighlight">\(p = 2\)</span>, <span class="math notranslate nohighlight">\(x^2 \equiv 1 \pmod{2^k}\)</span> has <span class="math notranslate nohighlight">\(1, 2, 4, 4, \dots\)</span> roots. Newton’s iteration <span class="math notranslate nohighlight">\(x \leftarrow x(2 - ax)\)</span> doubles the number of correct bits of the inverse of an odd <span class="math notranslate nohighlight">\(a\)</span> modulo <span class="math notranslate nohighlight">\(2^k\)</span> (<span class="math notranslate nohighlight">\(x_0 = a\)</span> gives 3 bits, so five steps give 64), which makes multiplicative scramblers modulo <span class="math notranslate nohighlight">\(2^{64}\)</span> easily reversible.</p>
+<div class="note admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>In 60 seconds, explain to a classmate how knowing a root modulo 7 helps you find a root modulo 49, and what can go wrong if <span class="math notranslate nohighlight">\(f'(r) \equiv 0 \pmod 7\)</span>.</p>
+</div>
+<p><em>Parallel reading:</em> Burton, <em>Elementary Number Theory</em>, Chapter 4 (congruences; higher degree congruences modulo prime powers) and Section 8.3 (composite numbers having primitive roots) for related lifting arguments; Rosen, <em>Elementary Number Theory and Its Applications</em>, Sections 3.1 and 9.1 (and the exercises on <span class="math notranslate nohighlight">\(x^2 \equiv a \pmod{p^k}\)</span> in Chapter 9). I cannot confirm exact page references for the lifting results in either book; use the index under “Hensel’s lemma” and “congruences modulo prime powers”.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch05"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="01-polynomial-congruences.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">5.1 Polynomial Congruences</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="03-quadratic-residues.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">5.3 Quadratic Residues</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lifting-a-root-from-p-to-p-2">5.2.1 Lifting a root from <span class="math notranslate nohighlight">\(p\)</span> to <span class="math notranslate nohighlight">\(p^2\)</span></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hensel-s-lemma">5.2.2 Hensel’s lemma</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-happens-when-f-r-equiv-0-pmod-p">5.2.3 What happens when <span class="math notranslate nohighlight">\(f'(r) \equiv 0 \pmod p\)</span></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-case-p-2">5.2.4 The case <span class="math notranslate nohighlight">\(p = 2\)</span></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">5.2.5 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">5.2.6 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">5.2.7 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">5.2.8 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">5.2.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">5.2.10 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

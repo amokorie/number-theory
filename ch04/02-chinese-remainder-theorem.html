@@ -1,0 +1,1036 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>4.2 The Chinese Remainder Theorem &#8212; MTSC 317 Number Theory for Data Science</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "Q": "\\mathbb{Q}", "R": "\\mathbb{R}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch04/02-chinese-remainder-theorem';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="4.3 Fermat’s Little Theorem" href="03-fermats-little-theorem.html" />
+    <link rel="prev" title="4.1 Congruences and Solving Linear Recurrences" href="01-linear-recurrences.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">MTSC 317 Number Theory for Data Science</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    MTSC 317 Number Theory for Data Science
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Lecture Notes</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch01/00-overview.html">Unit 1: Divisibility</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/01-gcd-lcm.html">1.1 GCD and LCM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/02-division-algorithm.html">1.2 The Division Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/03-euclidean-algorithm.html">1.3 Euclid’s Algorithm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/04-linear-combinations.html">1.4 Linear Combinations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch01/05-congruences.html">1.5 Congruences</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch02/00-overview.html">Unit 2: Prime Numbers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/01-fundamental-theorem.html">2.1 The Fundamental Theorem of Arithmetic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/02-unique-factorization.html">2.2 Unique Factorization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch02/03-infinitude-of-primes.html">2.3 The Infinitude of Primes</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch03/00-overview.html">Unit 3: Numerical Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/01-sum-of-divisors.html">3.1 The Sum of Divisors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/02-multiplicative-functions.html">3.2 Multiplicative Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/03-perfect-numbers.html">3.3 Perfect Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/04-mersenne-fermat.html">3.4 Mersenne and Fermat Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/05-euler-phi.html">3.5 Euler’s Phi Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch03/06-mobius-inversion.html">3.6 Möbius Inversion</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="00-overview.html">Unit 4: Congruence Classes</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01-linear-recurrences.html">4.1 Congruences and Solving Linear Recurrences</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">4.2 The Chinese Remainder Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03-fermats-little-theorem.html">4.3 Fermat’s Little Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04-eulers-theorem.html">4.4 Euler’s Theorem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05-primality.html">4.5 Primality Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06-public-key-cryptosystems.html">4.6 Public Key Cryptosystems</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch05/00-overview.html">Unit 5: Congruences of Higher Degree</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/01-polynomial-congruences.html">5.1 Polynomial Congruences</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/02-prime-power-moduli.html">5.2 Prime Power Moduli</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/03-quadratic-residues.html">5.3 Quadratic Residues</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch05/04-quadratic-reciprocity.html">5.4 Quadratic Reciprocity</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch06/00-overview.html">Unit 6: Theory over the Reals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/01-rational-and-irrational-numbers.html">6.1 Rational and Irrational Numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/02-finite-continued-fractions.html">6.2 Finite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/03-infinite-continued-fractions.html">6.3 Infinite Continued Fractions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/04-decimal-representation.html">6.4 Decimal Representation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch06/05-lagranges-theorem-and-primitive-roots.html">6.5 Lagrange’s Theorem and Primitive Roots</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch07/00-overview.html">Unit 7: Diophantine Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/01-pythagorean-triples.html">7.1 Pythagorean Triples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/02-sums-of-two-squares.html">7.2 Sums of Two Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/03-sums-of-four-squares.html">7.3 Sums of Four Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/04-sums-of-five-squares.html">7.4 Sums of Five Squares</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch07/05-pells-equation.html">7.5 Pell’s Equation</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/amokorie/number-theory" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/ch04/02-chinese-remainder-theorem.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>4.2 The Chinese Remainder Theorem</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#two-congruences">4.2.1 Two congruences</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">4.2.2 The Chinese Remainder Theorem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#moduli-that-are-not-coprime">4.2.3 Moduli that are not coprime</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#consequences-splitting-a-modulus">4.2.4 Consequences: splitting a modulus</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">4.2.5 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">4.2.6 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">4.2.7 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">4.2.8 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">4.2.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">4.2.10 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="the-chinese-remainder-theorem">
+<h1>4.2 The Chinese Remainder Theorem<a class="headerlink" href="#the-chinese-remainder-theorem" title="Link to this heading">#</a></h1>
+<p>A batch job runs every 12 days and a report runs every 18 days. If the job last ran 5 days ago and the report 11 days ago, will they ever land on the same day, and if so, when? This is a question about solving two congruences at once, and the <strong>Chinese Remainder Theorem (CRT)</strong> answers it completely. The theorem says that a system of congruences with pairwise coprime moduli always has a solution, and that the solution is unique modulo the product of the moduli. Its idea, that a number modulo <span class="math notranslate nohighlight">\(mn\)</span> is the same as a pair of numbers (one modulo <span class="math notranslate nohighlight">\(m\)</span>, one modulo <span class="math notranslate nohighlight">\(n\)</span>), is one of the most useful tricks in computation: it lets us split a hard problem into small ones and reassemble the answers.</p>
+<p><strong>Contents</strong></p>
+<ul class="simple">
+<li><p>4.2.1 Two congruences</p></li>
+<li><p>4.2.2 The Chinese Remainder Theorem</p></li>
+<li><p>4.2.3 Moduli that are not coprime</p></li>
+<li><p>4.2.4 Consequences: splitting a modulus</p></li>
+<li><p>4.2.5 Do it by hand</p></li>
+<li><p>4.2.6 Counterexamples and flawed proofs</p></li>
+<li><p>4.2.7 Now do it in Python</p></li>
+<li><p>4.2.8 Data science connection</p></li>
+<li><p>4.2.9 Exercises</p></li>
+<li><p>4.2.10 Summary</p></li>
+</ul>
+<div class="admonition-objectives-for-this-lecture admonition">
+<p class="admonition-title">Objectives for this lecture</p>
+<p><strong>You will understand:</strong></p>
+<ul class="simple">
+<li><p>that a system <span class="math notranslate nohighlight">\(x \equiv a_i \pmod{m_i}\)</span> with pairwise coprime moduli has exactly one solution modulo <span class="math notranslate nohighlight">\(M = m_1\cdots m_k\)</span>;</p></li>
+<li><p>that the proof builds the solution from the numbers <span class="math notranslate nohighlight">\(M_i = M/m_i\)</span> and their inverses modulo <span class="math notranslate nohighlight">\(m_i\)</span>;</p></li>
+<li><p>that when the moduli share factors, the system is solvable only if the congruences agree on the shared part, and the solution is then unique modulo the least common multiple;</p></li>
+<li><p>that “mod <span class="math notranslate nohighlight">\(mn\)</span>” and “(mod <span class="math notranslate nohighlight">\(m\)</span>, mod <span class="math notranslate nohighlight">\(n\)</span>)” carry the same information when <span class="math notranslate nohighlight">\(\gcd(m, n) = 1\)</span>;</p></li>
+<li><p>that this splitting explains why some equations modulo a composite number have more solutions than modulo a prime.</p></li>
+</ul>
+<p><strong>You will be able to:</strong></p>
+<ul class="simple">
+<li><p>solve a system of congruences with pairwise coprime moduli by hand, in two ways (the formula and successive substitution);</p></li>
+<li><p>decide whether a system with non-coprime moduli is solvable and find its solution;</p></li>
+<li><p>write a two-column proof of the existence and uniqueness parts of the CRT;</p></li>
+<li><p>find a counterexample to a false claim about systems of congruences;</p></li>
+<li><p>implement a CRT solver in Python and use it to find when two periodic jobs coincide.</p></li>
+</ul>
+</div>
+<section id="two-congruences">
+<h2>4.2.1 Two congruences<a class="headerlink" href="#two-congruences" title="Link to this heading">#</a></h2>
+<p>Start with the smallest case. We want all integers <span class="math notranslate nohighlight">\(x\)</span> with
+$<span class="math notranslate nohighlight">\(x \equiv a \pmod m \quad\text{and}\quad x \equiv b \pmod n.\)</span>$</p>
+<p><strong>Example 4.2.1.</strong> Solve <span class="math notranslate nohighlight">\(x \equiv 3 \pmod 7\)</span> and <span class="math notranslate nohighlight">\(x \equiv 1 \pmod{10}\)</span>. The first congruence says <span class="math notranslate nohighlight">\(x = 3 + 7k\)</span> for some integer <span class="math notranslate nohighlight">\(k\)</span>. Substitute in the second: <span class="math notranslate nohighlight">\(3 + 7k \equiv 1 \pmod{10}\)</span>, so <span class="math notranslate nohighlight">\(7k \equiv -2 \equiv 8 \pmod{10}\)</span>. Since <span class="math notranslate nohighlight">\(\gcd(7, 10) = 1\)</span>, the inverse of 7 mod 10 exists: <span class="math notranslate nohighlight">\(7\cdot 3 = 21 \equiv 1\)</span>. So <span class="math notranslate nohighlight">\(k \equiv 8\cdot 3 = 24 \equiv 4 \pmod{10}\)</span>, giving <span class="math notranslate nohighlight">\(x = 3 + 7\cdot 4 = 31\)</span>. Every solution has the form <span class="math notranslate nohighlight">\(x \equiv 31 \pmod{70}\)</span>. Check: <span class="math notranslate nohighlight">\(31 = 4\cdot 7 + 3\)</span> and <span class="math notranslate nohighlight">\(31 = 3\cdot 10 + 1\)</span>. ✓</p>
+<p>Notice the pattern: one solution appeared, and all others differ from it by multiples of <span class="math notranslate nohighlight">\(7\cdot 10 = 70\)</span>. That is the heart of the theorem.</p>
+</section>
+<section id="id1">
+<h2>4.2.2 The Chinese Remainder Theorem<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<div class="admonition-theorem-4-2-1-chinese-remainder-theorem admonition">
+<p class="admonition-title">Theorem 4.2.1 (Chinese Remainder Theorem)</p>
+<p>Let <span class="math notranslate nohighlight">\(m_1, \dots, m_k\)</span> be positive integers that are pairwise coprime (<span class="math notranslate nohighlight">\(\gcd(m_i, m_j) = 1\)</span> for <span class="math notranslate nohighlight">\(i \ne j\)</span>), let <span class="math notranslate nohighlight">\(M = m_1 m_2\cdots m_k\)</span>, and let <span class="math notranslate nohighlight">\(a_1, \dots, a_k\)</span> be any integers. Then the system
+$<span class="math notranslate nohighlight">\(x \equiv a_1 \pmod{m_1},\ \ x \equiv a_2 \pmod{m_2},\ \ \dots,\ \ x \equiv a_k \pmod{m_k}\)</span><span class="math notranslate nohighlight">\(
+has a solution, and any two solutions are congruent modulo \)</span>M<span class="math notranslate nohighlight">\(. In other words, there is exactly one solution modulo \)</span>M$.</p>
+</div>
+<p><em>Idea.</em> For each <span class="math notranslate nohighlight">\(i\)</span> let <span class="math notranslate nohighlight">\(M_i = M/m_i\)</span>, the product of all the <em>other</em> moduli. Then <span class="math notranslate nohighlight">\(M_i\)</span> is divisible by every <span class="math notranslate nohighlight">\(m_j\)</span> with <span class="math notranslate nohighlight">\(j \ne i\)</span> (so it “vanishes” in the other congruences) and <span class="math notranslate nohighlight">\(\gcd(M_i, m_i) = 1\)</span> (so it has an inverse modulo <span class="math notranslate nohighlight">\(m_i\)</span>). Take <span class="math notranslate nohighlight">\(y_i\)</span> with <span class="math notranslate nohighlight">\(M_i y_i \equiv 1 \pmod{m_i}\)</span>, and set <span class="math notranslate nohighlight">\(x = \sum a_i M_i y_i\)</span>. Modulo <span class="math notranslate nohighlight">\(m_j\)</span>, every term except the <span class="math notranslate nohighlight">\(j\)</span>-th contains the factor <span class="math notranslate nohighlight">\(m_j\)</span> and disappears, and the <span class="math notranslate nohighlight">\(j\)</span>-th term is <span class="math notranslate nohighlight">\(a_j\cdot 1\)</span>.</p>
+<p><em>Two-column proof (existence).</em> Prove that <span class="math notranslate nohighlight">\(x_0 = \sum_{i=1}^k a_i M_i y_i\)</span> solves the system.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Let <span class="math notranslate nohighlight">\(M_i = M/m_i\)</span> for each <span class="math notranslate nohighlight">\(i\)</span></p></td>
+<td><p>Definition</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><span class="math notranslate nohighlight">\(\gcd(M_i, m_i) = 1\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(M_i\)</span> is a product of the moduli <span class="math notranslate nohighlight">\(m_j\)</span> (<span class="math notranslate nohighlight">\(j \ne i\)</span>), each coprime to <span class="math notranslate nohighlight">\(m_i\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>There is <span class="math notranslate nohighlight">\(y_i\)</span> with <span class="math notranslate nohighlight">\(M_i y_i \equiv 1 \pmod{m_i}\)</span></p></td>
+<td><p>Step 2 and Theorem 4.1.4 (inverse exists)</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>Define <span class="math notranslate nohighlight">\(x_0 = a_1M_1y_1 + \cdots + a_kM_ky_k\)</span></p></td>
+<td><p>Definition</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>Fix <span class="math notranslate nohighlight">\(j\)</span>. For <span class="math notranslate nohighlight">\(i \ne j\)</span>, <span class="math notranslate nohighlight">\(m_j \mid M_i\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(M_i\)</span> contains <span class="math notranslate nohighlight">\(m_j\)</span> as a factor</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>So <span class="math notranslate nohighlight">\(a_iM_iy_i \equiv 0 \pmod{m_j}\)</span> for <span class="math notranslate nohighlight">\(i \ne j\)</span></p></td>
+<td><p>Step 5</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p><span class="math notranslate nohighlight">\(x_0 \equiv a_jM_jy_j \pmod{m_j}\)</span></p></td>
+<td><p>Steps 4 and 6, congruences can be added (Theorem 4.1.3)</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p><span class="math notranslate nohighlight">\(a_jM_jy_j \equiv a_j\cdot 1 = a_j \pmod{m_j}\)</span></p></td>
+<td><p>Step 3 and multiplication of congruences</p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p><span class="math notranslate nohighlight">\(x_0 \equiv a_j \pmod{m_j}\)</span></p></td>
+<td><p>Steps 7 and 8</p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p>Since <span class="math notranslate nohighlight">\(j\)</span> was arbitrary, <span class="math notranslate nohighlight">\(x_0\)</span> solves every congruence</p></td>
+<td><p>Step 9 for each <span class="math notranslate nohighlight">\(j = 1, \dots, k\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Two-column proof (uniqueness).</em> Prove that two solutions <span class="math notranslate nohighlight">\(x, x'\)</span> satisfy <span class="math notranslate nohighlight">\(x \equiv x' \pmod M\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Statement</p></th>
+<th class="head"><p>Reason</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><span class="math notranslate nohighlight">\(x \equiv a_i \equiv x' \pmod{m_i}\)</span> for every <span class="math notranslate nohighlight">\(i\)</span></p></td>
+<td><p>Both are solutions</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><span class="math notranslate nohighlight">\(m_i \mid (x - x')\)</span> for every <span class="math notranslate nohighlight">\(i\)</span></p></td>
+<td><p>Step 1 and Definition 4.1.1</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><span class="math notranslate nohighlight">\(m_1 \mid (x - x')\)</span> and <span class="math notranslate nohighlight">\(m_2 \mid (x - x')\)</span> with <span class="math notranslate nohighlight">\(\gcd(m_1, m_2) = 1\)</span> implies <span class="math notranslate nohighlight">\(m_1m_2 \mid (x - x')\)</span></p></td>
+<td><p>Lecture 1: if coprime numbers each divide <span class="math notranslate nohighlight">\(n\)</span>, their product divides <span class="math notranslate nohighlight">\(n\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>Repeating Step 3 with <span class="math notranslate nohighlight">\(m_3, \dots, m_k\)</span> gives <span class="math notranslate nohighlight">\(M \mid (x - x')\)</span></p></td>
+<td><p>Induction on the number of moduli; each new modulus is coprime to the product so far</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p><span class="math notranslate nohighlight">\(x \equiv x' \pmod M\)</span></p></td>
+<td><p>Step 4 and Definition 4.1.1</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>This completes the proof of Theorem 4.2.1. <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
+</section>
+<section id="moduli-that-are-not-coprime">
+<h2>4.2.3 Moduli that are not coprime<a class="headerlink" href="#moduli-that-are-not-coprime" title="Link to this heading">#</a></h2>
+<p>When the moduli share factors, the theorem as stated does not apply, and a system may be unsolvable. For example <span class="math notranslate nohighlight">\(x \equiv 1 \pmod 4\)</span> and <span class="math notranslate nohighlight">\(x \equiv 2 \pmod 6\)</span> cannot both hold: the first makes <span class="math notranslate nohighlight">\(x\)</span> odd and the second makes <span class="math notranslate nohighlight">\(x\)</span> even.</p>
+<div class="admonition-theorem-4-2-2-two-congruences-general-moduli admonition">
+<p class="admonition-title">Theorem 4.2.2 (Two congruences, general moduli)</p>
+<p>Let <span class="math notranslate nohighlight">\(g = \gcd(m, n)\)</span>. The system <span class="math notranslate nohighlight">\(x \equiv a \pmod m\)</span>, <span class="math notranslate nohighlight">\(x \equiv b \pmod n\)</span> has a solution if and only if <span class="math notranslate nohighlight">\(a \equiv b \pmod g\)</span>. When it does, the solution is unique modulo <span class="math notranslate nohighlight">\(\operatorname{lcm}(m, n) = mn/g\)</span>.</p>
+</div>
+<p><em>Proof.</em> Every solution of the first congruence is <span class="math notranslate nohighlight">\(x = a + mk\)</span>. Substituting in the second gives <span class="math notranslate nohighlight">\(mk \equiv b - a \pmod n\)</span>. By Theorem 4.1.4 this has a solution <span class="math notranslate nohighlight">\(k\)</span> if and only if <span class="math notranslate nohighlight">\(\gcd(m, n) = g\)</span> divides <span class="math notranslate nohighlight">\(b - a\)</span>, that is, <span class="math notranslate nohighlight">\(a \equiv b \pmod g\)</span>. When solvable, <span class="math notranslate nohighlight">\(k\)</span> is unique modulo <span class="math notranslate nohighlight">\(n/g\)</span>, so <span class="math notranslate nohighlight">\(x = a + mk\)</span> is unique modulo <span class="math notranslate nohighlight">\(m\cdot(n/g) = \operatorname{lcm}(m, n)\)</span>. <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
+<p>The theorem tells you what an “inconsistency” looks like: the two congruences disagree about the residue modulo some common divisor. In Example <span class="math notranslate nohighlight">\(x \equiv 1 \pmod 4\)</span>, <span class="math notranslate nohighlight">\(x \equiv 2 \pmod 6\)</span>: <span class="math notranslate nohighlight">\(g = 2\)</span> and <span class="math notranslate nohighlight">\(1 \not\equiv 2 \pmod 2\)</span>.</p>
+</section>
+<section id="consequences-splitting-a-modulus">
+<h2>4.2.4 Consequences: splitting a modulus<a class="headerlink" href="#consequences-splitting-a-modulus" title="Link to this heading">#</a></h2>
+<div class="admonition-theorem-4-2-3-residues-modulo-mn admonition">
+<p class="admonition-title">Theorem 4.2.3 (Residues modulo <span class="math notranslate nohighlight">\(mn\)</span>)</p>
+<p>If <span class="math notranslate nohighlight">\(\gcd(m, n) = 1\)</span>, the map <span class="math notranslate nohighlight">\(x \bmod mn \ \longmapsto\ (x \bmod m,\ x \bmod n)\)</span> is a one-to-one correspondence between the <span class="math notranslate nohighlight">\(mn\)</span> residues modulo <span class="math notranslate nohighlight">\(mn\)</span> and the <span class="math notranslate nohighlight">\(mn\)</span> pairs <span class="math notranslate nohighlight">\((r, s)\)</span> with <span class="math notranslate nohighlight">\(0 \le r &lt; m\)</span>, <span class="math notranslate nohighlight">\(0 \le s &lt; n\)</span>.</p>
+</div>
+<p><em>Proof.</em> Every pair <span class="math notranslate nohighlight">\((r, s)\)</span> is the image of some <span class="math notranslate nohighlight">\(x\)</span> (existence in the CRT with <span class="math notranslate nohighlight">\(k = 2\)</span>), and two numbers with the same image are congruent modulo <span class="math notranslate nohighlight">\(mn\)</span> (uniqueness). So the map is onto and one-to-one. <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
+<p><strong>Consequence 1: counting solutions.</strong> Suppose <span class="math notranslate nohighlight">\(f(x) \equiv 0 \pmod n\)</span> is a congruence and <span class="math notranslate nohighlight">\(n = n_1 n_2\)</span> with <span class="math notranslate nohighlight">\(\gcd(n_1, n_2) = 1\)</span>. Then <span class="math notranslate nohighlight">\(x\)</span> is a solution mod <span class="math notranslate nohighlight">\(n\)</span> if and only if it is a solution modulo <span class="math notranslate nohighlight">\(n_1\)</span> and modulo <span class="math notranslate nohighlight">\(n_2\)</span>, and by Theorem 4.2.3 each pair (solution mod <span class="math notranslate nohighlight">\(n_1\)</span>, solution mod <span class="math notranslate nohighlight">\(n_2\)</span>) gives exactly one solution mod <span class="math notranslate nohighlight">\(n\)</span>. So the number of solutions mod <span class="math notranslate nohighlight">\(n\)</span> is the <strong>product</strong> of the numbers of solutions mod <span class="math notranslate nohighlight">\(n_1\)</span> and mod <span class="math notranslate nohighlight">\(n_2\)</span>.</p>
+<p><strong>Example 4.2.2.</strong> Count solutions of <span class="math notranslate nohighlight">\(x^2 \equiv 1 \pmod{15}\)</span>. Modulo 3, <span class="math notranslate nohighlight">\(x^2 \equiv 1\)</span> has solutions <span class="math notranslate nohighlight">\(x \equiv \pm 1\)</span> (two). Modulo 5, <span class="math notranslate nohighlight">\(x^2 \equiv 1\)</span> has solutions <span class="math notranslate nohighlight">\(x \equiv \pm 1\)</span> (two). So modulo 15 there are <span class="math notranslate nohighlight">\(2\cdot 2 = 4\)</span> solutions, which we can find by CRT: <span class="math notranslate nohighlight">\(x \equiv 1, 4, 11, 14 \pmod{15}\)</span>. (Check: <span class="math notranslate nohighlight">\(4^2 = 16 \equiv 1\)</span> and <span class="math notranslate nohighlight">\(11^2 = 121 = 8\cdot 15 + 1\)</span>.) A prime modulus would give only two.</p>
+<p><strong>Consequence 2: a second proof that <span class="math notranslate nohighlight">\(\varphi\)</span> is multiplicative.</strong> A residue <span class="math notranslate nohighlight">\(x\)</span> is coprime to <span class="math notranslate nohighlight">\(mn\)</span> exactly when it is coprime to <span class="math notranslate nohighlight">\(m\)</span> and to <span class="math notranslate nohighlight">\(n\)</span>, so under the correspondence of Theorem 4.2.3 the residues coprime to <span class="math notranslate nohighlight">\(mn\)</span> correspond to pairs <span class="math notranslate nohighlight">\((r, s)\)</span> with <span class="math notranslate nohighlight">\(r\)</span> coprime to <span class="math notranslate nohighlight">\(m\)</span> and <span class="math notranslate nohighlight">\(s\)</span> coprime to <span class="math notranslate nohighlight">\(n\)</span>. There are <span class="math notranslate nohighlight">\(\varphi(m)\varphi(n)\)</span> such pairs, so <span class="math notranslate nohighlight">\(\varphi(mn) = \varphi(m)\varphi(n)\)</span> when <span class="math notranslate nohighlight">\(\gcd(m, n) = 1\)</span>.</p>
+<div class="warning admonition">
+<p class="admonition-title">Common Mistakes</p>
+<p><strong>Using the CRT when the moduli are not coprime.</strong> The pairwise coprime hypothesis is essential. For <span class="math notranslate nohighlight">\(x \equiv 1 \pmod 4\)</span>, <span class="math notranslate nohighlight">\(x \equiv 2 \pmod 6\)</span> the moduli share the factor 2, and the system has no solution (<span class="math notranslate nohighlight">\(1 \not\equiv 2 \pmod 2\)</span>).</p>
+<p><strong>Forgetting uniqueness is only modulo <span class="math notranslate nohighlight">\(M\)</span>.</strong> A solution <span class="math notranslate nohighlight">\(x_0\)</span> gives the whole family <span class="math notranslate nohighlight">\(x_0 + Mt\)</span>. “The answer is 23” is incomplete; “<span class="math notranslate nohighlight">\(x \equiv 23 \pmod{105}\)</span>” is complete.</p>
+<p><strong>Mixing up <span class="math notranslate nohighlight">\(M_i\)</span>.</strong> <span class="math notranslate nohighlight">\(M_i\)</span> is <span class="math notranslate nohighlight">\(M\)</span> divided by <span class="math notranslate nohighlight">\(m_i\)</span>, not <span class="math notranslate nohighlight">\(m_i\)</span> itself, and <span class="math notranslate nohighlight">\(y_i\)</span> is the inverse of <span class="math notranslate nohighlight">\(M_i\)</span> modulo <span class="math notranslate nohighlight">\(m_i\)</span> (not modulo <span class="math notranslate nohighlight">\(M\)</span>).</p>
+</div>
+<p><strong>Quick Check 1.</strong> Is there an <span class="math notranslate nohighlight">\(x\)</span> with <span class="math notranslate nohighlight">\(x \equiv 2 \pmod 6\)</span> and <span class="math notranslate nohighlight">\(x \equiv 5 \pmod{9}\)</span>?</p>
+<p><strong>Quick Check 2.</strong> If <span class="math notranslate nohighlight">\(x \equiv 2 \pmod 3\)</span> and <span class="math notranslate nohighlight">\(x \equiv 4 \pmod 5\)</span>, what is <span class="math notranslate nohighlight">\(x \bmod 15\)</span>?</p>
+<div class="dropdown admonition">
+<p class="admonition-title">Answers to Quick Checks</p>
+<p><strong>1.</strong> <span class="math notranslate nohighlight">\(g = \gcd(6, 9) = 3\)</span>. <span class="math notranslate nohighlight">\(2 \bmod 3 = 2\)</span> and <span class="math notranslate nohighlight">\(5 \bmod 3 = 2\)</span>, so they agree and a solution exists: <span class="math notranslate nohighlight">\(x \equiv 14 \pmod{18}\)</span> (check: <span class="math notranslate nohighlight">\(14 = 2\cdot 6 + 2\)</span> and <span class="math notranslate nohighlight">\(14 = 9 + 5\)</span>).</p>
+<p><strong>2.</strong> <span class="math notranslate nohighlight">\(x = 4 + 5t\)</span>; <span class="math notranslate nohighlight">\(4 + 5t \equiv 2 \pmod 3\)</span> gives <span class="math notranslate nohighlight">\(1 + 2t \equiv 2\)</span>, so <span class="math notranslate nohighlight">\(2t \equiv 1\)</span>, <span class="math notranslate nohighlight">\(t \equiv 2\)</span>, <span class="math notranslate nohighlight">\(x = 14\)</span>. So <span class="math notranslate nohighlight">\(x \equiv 14 \pmod{15}\)</span>.</p>
+</div>
+</section>
+<section id="do-it-by-hand">
+<h2>4.2.5 Do it by hand<a class="headerlink" href="#do-it-by-hand" title="Link to this heading">#</a></h2>
+<p><strong>Example 4.2.3 (Sun Tzu’s puzzle).</strong> Find <span class="math notranslate nohighlight">\(x\)</span> with <span class="math notranslate nohighlight">\(x \equiv 2 \pmod 3\)</span>, <span class="math notranslate nohighlight">\(x \equiv 3 \pmod 5\)</span>, <span class="math notranslate nohighlight">\(x \equiv 2 \pmod 7\)</span>. Here <span class="math notranslate nohighlight">\(M = 105\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p><span class="math notranslate nohighlight">\(i\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(m_i\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(a_i\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(M_i = 105/m_i\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(y_i\)</span> with <span class="math notranslate nohighlight">\(M_iy_i \equiv 1 \pmod{m_i}\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>3</p></td>
+<td><p>2</p></td>
+<td><p>35</p></td>
+<td><p><span class="math notranslate nohighlight">\(35 \equiv 2 \pmod 3\)</span>, so <span class="math notranslate nohighlight">\(y_1 = 2\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>5</p></td>
+<td><p>3</p></td>
+<td><p>21</p></td>
+<td><p><span class="math notranslate nohighlight">\(21 \equiv 1 \pmod 5\)</span>, so <span class="math notranslate nohighlight">\(y_2 = 1\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>7</p></td>
+<td><p>2</p></td>
+<td><p>15</p></td>
+<td><p><span class="math notranslate nohighlight">\(15 \equiv 1 \pmod 7\)</span>, so <span class="math notranslate nohighlight">\(y_3 = 1\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Then <span class="math notranslate nohighlight">\(x_0 = 2\cdot 35\cdot 2 + 3\cdot 21\cdot 1 + 2\cdot 15\cdot 1 = 140 + 63 + 30 = 233 \equiv 233 - 210 = 23 \pmod{105}\)</span>. Check: <span class="math notranslate nohighlight">\(23 = 7\cdot 3 + 2\)</span>, <span class="math notranslate nohighlight">\(23 = 4\cdot 5 + 3\)</span>, <span class="math notranslate nohighlight">\(23 = 3\cdot 7 + 2\)</span>. ✓</p>
+<p><strong>Example 4.2.4 (Successive substitution).</strong> Solve <span class="math notranslate nohighlight">\(x \equiv 1 \pmod 4\)</span>, <span class="math notranslate nohighlight">\(x \equiv 2 \pmod 5\)</span>, <span class="math notranslate nohighlight">\(x \equiv 3 \pmod 7\)</span>. From the first, <span class="math notranslate nohighlight">\(x = 1 + 4s\)</span>. Into the second: <span class="math notranslate nohighlight">\(1 + 4s \equiv 2 \pmod 5\)</span>, so <span class="math notranslate nohighlight">\(4s \equiv 1\)</span>, <span class="math notranslate nohighlight">\(s \equiv 4\)</span> (since <span class="math notranslate nohighlight">\(4\cdot 4 = 16 \equiv 1\)</span>), so <span class="math notranslate nohighlight">\(x = 17 + 20t\)</span>. Into the third: <span class="math notranslate nohighlight">\(17 + 20t \equiv 3 \pmod 7\)</span>, so <span class="math notranslate nohighlight">\(3 + 6t \equiv 3\)</span>, hence <span class="math notranslate nohighlight">\(6t \equiv 0\)</span>, <span class="math notranslate nohighlight">\(t \equiv 0 \pmod 7\)</span>, so <span class="math notranslate nohighlight">\(x \equiv 17 \pmod{140}\)</span>. Check: <span class="math notranslate nohighlight">\(17 = 4\cdot 4 + 1\)</span>, <span class="math notranslate nohighlight">\(17 = 3\cdot 5 + 2\)</span>, <span class="math notranslate nohighlight">\(17 = 2\cdot 7 + 3\)</span>. ✓</p>
+<p><strong>Example 4.2.5 (When will the job and the report coincide?).</strong> The job runs on days <span class="math notranslate nohighlight">\(t \equiv 5 \pmod{12}\)</span> and the report on days <span class="math notranslate nohighlight">\(t \equiv 11 \pmod{18}\)</span>. Here <span class="math notranslate nohighlight">\(g = 6\)</span> and <span class="math notranslate nohighlight">\(5 \equiv 11 \pmod 6\)</span> (both are 5), so a solution exists, unique modulo <span class="math notranslate nohighlight">\(\operatorname{lcm}(12, 18) = 36\)</span>. Write <span class="math notranslate nohighlight">\(t = 5 + 12k\)</span>: <span class="math notranslate nohighlight">\(5 + 12k \equiv 11 \pmod{18}\)</span> gives <span class="math notranslate nohighlight">\(12k \equiv 6 \pmod{18}\)</span>, so <span class="math notranslate nohighlight">\(2k \equiv 1 \pmod 3\)</span> and <span class="math notranslate nohighlight">\(k \equiv 2 \pmod 3\)</span>. The first coincidence is at <span class="math notranslate nohighlight">\(t = 5 + 24 = 29\)</span>, and then every 36 days: 29, 65, 101, … Check: <span class="math notranslate nohighlight">\(29 = 2\cdot 12 + 5\)</span> and <span class="math notranslate nohighlight">\(29 = 18 + 11\)</span>. ✓</p>
+</section>
+<section id="counterexamples-and-flawed-proofs">
+<h2>4.2.6 Counterexamples and flawed proofs<a class="headerlink" href="#counterexamples-and-flawed-proofs" title="Link to this heading">#</a></h2>
+<div class="admonition-where-is-the-error admonition">
+<p class="admonition-title">Where is the error?</p>
+<p>A student argues: <em>“The system <span class="math notranslate nohighlight">\(x \equiv 1 \pmod 4\)</span>, <span class="math notranslate nohighlight">\(x \equiv 3 \pmod 6\)</span> has a unique solution modulo <span class="math notranslate nohighlight">\(4\cdot 6 = 24\)</span>, by the CRT.”</em></p>
+<p><strong>What is wrong?</strong> The CRT needs <span class="math notranslate nohighlight">\(\gcd(4, 6) = 1\)</span>, but <span class="math notranslate nohighlight">\(\gcd(4, 6) = 2\)</span>. Here Theorem 4.2.2 applies instead: <span class="math notranslate nohighlight">\(1 \equiv 3 \pmod 2\)</span>, so a solution exists (<span class="math notranslate nohighlight">\(x = 9\)</span>), but it is unique only modulo <span class="math notranslate nohighlight">\(\operatorname{lcm}(4, 6) = 12\)</span>. Both <span class="math notranslate nohighlight">\(x = 9\)</span> and <span class="math notranslate nohighlight">\(x = 21\)</span> solve the system and are different modulo 24.</p>
+</div>
+<p><strong>Is it true?</strong> “If <span class="math notranslate nohighlight">\(x \equiv a \pmod m\)</span> and <span class="math notranslate nohighlight">\(x \equiv a \pmod n\)</span>, then <span class="math notranslate nohighlight">\(x \equiv a \pmod{mn}\)</span>.” False in general: take <span class="math notranslate nohighlight">\(m = n = 2\)</span> and <span class="math notranslate nohighlight">\(a = 0\)</span>; <span class="math notranslate nohighlight">\(x = 2\)</span> satisfies both congruences but <span class="math notranslate nohighlight">\(x \not\equiv 0 \pmod 4\)</span>. It is true when <span class="math notranslate nohighlight">\(\gcd(m, n) = 1\)</span>, and in general we get <span class="math notranslate nohighlight">\(x \equiv a \pmod{\operatorname{lcm}(m, n)}\)</span>.</p>
+<p><strong>Is it true?</strong> “The equation <span class="math notranslate nohighlight">\(x^2 \equiv 1 \pmod n\)</span> has exactly two solutions for every <span class="math notranslate nohighlight">\(n &gt; 2\)</span>.” False: modulo 15 it has four (<span class="math notranslate nohighlight">\(1, 4, 11, 14\)</span>), and modulo 8 it has four (<span class="math notranslate nohighlight">\(1, 3, 5, 7\)</span>).</p>
+</section>
+<section id="now-do-it-in-python">
+<h2>4.2.7 Now do it in Python<a class="headerlink" href="#now-do-it-in-python" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">crt2</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Solve x = a (mod m), x = b (mod n). Return (x, lcm) or None if inconsistent."""</span>
+    <span class="n">g</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">gcd</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span> <span class="o">%</span> <span class="n">g</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">l</span> <span class="o">=</span> <span class="n">m</span> <span class="o">//</span> <span class="n">g</span> <span class="o">*</span> <span class="n">n</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="p">(((</span><span class="n">b</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span> <span class="o">//</span> <span class="n">g</span><span class="p">)</span> <span class="o">*</span> <span class="nb">pow</span><span class="p">(</span><span class="n">m</span> <span class="o">//</span> <span class="n">g</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span> <span class="o">//</span> <span class="n">g</span><span class="p">))</span> <span class="o">%</span> <span class="p">(</span><span class="n">n</span> <span class="o">//</span> <span class="n">g</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">m</span> <span class="o">*</span> <span class="n">k</span><span class="p">)</span> <span class="o">%</span> <span class="n">l</span><span class="p">,</span> <span class="n">l</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">crt</span><span class="p">(</span><span class="n">residues</span><span class="p">,</span> <span class="n">moduli</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Solve x = a_i (mod m_i) for all i by combining two at a time."""</span>
+    <span class="n">x</span><span class="p">,</span> <span class="n">m</span> <span class="o">=</span> <span class="n">residues</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">%</span> <span class="n">moduli</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">moduli</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">residues</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span> <span class="n">moduli</span><span class="p">[</span><span class="mi">1</span><span class="p">:]):</span>
+        <span class="n">r</span> <span class="o">=</span> <span class="n">crt2</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">r</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="n">x</span><span class="p">,</span> <span class="n">m</span> <span class="o">=</span> <span class="n">r</span>
+    <span class="k">return</span> <span class="n">x</span><span class="p">,</span> <span class="n">m</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Example 4.2.1:"</span><span class="p">,</span> <span class="n">crt2</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Sun Tzu (Example 4.2.3):"</span><span class="p">,</span> <span class="n">crt</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Example 4.2.4:"</span><span class="p">,</span> <span class="n">crt</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Example 4.2.5 (job and report):"</span><span class="p">,</span> <span class="n">crt2</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">18</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"x=1 (4), x=2 (6):"</span><span class="p">,</span> <span class="n">crt2</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="s2">"| x=1 (4), x=3 (6):"</span><span class="p">,</span> <span class="n">crt2</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+
+<span class="c1"># Consequence 1: count the solutions of x^2 = 1 (mod n) for several n</span>
+<span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">15</span><span class="p">,</span> <span class="mi">21</span><span class="p">,</span> <span class="mi">105</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">60</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"x^2 = 1 (mod </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">):"</span><span class="p">,</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">if</span> <span class="n">x</span> <span class="o">*</span> <span class="n">x</span> <span class="o">%</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"solutions"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The solver reproduces the hand answers: <span class="math notranslate nohighlight">\((31, 70)\)</span>, <span class="math notranslate nohighlight">\((23, 105)\)</span>, <span class="math notranslate nohighlight">\((17, 140)\)</span> and <span class="math notranslate nohighlight">\((29, 36)\)</span>. For <span class="math notranslate nohighlight">\(x \equiv 1 \pmod 4\)</span>, <span class="math notranslate nohighlight">\(x \equiv 2 \pmod 6\)</span> it returns <code class="docutils literal notranslate"><span class="pre">None</span></code> (inconsistent), and for <span class="math notranslate nohighlight">\(x \equiv 3 \pmod 6\)</span> it returns <span class="math notranslate nohighlight">\((9, 12)\)</span>. Counting solutions of <span class="math notranslate nohighlight">\(x^2 \equiv 1\)</span>: 4 solutions modulo 15 and modulo 21, 8 modulo 105 (<span class="math notranslate nohighlight">\(= 3\cdot 5\cdot 7\)</span>, so <span class="math notranslate nohighlight">\(2\cdot 2\cdot 2\)</span>), 4 modulo 8 and modulo 16, and 8 modulo 60 (<span class="math notranslate nohighlight">\(= 4\cdot 3\cdot 5\)</span>, so <span class="math notranslate nohighlight">\(2\cdot 2\cdot 2\)</span>).</p>
+<p><strong>Testing the correspondence of Theorem 4.2.3.</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">bijection</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+    <span class="n">pairs</span> <span class="o">=</span> <span class="p">{(</span><span class="n">x</span> <span class="o">%</span> <span class="n">m</span><span class="p">,</span> <span class="n">x</span> <span class="o">%</span> <span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">m</span> <span class="o">*</span> <span class="n">n</span><span class="p">)}</span>
+    <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="n">pairs</span><span class="p">)</span> <span class="o">==</span> <span class="n">m</span> <span class="o">*</span> <span class="n">n</span>
+
+<span class="n">coprime</span> <span class="o">=</span> <span class="p">[(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">31</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">31</span><span class="p">)</span> <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">gcd</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span>
+<span class="n">other</span> <span class="o">=</span> <span class="p">[(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">31</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">31</span><span class="p">)</span> <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">gcd</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"coprime pairs with m, n &lt;= 30:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">coprime</span><span class="p">),</span> <span class="s2">"| all bijections:"</span><span class="p">,</span> <span class="nb">all</span><span class="p">(</span><span class="n">bijection</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">coprime</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"non-coprime pairs:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">other</span><span class="p">),</span> <span class="s2">"| any bijection:"</span><span class="p">,</span> <span class="nb">any</span><span class="p">(</span><span class="n">bijection</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">other</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>All the coprime pairs give a one-to-one correspondence, and none of the non-coprime pairs do, as the theorem and its necessity predict. This is a check for <span class="math notranslate nohighlight">\(m, n \le 30\)</span>, not a proof.</p>
+</section>
+<section id="data-science-connection">
+<h2>4.2.8 Data science connection<a class="headerlink" href="#data-science-connection" title="Link to this heading">#</a></h2>
+<p>Scheduled jobs (nightly refreshes, weekly reports, monthly audits) repeat with fixed periods. When two jobs write to the same resource on the same day, they collide. The simulated file <code class="docutils literal notranslate"><span class="pre">job_pairs.csv</span></code> has 400 pairs of jobs: job A runs on days <span class="math notranslate nohighlight">\(t \equiv\)</span> <code class="docutils literal notranslate"><span class="pre">offset_a</span></code> <span class="math notranslate nohighlight">\(\pmod{\texttt{period\_a}}\)</span> and job B on days <span class="math notranslate nohighlight">\(t \equiv\)</span> <code class="docutils literal notranslate"><span class="pre">offset_b</span></code> <span class="math notranslate nohighlight">\(\pmod{\texttt{period\_b}}\)</span>. Which pairs ever collide, and how long until the first collision?</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">jobs</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"../data/job_pairs.csv"</span><span class="p">)</span>
+<span class="n">res</span> <span class="o">=</span> <span class="p">[</span><span class="n">crt2</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">offset_a</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">period_a</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">offset_b</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">period_b</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">jobs</span><span class="o">.</span><span class="n">itertuples</span><span class="p">()]</span>
+<span class="n">jobs</span><span class="p">[</span><span class="s2">"collide"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">res</span><span class="p">]</span>
+<span class="n">jobs</span><span class="p">[</span><span class="s2">"first_day"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">r</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">res</span><span class="p">]</span>
+<span class="n">jobs</span><span class="p">[</span><span class="s2">"lcm"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">math</span><span class="o">.</span><span class="n">lcm</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">jobs</span><span class="o">.</span><span class="n">period_a</span><span class="p">,</span> <span class="n">jobs</span><span class="o">.</span><span class="n">period_b</span><span class="p">)]</span>
+<span class="n">jobs</span><span class="p">[</span><span class="s2">"g"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">math</span><span class="o">.</span><span class="n">gcd</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">jobs</span><span class="o">.</span><span class="n">period_a</span><span class="p">,</span> <span class="n">jobs</span><span class="o">.</span><span class="n">period_b</span><span class="p">)]</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">brute</span><span class="p">(</span><span class="n">r</span><span class="p">):</span>                              <span class="c1"># search one full cycle of length lcm</span>
+    <span class="k">return</span> <span class="nb">any</span><span class="p">(</span><span class="n">t</span> <span class="o">%</span> <span class="n">r</span><span class="o">.</span><span class="n">period_a</span> <span class="o">==</span> <span class="n">r</span><span class="o">.</span><span class="n">offset_a</span> <span class="ow">and</span> <span class="n">t</span> <span class="o">%</span> <span class="n">r</span><span class="o">.</span><span class="n">period_b</span> <span class="o">==</span> <span class="n">r</span><span class="o">.</span><span class="n">offset_b</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">lcm</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"theory agrees with brute-force search on all pairs:"</span><span class="p">,</span>
+      <span class="nb">all</span><span class="p">(</span><span class="n">brute</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="o">==</span> <span class="n">c</span> <span class="k">for</span> <span class="n">r</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">jobs</span><span class="o">.</span><span class="n">itertuples</span><span class="p">(),</span> <span class="n">jobs</span><span class="o">.</span><span class="n">collide</span><span class="p">)))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"pairs that ever collide:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">jobs</span><span class="o">.</span><span class="n">collide</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">"of"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">jobs</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"first three pairs (collide?, first day):"</span><span class="p">,</span> <span class="n">jobs</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)[[</span><span class="s2">"collide"</span><span class="p">,</span> <span class="s2">"first_day"</span><span class="p">]]</span><span class="o">.</span><span class="n">values</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"coprime periods:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">((</span><span class="n">jobs</span><span class="o">.</span><span class="n">g</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">"pairs; all collide:"</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">jobs</span><span class="p">[</span><span class="n">jobs</span><span class="o">.</span><span class="n">g</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">collide</span><span class="o">.</span><span class="n">all</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"non-coprime periods:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">((</span><span class="n">jobs</span><span class="o">.</span><span class="n">g</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">"pairs; share that collide:"</span><span class="p">,</span>
+      <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">jobs</span><span class="p">[</span><span class="n">jobs</span><span class="o">.</span><span class="n">g</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">collide</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"median first collision day:"</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">jobs</span><span class="o">.</span><span class="n">first_day</span><span class="o">.</span><span class="n">median</span><span class="p">()),</span> <span class="s2">"| longest wait:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">jobs</span><span class="o">.</span><span class="n">first_day</span><span class="o">.</span><span class="n">max</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"first collision is always before the lcm:"</span><span class="p">,</span> <span class="nb">bool</span><span class="p">((</span><span class="n">jobs</span><span class="o">.</span><span class="n">first_day</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">jobs</span><span class="o">.</span><span class="n">lcm</span><span class="p">[</span><span class="n">jobs</span><span class="o">.</span><span class="n">collide</span><span class="p">])</span><span class="o">.</span><span class="n">all</span><span class="p">()))</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">))</span>
+<span class="n">share</span> <span class="o">=</span> <span class="n">jobs</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"g"</span><span class="p">)</span><span class="o">.</span><span class="n">collide</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">bar</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">g</span><span class="p">)</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">share</span><span class="o">.</span><span class="n">index</span><span class="p">[:</span><span class="mi">12</span><span class="p">]],</span> <span class="n">share</span><span class="o">.</span><span class="n">values</span><span class="p">[:</span><span class="mi">12</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#4C72B0"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"gcd of the two periods (first 12 values)"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"share of pairs that collide"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Collision needs agreement mod the gcd"</span><span class="p">)</span>
+<span class="n">c</span> <span class="o">=</span> <span class="n">jobs</span><span class="p">[</span><span class="n">jobs</span><span class="o">.</span><span class="n">collide</span><span class="p">]</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">lcm</span><span class="p">,</span> <span class="n">c</span><span class="o">.</span><span class="n">first_day</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#C44E52"</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="n">c</span><span class="o">.</span><span class="n">lcm</span><span class="o">.</span><span class="n">max</span><span class="p">()],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">c</span><span class="o">.</span><span class="n">lcm</span><span class="o">.</span><span class="n">max</span><span class="p">()],</span> <span class="s2">"k--"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"lcm of the two periods"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"first collision day"</span><span class="p">);</span> <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"First collision is below the lcm"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span> <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"../figures/fig_4_2_crt.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">130</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><img alt="Figure 4.2" src="../_images/fig_4_2_crt.png" /></p>
+<p><em>Figure 4.2. Left: the share of job pairs that ever collide, by the gcd of their periods. Pairs with coprime periods (gcd 1) always collide; larger gcds collide less often (few pairs have a gcd above 8, so the bars there are based on very few pairs). Right: the first collision day against the lcm of the periods; every point lies below the dashed diagonal.</em></p>
+<p><strong>Reading the result.</strong> Theory and brute force agree on every pair, so the condition “offsets agree modulo <span class="math notranslate nohighlight">\(\gcd\)</span> of the periods” is exactly the test for a collision. All 252 pairs with coprime periods collide, but only 50 of the 148 pairs with a common factor do, so 302 of 400 pairs collide in all. When two jobs <em>can</em> collide, the wait is at most the lcm, which for periods up to 60 can be as large as 3,304 days (the longest wait actually observed in this file is 2,589 days). A scheduler that knows this can avoid collisions by shifting an offset, which changes the residue modulo the gcd. (The numbers here come from simulated data.)</p>
+<p><strong>Looking ahead.</strong> Lecture 4.3 studies powers modulo a prime. The CRT then lets us extend those results to composite moduli, which is how the RSA cryptosystem of Lecture 4.6 gets its speed.</p>
+</section>
+<section id="exercises">
+<h2>4.2.9 Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<section id="quick-check">
+<h3>Quick Check<a class="headerlink" href="#quick-check" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>State the hypothesis of the CRT that the moduli must satisfy.</p></li>
+<li><p>If <span class="math notranslate nohighlight">\(x \equiv 3 \pmod 4\)</span> and <span class="math notranslate nohighlight">\(x \equiv 2 \pmod 9\)</span>, in which residue class mod 36 does <span class="math notranslate nohighlight">\(x\)</span> lie? (Find one solution by trying values of the form <span class="math notranslate nohighlight">\(3 + 4k\)</span>.)</p></li>
+<li><p>How many solutions modulo 35 does the system <span class="math notranslate nohighlight">\(x \equiv 2 \pmod 5\)</span>, <span class="math notranslate nohighlight">\(x \equiv 3 \pmod 7\)</span> have?</p></li>
+<li><p>True or false: <span class="math notranslate nohighlight">\(x \equiv 1 \pmod 6\)</span> and <span class="math notranslate nohighlight">\(x \equiv 2 \pmod 9\)</span> is solvable.</p></li>
+</ol>
+</section>
+<section id="basic-practice">
+<h3>Basic Practice<a class="headerlink" href="#basic-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="5">
+<li><p>Solve <span class="math notranslate nohighlight">\(x \equiv 1 \pmod 3\)</span>, <span class="math notranslate nohighlight">\(x \equiv 4 \pmod 5\)</span>, <span class="math notranslate nohighlight">\(x \equiv 6 \pmod 7\)</span> by the formula of Theorem 4.2.1.</p></li>
+<li><p>Solve <span class="math notranslate nohighlight">\(x \equiv 2 \pmod 5\)</span>, <span class="math notranslate nohighlight">\(x \equiv 3 \pmod 8\)</span> by successive substitution.</p></li>
+<li><p>Find the smallest positive integer that leaves remainder 1 when divided by 2, 3, 4, 5, 6 and remainder 0 when divided by 7.</p></li>
+<li><p>Decide whether <span class="math notranslate nohighlight">\(x \equiv 7 \pmod{12}\)</span>, <span class="math notranslate nohighlight">\(x \equiv 13 \pmod{18}\)</span> is solvable, and solve it if so.</p></li>
+</ol>
+</section>
+<section id="intermediate-practice">
+<h3>Intermediate Practice<a class="headerlink" href="#intermediate-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="9">
+<li><p>Write the existence part of the CRT for <span class="math notranslate nohighlight">\(k = 2\)</span> as a two-column proof using <span class="math notranslate nohighlight">\(x_0 = a\,n\,n' + b\,m\,m'\)</span>, where <span class="math notranslate nohighlight">\(nn' \equiv 1 \pmod m\)</span> and <span class="math notranslate nohighlight">\(mm' \equiv 1 \pmod n\)</span>.</p></li>
+<li><p>Prove that if <span class="math notranslate nohighlight">\(m_1, \dots, m_k\)</span> are pairwise coprime and <span class="math notranslate nohighlight">\(m_i \mid n\)</span> for every <span class="math notranslate nohighlight">\(i\)</span>, then <span class="math notranslate nohighlight">\(m_1\cdots m_k \mid n\)</span>.</p></li>
+<li><p>Prove that for odd <span class="math notranslate nohighlight">\(n\)</span> with exactly <span class="math notranslate nohighlight">\(k\)</span> distinct prime factors, <span class="math notranslate nohighlight">\(x^2 \equiv 1 \pmod n\)</span> has exactly <span class="math notranslate nohighlight">\(2^k\)</span> solutions (use Consequence 1 and the fact that modulo an odd prime <span class="math notranslate nohighlight">\(p\)</span> the only solutions are <span class="math notranslate nohighlight">\(\pm 1\)</span>, which you may assume until Lecture 4.3).</p></li>
+<li><p>Prove that if <span class="math notranslate nohighlight">\(x \equiv a \pmod m\)</span> and <span class="math notranslate nohighlight">\(x \equiv a \pmod n\)</span> then <span class="math notranslate nohighlight">\(x \equiv a \pmod{\operatorname{lcm}(m, n)}\)</span>.</p></li>
+</ol>
+</section>
+<section id="conceptual-understanding">
+<h3>Conceptual Understanding<a class="headerlink" href="#conceptual-understanding" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="13">
+<li><p><strong>Valid or invalid?</strong> “Since <span class="math notranslate nohighlight">\(x \equiv 2 \pmod 4\)</span> and <span class="math notranslate nohighlight">\(x \equiv 3 \pmod 6\)</span> each have solutions, so does the system.” Find the error.</p></li>
+<li><p><strong>Counterexample or proof?</strong> “If a system of two congruences has a solution, it has exactly one solution modulo <span class="math notranslate nohighlight">\(mn\)</span>.” Decide.</p></li>
+<li><p><strong>Is it true?</strong> “If every pair of congruences in a system is consistent modulo the gcd of its two moduli, then the whole system has a solution.” Test it on <span class="math notranslate nohighlight">\(x \equiv 5 \pmod 6\)</span>, <span class="math notranslate nohighlight">\(x \equiv 1 \pmod{10}\)</span>, <span class="math notranslate nohighlight">\(x \equiv 11 \pmod{15}\)</span>, then decide.</p></li>
+<li><p><strong>Is it true?</strong> “The map <span class="math notranslate nohighlight">\(x \bmod 12 \mapsto (x \bmod 3, x \bmod 4)\)</span> is a bijection, but <span class="math notranslate nohighlight">\(x \bmod 12 \mapsto (x \bmod 2, x \bmod 6)\)</span> is also a bijection.” Check both.</p></li>
+</ol>
+</section>
+<section id="python-practice">
+<h3>Python Practice<a class="headerlink" href="#python-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="17">
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">crt</span></code> to solve the system <span class="math notranslate nohighlight">\(x \equiv 2 \pmod 3\)</span>, <span class="math notranslate nohighlight">\(x \equiv 3 \pmod 5\)</span>, <span class="math notranslate nohighlight">\(x \equiv 2 \pmod 7\)</span>, <span class="math notranslate nohighlight">\(x \equiv 10 \pmod{11}\)</span> and confirm by direct reduction.</p></li>
+<li><p>For all pairs <span class="math notranslate nohighlight">\((a, b)\)</span> with <span class="math notranslate nohighlight">\(0 \le a &lt; 12\)</span> and <span class="math notranslate nohighlight">\(0 \le b &lt; 18\)</span>, count the pairs for which <span class="math notranslate nohighlight">\(x \equiv a \pmod{12}\)</span>, <span class="math notranslate nohighlight">\(x \equiv b \pmod{18}\)</span> is solvable. Compare with the formula (the number of pairs with <span class="math notranslate nohighlight">\(a \equiv b \pmod 6\)</span>).</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">job_pairs.csv</span></code>, find the pair with the longest wait until the first collision and report its periods, offsets, and the day. Verify it by brute force.</p></li>
+<li><p>Among pairs whose periods are not coprime and that do not collide, how many would collide if job B’s offset were increased by 1? (Use <code class="docutils literal notranslate"><span class="pre">crt2</span></code>.)</p></li>
+</ol>
+</section>
+<section id="visualization-practice">
+<h3>Visualization Practice<a class="headerlink" href="#visualization-practice" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="21">
+<li><p>Draw a <span class="math notranslate nohighlight">\(12 \times 18\)</span> grid whose cell <span class="math notranslate nohighlight">\((a, b)\)</span> is shaded if <span class="math notranslate nohighlight">\(x \equiv a \pmod{12}\)</span>, <span class="math notranslate nohighlight">\(x \equiv b \pmod{18}\)</span> is solvable. Describe the pattern, and relate it to <span class="math notranslate nohighlight">\(\gcd(12, 18) = 6\)</span>.</p></li>
+</ol>
+</section>
+<section id="challenge">
+<h3>Challenge<a class="headerlink" href="#challenge" title="Link to this heading">#</a></h3>
+<ol class="arabic simple" start="22">
+<li><p>Prove that the system <span class="math notranslate nohighlight">\(x \equiv a_i \pmod{m_i}\)</span> (<span class="math notranslate nohighlight">\(i = 1, \dots, k\)</span>) is solvable if and only if <span class="math notranslate nohighlight">\(a_i \equiv a_j \pmod{\gcd(m_i, m_j)}\)</span> for all <span class="math notranslate nohighlight">\(i, j\)</span>. (Hint: the “only if” direction is easy; for “if” use induction, combining two congruences at a time, and check that the combined congruence is still pairwise consistent.)</p></li>
+<li><p>Prove that for pairwise coprime <span class="math notranslate nohighlight">\(m_1, \dots, m_k\)</span>, the number of solutions of <span class="math notranslate nohighlight">\(f(x) \equiv 0 \pmod{m_1\cdots m_k}\)</span> is the product of the numbers of solutions modulo each <span class="math notranslate nohighlight">\(m_i\)</span>.</p></li>
+</ol>
+</section>
+<section id="hints-and-solutions">
+<h3>Hints and Solutions<a class="headerlink" href="#hints-and-solutions" title="Link to this heading">#</a></h3>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Quick Check</p>
+<ol class="arabic simple">
+<li><p>The moduli are pairwise coprime.</p></li>
+<li><p><span class="math notranslate nohighlight">\(x = 11 + 36t\)</span>: check <span class="math notranslate nohighlight">\(11 = 2\cdot 4 + 3\)</span> and <span class="math notranslate nohighlight">\(11 = 9 + 2\)</span>. So <span class="math notranslate nohighlight">\(x \equiv 11 \pmod{36}\)</span>.</p></li>
+<li><p>Exactly one (35 = 5·7, coprime moduli): <span class="math notranslate nohighlight">\(x \equiv 17 \pmod{35}\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(g = \gcd(6, 9) = 3\)</span>, <span class="math notranslate nohighlight">\(1 \not\equiv 2 \pmod 3\)</span>. False: not solvable.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Basic Practice</p>
+<ol class="arabic simple" start="5">
+<li><p><span class="math notranslate nohighlight">\(M = 105\)</span>; <span class="math notranslate nohighlight">\(M_1 = 35, y_1 = 2\)</span>; <span class="math notranslate nohighlight">\(M_2 = 21, y_2 = 1\)</span>; <span class="math notranslate nohighlight">\(M_3 = 15, y_3 = 1\)</span>. <span class="math notranslate nohighlight">\(x_0 = 1\cdot 35\cdot 2 + 4\cdot 21\cdot 1 + 6\cdot 15\cdot 1 = 70 + 84 + 90 = 244 \equiv 34 \pmod{105}\)</span>. Check: <span class="math notranslate nohighlight">\(34 = 33 + 1\)</span>, <span class="math notranslate nohighlight">\(34 = 30 + 4\)</span>, <span class="math notranslate nohighlight">\(34 = 28 + 6\)</span>. ✓</p></li>
+<li><p><span class="math notranslate nohighlight">\(x = 2 + 5k\)</span>, <span class="math notranslate nohighlight">\(2 + 5k \equiv 3 \pmod 8\)</span>, <span class="math notranslate nohighlight">\(5k \equiv 1\)</span>, <span class="math notranslate nohighlight">\(k \equiv 5\)</span> (since <span class="math notranslate nohighlight">\(5\cdot 5 = 25 \equiv 1\)</span>), <span class="math notranslate nohighlight">\(x = 27 \pmod{40}\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(x \equiv 1 \pmod{60}\)</span> (the lcm of 2, 3, 4, 5, 6 is 60) and <span class="math notranslate nohighlight">\(x \equiv 0 \pmod 7\)</span>. <span class="math notranslate nohighlight">\(x = 1 + 60k \equiv 1 + 4k \pmod 7\)</span>, so <span class="math notranslate nohighlight">\(4k \equiv 6\)</span>, <span class="math notranslate nohighlight">\(k \equiv 6\cdot 2 = 12 \equiv 5\)</span> (since <span class="math notranslate nohighlight">\(4^{-1} = 2\)</span>), <span class="math notranslate nohighlight">\(x = 301\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(g = 6\)</span>, <span class="math notranslate nohighlight">\(7 \equiv 1\)</span> and <span class="math notranslate nohighlight">\(13 \equiv 1 \pmod 6\)</span>: solvable. <span class="math notranslate nohighlight">\(x = 7 + 12k\)</span>, <span class="math notranslate nohighlight">\(12k \equiv 6 \pmod{18}\)</span>, <span class="math notranslate nohighlight">\(2k \equiv 1 \pmod 3\)</span>, <span class="math notranslate nohighlight">\(k \equiv 2\)</span>, <span class="math notranslate nohighlight">\(x = 31 \pmod{36}\)</span>.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Intermediate Practice</p>
+<ol class="arabic simple" start="9">
+<li><p>Use the same eight-step pattern as the existence proof: modulo <span class="math notranslate nohighlight">\(m\)</span>, the term <span class="math notranslate nohighlight">\(b m m'\)</span> is a multiple of <span class="math notranslate nohighlight">\(m\)</span>, and <span class="math notranslate nohighlight">\(a n n' \equiv a\)</span>; modulo <span class="math notranslate nohighlight">\(n\)</span> the roles swap.</p></li>
+<li><p>Induct on <span class="math notranslate nohighlight">\(k\)</span>: if <span class="math notranslate nohighlight">\(m_1\cdots m_{k-1} \mid n\)</span> and <span class="math notranslate nohighlight">\(m_k \mid n\)</span> and <span class="math notranslate nohighlight">\(\gcd(m_1\cdots m_{k-1}, m_k) = 1\)</span>, the product divides <span class="math notranslate nohighlight">\(n\)</span> (Lecture 1).</p></li>
+<li><p>By Consequence 1 the number of solutions is the product over the prime powers of the numbers of solutions; each odd prime power gives 2 (the solutions <span class="math notranslate nohighlight">\(\pm 1\)</span>), so <span class="math notranslate nohighlight">\(2^k\)</span> in total.</p></li>
+<li><p><span class="math notranslate nohighlight">\(m \mid (x - a)\)</span> and <span class="math notranslate nohighlight">\(n \mid (x - a)\)</span> imply that <span class="math notranslate nohighlight">\(\operatorname{lcm}(m, n) \mid (x - a)\)</span>, since the lcm divides every common multiple.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions to Conceptual Understanding</p>
+<ol class="arabic simple" start="13">
+<li><p>Solvability of each congruence alone says nothing about consistency. The pair has <span class="math notranslate nohighlight">\(g = 2\)</span> and <span class="math notranslate nohighlight">\(2 \not\equiv 3 \pmod 2\)</span>, so there is no solution.</p></li>
+<li><p>False. For <span class="math notranslate nohighlight">\(m = 4\)</span>, <span class="math notranslate nohighlight">\(n = 6\)</span> the system <span class="math notranslate nohighlight">\(x \equiv 1 \pmod 4\)</span>, <span class="math notranslate nohighlight">\(x \equiv 1 \pmod 6\)</span> has solutions <span class="math notranslate nohighlight">\(x = 1\)</span> and <span class="math notranslate nohighlight">\(x = 13\)</span>, which are different modulo <span class="math notranslate nohighlight">\(mn = 24\)</span>; the solution is unique only modulo <span class="math notranslate nohighlight">\(\operatorname{lcm}(4, 6) = 12\)</span>.</p></li>
+<li><p>True (this is Exercise 22). In the example, the three pairs are consistent (modulo 2, 3, and 5 the residues agree), and the solution is <span class="math notranslate nohighlight">\(x \equiv 11 \pmod{30}\)</span>; check <span class="math notranslate nohighlight">\(11 = 6 + 5 = 10 + 1 = 11\)</span>.</p></li>
+<li><p>Mod 12 with <span class="math notranslate nohighlight">\((x \bmod 3, x \bmod 4)\)</span>: yes (3 and 4 are coprime). With <span class="math notranslate nohighlight">\((x \bmod 2, x \bmod 6)\)</span>: no, because <span class="math notranslate nohighlight">\(x \bmod 6\)</span> already determines <span class="math notranslate nohighlight">\(x \bmod 2\)</span>, so there are only 6 distinct pairs.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Hints for Python, Visualization, and Challenge problems</p>
+<p><strong>17.</strong> Combine the first three to get <span class="math notranslate nohighlight">\(x \equiv 23 \pmod{105}\)</span>, then solve <span class="math notranslate nohighlight">\(23 + 105k \equiv 10 \pmod{11}\)</span>. The answer is <span class="math notranslate nohighlight">\(x \equiv 758 \pmod{1155}\)</span>; verify with <code class="docutils literal notranslate"><span class="pre">all(758</span> <span class="pre">%</span> <span class="pre">m</span> <span class="pre">==</span> <span class="pre">a</span> <span class="pre">for</span> <span class="pre">a,</span> <span class="pre">m</span> <span class="pre">in</span> <span class="pre">zip([2,</span> <span class="pre">3,</span> <span class="pre">2,</span> <span class="pre">10],</span> <span class="pre">[3,</span> <span class="pre">5,</span> <span class="pre">7,</span> <span class="pre">11]))</span></code>.</p>
+<p><strong>18.</strong> For each <span class="math notranslate nohighlight">\((a, b)\)</span> call <code class="docutils literal notranslate"><span class="pre">crt2(a,</span> <span class="pre">12,</span> <span class="pre">b,</span> <span class="pre">18)</span></code> and count the non-<code class="docutils literal notranslate"><span class="pre">None</span></code> results; the formula count is <span class="math notranslate nohighlight">\(12\cdot 18/6 = 36\)</span>.</p>
+<p><strong>19.</strong> Sort <code class="docutils literal notranslate"><span class="pre">jobs</span></code> by <code class="docutils literal notranslate"><span class="pre">first_day</span></code> and take the largest.</p>
+<p><strong>20.</strong> Filter <code class="docutils literal notranslate"><span class="pre">g</span> <span class="pre">&gt;</span> <span class="pre">1</span></code> and <code class="docutils literal notranslate"><span class="pre">~collide</span></code>, call <code class="docutils literal notranslate"><span class="pre">crt2(r.offset_a,</span> <span class="pre">r.period_a,</span> <span class="pre">(r.offset_b</span> <span class="pre">+</span> <span class="pre">1)</span> <span class="pre">%</span> <span class="pre">r.period_b,</span> <span class="pre">r.period_b)</span></code>, and count the non-<code class="docutils literal notranslate"><span class="pre">None</span></code> results.</p>
+<p><strong>21.</strong> Cell <span class="math notranslate nohighlight">\((a, b)\)</span> is shaded exactly when <span class="math notranslate nohighlight">\(a \equiv b \pmod 6\)</span>: a periodic stripe pattern with 36 shaded cells out of 216.</p>
+<p><strong>22.</strong> Combine the first two congruences by Theorem 4.2.2 into one modulo <span class="math notranslate nohighlight">\(\operatorname{lcm}(m_1, m_2)\)</span>; check that the result is still consistent with each remaining congruence modulo gcds (a prime-by-prime argument works) and continue.</p>
+<p><strong>23.</strong> Combine the correspondence of Theorem 4.2.3 with induction on <span class="math notranslate nohighlight">\(k\)</span>.</p>
+</div>
+</section>
+</section>
+<section id="summary">
+<h2>4.2.10 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>The CRT says that congruences to pairwise coprime moduli can be solved simultaneously, with a solution unique modulo the product <span class="math notranslate nohighlight">\(M\)</span>; the solution is built from <span class="math notranslate nohighlight">\(M_i = M/m_i\)</span> and the inverses <span class="math notranslate nohighlight">\(y_i\)</span> of <span class="math notranslate nohighlight">\(M_i\)</span> modulo <span class="math notranslate nohighlight">\(m_i\)</span>. For non-coprime moduli, the system is solvable exactly when the congruences agree modulo the gcd, and the solution is unique modulo the lcm. The correspondence <span class="math notranslate nohighlight">\(x \bmod mn \leftrightarrow (x \bmod m, x \bmod n)\)</span> lets us count solutions of congruences modulo composite numbers by multiplying the counts for the pieces, and it re-proves that <span class="math notranslate nohighlight">\(\varphi\)</span> is multiplicative. In the simulated scheduling data, all 252 pairs with coprime periods collide, while only 50 of the 148 pairs with a common factor do.</p>
+<div class="note admonition">
+<p class="admonition-title">Say it out loud</p>
+<p>In 60 seconds, explain to a classmate why two jobs with periods 12 and 18 cannot collide if one runs on days <span class="math notranslate nohighlight">\(\equiv 0 \pmod{12}\)</span> and the other on days <span class="math notranslate nohighlight">\(\equiv 1 \pmod{18}\)</span>, but can if the second runs on days <span class="math notranslate nohighlight">\(\equiv 6 \pmod{18}\)</span>. Use the word “gcd”.</p>
+</div>
+<p><em>Parallel reading:</em> Burton, <em>Elementary Number Theory</em>, Chapter 4 (the section on linear congruences and the Chinese Remainder Theorem); Rosen, <em>Elementary Number Theory and Its Applications</em>, Section 3.3 (The Chinese Remainder Theorem) and Section 3.4 (Systems of Linear Congruences).</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch04"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="01-linear-recurrences.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">4.1 Congruences and Solving Linear Recurrences</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="03-fermats-little-theorem.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">4.3 Fermat’s Little Theorem</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#two-congruences">4.2.1 Two congruences</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">4.2.2 The Chinese Remainder Theorem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#moduli-that-are-not-coprime">4.2.3 Moduli that are not coprime</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#consequences-splitting-a-modulus">4.2.4 Consequences: splitting a modulus</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#do-it-by-hand">4.2.5 Do it by hand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counterexamples-and-flawed-proofs">4.2.6 Counterexamples and flawed proofs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#now-do-it-in-python">4.2.7 Now do it in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-science-connection">4.2.8 Data science connection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">4.2.9 Exercises</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-check">Quick Check</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-practice">Basic Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#intermediate-practice">Intermediate Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptual-understanding">Conceptual Understanding</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-practice">Python Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization-practice">Visualization Practice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#challenge">Challenge</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hints-and-solutions">Hints and Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">4.2.10 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Azubuike Okorie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
