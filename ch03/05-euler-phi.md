@@ -80,7 +80,9 @@ Altogether there are $\varphi(m)\cdot\varphi(n)$ numbers in $1, \dots, mn$ copri
 
 ```{admonition} Theorem 3.5.4 (Product formula)
 If $n = p_1^{e_1}\cdots p_r^{e_r}$, then
+
 $$\varphi(n) = \prod_{i=1}^r p_i^{e_i - 1}(p_i - 1) = n\prod_{i=1}^{r}\left(1 - \frac{1}{p_i}\right).$$
+
 ```
 
 *Proof.* By multiplicativity (Theorem 3.2.2) and Theorem 3.5.2, $\varphi(n) = \prod \varphi(p_i^{e_i}) = \prod p_i^{e_i}\left(1 - \tfrac1{p_i}\right) = n\prod (1 - 1/p_i)$. $\blacksquare$
@@ -115,7 +117,9 @@ For $n = 12$: $\varphi(1) + \varphi(2) + \varphi(3) + \varphi(4) + \varphi(6) + 
 ## 3.5.5 Do it by hand
 
 **Example 3.5.2.** Compute $\varphi(360)$. Since $360 = 2^3\cdot 3^2\cdot 5$,
+
 $$\varphi(360) = 2^2\cdot 1\cdot 3\cdot 2\cdot 4 = 4\cdot 6\cdot 4 = 96,$$
+
 or $360\cdot\tfrac12\cdot\tfrac23\cdot\tfrac45 = 96$.
 
 **Example 3.5.3.** Compute $\varphi(1000) = \varphi(2^3)\varphi(5^3) = 4\cdot 100 = 400$.

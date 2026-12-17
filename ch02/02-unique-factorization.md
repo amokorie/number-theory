@@ -75,7 +75,9 @@ Let $n = \prod_p p^{\alpha_p}$ and let $d$ be a positive integer. Then $d \mid n
 
 ```{admonition} Theorem 2.2.3 (gcd and lcm by exponents)
 Let $a = \prod p^{\alpha_p}$ and $b = \prod p^{\beta_p}$. Then
+
 $$\gcd(a, b) = \prod_p p^{\min(\alpha_p, \beta_p)}, \qquad \operatorname{lcm}(a, b) = \prod_p p^{\max(\alpha_p, \beta_p)}.$$
+
 Consequently $\gcd(a, b)\cdot\operatorname{lcm}(a, b) = ab$.
 ```
 
@@ -87,7 +89,9 @@ This gives a second proof of $\gcd(a,b)\operatorname{lcm}(a,b) = ab$ (Lecture 1.
 
 ```{admonition} Theorem 2.2.4 (Number of divisors)
 If $n = p_1^{e_1}\cdots p_r^{e_r}$, then the number of positive divisors of $n$ is
+
 $$\tau(n) = (e_1 + 1)(e_2 + 1)\cdots(e_r + 1).$$
+
 Moreover, $\tau(n)$ is odd if and only if $n$ is a perfect square.
 ```
 

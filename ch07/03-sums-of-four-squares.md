@@ -38,23 +38,29 @@ We begin with a complex-number version, because its proof is a short calculation
 
 ```{admonition} Lemma 7.3.1 (Euler's four-square identity)
 For complex numbers $\alpha, \beta, \gamma, \delta$:
+
 $$\bigl(|\alpha|^2 + |\beta|^2\bigr)\bigl(|\gamma|^2 + |\delta|^2\bigr) = |\alpha\gamma - \beta\bar\delta|^2 + |\alpha\delta + \beta\bar\gamma|^2.$$
+
 Consequently, for integers $a, b, c, d, x, y, z, w$:
+
 $$(a^2 + b^2 + c^2 + d^2)(x^2 + y^2 + z^2 + w^2) = A^2 + B^2 + C^2 + D^2,$$
+
 where
+
 $$\begin{aligned} A &= ax - by - cz - dw, & B &= ay + bx + cw - dz,\\ C &= az - bw + cx + dy, & D &= aw + bz + dx - cy.\end{aligned}$$
+
 ```
 
 *Two-column proof of the complex identity.*
 
 | Step | Statement | Reason |
 |---|---|---|
-| 1 | $|u - v|^2 = |u|^2 + |v|^2 - 2\operatorname{Re}(u\bar v)$ and $|u + v|^2 = |u|^2 + |v|^2 + 2\operatorname{Re}(u\bar v)$ | Expand $|u \pm v|^2 = (u \pm v)(\bar u \pm \bar v)$ |
-| 2 | Take $u_1 = \alpha\gamma$, $v_1 = \beta\bar\delta$. Then $|u_1|^2 = |\alpha|^2|\gamma|^2$, $|v_1|^2 = |\beta|^2|\delta|^2$, and $u_1\bar v_1 = \alpha\gamma\bar\beta\delta$ | $|zw| = |z||w|$, $|\bar z| = |z|$, $\bar{\bar\delta} = \delta$ |
-| 3 | Take $u_2 = \alpha\delta$, $v_2 = \beta\bar\gamma$. Then $|u_2|^2 = |\alpha|^2|\delta|^2$, $|v_2|^2 = |\beta|^2|\gamma|^2$, and $u_2\bar v_2 = \alpha\delta\bar\beta\gamma$ | Same |
+| 1 | $\vert u - v\vert ^2 = \vert u\vert ^2 + \vert v\vert ^2 - 2\operatorname{Re}(u\bar v)$ and $\vert u + v\vert ^2 = \vert u\vert ^2 + \vert v\vert ^2 + 2\operatorname{Re}(u\bar v)$ | Expand $\vert u \pm v\vert ^2 = (u \pm v)(\bar u \pm \bar v)$ |
+| 2 | Take $u_1 = \alpha\gamma$, $v_1 = \beta\bar\delta$. Then $\vert u_1\vert ^2 = \vert \alpha\vert ^2\vert \gamma\vert ^2$, $\vert v_1\vert ^2 = \vert \beta\vert ^2\vert \delta\vert ^2$, and $u_1\bar v_1 = \alpha\gamma\bar\beta\delta$ | $\vert zw\vert  = \vert z\vert \vert w\vert $, $\vert \bar z\vert  = \vert z\vert $, $\bar{\bar\delta} = \delta$ |
+| 3 | Take $u_2 = \alpha\delta$, $v_2 = \beta\bar\gamma$. Then $\vert u_2\vert ^2 = \vert \alpha\vert ^2\vert \delta\vert ^2$, $\vert v_2\vert ^2 = \vert \beta\vert ^2\vert \gamma\vert ^2$, and $u_2\bar v_2 = \alpha\delta\bar\beta\gamma$ | Same |
 | 4 | $u_1\bar v_1 = u_2\bar v_2$ | Multiplication of complex numbers is commutative |
-| 5 | Adding $|u_1 - v_1|^2 + |u_2 + v_2|^2$, the terms $-2\operatorname{Re}(u_1\bar v_1)$ and $+2\operatorname{Re}(u_2\bar v_2)$ cancel | Steps 1 and 4 |
-| 6 | The sum is $|\alpha|^2|\gamma|^2 + |\beta|^2|\delta|^2 + |\alpha|^2|\delta|^2 + |\beta|^2|\gamma|^2 = (|\alpha|^2 + |\beta|^2)(|\gamma|^2 + |\delta|^2)$ | Steps 2, 3, 5; factor |
+| 5 | Adding $\vert u_1 - v_1\vert ^2 + \vert u_2 + v_2\vert ^2$, the terms $-2\operatorname{Re}(u_1\bar v_1)$ and $+2\operatorname{Re}(u_2\bar v_2)$ cancel | Steps 1 and 4 |
+| 6 | The sum is $\vert \alpha\vert ^2\vert \gamma\vert ^2 + \vert \beta\vert ^2\vert \delta\vert ^2 + \vert \alpha\vert ^2\vert \delta\vert ^2 + \vert \beta\vert ^2\vert \gamma\vert ^2 = (\vert \alpha\vert ^2 + \vert \beta\vert ^2)(\vert \gamma\vert ^2 + \vert \delta\vert ^2)$ | Steps 2, 3, 5; factor |
 
 *The integer version.* Put $\alpha = a + bi$, $\beta = c + di$, $\gamma = x + yi$, $\delta = z + wi$. Then $\alpha\gamma - \beta\bar\delta = (ax - by - cz - dw) + (ay + bx + cw - dz)i$ and $\alpha\delta + \beta\bar\gamma = (az - bw + cx + dy) + (aw + bz + dx - cy)i$. Taking squared absolute values gives the stated identity. $\blacksquare$ (Section 7.3.6 also checks the identity on random integers.)
 
@@ -70,7 +76,7 @@ Let $p$ be an odd prime. Then there are integers $x, y$ with $0 \le x, y \le \fr
 
 | Step | Statement | Reason |
 |---|---|---|
-| 1 | The $h + 1$ numbers $x^2$, $0 \le x \le h$, are pairwise incongruent modulo $p$ | If $x^2 \equiv x'^2$ with $x \ne x'$, then $p \mid (x - x')(x + x')$; but $0 < |x - x'| < p$ and $0 < x + x' \le 2h < p$ |
+| 1 | The $h + 1$ numbers $x^2$, $0 \le x \le h$, are pairwise incongruent modulo $p$ | If $x^2 \equiv x'^2$ with $x \ne x'$, then $p \mid (x - x')(x + x')$; but $0 < \vert x - x'\vert  < p$ and $0 < x + x' \le 2h < p$ |
 | 2 | The $h + 1$ numbers $-1 - y^2$, $0 \le y \le h$, are pairwise incongruent modulo $p$ | Same argument applied to $y^2$ |
 | 3 | The two lists together have $2(h + 1) = p + 1 > p$ numbers, so two of them are congruent modulo $p$ | Pigeonhole (only $p$ residue classes) |
 | 4 | Two numbers from the same list are never congruent, so some $x^2 \equiv -1 - y^2 \pmod p$, i.e., $p \mid x^2 + y^2 + 1$ | Steps 1 to 3 |

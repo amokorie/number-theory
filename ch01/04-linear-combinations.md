@@ -44,7 +44,9 @@ Try $a = 6$ and $b = 15$. Taking $x = 1, y = 0$ gives 6. Taking $x = -2, y = 1$ 
 
 ```{admonition} Theorem 1.4.1 (Bézout's Identity)
 Let $a$ and $b$ be integers, not both zero, and let $d = \gcd(a, b)$. Then there exist integers $x$ and $y$ with
+
 $$ax + by = d.$$
+
 Moreover, $d$ is the **smallest positive integer** that can be written in the form $ax + by$.
 ```
 
@@ -65,6 +67,7 @@ Moreover, $d$ is the **smallest positive integer** that can be written in the fo
 | 11 | $e = d$, so $ax + by = d$ | Steps 8 and 10 $\blacksquare$ |
 
 Notice what the proof says about *all* combinations: since $d$ divides $a$ and $b$, every combination $au + bv$ is a multiple of $d$. And conversely, every multiple $kd$ is a combination, namely $a(kx) + b(ky)$. So:
+
 $$\{\,au + bv : u, v \in \mathbb{Z}\,\} = \{\text{all multiples of } \gcd(a,b)\}.$$
 
 ## 1.4.3 Do it by hand: running Euclid backwards
@@ -74,6 +77,7 @@ The proof shows that $x$ and $y$ exist but does not say how to find them. For th
 **Example 1.4.1.** Write $\gcd(240, 46)$ as $240x + 46y$.
 
 *Forward pass* (Euclid's Algorithm):
+
 $$
 \begin{aligned}
 240 &= 5\cdot 46 + 10\\
@@ -83,9 +87,11 @@ $$
 4 &= 2\cdot 2 + 0
 \end{aligned}
 $$
+
 So $\gcd(240, 46) = 2$.
 
 *Backward pass.* Solve each equation for its remainder and substitute, always keeping the two *original* numbers 240 and 46 as the unknown "building blocks":
+
 $$
 \begin{aligned}
 2 &= 6 - 1\cdot 4\\
@@ -94,6 +100,7 @@ $$
 &= 2\cdot 46 - 9(240 - 5\cdot 46) = 47\cdot 46 - 9\cdot 240.
 \end{aligned}
 $$
+
 So $2 = 240\cdot(-9) + 46\cdot 47$. *Check:* $-2160 + 2162 = 2$. ✓
 
 **Example 1.4.2.** Write $\gcd(35, 18)$ as $35x + 18y$. Euclid: $35 = 1\cdot 18 + 17$, $18 = 1\cdot 17 + 1$, so the gcd is 1. Back: $1 = 18 - 17 = 18 - (35 - 18) = 2\cdot 18 - 35$. So $1 = 35\cdot(-1) + 18\cdot 2$.
@@ -185,13 +192,17 @@ Let $a, b, c$ be integers with $a, b$ not both zero, and let $d = \gcd(a, b)$.
 
 1. The equation $ax + by = c$ has an integer solution if and only if $d \mid c$.
 2. If $(x_0, y_0)$ is one solution, then **all** integer solutions are
+
 $$x = x_0 + \frac{b}{d}\,t, \qquad y = y_0 - \frac{a}{d}\,t, \qquad t \in \mathbb{Z}.$$
+
 ```
 
 *Proof of (1).* If $ax + by = c$ has a solution, then $d$ divides $a$ and $b$, so $d \mid ax + by = c$. Conversely, if $c = dk$, take $x_1, y_1$ with $ax_1 + by_1 = d$ (Theorem 1.4.1). Then $a(kx_1) + b(ky_1) = dk = c$.
 
 *Proof of (2).* Each pair in the formula is a solution: $a(x_0 + \tfrac bd t) + b(y_0 - \tfrac ad t) = ax_0 + by_0 + \tfrac{ab}{d}t - \tfrac{ab}{d}t = c$. Conversely, let $(x, y)$ be any solution. Subtracting $ax_0 + by_0 = c$ gives $a(x - x_0) = -b(y - y_0)$. Divide by $d$:
+
 $$\tfrac{a}{d}(x - x_0) = -\tfrac{b}{d}(y - y_0).$$
+
 Here $\gcd(\tfrac ad, \tfrac bd) = 1$ (shown in the proof of Theorem 1.4.5). So $\tfrac{b}{d}$ divides $\tfrac{a}{d}(x - x_0)$ and is relatively prime to $\tfrac ad$; by Euclid's Lemma, $\tfrac bd \mid (x - x_0)$. Write $x - x_0 = \tfrac bd t$. Substituting back gives $y - y_0 = -\tfrac ad t$. $\blacksquare$
 
 **Example 1.4.3.** Solve $18x + 30y = 96$.

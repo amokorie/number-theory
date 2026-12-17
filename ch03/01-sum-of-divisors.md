@@ -46,7 +46,9 @@ We have already met some: $\tau(n)$ = the number of positive divisors of $n$, an
 
 ```{admonition} Definition 3.1.2 (The functions $\tau$ and $\sigma$)
 For a positive integer $n$,
+
 $$\tau(n) = \sum_{d \mid n} 1, \qquad \sigma(n) = \sum_{d \mid n} d,$$
+
 where the sums run over all positive divisors $d$ of $n$.
 ```
 
@@ -60,14 +62,18 @@ Listing divisors works for 12 and is hopeless for $10^{12}$. The factorization g
 
 ```{admonition} Theorem 3.1.3 (Prime powers)
 For a prime $p$ and $e \ge 1$, the divisors of $p^e$ are $1, p, p^2, \dots, p^e$, so
+
 $$\sigma(p^e) = 1 + p + p^2 + \cdots + p^e = \frac{p^{e+1} - 1}{p - 1}.$$
+
 ```
 
 *Proof.* By Theorem 2.2.2 the divisors of $p^e$ are exactly the numbers $p^k$ with $0 \le k \le e$. The sum is a geometric series; multiplying it by $p - 1$ gives a telescoping sum $(p-1)(1 + p + \cdots + p^e) = p^{e+1} - 1$. $\blacksquare$
 
 ```{admonition} Theorem 3.1.4 (The formula for $\sigma$)
 If $n = p_1^{e_1} p_2^{e_2}\cdots p_r^{e_r}$ is the prime factorization, then
+
 $$\sigma(n) = \prod_{i=1}^{r} \left(1 + p_i + p_i^2 + \cdots + p_i^{e_i}\right) = \prod_{i=1}^{r} \frac{p_i^{e_i + 1} - 1}{p_i - 1}.$$
+
 ```
 
 *Proof.* Expand the product on the right. Each term of the expansion is obtained by choosing one power $p_i^{k_i}$ with $0 \le k_i \le e_i$ from each factor and multiplying: $p_1^{k_1}\cdots p_r^{k_r}$. By Theorem 2.2.2 these are exactly the divisors of $n$, and by uniqueness of factorization (Theorem 2.2.1) different choices give different divisors. So the expansion is the sum of all divisors of $n$, each appearing once. $\blacksquare$

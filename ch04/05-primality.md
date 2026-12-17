@@ -57,12 +57,16 @@ For a composite modulus the proof breaks at Step 4: $15 \mid (x - 1)(x + 1)$ doe
 ## 4.5.2 The Miller–Rabin test
 
 Let $n$ be odd and write $n - 1 = 2^s d$ with $d$ odd and $s \ge 1$. For a base $a$ with $1 < a < n - 1$ consider the chain
+
 $$a^d,\quad a^{2d},\quad a^{4d},\quad \dots,\quad a^{2^{s-1}d},\quad a^{2^s d} = a^{n-1} \pmod n.$$
+
 Each term is the square of the previous one.
 
 ```{admonition} Definition 4.5.2 (Strong probable prime)
 $n$ is a **strong probable prime to base $a$** if
+
 $$a^d \equiv 1 \pmod n \quad\text{or}\quad a^{2^r d} \equiv -1 \pmod n \ \text{ for some } r \text{ with } 0 \le r \le s - 1.$$
+
 A *composite* number that satisfies this is a **strong pseudoprime to base $a$** (also called a *strong liar*). A base $a$ for which $n$ fails the condition is a **witness** to the compositeness of $n$.
 ```
 
@@ -95,7 +99,9 @@ If $n$ is an odd composite number, then at most one quarter of the bases $a$ wit
 ```
 
 We do not prove this theorem here. It was proved independently by Rabin (*Journal of Number Theory* 12 (1980), 128–138) and Monier (*Theoretical Computer Science* 12 (1980), 97–108). Its consequence is that if you test $k$ **independently chosen random bases** and $n$ passes all of them, then
+
 $$\Pr(n \text{ is composite}) \ \text{(for a composite } n\text{, passing all } k \text{ tests)}\ \le\ 4^{-k}.$$
+
 Precisely: the probability that a *fixed composite* number survives $k$ random bases is at most $4^{-k}$. For $k = 20$ this is below $10^{-12}$.
 
 **There is no Miller–Rabin analogue of Carmichael numbers.** Because of Theorem 4.5.4, no composite is a strong pseudoprime to every base. The strong test therefore fixes exactly the failure that Lecture 4.3 found in the Fermat test.

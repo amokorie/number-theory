@@ -101,7 +101,9 @@ Let $p$ be an odd prime, $a$ an **odd** integer with $p \nmid a$, and $T(a, p) =
 
 ```{admonition} Theorem 5.4.4 (Law of quadratic reciprocity)
 Let $p$ and $q$ be distinct odd primes. Then
+
 $$\left(\frac{p}{q}\right)\left(\frac{q}{p}\right) = (-1)^{\frac{p-1}{2}\cdot\frac{q-1}{2}}.$$
+
 Equivalently: if $p \equiv 1 \pmod 4$ or $q \equiv 1 \pmod 4$, then $\left(\tfrac{p}{q}\right) = \left(\tfrac{q}{p}\right)$; if $p \equiv q \equiv 3 \pmod 4$, then $\left(\tfrac{p}{q}\right) = -\left(\tfrac{q}{p}\right)$.
 ```
 
@@ -130,7 +132,9 @@ To compute $\left(\tfrac{a}{p}\right)$ with the law above we would have to facto
 
 ```{admonition} Definition 5.4.5 (Jacobi symbol)
 Let $n$ be an odd positive integer with prime factorization $n = p_1^{e_1}\cdots p_r^{e_r}$. For any integer $a$,
+
 $$\left(\frac{a}{n}\right) = \prod_{i=1}^r\left(\frac{a}{p_i}\right)^{e_i},$$
+
 a product of Legendre symbols. For $n = 1$ the value is $1$.
 ```
 

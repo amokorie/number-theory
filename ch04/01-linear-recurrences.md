@@ -125,12 +125,16 @@ Let $g = \gcd(a, m)$. The congruence $ax \equiv b \pmod m$ has a solution if and
 ## 4.1.3 Linear recurrences modulo $m$
 
 A **linear recurrence modulo $m$** builds a sequence by repeating one rule on residues:
+
 $$x_{k+1} \equiv a\,x_k + c \pmod m,\qquad x_0 \text{ given}.$$
+
 Here $a$ is the multiplier and $c$ the increment. If $c = 0$ the recurrence is *multiplicative*; if $a = 1$ it is a *stride* (add $c$ each time).
 
 ```{admonition} Theorem 4.1.5 (Closed form)
 If $x_{k+1} \equiv a x_k + c \pmod m$, then for all $k \ge 0$,
+
 $$x_k \equiv a^k x_0 + c\,(1 + a + a^2 + \cdots + a^{k-1}) \pmod m.$$
+
 ```
 
 *Two-column proof (induction on $k$).*

@@ -39,7 +39,9 @@ Lecture 3.5 gave us the identity $\sum_{d \mid n}\varphi(d) = n$: if you *sum* $
 
 ```{admonition} Definition 3.6.1 (Möbius function)
 $\mu(1) = 1$. For $n > 1$ with prime factorization $n = p_1^{e_1}\cdots p_k^{e_k}$:
+
 $$\mu(n) = \begin{cases} 0 & \text{if some } e_i \ge 2 \ (n \text{ is not squarefree}),\\ (-1)^k & \text{if all } e_i = 1 \ (n \text{ is a product of } k \text{ distinct primes}).\end{cases}$$
+
 ```
 
 The first values are $\mu(1), \dots, \mu(10) = 1, -1, -1, 0, -1, 1, -1, 0, 0, 1$. For example $\mu(6) = (-1)^2 = 1$, $\mu(30) = (-1)^3 = -1$, and $\mu(12) = 0$ because $12 = 2^2\cdot 3$ is divisible by the square 4.
@@ -50,11 +52,15 @@ The function $\mu$ is multiplicative: if $\gcd(m, n) = 1$, then $mn$ is squarefr
 
 ```{admonition} Theorem 3.6.2
 For every positive integer $n$,
+
 $$\sum_{d \mid n}\mu(d) = \begin{cases} 1 & n = 1,\\ 0 & n > 1.\end{cases}$$
+
 ```
 
 *Proof.* Let $F(n) = \sum_{d \mid n}\mu(d)$. Since $\mu$ is multiplicative, $F$ is multiplicative by Theorem 3.2.4. So it is enough to compute $F$ on prime powers. For $e \ge 1$,
+
 $$F(p^e) = \mu(1) + \mu(p) + \mu(p^2) + \cdots + \mu(p^e) = 1 - 1 + 0 + \cdots + 0 = 0.$$
+
 Hence $F(n) = 0$ whenever $n > 1$ (some prime power divides $n$, and $F$ is a product of its values on the prime powers), and $F(1) = \mu(1) = 1$. $\blacksquare$
 
 **Example 3.6.1.** For $n = 12$ the divisors are $1, 2, 3, 4, 6, 12$ with $\mu$-values $1, -1, -1, 0, 1, 0$, which add to 0. For $n = 30$: the eight divisors have values $1, -1, -1, -1, 1, 1, 1, -1$ (for $d = 1, 2, 3, 5, 6, 10, 15, 30$), which also add to 0.
@@ -63,7 +69,9 @@ Hence $F(n) = 0$ whenever $n > 1$ (some prime power divides $n$, and $F$ is a pr
 
 ```{admonition} Theorem 3.6.3 (Möbius inversion formula)
 Let $f$ and $g$ be numerical functions. Then
+
 $$g(n) = \sum_{d \mid n} f(d)\ \text{ for all } n \quad\Longleftrightarrow\quad f(n) = \sum_{d \mid n}\mu(d)\,g\!\left(\frac nd\right)\ \text{ for all } n.$$
+
 ```
 
 *Two-column proof ($\Rightarrow$).* Assume $g(n) = \sum_{e \mid n} f(e)$ for all $n$. Prove $f(n) = \sum_{d \mid n}\mu(d)g(n/d)$.
@@ -76,19 +84,25 @@ $$g(n) = \sum_{d \mid n} f(d)\ \text{ for all } n \quad\Longleftrightarrow\quad 
 | 4 | Only $e = n$ survives, so the total is $f(n)$ | Steps 2, 3 $\blacksquare$ |
 
 *Proof ($\Leftarrow$).* Suppose $f(n) = \sum_{e \mid n}\mu(e)g(n/e)$. Then
+
 $$\sum_{d \mid n} f(d) = \sum_{d \mid n}\sum_{e \mid d}\mu(e)\,g(d/e) = \sum_{j \mid n} g(j)\sum_{e \mid n/j}\mu(e),$$
+
 where we regrouped the pairs $(e, d)$ by $j = d/e$. Again the inner sum is 1 only for $j = n$, so the total is $g(n)$. $\blacksquare$
 
 **Example 3.6.2 ($\sigma$ inverted).** Since $\sigma(n) = \sum_{d\mid n} d$, inversion gives $n = \sum_{d \mid n}\mu(d)\sigma(n/d)$. For $n = 6$: $\sigma(6) - \sigma(3) - \sigma(2) + \sigma(1) = 12 - 4 - 3 + 1 = 6$.
 
 ```{admonition} Theorem 3.6.5 (Counting coprime integers)
 For positive integers $N$ and $m$, the number of integers $k$ with $1 \le k \le N$ and $\gcd(k, m) = 1$ is
+
 $$\sum_{d \mid m}\mu(d)\left\lfloor \frac Nd \right\rfloor.$$
+
 Similarly, the number of pairs $(x, y)$ with $1 \le x, y \le K$ and $\gcd(x, y) = 1$ is $\displaystyle\sum_{d = 1}^{K}\mu(d)\left\lfloor\frac Kd\right\rfloor^2$.
 ```
 
 *Proof.* By Theorem 3.6.2 applied to $n = \gcd(k, m)$, the quantity $\sum_{d \mid \gcd(k, m)}\mu(d)$ equals 1 if $\gcd(k, m) = 1$ and 0 otherwise. Adding over $k = 1, \dots, N$:
+
 $$\#\{k \le N: \gcd(k, m) = 1\} = \sum_{k=1}^{N}\ \sum_{d \mid k,\ d \mid m}\mu(d) = \sum_{d \mid m}\mu(d)\,\#\{k \le N: d \mid k\} = \sum_{d \mid m}\mu(d)\Big\lfloor\frac Nd\Big\rfloor.$$
+
 For pairs, use $\gcd(x, y)$ in place of $\gcd(k, m)$: the number of pairs with $d \mid x$ and $d \mid y$ is $\lfloor K/d\rfloor^2$. $\blacksquare$
 
 This is *inclusion–exclusion*: start with $N$ integers, subtract those divisible by each prime of $m$, add back those divisible by two primes, and so on.
@@ -100,7 +114,9 @@ This is *inclusion–exclusion*: start with $N$ integers, subtract those divisib
 **Example 3.6.3.** Use Corollary 3.6.4 to compute $\varphi(12)$. Divisors with $\mu(d) \ne 0$: $1, 2, 3, 6$. So $\varphi(12) = 12 - 6 - 4 + 2 = 4$.
 
 **Example 3.6.4.** How many integers from 1 to 100 are coprime to 30? The squarefree divisors of 30 are $1, 2, 3, 5, 6, 10, 15, 30$ with $\mu = 1, -1, -1, -1, 1, 1, 1, -1$:
+
 $$100 - 50 - 33 - 20 + 16 + 10 + 6 - 3 = 26.$$
+
 Check: in each block of 30 consecutive integers there are $\varphi(30) = 8$ coprime ones; three blocks (1 to 90) give 24, and 91 and 97 add 2 more.
 
 **Example 3.6.5 (a count of pairs).** The number of pairs $(x, y)$ with $1 \le x, y \le 10$ and $\gcd = 1$ is $100 - 25 - 9 - 4 + 1 - 1 + 1 = 63$ (terms for $d = 1, 2, 3, 5, 6, 7, 10$; the other $d \le 10$ have $\mu(d) = 0$).

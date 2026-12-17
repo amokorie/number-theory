@@ -36,9 +36,13 @@ Long division of $1$ by $7$ gives $0.142857142857\ldots$ and the block $142857$ 
 ## 6.4.1 Decimal expansions and long division
 
 Let $0 \le x < 1$. The decimal digits of $x$ are produced by: $r_0 = x$ and
+
 $$d_i = \lfloor 10\,r_{i-1} \rfloor, \qquad r_i = 10\,r_{i-1} - d_i \in [0, 1).$$
+
 Then $x = 0.d_1d_2d_3\ldots = \sum_{i \ge 1} d_i10^{-i}$. For a fraction $x = a/b$ with $0 \le a < b$, write $r_i = \rho_i/b$ with integer remainders $\rho_i \in \{0, 1, \dots, b-1\}$. Then
+
 $$\rho_0 = a, \qquad d_i = \left\lfloor \frac{10\rho_{i-1}}{b} \right\rfloor, \qquad \rho_i = 10\rho_{i-1} \bmod b, \qquad\text{so}\quad \rho_i \equiv 10^i a \pmod b.$$
+
 This is exactly long division: "bring down a 0, divide, keep the remainder". The digit string from position $i + 1$ on is the expansion of $\rho_i/b$.
 
 **Convention.** A terminating decimal such as $0.5$ also equals $0.4999\ldots$; we always use the expansion produced by the algorithm, which never ends in all 9s. (The identity $0.\overline{9} = 1$ follows from $9\sum_{i\ge 1} 10^{-i} = 1$.)

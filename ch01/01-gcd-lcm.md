@@ -47,7 +47,9 @@ Each one is a question about divisors and multiples. Before we can answer them r
 
 ```{admonition} Definition 1.1.1 (Divisibility)
 Let $a$ and $b$ be integers with $a \neq 0$. We say that **$a$ divides $b$**, and write $a \mid b$, if there exists an integer $c$ such that
+
 $$b = ac.$$
+
 In that case $a$ is a **divisor** (or **factor**) of $b$, and $b$ is a **multiple** of $a$. If no such integer $c$ exists, we write $a \nmid b$.
 ```
 
@@ -131,7 +133,9 @@ Why does this definition make sense? A number that divides both $a$ and $b$ is a
 So $\gcd(12, 30) = 6$.
 
 **Example 1.1.4 (negatives and zero).** Because $d \mid a$ exactly when $d \mid -a$, the signs of $a$ and $b$ do not matter: $\gcd(-8, 36) = \gcd(8, 36) = 4$. And since every nonzero integer divides 0, $\gcd(0, 5) = 5$. In general
+
 $$\gcd(a, b) = \gcd(|a|, |b|), \qquad \gcd(a, 0) = |a| \quad (a \neq 0).$$
+
 The symbol $\gcd(0,0)$ is undefined, because every integer divides 0 and there is no largest one.
 
 ```{admonition} Definition 1.1.6 (Relatively prime)
@@ -156,7 +160,9 @@ This is well defined by the **Well-Ordering Principle** (every nonempty set of p
 So $\operatorname{lcm}(12, 30) = 60$.
 
 **A relationship worth noticing.** For these numbers, $\gcd(12, 30)\cdot\operatorname{lcm}(12, 30) = 6 \cdot 60 = 360 = 12 \cdot 30$. This is not an accident. The general fact
+
 $$\gcd(a, b)\cdot \operatorname{lcm}(a, b) = |ab|$$
+
 is true for all nonzero integers, and we will prove it in Lecture 1.4. For now, use it as a way to **check** your work, and see Exercise 15 for a numerical experiment.
 
 ## 1.1.5 Do it by hand
@@ -183,7 +189,9 @@ So $\gcd(48,180) = 2^2 \cdot 3 = 12$ and $\operatorname{lcm}(48,180) = 2^4 \cdot
 *Check:* $\gcd \cdot \operatorname{lcm} = 12 \cdot 720 = 8640$ and $48 \cdot 180 = 8640$. ✓
 
 **Example 1.1.7 (more than two numbers).** The same idea works for three or more numbers. For the job schedule in Section 1.1.1, the periods are 6, 8, 9, 10. Factor: $6 = 2\cdot 3$, $8 = 2^3$, $9 = 3^2$, $10 = 2 \cdot 5$. Take the largest exponent of each prime: $2^3$, $3^2$, $5^1$. So
+
 $$\operatorname{lcm}(6, 8, 9, 10) = 2^3 \cdot 3^2 \cdot 5 = 360.$$
+
 All four jobs start together every 360 minutes, that is, every 6 hours.
 
 **Quick Check 1.** Without writing anything down: is $\gcd(14, 21) = 7$? What is $\operatorname{lcm}(14,21)$?

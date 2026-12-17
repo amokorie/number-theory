@@ -36,9 +36,13 @@ Lecture 5.1 reduced a congruence modulo $n$ to congruences modulo prime powers $
 ## 5.2.1 Lifting a root from $p$ to $p^2$
 
 Suppose $f(r) \equiv 0 \pmod p$. We look for a root modulo $p^2$ of the form $r + tp$ with $t \in \{0, \dots, p-1\}$ (any root modulo $p^2$ that reduces to $r$ modulo $p$ has this form). Expand with the Binomial Theorem: each power $(r + tp)^j = r^j + j r^{j-1}tp + (\text{multiple of } p^2)$. Therefore
+
 $$f(r + tp) \equiv f(r) + tp\,f'(r) \pmod{p^2},$$
+
 where $f'$ is the derivative: $f'(x) = \sum j a_j x^{j-1}$ (computed formally, no limits needed). Since $p \mid f(r)$, divide by $p$: we need
+
 $$\frac{f(r)}{p} + t\,f'(r) \equiv 0 \pmod p.$$
+
 This is a **linear** congruence in $t$. If $f'(r) \not\equiv 0 \pmod p$, it has exactly one solution $t$.
 
 **Example 5.2.1.** Solve $x^2 \equiv 2 \pmod{49}$. Modulo 7, $3^2 = 9 \equiv 2$, so $r = 3$ is a root ($4$ is the other). Here $f(x) = x^2 - 2$, $f'(x) = 2x$, $f(3) = 7$, $f'(3) = 6$. We need $7/7 + 6t \equiv 0 \pmod 7$, i.e., $6t \equiv -1 \equiv 6$, so $t = 1$ and $r + 7t = 10$. Check: $10^2 = 100 = 2\cdot 49 + 2$. ✓ The other root is $-10 \equiv 39 \pmod{49}$.
@@ -47,7 +51,9 @@ This is a **linear** congruence in $t$. If $f'(r) \not\equiv 0 \pmod p$, it has 
 
 ```{admonition} Theorem 5.2.2 (Hensel's lemma)
 Let $f$ have integer coefficients, $p$ prime, $k \ge 1$. Suppose $f(r) \equiv 0 \pmod{p^k}$ and $f'(r) \not\equiv 0 \pmod p$. Then there is exactly one residue class $r' \pmod{p^{k+1}}$ with $r' \equiv r \pmod{p^k}$ and $f(r') \equiv 0 \pmod{p^{k+1}}$. It is $r' = r + tp^k$, where $t$ is the unique solution modulo $p$ of
+
 $$\frac{f(r)}{p^k} + t\,f'(r) \equiv 0 \pmod p.$$
+
 ```
 
 *Two-column proof.*
@@ -171,6 +177,7 @@ The chain for start 3 shows $3, 10, 108, \dots$, and the chain for start 4 gives
 ## 5.2.8 Data science connection
 
 **Inverting a scrambler modulo $2^{64}$.** Computers do integer arithmetic modulo $2^{64}$ automatically. Multiplying a 64-bit ID by an **odd** constant $a$ is a bijection modulo $2^{64}$ because $\gcd(a, 2^{64}) = 1$: it scrambles sequential IDs (useful for hiding order, and in multiplicative hashing) while remaining reversible. To reverse it we need $a^{-1} \bmod 2^{64}$. The Extended Euclidean Algorithm works, but **Newton's iteration** is faster and uses only multiplications. Take $f(x) = ax - 1$ and iterate
+
 $$x_{j+1} = x_j(2 - a x_j) \pmod{2^{64}}.$$
 
 ```{admonition} Theorem 5.2.5 (Newton's iteration doubles the correct bits)

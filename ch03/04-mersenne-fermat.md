@@ -97,7 +97,9 @@ $F_5 = 2^{32} + 1 = 4294967297 = 641 \cdot 6700417$ is composite.
 ```
 
 *Proof.* We use congruence notation from Lecture 1.5. We have $641 = 5\cdot 2^7 + 1 = 2^4 + 5^4$. From the first form, $5\cdot 2^7 \equiv -1 \pmod{641}$, so raising to the fourth power gives $5^4 \cdot 2^{28} \equiv 1$. From the second form, $2^4 \equiv -5^4$. Then
+
 $$2^{32} = 2^{28}\cdot 2^4 \equiv -5^4\cdot 2^{28} \equiv -1 \pmod{641},$$
+
 so $641 \mid 2^{32} + 1$. $\blacksquare$
 
 No Fermat number beyond $F_4$ is known to be prime, and a number of them are known to be composite. Whether there are any further Fermat primes is an open question.
@@ -107,7 +109,9 @@ For $k \ge 1$, $F_k - 2 = F_0F_1\cdots F_{k-1}$. Consequently $\gcd(F_j, F_k) = 
 ```
 
 *Proof.* We use induction on $k$. For $k = 1$: $F_1 - 2 = 3 = F_0$. Suppose $F_{k-1} - 2 = F_0\cdots F_{k-2}$. Using $a^2 - 1 = (a - 1)(a + 1)$ with $a = 2^{2^{k-1}}$,
+
 $$F_k - 2 = 2^{2^k} - 1 = \big(2^{2^{k-1}} - 1\big)\big(2^{2^{k-1}} + 1\big) = (F_{k-1} - 2)\,F_{k-1} = F_0\cdots F_{k-2}\,F_{k-1}.$$
+
 Now let $j < k$ and let $d$ be a common divisor of $F_j$ and $F_k$. Then $d \mid F_0\cdots F_{k-1}$ (it contains the factor $F_j$) and $d \mid F_k$, so $d$ divides $F_k - F_0\cdots F_{k-1} = 2$. All Fermat numbers are odd, so $d = 1$. $\blacksquare$
 
 Since the $F_k$ are pairwise coprime, each has a prime factor that divides none of the others, so there are infinitely many primes. This is a second proof of Euclid's theorem.
