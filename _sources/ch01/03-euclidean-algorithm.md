@@ -41,7 +41,9 @@ In Lecture 1.1 we found $\gcd(a, b)$ by listing every divisor. For $a = 12345678
 
 ```{admonition} Lemma 1.3.1
 If $a = qb + r$ for integers $a, b, q, r$ with $b \neq 0$, then
+
 $$\gcd(a, b) = \gcd(b, r).$$
+
 ```
 
 The idea is that the pairs $(a, b)$ and $(b, r)$ have exactly the *same set of common divisors*, so they have the same greatest one.
@@ -82,7 +84,9 @@ The process above stops after finitely many steps, and the last nonzero remainde
 *Proof.* *It stops.* The remainders satisfy $b > r_1 > r_2 > \cdots \ge 0$. A strictly decreasing list of nonnegative integers cannot go on forever, so some remainder is eventually 0; in fact there are at most $b$ steps.
 
 *It is correct.* Say the last nonzero remainder is $r_n$, so that the final step is $r_{n-1} = q_{n+1} r_n + 0$. Apply Lemma 1.3.1 at every step:
+
 $$\gcd(a, b) = \gcd(b, r_1) = \gcd(r_1, r_2) = \cdots = \gcd(r_{n-1}, r_n) = \gcd(r_n, 0) = r_n.$$
+
 The last equality holds because $\gcd(x, 0) = x$ for $x > 0$ (Lecture 1.1). $\blacksquare$
 
 ## 1.3.4 Do it by hand

@@ -504,9 +504,10 @@
 <h2>1.2.2 The Division Algorithm<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
 <div class="admonition-theorem-1-2-1-division-algorithm admonition">
 <p class="admonition-title">Theorem 1.2.1 (Division Algorithm)</p>
-<p>Let <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> be integers with <span class="math notranslate nohighlight">\(b &gt; 0\)</span>. Then there exist <strong>unique</strong> integers <span class="math notranslate nohighlight">\(q\)</span> and <span class="math notranslate nohighlight">\(r\)</span> such that
-$<span class="math notranslate nohighlight">\(a = qb + r \quad \text{and} \quad 0 \le r &lt; b.\)</span><span class="math notranslate nohighlight">\(
-We call \)</span>q<span class="math notranslate nohighlight">\( the **quotient** and \)</span>r$ the <strong>remainder</strong>.</p>
+<p>Let <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> be integers with <span class="math notranslate nohighlight">\(b &gt; 0\)</span>. Then there exist <strong>unique</strong> integers <span class="math notranslate nohighlight">\(q\)</span> and <span class="math notranslate nohighlight">\(r\)</span> such that</p>
+<div class="math notranslate nohighlight">
+\[a = qb + r \quad \text{and} \quad 0 \le r &lt; b.\]</div>
+<p>We call <span class="math notranslate nohighlight">\(q\)</span> the <strong>quotient</strong> and <span class="math notranslate nohighlight">\(r\)</span> the <strong>remainder</strong>.</p>
 </div>
 <p>The word <em>unique</em> matters. It says that the answer exists, and that nobody can get a different answer by a cleverer method. Let us prove both halves.</p>
 <p><em>Two-column proof of existence.</em> Let <span class="math notranslate nohighlight">\(b &gt; 0\)</span>. Prove there are integers <span class="math notranslate nohighlight">\(q, r\)</span> with <span class="math notranslate nohighlight">\(a = qb + r\)</span>, <span class="math notranslate nohighlight">\(0 \le r &lt; b\)</span>.</p>
@@ -523,8 +524,8 @@ We call \)</span>q<span class="math notranslate nohighlight">\( the **quotient**
 <td><p>Definition of <span class="math notranslate nohighlight">\(S\)</span></p></td>
 </tr>
 <tr class="row-odd"><td><p>2</p></td>
-<td><p>$a - (-</p></td>
-<td><p>a</p></td>
+<td><p><span class="math notranslate nohighlight">\(a - (-\vert a\vert )b = a + \vert a\vert b \ge a + \vert a\vert  \ge 0\)</span>, so <span class="math notranslate nohighlight">\(S \ne \emptyset\)</span></p></td>
+<td><p>Take <span class="math notranslate nohighlight">\(x = -\vert a\vert \)</span>; <span class="math notranslate nohighlight">\(b \ge 1\)</span></p></td>
 </tr>
 <tr class="row-even"><td><p>3</p></td>
 <td><p><span class="math notranslate nohighlight">\(S\)</span> has a smallest element <span class="math notranslate nohighlight">\(r = a - qb\)</span></p></td>
@@ -601,15 +602,19 @@ We call \)</span>q<span class="math notranslate nohighlight">\( the **quotient**
 <li><p>Find the largest multiple of <span class="math notranslate nohighlight">\(|b|\)</span> that does <strong>not exceed</strong> <span class="math notranslate nohighlight">\(a\)</span>. That multiple is <span class="math notranslate nohighlight">\(q|b|\)</span> (for <span class="math notranslate nohighlight">\(b&gt;0\)</span>, it is <span class="math notranslate nohighlight">\(qb\)</span>).</p></li>
 <li><p>The remainder is <span class="math notranslate nohighlight">\(r = a - qb\)</span>. Check that <span class="math notranslate nohighlight">\(0 \le r &lt; |b|\)</span>.</p></li>
 </ol>
-<p><strong>Example 1.2.1.</strong> Divide <span class="math notranslate nohighlight">\(a = 95\)</span> by <span class="math notranslate nohighlight">\(b = 12\)</span>. The multiples of 12 are 12, 24, 36, 48, 60, 72, 84, 96. The largest one not exceeding 95 is <span class="math notranslate nohighlight">\(84 = 7 \cdot 12\)</span>. So <span class="math notranslate nohighlight">\(q = 7\)</span> and <span class="math notranslate nohighlight">\(r = 95 - 84 = 11\)</span>:
-$<span class="math notranslate nohighlight">\(95 = 7\cdot 12 + 11.\)</span>$</p>
-<p><strong>Example 1.2.2 (negative <span class="math notranslate nohighlight">\(a\)</span>).</strong> Divide <span class="math notranslate nohighlight">\(a = -95\)</span> by <span class="math notranslate nohighlight">\(b = 12\)</span>. The multiples of 12 around <span class="math notranslate nohighlight">\(-95\)</span> are <span class="math notranslate nohighlight">\(\dots, -108, -96, -84, \dots\)</span>. The largest multiple that does <strong>not exceed</strong> <span class="math notranslate nohighlight">\(-95\)</span> is <span class="math notranslate nohighlight">\(-96 = (-8)\cdot 12\)</span>, so <span class="math notranslate nohighlight">\(q = -8\)</span> and <span class="math notranslate nohighlight">\(r = -95 - (-96) = 1\)</span>:
-$<span class="math notranslate nohighlight">\(-95 = (-8)\cdot 12 + 1.\)</span><span class="math notranslate nohighlight">\(
-Note that \)</span>q = -7<span class="math notranslate nohighlight">\( would give \)</span>r = -95 + 84 = -11$, which is negative and not allowed.</p>
-<p><strong>Example 1.2.3 (negative divisor).</strong> Divide <span class="math notranslate nohighlight">\(a = 100\)</span> by <span class="math notranslate nohighlight">\(b = -7\)</span>. Work with <span class="math notranslate nohighlight">\(|b| = 7\)</span>: the largest multiple of 7 not exceeding 100 is <span class="math notranslate nohighlight">\(98 = 14\cdot 7\)</span>, with remainder <span class="math notranslate nohighlight">\(2\)</span>. Because <span class="math notranslate nohighlight">\(b = -7\)</span>, the quotient is <span class="math notranslate nohighlight">\(q = -14\)</span>:
-$<span class="math notranslate nohighlight">\(100 = (-14)(-7) + 2.\)</span>$</p>
-<p><strong>Example 1.2.4 (both negative).</strong> Divide <span class="math notranslate nohighlight">\(a = -41\)</span> by <span class="math notranslate nohighlight">\(b = -6\)</span>. The largest multiple of 6 not exceeding <span class="math notranslate nohighlight">\(-41\)</span> is <span class="math notranslate nohighlight">\(-42\)</span>, with remainder <span class="math notranslate nohighlight">\(1\)</span>. In terms of <span class="math notranslate nohighlight">\(b = -6\)</span>, <span class="math notranslate nohighlight">\(-42 = 7\cdot(-6)\)</span>, so
-$<span class="math notranslate nohighlight">\(-41 = 7\cdot(-6) + 1.\)</span>$</p>
+<p><strong>Example 1.2.1.</strong> Divide <span class="math notranslate nohighlight">\(a = 95\)</span> by <span class="math notranslate nohighlight">\(b = 12\)</span>. The multiples of 12 are 12, 24, 36, 48, 60, 72, 84, 96. The largest one not exceeding 95 is <span class="math notranslate nohighlight">\(84 = 7 \cdot 12\)</span>. So <span class="math notranslate nohighlight">\(q = 7\)</span> and <span class="math notranslate nohighlight">\(r = 95 - 84 = 11\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[95 = 7\cdot 12 + 11.\]</div>
+<p><strong>Example 1.2.2 (negative <span class="math notranslate nohighlight">\(a\)</span>).</strong> Divide <span class="math notranslate nohighlight">\(a = -95\)</span> by <span class="math notranslate nohighlight">\(b = 12\)</span>. The multiples of 12 around <span class="math notranslate nohighlight">\(-95\)</span> are <span class="math notranslate nohighlight">\(\dots, -108, -96, -84, \dots\)</span>. The largest multiple that does <strong>not exceed</strong> <span class="math notranslate nohighlight">\(-95\)</span> is <span class="math notranslate nohighlight">\(-96 = (-8)\cdot 12\)</span>, so <span class="math notranslate nohighlight">\(q = -8\)</span> and <span class="math notranslate nohighlight">\(r = -95 - (-96) = 1\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[-95 = (-8)\cdot 12 + 1.\]</div>
+<p>Note that <span class="math notranslate nohighlight">\(q = -7\)</span> would give <span class="math notranslate nohighlight">\(r = -95 + 84 = -11\)</span>, which is negative and not allowed.</p>
+<p><strong>Example 1.2.3 (negative divisor).</strong> Divide <span class="math notranslate nohighlight">\(a = 100\)</span> by <span class="math notranslate nohighlight">\(b = -7\)</span>. Work with <span class="math notranslate nohighlight">\(|b| = 7\)</span>: the largest multiple of 7 not exceeding 100 is <span class="math notranslate nohighlight">\(98 = 14\cdot 7\)</span>, with remainder <span class="math notranslate nohighlight">\(2\)</span>. Because <span class="math notranslate nohighlight">\(b = -7\)</span>, the quotient is <span class="math notranslate nohighlight">\(q = -14\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[100 = (-14)(-7) + 2.\]</div>
+<p><strong>Example 1.2.4 (both negative).</strong> Divide <span class="math notranslate nohighlight">\(a = -41\)</span> by <span class="math notranslate nohighlight">\(b = -6\)</span>. The largest multiple of 6 not exceeding <span class="math notranslate nohighlight">\(-41\)</span> is <span class="math notranslate nohighlight">\(-42\)</span>, with remainder <span class="math notranslate nohighlight">\(1\)</span>. In terms of <span class="math notranslate nohighlight">\(b = -6\)</span>, <span class="math notranslate nohighlight">\(-42 = 7\cdot(-6)\)</span>, so</p>
+<div class="math notranslate nohighlight">
+\[-41 = 7\cdot(-6) + 1.\]</div>
 <div class="warning admonition">
 <p class="admonition-title">Common Mistakes</p>
 <p><strong>Negative remainders.</strong> The remainder is never negative. If a calculator gives <span class="math notranslate nohighlight">\(-95 \div 12 \approx -7.92\)</span> and you write <span class="math notranslate nohighlight">\(q = -7\)</span>, you get a remainder of <span class="math notranslate nohighlight">\(-11\)</span>. Always round the quotient <em>down</em> (toward <span class="math notranslate nohighlight">\(-\infty\)</span>) when <span class="math notranslate nohighlight">\(b &gt; 0\)</span>.</p>

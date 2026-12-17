@@ -506,8 +506,9 @@
 <h2>1.3.2 The key lemma<a class="headerlink" href="#the-key-lemma" title="Link to this heading">#</a></h2>
 <div class="admonition-lemma-1-3-1 admonition">
 <p class="admonition-title">Lemma 1.3.1</p>
-<p>If <span class="math notranslate nohighlight">\(a = qb + r\)</span> for integers <span class="math notranslate nohighlight">\(a, b, q, r\)</span> with <span class="math notranslate nohighlight">\(b \neq 0\)</span>, then
-$<span class="math notranslate nohighlight">\(\gcd(a, b) = \gcd(b, r).\)</span>$</p>
+<p>If <span class="math notranslate nohighlight">\(a = qb + r\)</span> for integers <span class="math notranslate nohighlight">\(a, b, q, r\)</span> with <span class="math notranslate nohighlight">\(b \neq 0\)</span>, then</p>
+<div class="math notranslate nohighlight">
+\[\gcd(a, b) = \gcd(b, r).\]</div>
 </div>
 <p>The idea is that the pairs <span class="math notranslate nohighlight">\((a, b)\)</span> and <span class="math notranslate nohighlight">\((b, r)\)</span> have exactly the <em>same set of common divisors</em>, so they have the same greatest one.</p>
 <p><em>Two-column proof.</em> Assume <span class="math notranslate nohighlight">\(a = qb + r\)</span>. Prove <span class="math notranslate nohighlight">\(\gcd(a, b) = \gcd(b, r)\)</span>.</p>
@@ -577,9 +578,10 @@ r_1 &amp;= q_3 r_2 + r_3, &amp; 0 \le r_3 &amp;&lt; r_2,\\
 <p>The process above stops after finitely many steps, and the last nonzero remainder equals <span class="math notranslate nohighlight">\(\gcd(a, b)\)</span>. (If <span class="math notranslate nohighlight">\(r_1 = 0\)</span> already, then the gcd is <span class="math notranslate nohighlight">\(b\)</span>.)</p>
 </div>
 <p><em>Proof.</em> <em>It stops.</em> The remainders satisfy <span class="math notranslate nohighlight">\(b &gt; r_1 &gt; r_2 &gt; \cdots \ge 0\)</span>. A strictly decreasing list of nonnegative integers cannot go on forever, so some remainder is eventually 0; in fact there are at most <span class="math notranslate nohighlight">\(b\)</span> steps.</p>
-<p><em>It is correct.</em> Say the last nonzero remainder is <span class="math notranslate nohighlight">\(r_n\)</span>, so that the final step is <span class="math notranslate nohighlight">\(r_{n-1} = q_{n+1} r_n + 0\)</span>. Apply Lemma 1.3.1 at every step:
-$<span class="math notranslate nohighlight">\(\gcd(a, b) = \gcd(b, r_1) = \gcd(r_1, r_2) = \cdots = \gcd(r_{n-1}, r_n) = \gcd(r_n, 0) = r_n.\)</span><span class="math notranslate nohighlight">\(
-The last equality holds because \)</span>\gcd(x, 0) = x<span class="math notranslate nohighlight">\( for \)</span>x &gt; 0<span class="math notranslate nohighlight">\( (Lecture 1.1). \)</span>\blacksquare$</p>
+<p><em>It is correct.</em> Say the last nonzero remainder is <span class="math notranslate nohighlight">\(r_n\)</span>, so that the final step is <span class="math notranslate nohighlight">\(r_{n-1} = q_{n+1} r_n + 0\)</span>. Apply Lemma 1.3.1 at every step:</p>
+<div class="math notranslate nohighlight">
+\[\gcd(a, b) = \gcd(b, r_1) = \gcd(r_1, r_2) = \cdots = \gcd(r_{n-1}, r_n) = \gcd(r_n, 0) = r_n.\]</div>
+<p>The last equality holds because <span class="math notranslate nohighlight">\(\gcd(x, 0) = x\)</span> for <span class="math notranslate nohighlight">\(x &gt; 0\)</span> (Lecture 1.1). <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
 </section>
 <section id="do-it-by-hand">
 <h2>1.3.4 Do it by hand<a class="headerlink" href="#do-it-by-hand" title="Link to this heading">#</a></h2>

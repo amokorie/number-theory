@@ -511,9 +511,10 @@
 <h2>3.1.2 The sum of divisors<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
 <div class="admonition-definition-3-1-2-the-functions-tau-and-sigma admonition">
 <p class="admonition-title">Definition 3.1.2 (The functions <span class="math notranslate nohighlight">\(\tau\)</span> and <span class="math notranslate nohighlight">\(\sigma\)</span>)</p>
-<p>For a positive integer <span class="math notranslate nohighlight">\(n\)</span>,
-$<span class="math notranslate nohighlight">\(\tau(n) = \sum_{d \mid n} 1, \qquad \sigma(n) = \sum_{d \mid n} d,\)</span><span class="math notranslate nohighlight">\(
-where the sums run over all positive divisors \)</span>d<span class="math notranslate nohighlight">\( of \)</span>n$.</p>
+<p>For a positive integer <span class="math notranslate nohighlight">\(n\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[\tau(n) = \sum_{d \mid n} 1, \qquad \sigma(n) = \sum_{d \mid n} d,\]</div>
+<p>where the sums run over all positive divisors <span class="math notranslate nohighlight">\(d\)</span> of <span class="math notranslate nohighlight">\(n\)</span>.</p>
 </div>
 <p><strong>Example 3.1.1.</strong> The divisors of 12 are 1, 2, 3, 4, 6, 12, so <span class="math notranslate nohighlight">\(\tau(12) = 6\)</span> and <span class="math notranslate nohighlight">\(\sigma(12) = 1+2+3+4+6+12 = 28\)</span>.</p>
 <p>Two immediate facts. First, <span class="math notranslate nohighlight">\(\sigma(1) = 1\)</span>. Second, for a prime <span class="math notranslate nohighlight">\(p\)</span> the divisors are 1 and <span class="math notranslate nohighlight">\(p\)</span>, so <span class="math notranslate nohighlight">\(\sigma(p) = p + 1\)</span>. Every integer <span class="math notranslate nohighlight">\(n &gt; 1\)</span> has the divisors 1 and <span class="math notranslate nohighlight">\(n\)</span>, so <span class="math notranslate nohighlight">\(\sigma(n) \ge n + 1\)</span>, with equality exactly when <span class="math notranslate nohighlight">\(n\)</span> is prime (Exercise 11).</p>
@@ -523,14 +524,16 @@ where the sums run over all positive divisors \)</span>d<span class="math notran
 <p>Listing divisors works for 12 and is hopeless for <span class="math notranslate nohighlight">\(10^{12}\)</span>. The factorization gives a shortcut. Start with a prime power.</p>
 <div class="admonition-theorem-3-1-3-prime-powers admonition">
 <p class="admonition-title">Theorem 3.1.3 (Prime powers)</p>
-<p>For a prime <span class="math notranslate nohighlight">\(p\)</span> and <span class="math notranslate nohighlight">\(e \ge 1\)</span>, the divisors of <span class="math notranslate nohighlight">\(p^e\)</span> are <span class="math notranslate nohighlight">\(1, p, p^2, \dots, p^e\)</span>, so
-$<span class="math notranslate nohighlight">\(\sigma(p^e) = 1 + p + p^2 + \cdots + p^e = \frac{p^{e+1} - 1}{p - 1}.\)</span>$</p>
+<p>For a prime <span class="math notranslate nohighlight">\(p\)</span> and <span class="math notranslate nohighlight">\(e \ge 1\)</span>, the divisors of <span class="math notranslate nohighlight">\(p^e\)</span> are <span class="math notranslate nohighlight">\(1, p, p^2, \dots, p^e\)</span>, so</p>
+<div class="math notranslate nohighlight">
+\[\sigma(p^e) = 1 + p + p^2 + \cdots + p^e = \frac{p^{e+1} - 1}{p - 1}.\]</div>
 </div>
 <p><em>Proof.</em> By Theorem 2.2.2 the divisors of <span class="math notranslate nohighlight">\(p^e\)</span> are exactly the numbers <span class="math notranslate nohighlight">\(p^k\)</span> with <span class="math notranslate nohighlight">\(0 \le k \le e\)</span>. The sum is a geometric series; multiplying it by <span class="math notranslate nohighlight">\(p - 1\)</span> gives a telescoping sum <span class="math notranslate nohighlight">\((p-1)(1 + p + \cdots + p^e) = p^{e+1} - 1\)</span>. <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
 <div class="admonition-theorem-3-1-4-the-formula-for-sigma admonition">
 <p class="admonition-title">Theorem 3.1.4 (The formula for <span class="math notranslate nohighlight">\(\sigma\)</span>)</p>
-<p>If <span class="math notranslate nohighlight">\(n = p_1^{e_1} p_2^{e_2}\cdots p_r^{e_r}\)</span> is the prime factorization, then
-$<span class="math notranslate nohighlight">\(\sigma(n) = \prod_{i=1}^{r} \left(1 + p_i + p_i^2 + \cdots + p_i^{e_i}\right) = \prod_{i=1}^{r} \frac{p_i^{e_i + 1} - 1}{p_i - 1}.\)</span>$</p>
+<p>If <span class="math notranslate nohighlight">\(n = p_1^{e_1} p_2^{e_2}\cdots p_r^{e_r}\)</span> is the prime factorization, then</p>
+<div class="math notranslate nohighlight">
+\[\sigma(n) = \prod_{i=1}^{r} \left(1 + p_i + p_i^2 + \cdots + p_i^{e_i}\right) = \prod_{i=1}^{r} \frac{p_i^{e_i + 1} - 1}{p_i - 1}.\]</div>
 </div>
 <p><em>Proof.</em> Expand the product on the right. Each term of the expansion is obtained by choosing one power <span class="math notranslate nohighlight">\(p_i^{k_i}\)</span> with <span class="math notranslate nohighlight">\(0 \le k_i \le e_i\)</span> from each factor and multiplying: <span class="math notranslate nohighlight">\(p_1^{k_1}\cdots p_r^{k_r}\)</span>. By Theorem 2.2.2 these are exactly the divisors of <span class="math notranslate nohighlight">\(n\)</span>, and by uniqueness of factorization (Theorem 2.2.1) different choices give different divisors. So the expansion is the sum of all divisors of <span class="math notranslate nohighlight">\(n\)</span>, each appearing once. <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
 <p>This is the same counting idea that gave <span class="math notranslate nohighlight">\(\tau(n) = \prod (e_i + 1)\)</span> in Lecture 2.2: there we counted the terms of the expansion, here we add them.</p>

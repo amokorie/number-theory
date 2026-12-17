@@ -65,7 +65,9 @@ If $p$ is prime and $p \nmid a$, then $a^{p-1} \equiv 1 \pmod p$. Consequently $
 **Inverses.** If $p \nmid a$ then $a\cdot a^{p-2} = a^{p-1} \equiv 1$, so $a^{-1} \equiv a^{p-2} \pmod p$.
 
 **Reducing exponents.** If $p \nmid a$ and $e = (p - 1)q + r$ with $0 \le r < p - 1$, then
+
 $$a^e = \big(a^{p-1}\big)^q a^r \equiv a^r \pmod p.$$
+
 So *the exponent can be reduced modulo $p - 1$* (while the base is reduced modulo $p$).
 
 **Example 4.3.1.** Compute $3^{200} \bmod 7$. Since $200 = 6\cdot 33 + 2$, $3^{200} \equiv 3^2 = 9 \equiv 2 \pmod 7$.

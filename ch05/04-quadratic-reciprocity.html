@@ -660,9 +660,10 @@
 </div>
 <div class="admonition-theorem-5-4-4-law-of-quadratic-reciprocity admonition">
 <p class="admonition-title">Theorem 5.4.4 (Law of quadratic reciprocity)</p>
-<p>Let <span class="math notranslate nohighlight">\(p\)</span> and <span class="math notranslate nohighlight">\(q\)</span> be distinct odd primes. Then
-$<span class="math notranslate nohighlight">\(\left(\frac{p}{q}\right)\left(\frac{q}{p}\right) = (-1)^{\frac{p-1}{2}\cdot\frac{q-1}{2}}.\)</span><span class="math notranslate nohighlight">\(
-Equivalently: if \)</span>p \equiv 1 \pmod 4<span class="math notranslate nohighlight">\( or \)</span>q \equiv 1 \pmod 4<span class="math notranslate nohighlight">\(, then \)</span>\left(\tfrac{p}{q}\right) = \left(\tfrac{q}{p}\right)<span class="math notranslate nohighlight">\(; if \)</span>p \equiv q \equiv 3 \pmod 4<span class="math notranslate nohighlight">\(, then \)</span>\left(\tfrac{p}{q}\right) = -\left(\tfrac{q}{p}\right)$.</p>
+<p>Let <span class="math notranslate nohighlight">\(p\)</span> and <span class="math notranslate nohighlight">\(q\)</span> be distinct odd primes. Then</p>
+<div class="math notranslate nohighlight">
+\[\left(\frac{p}{q}\right)\left(\frac{q}{p}\right) = (-1)^{\frac{p-1}{2}\cdot\frac{q-1}{2}}.\]</div>
+<p>Equivalently: if <span class="math notranslate nohighlight">\(p \equiv 1 \pmod 4\)</span> or <span class="math notranslate nohighlight">\(q \equiv 1 \pmod 4\)</span>, then <span class="math notranslate nohighlight">\(\left(\tfrac{p}{q}\right) = \left(\tfrac{q}{p}\right)\)</span>; if <span class="math notranslate nohighlight">\(p \equiv q \equiv 3 \pmod 4\)</span>, then <span class="math notranslate nohighlight">\(\left(\tfrac{p}{q}\right) = -\left(\tfrac{q}{p}\right)\)</span>.</p>
 </div>
 <p><em>Two-column proof (Eisenstein’s lattice-point argument).</em> Consider the rectangle with corners <span class="math notranslate nohighlight">\((0,0)\)</span> and <span class="math notranslate nohighlight">\((p/2, q/2)\)</span> and the <strong>lattice points</strong> <span class="math notranslate nohighlight">\((x, y)\)</span> with integer coordinates <span class="math notranslate nohighlight">\(1 \le x \le \tfrac{p-1}{2}\)</span>, <span class="math notranslate nohighlight">\(1 \le y \le \tfrac{q-1}{2}\)</span>.</p>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -717,9 +718,10 @@ Equivalently: if \)</span>p \equiv 1 \pmod 4<span class="math notranslate nohigh
 <p>To compute <span class="math notranslate nohighlight">\(\left(\tfrac{a}{p}\right)\)</span> with the law above we would have to factor <span class="math notranslate nohighlight">\(a\)</span> into primes at every flip. The <strong>Jacobi symbol</strong> removes this obstacle.</p>
 <div class="admonition-definition-5-4-5-jacobi-symbol admonition">
 <p class="admonition-title">Definition 5.4.5 (Jacobi symbol)</p>
-<p>Let <span class="math notranslate nohighlight">\(n\)</span> be an odd positive integer with prime factorization <span class="math notranslate nohighlight">\(n = p_1^{e_1}\cdots p_r^{e_r}\)</span>. For any integer <span class="math notranslate nohighlight">\(a\)</span>,
-$<span class="math notranslate nohighlight">\(\left(\frac{a}{n}\right) = \prod_{i=1}^r\left(\frac{a}{p_i}\right)^{e_i},\)</span><span class="math notranslate nohighlight">\(
-a product of Legendre symbols. For \)</span>n = 1<span class="math notranslate nohighlight">\( the value is \)</span>1$.</p>
+<p>Let <span class="math notranslate nohighlight">\(n\)</span> be an odd positive integer with prime factorization <span class="math notranslate nohighlight">\(n = p_1^{e_1}\cdots p_r^{e_r}\)</span>. For any integer <span class="math notranslate nohighlight">\(a\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[\left(\frac{a}{n}\right) = \prod_{i=1}^r\left(\frac{a}{p_i}\right)^{e_i},\]</div>
+<p>a product of Legendre symbols. For <span class="math notranslate nohighlight">\(n = 1\)</span> the value is <span class="math notranslate nohighlight">\(1\)</span>.</p>
 </div>
 <p>It has the properties (for odd positive <span class="math notranslate nohighlight">\(m, n\)</span>): <span class="math notranslate nohighlight">\(\left(\tfrac{ab}{n}\right) = \left(\tfrac{a}{n}\right)\left(\tfrac{b}{n}\right)\)</span>; <span class="math notranslate nohighlight">\(\left(\tfrac{a}{mn}\right) = \left(\tfrac{a}{m}\right)\left(\tfrac{a}{n}\right)\)</span>; <span class="math notranslate nohighlight">\(\left(\tfrac{a}{n}\right)\)</span> depends only on <span class="math notranslate nohighlight">\(a \bmod n\)</span>; <span class="math notranslate nohighlight">\(\left(\tfrac{-1}{n}\right) = (-1)^{(n-1)/2}\)</span>; <span class="math notranslate nohighlight">\(\left(\tfrac{2}{n}\right) = (-1)^{(n^2-1)/8}\)</span>; and <strong>reciprocity</strong>: if <span class="math notranslate nohighlight">\(m, n\)</span> are odd, positive and coprime, <span class="math notranslate nohighlight">\(\left(\tfrac{m}{n}\right)\left(\tfrac{n}{m}\right) = (-1)^{\frac{m-1}{2}\frac{n-1}{2}}\)</span>. These follow from the prime case by multiplying over the prime factors (we use them without further proof; Exercise 12 asks for one).</p>
 <p>With them we compute <span class="math notranslate nohighlight">\(\left(\tfrac{a}{n}\right)\)</span> <em>without factoring</em>: reduce <span class="math notranslate nohighlight">\(a\)</span> modulo <span class="math notranslate nohighlight">\(n\)</span>, pull out factors of 2 using the law for 2, flip with reciprocity, repeat. This is the Euclidean algorithm with signs.</p>

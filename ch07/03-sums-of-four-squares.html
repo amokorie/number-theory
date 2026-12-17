@@ -501,12 +501,15 @@
 <p>We begin with a complex-number version, because its proof is a short calculation and it implies the integer identity.</p>
 <div class="admonition-lemma-7-3-1-euler-s-four-square-identity admonition">
 <p class="admonition-title">Lemma 7.3.1 (Euler’s four-square identity)</p>
-<p>For complex numbers <span class="math notranslate nohighlight">\(\alpha, \beta, \gamma, \delta\)</span>:
-$<span class="math notranslate nohighlight">\(\bigl(|\alpha|^2 + |\beta|^2\bigr)\bigl(|\gamma|^2 + |\delta|^2\bigr) = |\alpha\gamma - \beta\bar\delta|^2 + |\alpha\delta + \beta\bar\gamma|^2.\)</span><span class="math notranslate nohighlight">\(
-Consequently, for integers \)</span>a, b, c, d, x, y, z, w<span class="math notranslate nohighlight">\(:
-\)</span><span class="math notranslate nohighlight">\((a^2 + b^2 + c^2 + d^2)(x^2 + y^2 + z^2 + w^2) = A^2 + B^2 + C^2 + D^2,\)</span><span class="math notranslate nohighlight">\(
-where
-\)</span><span class="math notranslate nohighlight">\(\begin{aligned} A &amp;= ax - by - cz - dw, &amp; B &amp;= ay + bx + cw - dz,\\ C &amp;= az - bw + cx + dy, &amp; D &amp;= aw + bz + dx - cy.\end{aligned}\)</span>$</p>
+<p>For complex numbers <span class="math notranslate nohighlight">\(\alpha, \beta, \gamma, \delta\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\bigl(|\alpha|^2 + |\beta|^2\bigr)\bigl(|\gamma|^2 + |\delta|^2\bigr) = |\alpha\gamma - \beta\bar\delta|^2 + |\alpha\delta + \beta\bar\gamma|^2.\]</div>
+<p>Consequently, for integers <span class="math notranslate nohighlight">\(a, b, c, d, x, y, z, w\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[(a^2 + b^2 + c^2 + d^2)(x^2 + y^2 + z^2 + w^2) = A^2 + B^2 + C^2 + D^2,\]</div>
+<p>where</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned} A &amp;= ax - by - cz - dw, &amp; B &amp;= ay + bx + cw - dz,\\ C &amp;= az - bw + cx + dy, &amp; D &amp;= aw + bz + dx - cy.\end{aligned}\end{split}\]</div>
 </div>
 <p><em>Two-column proof of the complex identity.</em></p>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -518,28 +521,28 @@ where
 </thead>
 <tbody>
 <tr class="row-even"><td><p>1</p></td>
-<td><p>$</p></td>
-<td><p>u - v</p></td>
+<td><p><span class="math notranslate nohighlight">\(\vert u - v\vert ^2 = \vert u\vert ^2 + \vert v\vert ^2 - 2\operatorname{Re}(u\bar v)\)</span> and <span class="math notranslate nohighlight">\(\vert u + v\vert ^2 = \vert u\vert ^2 + \vert v\vert ^2 + 2\operatorname{Re}(u\bar v)\)</span></p></td>
+<td><p>Expand <span class="math notranslate nohighlight">\(\vert u \pm v\vert ^2 = (u \pm v)(\bar u \pm \bar v)\)</span></p></td>
 </tr>
 <tr class="row-odd"><td><p>2</p></td>
-<td><p>Take <span class="math notranslate nohighlight">\(u_1 = \alpha\gamma\)</span>, <span class="math notranslate nohighlight">\(v_1 = \beta\bar\delta\)</span>. Then $</p></td>
-<td><p>u_1</p></td>
+<td><p>Take <span class="math notranslate nohighlight">\(u_1 = \alpha\gamma\)</span>, <span class="math notranslate nohighlight">\(v_1 = \beta\bar\delta\)</span>. Then <span class="math notranslate nohighlight">\(\vert u_1\vert ^2 = \vert \alpha\vert ^2\vert \gamma\vert ^2\)</span>, <span class="math notranslate nohighlight">\(\vert v_1\vert ^2 = \vert \beta\vert ^2\vert \delta\vert ^2\)</span>, and <span class="math notranslate nohighlight">\(u_1\bar v_1 = \alpha\gamma\bar\beta\delta\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\vert zw\vert  = \vert z\vert \vert w\vert \)</span>, <span class="math notranslate nohighlight">\(\vert \bar z\vert  = \vert z\vert \)</span>, <span class="math notranslate nohighlight">\(\bar{\bar\delta} = \delta\)</span></p></td>
 </tr>
 <tr class="row-even"><td><p>3</p></td>
-<td><p>Take <span class="math notranslate nohighlight">\(u_2 = \alpha\delta\)</span>, <span class="math notranslate nohighlight">\(v_2 = \beta\bar\gamma\)</span>. Then $</p></td>
-<td><p>u_2</p></td>
+<td><p>Take <span class="math notranslate nohighlight">\(u_2 = \alpha\delta\)</span>, <span class="math notranslate nohighlight">\(v_2 = \beta\bar\gamma\)</span>. Then <span class="math notranslate nohighlight">\(\vert u_2\vert ^2 = \vert \alpha\vert ^2\vert \delta\vert ^2\)</span>, <span class="math notranslate nohighlight">\(\vert v_2\vert ^2 = \vert \beta\vert ^2\vert \gamma\vert ^2\)</span>, and <span class="math notranslate nohighlight">\(u_2\bar v_2 = \alpha\delta\bar\beta\gamma\)</span></p></td>
+<td><p>Same</p></td>
 </tr>
 <tr class="row-odd"><td><p>4</p></td>
 <td><p><span class="math notranslate nohighlight">\(u_1\bar v_1 = u_2\bar v_2\)</span></p></td>
 <td><p>Multiplication of complex numbers is commutative</p></td>
 </tr>
 <tr class="row-even"><td><p>5</p></td>
-<td><p>Adding $</p></td>
-<td><p>u_1 - v_1</p></td>
+<td><p>Adding <span class="math notranslate nohighlight">\(\vert u_1 - v_1\vert ^2 + \vert u_2 + v_2\vert ^2\)</span>, the terms <span class="math notranslate nohighlight">\(-2\operatorname{Re}(u_1\bar v_1)\)</span> and <span class="math notranslate nohighlight">\(+2\operatorname{Re}(u_2\bar v_2)\)</span> cancel</p></td>
+<td><p>Steps 1 and 4</p></td>
 </tr>
 <tr class="row-odd"><td><p>6</p></td>
-<td><p>The sum is $</p></td>
-<td><p>\alpha</p></td>
+<td><p>The sum is <span class="math notranslate nohighlight">\(\vert \alpha\vert ^2\vert \gamma\vert ^2 + \vert \beta\vert ^2\vert \delta\vert ^2 + \vert \alpha\vert ^2\vert \delta\vert ^2 + \vert \beta\vert ^2\vert \gamma\vert ^2 = (\vert \alpha\vert ^2 + \vert \beta\vert ^2)(\vert \gamma\vert ^2 + \vert \delta\vert ^2)\)</span></p></td>
+<td><p>Steps 2, 3, 5; factor</p></td>
 </tr>
 </tbody>
 </table>
@@ -564,7 +567,7 @@ where
 <tbody>
 <tr class="row-even"><td><p>1</p></td>
 <td><p>The <span class="math notranslate nohighlight">\(h + 1\)</span> numbers <span class="math notranslate nohighlight">\(x^2\)</span>, <span class="math notranslate nohighlight">\(0 \le x \le h\)</span>, are pairwise incongruent modulo <span class="math notranslate nohighlight">\(p\)</span></p></td>
-<td><p>If <span class="math notranslate nohighlight">\(x^2 \equiv x'^2\)</span> with <span class="math notranslate nohighlight">\(x \ne x'\)</span>, then <span class="math notranslate nohighlight">\(p \mid (x - x')(x + x')\)</span>; but $0 &lt;</p></td>
+<td><p>If <span class="math notranslate nohighlight">\(x^2 \equiv x'^2\)</span> with <span class="math notranslate nohighlight">\(x \ne x'\)</span>, then <span class="math notranslate nohighlight">\(p \mid (x - x')(x + x')\)</span>; but <span class="math notranslate nohighlight">\(0 &lt; \vert x - x'\vert  &lt; p\)</span> and <span class="math notranslate nohighlight">\(0 &lt; x + x' \le 2h &lt; p\)</span></p></td>
 </tr>
 <tr class="row-odd"><td><p>2</p></td>
 <td><p>The <span class="math notranslate nohighlight">\(h + 1\)</span> numbers <span class="math notranslate nohighlight">\(-1 - y^2\)</span>, <span class="math notranslate nohighlight">\(0 \le y \le h\)</span>, are pairwise incongruent modulo <span class="math notranslate nohighlight">\(p\)</span></p></td>

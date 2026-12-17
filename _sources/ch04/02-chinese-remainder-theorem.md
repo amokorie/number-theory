@@ -36,6 +36,7 @@ A batch job runs every 12 days and a report runs every 18 days. If the job last 
 ## 4.2.1 Two congruences
 
 Start with the smallest case. We want all integers $x$ with
+
 $$x \equiv a \pmod m \quad\text{and}\quad x \equiv b \pmod n.$$
 
 **Example 4.2.1.** Solve $x \equiv 3 \pmod 7$ and $x \equiv 1 \pmod{10}$. The first congruence says $x = 3 + 7k$ for some integer $k$. Substitute in the second: $3 + 7k \equiv 1 \pmod{10}$, so $7k \equiv -2 \equiv 8 \pmod{10}$. Since $\gcd(7, 10) = 1$, the inverse of 7 mod 10 exists: $7\cdot 3 = 21 \equiv 1$. So $k \equiv 8\cdot 3 = 24 \equiv 4 \pmod{10}$, giving $x = 3 + 7\cdot 4 = 31$. Every solution has the form $x \equiv 31 \pmod{70}$. Check: $31 = 4\cdot 7 + 3$ and $31 = 3\cdot 10 + 1$. ✓
@@ -46,7 +47,9 @@ Notice the pattern: one solution appeared, and all others differ from it by mult
 
 ```{admonition} Theorem 4.2.1 (Chinese Remainder Theorem)
 Let $m_1, \dots, m_k$ be positive integers that are pairwise coprime ($\gcd(m_i, m_j) = 1$ for $i \ne j$), let $M = m_1 m_2\cdots m_k$, and let $a_1, \dots, a_k$ be any integers. Then the system
+
 $$x \equiv a_1 \pmod{m_1},\ \ x \equiv a_2 \pmod{m_2},\ \ \dots,\ \ x \equiv a_k \pmod{m_k}$$
+
 has a solution, and any two solutions are congruent modulo $M$. In other words, there is exactly one solution modulo $M$.
 ```
 

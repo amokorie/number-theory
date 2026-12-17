@@ -508,8 +508,9 @@
 </div>
 <div class="admonition-definition-5-3-2-legendre-symbol admonition">
 <p class="admonition-title">Definition 5.3.2 (Legendre symbol)</p>
-<p>For an odd prime <span class="math notranslate nohighlight">\(p\)</span> and any integer <span class="math notranslate nohighlight">\(a\)</span>,
-$<span class="math notranslate nohighlight">\(\left(\frac{a}{p}\right) = \begin{cases} \ \ 1 &amp; \text{if } a \text{ is a quadratic residue mod } p,\\ -1 &amp; \text{if } a \text{ is a quadratic non-residue mod } p,\\ \ \ 0 &amp; \text{if } p \mid a.\end{cases}\)</span>$</p>
+<p>For an odd prime <span class="math notranslate nohighlight">\(p\)</span> and any integer <span class="math notranslate nohighlight">\(a\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\left(\frac{a}{p}\right) = \begin{cases} \ \ 1 &amp; \text{if } a \text{ is a quadratic residue mod } p,\\ -1 &amp; \text{if } a \text{ is a quadratic non-residue mod } p,\\ \ \ 0 &amp; \text{if } p \mid a.\end{cases}\end{split}\]</div>
 </div>
 <p>The symbol is a notation, not a fraction. It depends only on <span class="math notranslate nohighlight">\(a \bmod p\)</span>.</p>
 <p><strong>Example 5.3.1.</strong> Modulo 11: <span class="math notranslate nohighlight">\(1^2, \dots, 10^2 \equiv 1, 4, 9, 5, 3, 3, 5, 9, 4, 1\)</span>. The quadratic residues are <span class="math notranslate nohighlight">\(\{1, 3, 4, 5, 9\}\)</span> and the non-residues are <span class="math notranslate nohighlight">\(\{2, 6, 7, 8, 10\}\)</span>. So <span class="math notranslate nohighlight">\(\left(\tfrac{3}{11}\right) = 1\)</span> and <span class="math notranslate nohighlight">\(\left(\tfrac{7}{11}\right) = -1\)</span>.</p>
@@ -577,8 +578,9 @@ $<span class="math notranslate nohighlight">\(\left(\frac{a}{p}\right) = \begin{
 <h2>5.3.3 Euler’s criterion<a class="headerlink" href="#euler-s-criterion" title="Link to this heading">#</a></h2>
 <div class="admonition-theorem-5-3-4-euler-s-criterion admonition">
 <p class="admonition-title">Theorem 5.3.4 (Euler’s criterion)</p>
-<p>Let <span class="math notranslate nohighlight">\(p\)</span> be an odd prime and <span class="math notranslate nohighlight">\(p \nmid a\)</span>. Then
-$<span class="math notranslate nohighlight">\(a^{(p-1)/2} \equiv \left(\frac{a}{p}\right) \pmod p.\)</span>$</p>
+<p>Let <span class="math notranslate nohighlight">\(p\)</span> be an odd prime and <span class="math notranslate nohighlight">\(p \nmid a\)</span>. Then</p>
+<div class="math notranslate nohighlight">
+\[a^{(p-1)/2} \equiv \left(\frac{a}{p}\right) \pmod p.\]</div>
 </div>
 <p><em>Two-column proof.</em></p>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -682,9 +684,10 @@ $<span class="math notranslate nohighlight">\(a^{(p-1)/2} \equiv \left(\frac{a}{
 </section>
 <section id="solving-ax-2-bx-c-equiv-0-pmod-p">
 <h2>5.3.5 Solving <span class="math notranslate nohighlight">\(ax^2 + bx + c \equiv 0 \pmod p\)</span><a class="headerlink" href="#solving-ax-2-bx-c-equiv-0-pmod-p" title="Link to this heading">#</a></h2>
-<p>Let <span class="math notranslate nohighlight">\(p\)</span> be an odd prime with <span class="math notranslate nohighlight">\(p \nmid a\)</span>. Multiply by <span class="math notranslate nohighlight">\(4a\)</span> and complete the square:
-$<span class="math notranslate nohighlight">\(4a(ax^2 + bx + c) = (2ax + b)^2 - D, \qquad D = b^2 - 4ac.\)</span><span class="math notranslate nohighlight">\(
-Because \)</span>4a<span class="math notranslate nohighlight">\( is invertible modulo \)</span>p<span class="math notranslate nohighlight">\(, \)</span>ax^2 + bx + c \equiv 0<span class="math notranslate nohighlight">\( if and only if \)</span>(2ax + b)^2 \equiv D \pmod p<span class="math notranslate nohighlight">\(. Therefore the number of roots is \)</span>1 + \left(\tfrac{D}{p}\right)<span class="math notranslate nohighlight">\(: two roots if \)</span>D<span class="math notranslate nohighlight">\( is a residue, one if \)</span>p \mid D<span class="math notranslate nohighlight">\(, none if \)</span>D<span class="math notranslate nohighlight">\( is a non-residue. The roots are \)</span>x \equiv (2a)^{-1}(-b \pm s)<span class="math notranslate nohighlight">\( where \)</span>s^2 \equiv D$.</p>
+<p>Let <span class="math notranslate nohighlight">\(p\)</span> be an odd prime with <span class="math notranslate nohighlight">\(p \nmid a\)</span>. Multiply by <span class="math notranslate nohighlight">\(4a\)</span> and complete the square:</p>
+<div class="math notranslate nohighlight">
+\[4a(ax^2 + bx + c) = (2ax + b)^2 - D, \qquad D = b^2 - 4ac.\]</div>
+<p>Because <span class="math notranslate nohighlight">\(4a\)</span> is invertible modulo <span class="math notranslate nohighlight">\(p\)</span>, <span class="math notranslate nohighlight">\(ax^2 + bx + c \equiv 0\)</span> if and only if <span class="math notranslate nohighlight">\((2ax + b)^2 \equiv D \pmod p\)</span>. Therefore the number of roots is <span class="math notranslate nohighlight">\(1 + \left(\tfrac{D}{p}\right)\)</span>: two roots if <span class="math notranslate nohighlight">\(D\)</span> is a residue, one if <span class="math notranslate nohighlight">\(p \mid D\)</span>, none if <span class="math notranslate nohighlight">\(D\)</span> is a non-residue. The roots are <span class="math notranslate nohighlight">\(x \equiv (2a)^{-1}(-b \pm s)\)</span> where <span class="math notranslate nohighlight">\(s^2 \equiv D\)</span>.</p>
 </section>
 <section id="do-it-by-hand">
 <h2>5.3.6 Do it by hand<a class="headerlink" href="#do-it-by-hand" title="Link to this heading">#</a></h2>

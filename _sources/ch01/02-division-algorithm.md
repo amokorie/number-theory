@@ -40,7 +40,9 @@ Think about a clock. Starting from 10 o'clock, five hours later it is 3 o'clock,
 
 ```{admonition} Theorem 1.2.1 (Division Algorithm)
 Let $a$ and $b$ be integers with $b > 0$. Then there exist **unique** integers $q$ and $r$ such that
+
 $$a = qb + r \quad \text{and} \quad 0 \le r < b.$$
+
 We call $q$ the **quotient** and $r$ the **remainder**.
 ```
 
@@ -51,7 +53,7 @@ The word *unique* matters. It says that the answer exists, and that nobody can g
 | Step | Statement | Reason |
 |---|---|---|
 | 1 | Let $S = \{a - xb : x \in \mathbb{Z},\ a - xb \ge 0\}$ | Definition of $S$ |
-| 2 | $a - (-|a|)b = a + |a|b \ge a + |a| \ge 0$, so $S \ne \emptyset$ | Take $x = -|a|$; $b \ge 1$ |
+| 2 | $a - (-\vert a\vert )b = a + \vert a\vert b \ge a + \vert a\vert  \ge 0$, so $S \ne \emptyset$ | Take $x = -\vert a\vert $; $b \ge 1$ |
 | 3 | $S$ has a smallest element $r = a - qb$ | Well-Ordering Principle |
 | 4 | $a = qb + r$ and $r \ge 0$ | Rearrange Step 3; $r \in S$ |
 | 5 | Suppose $r \ge b$ | Assumption for contradiction |
@@ -89,16 +91,21 @@ Let $a$ and $b$ be integers with $b \ne 0$. Then there exist unique integers $q$
 2. The remainder is $r = a - qb$. Check that $0 \le r < |b|$.
 
 **Example 1.2.1.** Divide $a = 95$ by $b = 12$. The multiples of 12 are 12, 24, 36, 48, 60, 72, 84, 96. The largest one not exceeding 95 is $84 = 7 \cdot 12$. So $q = 7$ and $r = 95 - 84 = 11$:
+
 $$95 = 7\cdot 12 + 11.$$
 
 **Example 1.2.2 (negative $a$).** Divide $a = -95$ by $b = 12$. The multiples of 12 around $-95$ are $\dots, -108, -96, -84, \dots$. The largest multiple that does **not exceed** $-95$ is $-96 = (-8)\cdot 12$, so $q = -8$ and $r = -95 - (-96) = 1$:
+
 $$-95 = (-8)\cdot 12 + 1.$$
+
 Note that $q = -7$ would give $r = -95 + 84 = -11$, which is negative and not allowed.
 
 **Example 1.2.3 (negative divisor).** Divide $a = 100$ by $b = -7$. Work with $|b| = 7$: the largest multiple of 7 not exceeding 100 is $98 = 14\cdot 7$, with remainder $2$. Because $b = -7$, the quotient is $q = -14$:
+
 $$100 = (-14)(-7) + 2.$$
 
 **Example 1.2.4 (both negative).** Divide $a = -41$ by $b = -6$. The largest multiple of 6 not exceeding $-41$ is $-42$, with remainder $1$. In terms of $b = -6$, $-42 = 7\cdot(-6)$, so
+
 $$-41 = 7\cdot(-6) + 1.$$
 
 ```{admonition} Common Mistakes

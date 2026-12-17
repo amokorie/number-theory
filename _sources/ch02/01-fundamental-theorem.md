@@ -106,7 +106,9 @@ Compare this with the false statement "$6 \mid 4\cdot 3$, so $6 \mid 4$ or $6 \m
 
 ```{admonition} Theorem 2.1.6 (Fundamental Theorem of Arithmetic)
 Every integer $n > 1$ can be written as a product of primes, and this factorization is unique apart from the order of the factors. Equivalently, every $n > 1$ can be written in exactly one way as
+
 $$n = p_1^{e_1} p_2^{e_2} \cdots p_r^{e_r}, \qquad p_1 < p_2 < \cdots < p_r \text{ primes},\ e_i \ge 1.$$
+
 ```
 
 Existence is Theorem 2.1.4. The proof of uniqueness uses Theorem 2.1.5 and is the subject of Lecture 2.2. We will use the full theorem freely from now on.

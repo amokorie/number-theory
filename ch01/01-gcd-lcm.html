@@ -512,9 +512,10 @@
 <h2>1.1.2 Divisibility: definition and basic properties<a class="headerlink" href="#divisibility-definition-and-basic-properties" title="Link to this heading">#</a></h2>
 <div class="admonition-definition-1-1-1-divisibility admonition">
 <p class="admonition-title">Definition 1.1.1 (Divisibility)</p>
-<p>Let <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> be integers with <span class="math notranslate nohighlight">\(a \neq 0\)</span>. We say that <strong><span class="math notranslate nohighlight">\(a\)</span> divides <span class="math notranslate nohighlight">\(b\)</span></strong>, and write <span class="math notranslate nohighlight">\(a \mid b\)</span>, if there exists an integer <span class="math notranslate nohighlight">\(c\)</span> such that
-$<span class="math notranslate nohighlight">\(b = ac.\)</span><span class="math notranslate nohighlight">\(
-In that case \)</span>a<span class="math notranslate nohighlight">\( is a **divisor** (or **factor**) of \)</span>b<span class="math notranslate nohighlight">\(, and \)</span>b<span class="math notranslate nohighlight">\( is a **multiple** of \)</span>a<span class="math notranslate nohighlight">\(. If no such integer \)</span>c<span class="math notranslate nohighlight">\( exists, we write \)</span>a \nmid b$.</p>
+<p>Let <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> be integers with <span class="math notranslate nohighlight">\(a \neq 0\)</span>. We say that <strong><span class="math notranslate nohighlight">\(a\)</span> divides <span class="math notranslate nohighlight">\(b\)</span></strong>, and write <span class="math notranslate nohighlight">\(a \mid b\)</span>, if there exists an integer <span class="math notranslate nohighlight">\(c\)</span> such that</p>
+<div class="math notranslate nohighlight">
+\[b = ac.\]</div>
+<p>In that case <span class="math notranslate nohighlight">\(a\)</span> is a <strong>divisor</strong> (or <strong>factor</strong>) of <span class="math notranslate nohighlight">\(b\)</span>, and <span class="math notranslate nohighlight">\(b\)</span> is a <strong>multiple</strong> of <span class="math notranslate nohighlight">\(a\)</span>. If no such integer <span class="math notranslate nohighlight">\(c\)</span> exists, we write <span class="math notranslate nohighlight">\(a \nmid b\)</span>.</p>
 </div>
 <p><strong>Example 1.1.1.</strong> <span class="math notranslate nohighlight">\(3 \mid 18\)</span> because <span class="math notranslate nohighlight">\(18 = 3 \cdot 6\)</span>. Also <span class="math notranslate nohighlight">\(-5 \mid 90\)</span> because <span class="math notranslate nohighlight">\(90 = (-5)(-18)\)</span>. And <span class="math notranslate nohighlight">\(7 \mid 0\)</span> because <span class="math notranslate nohighlight">\(0 = 7 \cdot 0\)</span>. But <span class="math notranslate nohighlight">\(5 \nmid 17\)</span>: the multiples of 5 near 17 are 15 and 20, and neither is 17.</p>
 <p><strong>Example 1.1.2.</strong> The positive divisors of 36 are 1, 2, 3, 4, 6, 9, 12, 18, and 36. Every one of them also has a negative partner, so the full set of divisors of 36 is <span class="math notranslate nohighlight">\(\{\pm1, \pm2, \pm3, \pm4, \pm6, \pm9, \pm12, \pm18, \pm36\}\)</span>.</p>
@@ -637,9 +638,10 @@ In that case \)</span>a<span class="math notranslate nohighlight">\( is a **divi
 <li><p>Common divisors: 1, 2, 3, 6. The largest is 6.</p></li>
 </ul>
 <p>So <span class="math notranslate nohighlight">\(\gcd(12, 30) = 6\)</span>.</p>
-<p><strong>Example 1.1.4 (negatives and zero).</strong> Because <span class="math notranslate nohighlight">\(d \mid a\)</span> exactly when <span class="math notranslate nohighlight">\(d \mid -a\)</span>, the signs of <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> do not matter: <span class="math notranslate nohighlight">\(\gcd(-8, 36) = \gcd(8, 36) = 4\)</span>. And since every nonzero integer divides 0, <span class="math notranslate nohighlight">\(\gcd(0, 5) = 5\)</span>. In general
-$<span class="math notranslate nohighlight">\(\gcd(a, b) = \gcd(|a|, |b|), \qquad \gcd(a, 0) = |a| \quad (a \neq 0).\)</span><span class="math notranslate nohighlight">\(
-The symbol \)</span>\gcd(0,0)$ is undefined, because every integer divides 0 and there is no largest one.</p>
+<p><strong>Example 1.1.4 (negatives and zero).</strong> Because <span class="math notranslate nohighlight">\(d \mid a\)</span> exactly when <span class="math notranslate nohighlight">\(d \mid -a\)</span>, the signs of <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> do not matter: <span class="math notranslate nohighlight">\(\gcd(-8, 36) = \gcd(8, 36) = 4\)</span>. And since every nonzero integer divides 0, <span class="math notranslate nohighlight">\(\gcd(0, 5) = 5\)</span>. In general</p>
+<div class="math notranslate nohighlight">
+\[\gcd(a, b) = \gcd(|a|, |b|), \qquad \gcd(a, 0) = |a| \quad (a \neq 0).\]</div>
+<p>The symbol <span class="math notranslate nohighlight">\(\gcd(0,0)\)</span> is undefined, because every integer divides 0 and there is no largest one.</p>
 <div class="admonition-definition-1-1-6-relatively-prime admonition">
 <p class="admonition-title">Definition 1.1.6 (Relatively prime)</p>
 <p>Integers <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> are <strong>relatively prime</strong> if <span class="math notranslate nohighlight">\(\gcd(a, b) = 1\)</span>.</p>
@@ -659,9 +661,10 @@ The symbol \)</span>\gcd(0,0)$ is undefined, because every integer divides 0 and
 <li><p>Is 30 a multiple of 12? <span class="math notranslate nohighlight">\(30 = 12 \cdot 2.5\)</span>, no. Is 60? <span class="math notranslate nohighlight">\(60 = 12 \cdot 5\)</span>, yes.</p></li>
 </ul>
 <p>So <span class="math notranslate nohighlight">\(\operatorname{lcm}(12, 30) = 60\)</span>.</p>
-<p><strong>A relationship worth noticing.</strong> For these numbers, <span class="math notranslate nohighlight">\(\gcd(12, 30)\cdot\operatorname{lcm}(12, 30) = 6 \cdot 60 = 360 = 12 \cdot 30\)</span>. This is not an accident. The general fact
-$<span class="math notranslate nohighlight">\(\gcd(a, b)\cdot \operatorname{lcm}(a, b) = |ab|\)</span>$
-is true for all nonzero integers, and we will prove it in Lecture 1.4. For now, use it as a way to <strong>check</strong> your work, and see Exercise 15 for a numerical experiment.</p>
+<p><strong>A relationship worth noticing.</strong> For these numbers, <span class="math notranslate nohighlight">\(\gcd(12, 30)\cdot\operatorname{lcm}(12, 30) = 6 \cdot 60 = 360 = 12 \cdot 30\)</span>. This is not an accident. The general fact</p>
+<div class="math notranslate nohighlight">
+\[\gcd(a, b)\cdot \operatorname{lcm}(a, b) = |ab|\]</div>
+<p>is true for all nonzero integers, and we will prove it in Lecture 1.4. For now, use it as a way to <strong>check</strong> your work, and see Exercise 15 for a numerical experiment.</p>
 </section>
 <section id="do-it-by-hand">
 <h2>1.1.5 Do it by hand<a class="headerlink" href="#do-it-by-hand" title="Link to this heading">#</a></h2>
@@ -706,9 +709,10 @@ is true for all nonzero integers, and we will prove it in Lecture 1.4. For now, 
 </div>
 <p>So <span class="math notranslate nohighlight">\(\gcd(48,180) = 2^2 \cdot 3 = 12\)</span> and <span class="math notranslate nohighlight">\(\operatorname{lcm}(48,180) = 2^4 \cdot 3^2 \cdot 5 = 720\)</span>.</p>
 <p><em>Check:</em> <span class="math notranslate nohighlight">\(\gcd \cdot \operatorname{lcm} = 12 \cdot 720 = 8640\)</span> and <span class="math notranslate nohighlight">\(48 \cdot 180 = 8640\)</span>. ✓</p>
-<p><strong>Example 1.1.7 (more than two numbers).</strong> The same idea works for three or more numbers. For the job schedule in Section 1.1.1, the periods are 6, 8, 9, 10. Factor: <span class="math notranslate nohighlight">\(6 = 2\cdot 3\)</span>, <span class="math notranslate nohighlight">\(8 = 2^3\)</span>, <span class="math notranslate nohighlight">\(9 = 3^2\)</span>, <span class="math notranslate nohighlight">\(10 = 2 \cdot 5\)</span>. Take the largest exponent of each prime: <span class="math notranslate nohighlight">\(2^3\)</span>, <span class="math notranslate nohighlight">\(3^2\)</span>, <span class="math notranslate nohighlight">\(5^1\)</span>. So
-$<span class="math notranslate nohighlight">\(\operatorname{lcm}(6, 8, 9, 10) = 2^3 \cdot 3^2 \cdot 5 = 360.\)</span>$
-All four jobs start together every 360 minutes, that is, every 6 hours.</p>
+<p><strong>Example 1.1.7 (more than two numbers).</strong> The same idea works for three or more numbers. For the job schedule in Section 1.1.1, the periods are 6, 8, 9, 10. Factor: <span class="math notranslate nohighlight">\(6 = 2\cdot 3\)</span>, <span class="math notranslate nohighlight">\(8 = 2^3\)</span>, <span class="math notranslate nohighlight">\(9 = 3^2\)</span>, <span class="math notranslate nohighlight">\(10 = 2 \cdot 5\)</span>. Take the largest exponent of each prime: <span class="math notranslate nohighlight">\(2^3\)</span>, <span class="math notranslate nohighlight">\(3^2\)</span>, <span class="math notranslate nohighlight">\(5^1\)</span>. So</p>
+<div class="math notranslate nohighlight">
+\[\operatorname{lcm}(6, 8, 9, 10) = 2^3 \cdot 3^2 \cdot 5 = 360.\]</div>
+<p>All four jobs start together every 360 minutes, that is, every 6 hours.</p>
 <p><strong>Quick Check 1.</strong> Without writing anything down: is <span class="math notranslate nohighlight">\(\gcd(14, 21) = 7\)</span>? What is <span class="math notranslate nohighlight">\(\operatorname{lcm}(14,21)\)</span>?</p>
 <p><strong>Quick Check 2.</strong> True or false: if <span class="math notranslate nohighlight">\(a \mid b\)</span> (with <span class="math notranslate nohighlight">\(a, b\)</span> positive), then <span class="math notranslate nohighlight">\(\gcd(a, b) = a\)</span>.</p>
 <div class="dropdown admonition">

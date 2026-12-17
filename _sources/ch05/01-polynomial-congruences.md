@@ -212,10 +212,15 @@ The first lines reproduce the hand work: $x^2 + 1$ has roots $\{2, 3\}$ mod 5, n
 ## 5.1.8 Data science connection
 
 **Polynomial rolling hash.** Document fingerprinting and string matching (the Rabin–Karp method) hash a string $s = s_0s_1\cdots s_{L-1}$ by
+
 $$H_b(s) = s_0 + s_1b + s_2b^2 + \cdots + s_{L-1}b^{L-1} \pmod p,$$
+
 where $p$ is a prime and $b$ is a *base* chosen at random from $0, \dots, p-1$. Two *different* strings $s \ne t$ of length $L$ collide when $H_b(s) = H_b(t)$, that is, when $b$ is a root of
+
 $$D(x) = \sum_{i}(s_i - t_i)x^i \pmod p.$$
+
 If the alphabet is small enough that the coefficients $s_i - t_i$ are not divisible by $p$ whenever $s_i \ne t_i$, then $D$ is a **nonzero** polynomial of degree at most $L - 1$ modulo $p$, and by Lagrange's theorem it has at most $L - 1$ roots. So for a random base,
+
 $$\Pr[\text{collision}] \ \le\ \frac{\deg D}{p} \ \le\ \frac{L - 1}{p}.$$
 
 The simulated file `string_pairs.csv` has 200 pairs of distinct lowercase strings (columns `text_a`, `text_b`), each pair differing in 1 to 4 positions. With $p = 1009$ we can check the bound exactly by trying all 1,009 bases.

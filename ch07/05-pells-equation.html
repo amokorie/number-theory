@@ -505,8 +505,9 @@
 <p>For <span class="math notranslate nohighlight">\(d = 2\)</span>: <span class="math notranslate nohighlight">\((3, 2)\)</span> is a solution (<span class="math notranslate nohighlight">\(9 - 8 = 1\)</span>) and so is <span class="math notranslate nohighlight">\((17, 12)\)</span> (<span class="math notranslate nohighlight">\(289 - 288 = 1\)</span>). Notice that the norm is <strong>multiplicative</strong>: if <span class="math notranslate nohighlight">\(\alpha = a + b\sqrt d\)</span> and <span class="math notranslate nohighlight">\(\beta = c + e\sqrt d\)</span> then <span class="math notranslate nohighlight">\(\alpha\beta = (ac + dbe) + (ae + bc)\sqrt d\)</span> and <span class="math notranslate nohighlight">\(N(\alpha\beta) = N(\alpha)N(\beta)\)</span>. This is the whole idea behind the structure of the solutions.</p>
 <div class="admonition-lemma-7-5-2-the-norm-is-multiplicative admonition">
 <p class="admonition-title">Lemma 7.5.2 (The norm is multiplicative)</p>
-<p>For integers <span class="math notranslate nohighlight">\(a, b, c, e\)</span> and <span class="math notranslate nohighlight">\(d \ge 1\)</span>:
-$<span class="math notranslate nohighlight">\((a^2 - db^2)(c^2 - de^2) = (ac + dbe)^2 - d(ae + bc)^2.\)</span>$</p>
+<p>For integers <span class="math notranslate nohighlight">\(a, b, c, e\)</span> and <span class="math notranslate nohighlight">\(d \ge 1\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[(a^2 - db^2)(c^2 - de^2) = (ac + dbe)^2 - d(ae + bc)^2.\]</div>
 </div>
 <p><em>Two-column proof.</em></p>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -691,8 +692,8 @@ $<span class="math notranslate nohighlight">\((a^2 - db^2)(c^2 - de^2) = (ac + d
 </thead>
 <tbody>
 <tr class="row-even"><td><p>1</p></td>
-<td><p>$\left</p></td>
-<td><p>\dfrac xy - \sqrt d\right</p></td>
+<td><p><span class="math notranslate nohighlight">\(\left\vert \dfrac xy - \sqrt d\right\vert  = \dfrac{\vert x^2 - dy^2\vert }{y\,(x + y\sqrt d)} = \dfrac{1}{y\,(x + y\sqrt d)}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(x^2 - dy^2 = \pm 1\)</span>; <span class="math notranslate nohighlight">\(x/y - \sqrt d = (x^2 - dy^2)/(y(x + y\sqrt d))\)</span></p></td>
 </tr>
 <tr class="row-odd"><td><p>2</p></td>
 <td><p><strong>Case <span class="math notranslate nohighlight">\(+1\)</span>:</strong> <span class="math notranslate nohighlight">\(x &gt; y\sqrt d\)</span>, so <span class="math notranslate nohighlight">\(x + y\sqrt d &gt; 2y\sqrt d &gt; 2y\)</span></p></td>
@@ -703,8 +704,8 @@ $<span class="math notranslate nohighlight">\((a^2 - db^2)(c^2 - de^2) = (ac + d
 <td><p><span class="math notranslate nohighlight">\(d \ge 2\)</span>, <span class="math notranslate nohighlight">\(y \ge 1\)</span></p></td>
 </tr>
 <tr class="row-odd"><td><p>4</p></td>
-<td><p>In both cases $\left</p></td>
-<td><p>\dfrac xy - \sqrt d\right</p></td>
+<td><p>In both cases <span class="math notranslate nohighlight">\(\left\vert \dfrac xy - \sqrt d\right\vert  &lt; \dfrac{1}{y\cdot 2y} = \dfrac{1}{2y^2}\)</span></p></td>
+<td><p>Steps 1 to 3</p></td>
 </tr>
 <tr class="row-even"><td><p>5</p></td>
 <td><p>By Legendre’s theorem, <span class="math notranslate nohighlight">\(x/y\)</span> is a convergent of <span class="math notranslate nohighlight">\(\sqrt d\)</span></p></td>

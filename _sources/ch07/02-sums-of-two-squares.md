@@ -37,7 +37,9 @@ Which positive integers can be written as $x^2 + y^2$? Looking at small cases gi
 
 ```{admonition} Lemma 7.2.1 (Brahmagupta–Fibonacci identity)
 For all integers $a, b, c, d$:
+
 $$(a^2 + b^2)(c^2 + d^2) = (ac - bd)^2 + (ad + bc)^2 = (ac + bd)^2 + (ad - bc)^2.$$
+
 ```
 
 *Two-column proof.*
@@ -69,7 +71,7 @@ An odd prime $p$ is a sum of two squares of integers if and only if $p \equiv 1 
 | 3 | Consider the set $S = \{(u, v) : 0 \le u, v \le m\}$; it has $(m + 1)^2 > p$ elements | Step 2 |
 | 4 | The numbers $u - av \bmod p$, for $(u, v) \in S$, take at most $p$ different values | There are only $p$ residue classes |
 | 5 | By the pigeonhole principle there are two different pairs $(u_1, v_1) \ne (u_2, v_2)$ in $S$ with $u_1 - av_1 \equiv u_2 - av_2 \pmod p$ | Steps 3, 4 |
-| 6 | Put $x = u_1 - u_2$ and $y = v_1 - v_2$. Then $(x, y) \ne (0, 0)$, $|x|, |y| \le m < \sqrt p$, and $x \equiv ay \pmod p$ | Step 5 |
+| 6 | Put $x = u_1 - u_2$ and $y = v_1 - v_2$. Then $(x, y) \ne (0, 0)$, $\vert x\vert , \vert y\vert  \le m < \sqrt p$, and $x \equiv ay \pmod p$ | Step 5 |
 | 7 | $x^2 \equiv a^2y^2 \equiv -y^2 \pmod p$, so $p \mid x^2 + y^2$ | Steps 1, 6 |
 | 8 | $0 < x^2 + y^2 < p + p = 2p$ | Step 6: each square is less than $p$ |
 | 9 | Hence $x^2 + y^2 = p$ | Steps 7 and 8: the only multiple of $p$ strictly between $0$ and $2p$ is $p$ |
@@ -124,7 +126,9 @@ A positive integer $n$ is a sum of two squares of integers (zero allowed) if and
 Let $r_2(n)$ be the number of ordered pairs $(x, y) \in \mathbb Z^2$ with $x^2 + y^2 = n$ (signs and order matter). For example $r_2(5) = 8$: $(\pm 1, \pm 2)$ and $(\pm 2, \pm 1)$.
 
 **Theorem (Jacobi; cited, not proved here).** For $n \ge 1$,
+
 $$r_2(n) = 4\bigl(d_1(n) - d_3(n)\bigr),$$
+
 where $d_1(n)$ and $d_3(n)$ count the divisors of $n$ congruent to $1$ and $3$ modulo $4$. Since $r_2(n) = 0$ exactly when the characterization of Theorem 7.2.4 fails, one can read the vanishing of $d_1 - d_3$ as a statement about divisors. We **verify** the formula numerically in Section 7.2.7 but we do not prove it; a proof uses the Gaussian integers (Burton and Rosen discuss related counting results).
 
 For a prime $p \equiv 1 \pmod 4$ the formula gives $r_2(p) = 4(2 - 0) = 8$: the single representation $p = a^2 + b^2$ (with $a \ne b$, both positive) appears in $8$ signed and ordered forms. That this representation is *unique* up to order and signs is Exercise 22.

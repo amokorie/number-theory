@@ -540,14 +540,16 @@
 </section>
 <section id="the-millerrabin-test">
 <h2>4.5.2 The Miller–Rabin test<a class="headerlink" href="#the-millerrabin-test" title="Link to this heading">#</a></h2>
-<p>Let <span class="math notranslate nohighlight">\(n\)</span> be odd and write <span class="math notranslate nohighlight">\(n - 1 = 2^s d\)</span> with <span class="math notranslate nohighlight">\(d\)</span> odd and <span class="math notranslate nohighlight">\(s \ge 1\)</span>. For a base <span class="math notranslate nohighlight">\(a\)</span> with <span class="math notranslate nohighlight">\(1 &lt; a &lt; n - 1\)</span> consider the chain
-$<span class="math notranslate nohighlight">\(a^d,\quad a^{2d},\quad a^{4d},\quad \dots,\quad a^{2^{s-1}d},\quad a^{2^s d} = a^{n-1} \pmod n.\)</span>$
-Each term is the square of the previous one.</p>
+<p>Let <span class="math notranslate nohighlight">\(n\)</span> be odd and write <span class="math notranslate nohighlight">\(n - 1 = 2^s d\)</span> with <span class="math notranslate nohighlight">\(d\)</span> odd and <span class="math notranslate nohighlight">\(s \ge 1\)</span>. For a base <span class="math notranslate nohighlight">\(a\)</span> with <span class="math notranslate nohighlight">\(1 &lt; a &lt; n - 1\)</span> consider the chain</p>
+<div class="math notranslate nohighlight">
+\[a^d,\quad a^{2d},\quad a^{4d},\quad \dots,\quad a^{2^{s-1}d},\quad a^{2^s d} = a^{n-1} \pmod n.\]</div>
+<p>Each term is the square of the previous one.</p>
 <div class="admonition-definition-4-5-2-strong-probable-prime admonition">
 <p class="admonition-title">Definition 4.5.2 (Strong probable prime)</p>
-<p><span class="math notranslate nohighlight">\(n\)</span> is a <strong>strong probable prime to base <span class="math notranslate nohighlight">\(a\)</span></strong> if
-$<span class="math notranslate nohighlight">\(a^d \equiv 1 \pmod n \quad\text{or}\quad a^{2^r d} \equiv -1 \pmod n \ \text{ for some } r \text{ with } 0 \le r \le s - 1.\)</span><span class="math notranslate nohighlight">\(
-A *composite* number that satisfies this is a **strong pseudoprime to base \)</span>a<span class="math notranslate nohighlight">\(** (also called a *strong liar*). A base \)</span>a<span class="math notranslate nohighlight">\( for which \)</span>n<span class="math notranslate nohighlight">\( fails the condition is a **witness** to the compositeness of \)</span>n$.</p>
+<p><span class="math notranslate nohighlight">\(n\)</span> is a <strong>strong probable prime to base <span class="math notranslate nohighlight">\(a\)</span></strong> if</p>
+<div class="math notranslate nohighlight">
+\[a^d \equiv 1 \pmod n \quad\text{or}\quad a^{2^r d} \equiv -1 \pmod n \ \text{ for some } r \text{ with } 0 \le r \le s - 1.\]</div>
+<p>A <em>composite</em> number that satisfies this is a <strong>strong pseudoprime to base <span class="math notranslate nohighlight">\(a\)</span></strong> (also called a <em>strong liar</em>). A base <span class="math notranslate nohighlight">\(a\)</span> for which <span class="math notranslate nohighlight">\(n\)</span> fails the condition is a <strong>witness</strong> to the compositeness of <span class="math notranslate nohighlight">\(n\)</span>.</p>
 </div>
 <div class="admonition-theorem-4-5-3-primes-always-pass admonition">
 <p class="admonition-title">Theorem 4.5.3 (Primes always pass)</p>
@@ -610,9 +612,10 @@ A *composite* number that satisfies this is a **strong pseudoprime to base \)</s
 <p class="admonition-title">Theorem 4.5.4 (Monier and Rabin, 1980; stated without proof)</p>
 <p>If <span class="math notranslate nohighlight">\(n\)</span> is an odd composite number, then at most one quarter of the bases <span class="math notranslate nohighlight">\(a\)</span> with <span class="math notranslate nohighlight">\(1 \le a \le n - 1\)</span> make <span class="math notranslate nohighlight">\(n\)</span> a strong pseudoprime.</p>
 </div>
-<p>We do not prove this theorem here. It was proved independently by Rabin (<em>Journal of Number Theory</em> 12 (1980), 128–138) and Monier (<em>Theoretical Computer Science</em> 12 (1980), 97–108). Its consequence is that if you test <span class="math notranslate nohighlight">\(k\)</span> <strong>independently chosen random bases</strong> and <span class="math notranslate nohighlight">\(n\)</span> passes all of them, then
-$<span class="math notranslate nohighlight">\(\Pr(n \text{ is composite}) \ \text{(for a composite } n\text{, passing all } k \text{ tests)}\ \le\ 4^{-k}.\)</span><span class="math notranslate nohighlight">\(
-Precisely: the probability that a *fixed composite* number survives \)</span>k<span class="math notranslate nohighlight">\( random bases is at most \)</span>4^{-k}<span class="math notranslate nohighlight">\(. For \)</span>k = 20<span class="math notranslate nohighlight">\( this is below \)</span>10^{-12}$.</p>
+<p>We do not prove this theorem here. It was proved independently by Rabin (<em>Journal of Number Theory</em> 12 (1980), 128–138) and Monier (<em>Theoretical Computer Science</em> 12 (1980), 97–108). Its consequence is that if you test <span class="math notranslate nohighlight">\(k\)</span> <strong>independently chosen random bases</strong> and <span class="math notranslate nohighlight">\(n\)</span> passes all of them, then</p>
+<div class="math notranslate nohighlight">
+\[\Pr(n \text{ is composite}) \ \text{(for a composite } n\text{, passing all } k \text{ tests)}\ \le\ 4^{-k}.\]</div>
+<p>Precisely: the probability that a <em>fixed composite</em> number survives <span class="math notranslate nohighlight">\(k\)</span> random bases is at most <span class="math notranslate nohighlight">\(4^{-k}\)</span>. For <span class="math notranslate nohighlight">\(k = 20\)</span> this is below <span class="math notranslate nohighlight">\(10^{-12}\)</span>.</p>
 <p><strong>There is no Miller–Rabin analogue of Carmichael numbers.</strong> Because of Theorem 4.5.4, no composite is a strong pseudoprime to every base. The strong test therefore fixes exactly the failure that Lecture 4.3 found in the Fermat test.</p>
 <p><strong>Deterministic primality testing.</strong> Agrawal, Kayal, and Saxena proved in 2002 (published in the <em>Annals of Mathematics</em> 160 (2004), 781–793) that primality can be decided in deterministic polynomial time. In practice, probabilistic tests such as Miller–Rabin remain faster and are what software libraries use for generating random primes.</p>
 <div class="warning admonition">

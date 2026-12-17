@@ -42,7 +42,9 @@ For $d = 2$: $(3, 2)$ is a solution ($9 - 8 = 1$) and so is $(17, 12)$ ($289 - 2
 
 ```{admonition} Lemma 7.5.2 (The norm is multiplicative)
 For integers $a, b, c, e$ and $d \ge 1$:
+
 $$(a^2 - db^2)(c^2 - de^2) = (ac + dbe)^2 - d(ae + bc)^2.$$
+
 ```
 
 *Two-column proof.*
@@ -124,10 +126,10 @@ Let $d \ge 2$ be a non-square integer and $x, y \ge 1$ with $x^2 - dy^2 = \pm 1$
 
 | Step | Statement | Reason |
 |---|---|---|
-| 1 | $\left|\dfrac xy - \sqrt d\right| = \dfrac{|x^2 - dy^2|}{y\,(x + y\sqrt d)} = \dfrac{1}{y\,(x + y\sqrt d)}$ | $x^2 - dy^2 = \pm 1$; $x/y - \sqrt d = (x^2 - dy^2)/(y(x + y\sqrt d))$ |
+| 1 | $\left\vert \dfrac xy - \sqrt d\right\vert  = \dfrac{\vert x^2 - dy^2\vert }{y\,(x + y\sqrt d)} = \dfrac{1}{y\,(x + y\sqrt d)}$ | $x^2 - dy^2 = \pm 1$; $x/y - \sqrt d = (x^2 - dy^2)/(y(x + y\sqrt d))$ |
 | 2 | **Case $+1$:** $x > y\sqrt d$, so $x + y\sqrt d > 2y\sqrt d > 2y$ | $d \ge 2$ so $\sqrt d > 1$ |
 | 3 | **Case $-1$:** $x^2 = dy^2 - 1 \ge 2y^2 - 1 \ge y^2$, so $x \ge y$, and $x + y\sqrt d \ge y + \sqrt 2\,y > 2y$ | $d \ge 2$, $y \ge 1$ |
-| 4 | In both cases $\left|\dfrac xy - \sqrt d\right| < \dfrac{1}{y\cdot 2y} = \dfrac{1}{2y^2}$ | Steps 1 to 3 |
+| 4 | In both cases $\left\vert \dfrac xy - \sqrt d\right\vert  < \dfrac{1}{y\cdot 2y} = \dfrac{1}{2y^2}$ | Steps 1 to 3 |
 | 5 | By Legendre's theorem, $x/y$ is a convergent of $\sqrt d$ | Step 4 |
 
 ```{admonition} Theorem 7.5.7 (Lagrange; cited, not proved here)

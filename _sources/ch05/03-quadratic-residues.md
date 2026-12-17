@@ -42,7 +42,9 @@ Let $p$ be an odd prime and $a$ an integer with $p \nmid a$. Then $a$ is a **qua
 
 ```{admonition} Definition 5.3.2 (Legendre symbol)
 For an odd prime $p$ and any integer $a$,
+
 $$\left(\frac{a}{p}\right) = \begin{cases} \ \ 1 & \text{if } a \text{ is a quadratic residue mod } p,\\ -1 & \text{if } a \text{ is a quadratic non-residue mod } p,\\ \ \ 0 & \text{if } p \mid a.\end{cases}$$
+
 ```
 
 The symbol is a notation, not a fraction. It depends only on $a \bmod p$.
@@ -74,7 +76,9 @@ Let $p$ be an odd prime. Among $1, 2, \dots, p-1$ exactly $(p-1)/2$ are quadrati
 
 ```{admonition} Theorem 5.3.4 (Euler's criterion)
 Let $p$ be an odd prime and $p \nmid a$. Then
+
 $$a^{(p-1)/2} \equiv \left(\frac{a}{p}\right) \pmod p.$$
+
 ```
 
 *Two-column proof.*
@@ -126,7 +130,9 @@ For $p \equiv 1 \pmod 4$ no such closed formula is as simple; the Tonelli–Shan
 ## 5.3.5 Solving $ax^2 + bx + c \equiv 0 \pmod p$
 
 Let $p$ be an odd prime with $p \nmid a$. Multiply by $4a$ and complete the square:
+
 $$4a(ax^2 + bx + c) = (2ax + b)^2 - D, \qquad D = b^2 - 4ac.$$
+
 Because $4a$ is invertible modulo $p$, $ax^2 + bx + c \equiv 0$ if and only if $(2ax + b)^2 \equiv D \pmod p$. Therefore the number of roots is $1 + \left(\tfrac{D}{p}\right)$: two roots if $D$ is a residue, one if $p \mid D$, none if $D$ is a non-residue. The roots are $x \equiv (2a)^{-1}(-b \pm s)$ where $s^2 \equiv D$.
 
 ## 5.3.6 Do it by hand

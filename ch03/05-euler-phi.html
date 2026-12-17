@@ -540,8 +540,9 @@ m+1 &amp; m+2 &amp; \cdots &amp; 2m\\
 <h2>3.5.3 The formula for <span class="math notranslate nohighlight">\(\varphi(n)\)</span><a class="headerlink" href="#the-formula-for-varphi-n" title="Link to this heading">#</a></h2>
 <div class="admonition-theorem-3-5-4-product-formula admonition">
 <p class="admonition-title">Theorem 3.5.4 (Product formula)</p>
-<p>If <span class="math notranslate nohighlight">\(n = p_1^{e_1}\cdots p_r^{e_r}\)</span>, then
-$<span class="math notranslate nohighlight">\(\varphi(n) = \prod_{i=1}^r p_i^{e_i - 1}(p_i - 1) = n\prod_{i=1}^{r}\left(1 - \frac{1}{p_i}\right).\)</span>$</p>
+<p>If <span class="math notranslate nohighlight">\(n = p_1^{e_1}\cdots p_r^{e_r}\)</span>, then</p>
+<div class="math notranslate nohighlight">
+\[\varphi(n) = \prod_{i=1}^r p_i^{e_i - 1}(p_i - 1) = n\prod_{i=1}^{r}\left(1 - \frac{1}{p_i}\right).\]</div>
 </div>
 <p><em>Proof.</em> By multiplicativity (Theorem 3.2.2) and Theorem 3.5.2, <span class="math notranslate nohighlight">\(\varphi(n) = \prod \varphi(p_i^{e_i}) = \prod p_i^{e_i}\left(1 - \tfrac1{p_i}\right) = n\prod (1 - 1/p_i)\)</span>. <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
 <p>Notice that <span class="math notranslate nohighlight">\(\varphi(n)/n\)</span> depends only on <em>which</em> primes divide <span class="math notranslate nohighlight">\(n\)</span>, not on their exponents. For example <span class="math notranslate nohighlight">\(\varphi(n)/n = \tfrac12\)</span> for every power of 2, and <span class="math notranslate nohighlight">\(\varphi(n)/n = \tfrac12\cdot\tfrac23 = \tfrac13\)</span> for every number whose only prime factors are 2 and 3.</p>
@@ -597,9 +598,10 @@ $<span class="math notranslate nohighlight">\(\varphi(n) = \prod_{i=1}^r p_i^{e_
 </section>
 <section id="do-it-by-hand">
 <h2>3.5.5 Do it by hand<a class="headerlink" href="#do-it-by-hand" title="Link to this heading">#</a></h2>
-<p><strong>Example 3.5.2.</strong> Compute <span class="math notranslate nohighlight">\(\varphi(360)\)</span>. Since <span class="math notranslate nohighlight">\(360 = 2^3\cdot 3^2\cdot 5\)</span>,
-$<span class="math notranslate nohighlight">\(\varphi(360) = 2^2\cdot 1\cdot 3\cdot 2\cdot 4 = 4\cdot 6\cdot 4 = 96,\)</span><span class="math notranslate nohighlight">\(
-or \)</span>360\cdot\tfrac12\cdot\tfrac23\cdot\tfrac45 = 96$.</p>
+<p><strong>Example 3.5.2.</strong> Compute <span class="math notranslate nohighlight">\(\varphi(360)\)</span>. Since <span class="math notranslate nohighlight">\(360 = 2^3\cdot 3^2\cdot 5\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[\varphi(360) = 2^2\cdot 1\cdot 3\cdot 2\cdot 4 = 4\cdot 6\cdot 4 = 96,\]</div>
+<p>or <span class="math notranslate nohighlight">\(360\cdot\tfrac12\cdot\tfrac23\cdot\tfrac45 = 96\)</span>.</p>
 <p><strong>Example 3.5.3.</strong> Compute <span class="math notranslate nohighlight">\(\varphi(1000) = \varphi(2^3)\varphi(5^3) = 4\cdot 100 = 400\)</span>.</p>
 <p><strong>Example 3.5.4 (lowest-terms fractions).</strong> The number of fractions <span class="math notranslate nohighlight">\(k/30\)</span> with <span class="math notranslate nohighlight">\(1 \le k \le 30\)</span> already in lowest terms is <span class="math notranslate nohighlight">\(\varphi(30) = 1\cdot 2\cdot 4 = 8\)</span>: namely <span class="math notranslate nohighlight">\(k = 1, 7, 11, 13, 17, 19, 23, 29\)</span>.</p>
 <div class="warning admonition">

@@ -1,7 +1,9 @@
 # 6.2 Finite Continued Fractions
 
 Divide 62 by 23: the quotient is 2 and the remainder is 16. Divide 23 by 16, then 16 by 7, and so on. You have run the Euclidean algorithm, and the list of quotients $2, 1, 2, 3, 2$ is not just bookkeeping. Written as a nested fraction
+
 $$\frac{62}{23} = 2 + \cfrac{1}{1 + \cfrac{1}{2 + \cfrac{1}{3 + \cfrac{1}{2}}}}$$
+
 it is the **continued fraction** of $62/23$. Truncating this expression early gives a sequence of simple fractions, the **convergents** $2, 3, 8/3, 27/10, 62/23$, each of which is the best possible approximation of $62/23$ for its denominator size. This lecture develops the theory for rational numbers, where everything terminates; Lecture 6.3 lets the expansion run forever. In the data application we use convergents to **recover the exact counts $k/n$ from a rounded proportion**, a problem that arises whenever a report publishes percentages but not the underlying counts.
 
 **Contents**
@@ -40,12 +42,16 @@ it is the **continued fraction** of $62/23$. Truncating this expression early gi
 
 ```{admonition} Definition 6.2.1 (Finite continued fraction)
 For an integer $a_0$ and positive integers $a_1, \dots, a_n$, define
+
 $$[a_0; a_1, \dots, a_n] = a_0 + \cfrac{1}{a_1 + \cfrac{1}{a_2 + \cfrac{1}{\ddots + \cfrac{1}{a_n}}}}.$$
+
 The $a_i$ are the **partial quotients**.
 ```
 
 **The algorithm.** For a rational $x = a/b$ with $b > 0$, let $a_0 = \lfloor x \rfloor$. If $x \ne a_0$, put $x_1 = 1/(x - a_0) > 1$, let $a_1 = \lfloor x_1 \rfloor$, and continue. In terms of integers this is exactly the Euclidean algorithm:
+
 $$a = a_0b + r_1,\quad b = a_1r_1 + r_2,\quad r_1 = a_2r_2 + r_3,\ \dots,\ r_{n-1} = a_nr_n$$
+
 with $0 \le r_{i+1} < r_i$, so the process stops after finitely many steps and the quotients are $a_0, a_1, \dots, a_n$.
 
 **Example 6.2.1.** $62/23$: $62 = 2\cdot 23 + 16$; $23 = 1\cdot 16 + 7$; $16 = 2\cdot 7 + 2$; $7 = 3\cdot 2 + 1$; $2 = 2\cdot 1$. So $62/23 = [2; 1, 2, 3, 2]$.
@@ -53,6 +59,7 @@ with $0 \le r_{i+1} < r_i$, so the process stops after finitely many steps and t
 ## 6.2.2 Convergents and the recurrence
 
 The $k$-th **convergent** is $c_k = [a_0; a_1, \dots, a_k]$. Define integers by
+
 $$p_{-1} = 1,\ q_{-1} = 0,\quad p_0 = a_0,\ q_0 = 1,\quad p_k = a_kp_{k-1} + p_{k-2},\ \ q_k = a_kq_{k-1} + q_{k-2}\ (k \ge 1).$$
 
 ```{admonition} Theorem 6.2.2 (Convergent formula)
@@ -89,7 +96,9 @@ For every $k \ge 0$: $\ p_kq_{k-1} - p_{k-1}q_k = (-1)^{k-1}$. Consequently $\gc
 | 6 | A common divisor of $p_k$ and $q_k$ divides $\pm 1$, so $\gcd(p_k, q_k) = 1$ | Step 5 (a divisor of both terms divides the left side) |
 
 **Application.** If $x = a/b = [a_0; \dots, a_n]$ with $\gcd(a, b) = 1$, then $p_n/q_n = a/b$ in lowest terms with $q_n > 0$, so $p_n = a$ and $q_n = b$ (uniqueness of lowest terms, Lecture 6.1). The identity with $k = n$ reads
+
 $$a\,q_{n-1} - b\,p_{n-1} = (-1)^{n-1},$$
+
 which solves $ax + by = \pm 1$, i.e., gives the **Bézout coefficients** and the **inverse** of $a$ modulo $b$ without back-substitution. For $62/23$: $62\cdot 10 - 23\cdot 27 = 620 - 621 = -1$, so $23\cdot 27 \equiv 1 \pmod{62}$: the inverse of 23 modulo 62 is 27.
 
 ## 6.2.4 Rational numbers and finite continued fractions
@@ -124,8 +133,8 @@ Let $x = [a_0; a_1, \dots, a_n]$ with convergents $c_k = p_k/q_k$. Then
 | 5 | From (a) the signs of $c_{k+1} - c_k$ alternate, starting with $c_1 - c_0 > 0$ | (a) |
 | 6 | The differences $c_{k+2} - c_k = a_{k+2}\dfrac{(-1)^k}{q_kq_{k+2}}$ have the sign of $(-1)^k$ | $c_{k+2} - c_k = (c_{k+2} - c_{k+1}) + (c_{k+1} - c_k)$ and the recurrence; so even convergents increase and odd ones decrease |
 | 7 | Since every even convergent is below the adjacent odd one and $x = c_n$ is the last, $x$ lies between consecutive convergents $c_k, c_{k+1}$ | Steps 5 and 6 |
-| 8 | For $k \le n - 2$, $x = c_n$ lies strictly between $c_k$ and $c_{k+1}$, so $|x - c_k| < |c_{k+1} - c_k| = 1/(q_kq_{k+1})$ | Step 7 and (a) |
-| 9 | For $k = n - 1$, $x = c_n = c_{k+1}$, so $|x - c_k| = 1/(q_kq_{k+1})$ exactly | (a) |
+| 8 | For $k \le n - 2$, $x = c_n$ lies strictly between $c_k$ and $c_{k+1}$, so $\vert x - c_k\vert  < \vert c_{k+1} - c_k\vert  = 1/(q_kq_{k+1})$ | Step 7 and (a) |
+| 9 | For $k = n - 1$, $x = c_n = c_{k+1}$, so $\vert x - c_k\vert  = 1/(q_kq_{k+1})$ exactly | (a) |
 
 ## 6.2.6 Do it by hand
 

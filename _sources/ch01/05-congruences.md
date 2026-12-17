@@ -42,7 +42,9 @@ A clock shows 3 o'clock whether 3, 15, or 27 hours have passed since noon: the c
 
 ```{admonition} Definition 1.5.1 (Congruence)
 Let $n$ be a positive integer. We say that $a$ is **congruent to $b$ modulo $n$**, and write
+
 $$a \equiv b \pmod n,$$
+
 if $n \mid (a - b)$. If $n \nmid (a - b)$, we write $a \not\equiv b \pmod n$. The number $n$ is called the **modulus**.
 ```
 
@@ -104,13 +106,17 @@ This is a powerful tool: **you may replace any number in a sum or product by a c
 ## 1.5.4 Do it by hand
 
 **Example 1.5.2 (reduce, then compute).** Find the remainder of $123 \cdot 457 + 2024$ when divided by 9. First reduce each number: $123 = 13\cdot 9 + 6$, $457 = 50\cdot 9 + 7$, and $2024 = 224\cdot 9 + 8$, so $123 \equiv 6$, $457 \equiv 7$, and $2024 \equiv 8 \pmod 9$. Then
+
 $$123\cdot 457 + 2024 \equiv 6\cdot 7 + 8 = 50 \equiv 5 \pmod 9.$$
+
 The remainder is 5.
 
 **Example 1.5.3 (last digits).** What is the last digit of $3^{2025}$? The last digit of a number is its remainder modulo 10. Compute powers of 3 modulo 10: $3^1 = 3$, $3^2 = 9$, $3^3 = 27 \equiv 7$, $3^4 = 81 \equiv 1$. Since $3^4 \equiv 1$, we get $3^{2025} = 3^{4\cdot 506 + 1} = (3^4)^{506}\cdot 3 \equiv 1^{506} \cdot 3 = 3 \pmod{10}$. The last digit is 3.
 
 **Example 1.5.4 (repeated squaring).** Find $7^{100} \bmod 13$. Square repeatedly: $7^2 = 49 \equiv 10$, $7^4 \equiv 10^2 = 100 \equiv 9$, $7^8 \equiv 9^2 = 81 \equiv 3$, $7^{16} \equiv 3^2 = 9$, $7^{32} \equiv 81 \equiv 3$, $7^{64} \equiv 9$. Since $100 = 64 + 32 + 4$,
+
 $$7^{100} = 7^{64}\cdot 7^{32}\cdot 7^{4} \equiv 9\cdot 3\cdot 9 = 243 = 18\cdot 13 + 9 \equiv 9 \pmod{13}.$$
+
 Only six squarings were needed instead of 99 multiplications.
 
 **Example 1.5.5 (divisibility by 9).** The number $N = 7623$ equals $7\cdot 1000 + 6\cdot 100 + 2\cdot 10 + 3$. Since $10 \equiv 1 \pmod 9$, we have $10^k \equiv 1$ for all $k$, so $N \equiv 7 + 6 + 2 + 3 = 18 \equiv 0 \pmod 9$. So $9 \mid 7623$ (indeed $7623 = 9\cdot 847$). In general, **a number is congruent to its digit sum modulo 9** (and modulo 3).
@@ -274,7 +280,9 @@ These are Examples 1.5.6, 1.5.7, and 1.5.8. Notice that the residues modulo 12 w
 ### Check digits: catching typos with a congruence
 
 Product codes in stores use the EAN-13 rule: a code has 13 digits $d_1 d_2 \dots d_{13}$, and it is valid exactly when
+
 $$d_1 + 3d_2 + d_3 + 3d_4 + \cdots + d_{13} \equiv 0 \pmod{10}.$$
+
 The last digit $d_{13}$ is the **check digit**, chosen to make the sum work. The file `product_codes.csv` has 1,000 simulated codes (random numbers; none correspond to real products), together with a copy of each code where one digit has been changed (`code_one_digit_error`) and a copy where two adjacent digits have been swapped (`code_swap_error`).
 
 **By hand.** For the 12-digit body $123456789012$, the weighted sum is $1 + 6 + 3 + 12 + 5 + 18 + 7 + 24 + 9 + 0 + 1 + 6 = 92$. We need a check digit $c$ with $92 + c \equiv 0 \pmod{10}$, so $c = 8$ and the full code is $1234567890128$.

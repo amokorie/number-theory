@@ -466,9 +466,10 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="finite-continued-fractions">
 <h1>6.2 Finite Continued Fractions<a class="headerlink" href="#finite-continued-fractions" title="Link to this heading">#</a></h1>
-<p>Divide 62 by 23: the quotient is 2 and the remainder is 16. Divide 23 by 16, then 16 by 7, and so on. You have run the Euclidean algorithm, and the list of quotients <span class="math notranslate nohighlight">\(2, 1, 2, 3, 2\)</span> is not just bookkeeping. Written as a nested fraction
-$<span class="math notranslate nohighlight">\(\frac{62}{23} = 2 + \cfrac{1}{1 + \cfrac{1}{2 + \cfrac{1}{3 + \cfrac{1}{2}}}}\)</span><span class="math notranslate nohighlight">\(
-it is the **continued fraction** of \)</span>62/23<span class="math notranslate nohighlight">\(. Truncating this expression early gives a sequence of simple fractions, the **convergents** \)</span>2, 3, 8/3, 27/10, 62/23<span class="math notranslate nohighlight">\(, each of which is the best possible approximation of \)</span>62/23<span class="math notranslate nohighlight">\( for its denominator size. This lecture develops the theory for rational numbers, where everything terminates; Lecture 6.3 lets the expansion run forever. In the data application we use convergents to **recover the exact counts \)</span>k/n$ from a rounded proportion**, a problem that arises whenever a report publishes percentages but not the underlying counts.</p>
+<p>Divide 62 by 23: the quotient is 2 and the remainder is 16. Divide 23 by 16, then 16 by 7, and so on. You have run the Euclidean algorithm, and the list of quotients <span class="math notranslate nohighlight">\(2, 1, 2, 3, 2\)</span> is not just bookkeeping. Written as a nested fraction</p>
+<div class="math notranslate nohighlight">
+\[\frac{62}{23} = 2 + \cfrac{1}{1 + \cfrac{1}{2 + \cfrac{1}{3 + \cfrac{1}{2}}}}\]</div>
+<p>it is the <strong>continued fraction</strong> of <span class="math notranslate nohighlight">\(62/23\)</span>. Truncating this expression early gives a sequence of simple fractions, the <strong>convergents</strong> <span class="math notranslate nohighlight">\(2, 3, 8/3, 27/10, 62/23\)</span>, each of which is the best possible approximation of <span class="math notranslate nohighlight">\(62/23\)</span> for its denominator size. This lecture develops the theory for rational numbers, where everything terminates; Lecture 6.3 lets the expansion run forever. In the data application we use convergents to <strong>recover the exact counts <span class="math notranslate nohighlight">\(k/n\)</span> from a rounded proportion</strong>, a problem that arises whenever a report publishes percentages but not the underlying counts.</p>
 <p><strong>Contents</strong></p>
 <ul class="simple">
 <li><p>6.2.1 Continued fractions and the Euclidean algorithm</p></li>
@@ -506,19 +507,22 @@ it is the **continued fraction** of \)</span>62/23<span class="math notranslate 
 <h2>6.2.1 Continued fractions and the Euclidean algorithm<a class="headerlink" href="#continued-fractions-and-the-euclidean-algorithm" title="Link to this heading">#</a></h2>
 <div class="admonition-definition-6-2-1-finite-continued-fraction admonition">
 <p class="admonition-title">Definition 6.2.1 (Finite continued fraction)</p>
-<p>For an integer <span class="math notranslate nohighlight">\(a_0\)</span> and positive integers <span class="math notranslate nohighlight">\(a_1, \dots, a_n\)</span>, define
-$<span class="math notranslate nohighlight">\([a_0; a_1, \dots, a_n] = a_0 + \cfrac{1}{a_1 + \cfrac{1}{a_2 + \cfrac{1}{\ddots + \cfrac{1}{a_n}}}}.\)</span><span class="math notranslate nohighlight">\(
-The \)</span>a_i$ are the <strong>partial quotients</strong>.</p>
+<p>For an integer <span class="math notranslate nohighlight">\(a_0\)</span> and positive integers <span class="math notranslate nohighlight">\(a_1, \dots, a_n\)</span>, define</p>
+<div class="math notranslate nohighlight">
+\[[a_0; a_1, \dots, a_n] = a_0 + \cfrac{1}{a_1 + \cfrac{1}{a_2 + \cfrac{1}{\ddots + \cfrac{1}{a_n}}}}.\]</div>
+<p>The <span class="math notranslate nohighlight">\(a_i\)</span> are the <strong>partial quotients</strong>.</p>
 </div>
-<p><strong>The algorithm.</strong> For a rational <span class="math notranslate nohighlight">\(x = a/b\)</span> with <span class="math notranslate nohighlight">\(b &gt; 0\)</span>, let <span class="math notranslate nohighlight">\(a_0 = \lfloor x \rfloor\)</span>. If <span class="math notranslate nohighlight">\(x \ne a_0\)</span>, put <span class="math notranslate nohighlight">\(x_1 = 1/(x - a_0) &gt; 1\)</span>, let <span class="math notranslate nohighlight">\(a_1 = \lfloor x_1 \rfloor\)</span>, and continue. In terms of integers this is exactly the Euclidean algorithm:
-$<span class="math notranslate nohighlight">\(a = a_0b + r_1,\quad b = a_1r_1 + r_2,\quad r_1 = a_2r_2 + r_3,\ \dots,\ r_{n-1} = a_nr_n\)</span><span class="math notranslate nohighlight">\(
-with \)</span>0 \le r_{i+1} &lt; r_i<span class="math notranslate nohighlight">\(, so the process stops after finitely many steps and the quotients are \)</span>a_0, a_1, \dots, a_n$.</p>
+<p><strong>The algorithm.</strong> For a rational <span class="math notranslate nohighlight">\(x = a/b\)</span> with <span class="math notranslate nohighlight">\(b &gt; 0\)</span>, let <span class="math notranslate nohighlight">\(a_0 = \lfloor x \rfloor\)</span>. If <span class="math notranslate nohighlight">\(x \ne a_0\)</span>, put <span class="math notranslate nohighlight">\(x_1 = 1/(x - a_0) &gt; 1\)</span>, let <span class="math notranslate nohighlight">\(a_1 = \lfloor x_1 \rfloor\)</span>, and continue. In terms of integers this is exactly the Euclidean algorithm:</p>
+<div class="math notranslate nohighlight">
+\[a = a_0b + r_1,\quad b = a_1r_1 + r_2,\quad r_1 = a_2r_2 + r_3,\ \dots,\ r_{n-1} = a_nr_n\]</div>
+<p>with <span class="math notranslate nohighlight">\(0 \le r_{i+1} &lt; r_i\)</span>, so the process stops after finitely many steps and the quotients are <span class="math notranslate nohighlight">\(a_0, a_1, \dots, a_n\)</span>.</p>
 <p><strong>Example 6.2.1.</strong> <span class="math notranslate nohighlight">\(62/23\)</span>: <span class="math notranslate nohighlight">\(62 = 2\cdot 23 + 16\)</span>; <span class="math notranslate nohighlight">\(23 = 1\cdot 16 + 7\)</span>; <span class="math notranslate nohighlight">\(16 = 2\cdot 7 + 2\)</span>; <span class="math notranslate nohighlight">\(7 = 3\cdot 2 + 1\)</span>; <span class="math notranslate nohighlight">\(2 = 2\cdot 1\)</span>. So <span class="math notranslate nohighlight">\(62/23 = [2; 1, 2, 3, 2]\)</span>.</p>
 </section>
 <section id="convergents-and-the-recurrence">
 <h2>6.2.2 Convergents and the recurrence<a class="headerlink" href="#convergents-and-the-recurrence" title="Link to this heading">#</a></h2>
-<p>The <span class="math notranslate nohighlight">\(k\)</span>-th <strong>convergent</strong> is <span class="math notranslate nohighlight">\(c_k = [a_0; a_1, \dots, a_k]\)</span>. Define integers by
-$<span class="math notranslate nohighlight">\(p_{-1} = 1,\ q_{-1} = 0,\quad p_0 = a_0,\ q_0 = 1,\quad p_k = a_kp_{k-1} + p_{k-2},\ \ q_k = a_kq_{k-1} + q_{k-2}\ (k \ge 1).\)</span>$</p>
+<p>The <span class="math notranslate nohighlight">\(k\)</span>-th <strong>convergent</strong> is <span class="math notranslate nohighlight">\(c_k = [a_0; a_1, \dots, a_k]\)</span>. Define integers by</p>
+<div class="math notranslate nohighlight">
+\[p_{-1} = 1,\ q_{-1} = 0,\quad p_0 = a_0,\ q_0 = 1,\quad p_k = a_kp_{k-1} + p_{k-2},\ \ q_k = a_kq_{k-1} + q_{k-2}\ (k \ge 1).\]</div>
 <div class="admonition-theorem-6-2-2-convergent-formula admonition">
 <p class="admonition-title">Theorem 6.2.2 (Convergent formula)</p>
 <p>For every <span class="math notranslate nohighlight">\(k \ge 0\)</span>, <span class="math notranslate nohighlight">\(\ [a_0; a_1, \dots, a_k] = \dfrac{p_k}{q_k}\)</span>. More generally, for any real <span class="math notranslate nohighlight">\(t &gt; 0\)</span> in place of <span class="math notranslate nohighlight">\(a_k\)</span>: <span class="math notranslate nohighlight">\(\ [a_0; a_1, \dots, a_{k-1}, t] = \dfrac{tp_{k-1} + p_{k-2}}{tq_{k-1} + q_{k-2}}\)</span> for <span class="math notranslate nohighlight">\(k \ge 1\)</span>.</p>
@@ -606,9 +610,10 @@ $<span class="math notranslate nohighlight">\(p_{-1} = 1,\ q_{-1} = 0,\quad p_0 
 </tbody>
 </table>
 </div>
-<p><strong>Application.</strong> If <span class="math notranslate nohighlight">\(x = a/b = [a_0; \dots, a_n]\)</span> with <span class="math notranslate nohighlight">\(\gcd(a, b) = 1\)</span>, then <span class="math notranslate nohighlight">\(p_n/q_n = a/b\)</span> in lowest terms with <span class="math notranslate nohighlight">\(q_n &gt; 0\)</span>, so <span class="math notranslate nohighlight">\(p_n = a\)</span> and <span class="math notranslate nohighlight">\(q_n = b\)</span> (uniqueness of lowest terms, Lecture 6.1). The identity with <span class="math notranslate nohighlight">\(k = n\)</span> reads
-$<span class="math notranslate nohighlight">\(a\,q_{n-1} - b\,p_{n-1} = (-1)^{n-1},\)</span><span class="math notranslate nohighlight">\(
-which solves \)</span>ax + by = \pm 1<span class="math notranslate nohighlight">\(, i.e., gives the **Bézout coefficients** and the **inverse** of \)</span>a<span class="math notranslate nohighlight">\( modulo \)</span>b<span class="math notranslate nohighlight">\( without back-substitution. For \)</span>62/23<span class="math notranslate nohighlight">\(: \)</span>62\cdot 10 - 23\cdot 27 = 620 - 621 = -1<span class="math notranslate nohighlight">\(, so \)</span>23\cdot 27 \equiv 1 \pmod{62}$: the inverse of 23 modulo 62 is 27.</p>
+<p><strong>Application.</strong> If <span class="math notranslate nohighlight">\(x = a/b = [a_0; \dots, a_n]\)</span> with <span class="math notranslate nohighlight">\(\gcd(a, b) = 1\)</span>, then <span class="math notranslate nohighlight">\(p_n/q_n = a/b\)</span> in lowest terms with <span class="math notranslate nohighlight">\(q_n &gt; 0\)</span>, so <span class="math notranslate nohighlight">\(p_n = a\)</span> and <span class="math notranslate nohighlight">\(q_n = b\)</span> (uniqueness of lowest terms, Lecture 6.1). The identity with <span class="math notranslate nohighlight">\(k = n\)</span> reads</p>
+<div class="math notranslate nohighlight">
+\[a\,q_{n-1} - b\,p_{n-1} = (-1)^{n-1},\]</div>
+<p>which solves <span class="math notranslate nohighlight">\(ax + by = \pm 1\)</span>, i.e., gives the <strong>Bézout coefficients</strong> and the <strong>inverse</strong> of <span class="math notranslate nohighlight">\(a\)</span> modulo <span class="math notranslate nohighlight">\(b\)</span> without back-substitution. For <span class="math notranslate nohighlight">\(62/23\)</span>: <span class="math notranslate nohighlight">\(62\cdot 10 - 23\cdot 27 = 620 - 621 = -1\)</span>, so <span class="math notranslate nohighlight">\(23\cdot 27 \equiv 1 \pmod{62}\)</span>: the inverse of 23 modulo 62 is 27.</p>
 </section>
 <section id="rational-numbers-and-finite-continued-fractions">
 <h2>6.2.4 Rational numbers and finite continued fractions<a class="headerlink" href="#rational-numbers-and-finite-continued-fractions" title="Link to this heading">#</a></h2>
@@ -668,12 +673,12 @@ which solves \)</span>ax + by = \pm 1<span class="math notranslate nohighlight">
 <td><p>Steps 5 and 6</p></td>
 </tr>
 <tr class="row-odd"><td><p>8</p></td>
-<td><p>For <span class="math notranslate nohighlight">\(k \le n - 2\)</span>, <span class="math notranslate nohighlight">\(x = c_n\)</span> lies strictly between <span class="math notranslate nohighlight">\(c_k\)</span> and <span class="math notranslate nohighlight">\(c_{k+1}\)</span>, so $</p></td>
-<td><p>x - c_k</p></td>
+<td><p>For <span class="math notranslate nohighlight">\(k \le n - 2\)</span>, <span class="math notranslate nohighlight">\(x = c_n\)</span> lies strictly between <span class="math notranslate nohighlight">\(c_k\)</span> and <span class="math notranslate nohighlight">\(c_{k+1}\)</span>, so <span class="math notranslate nohighlight">\(\vert x - c_k\vert  &lt; \vert c_{k+1} - c_k\vert  = 1/(q_kq_{k+1})\)</span></p></td>
+<td><p>Step 7 and (a)</p></td>
 </tr>
 <tr class="row-even"><td><p>9</p></td>
-<td><p>For <span class="math notranslate nohighlight">\(k = n - 1\)</span>, <span class="math notranslate nohighlight">\(x = c_n = c_{k+1}\)</span>, so $</p></td>
-<td><p>x - c_k</p></td>
+<td><p>For <span class="math notranslate nohighlight">\(k = n - 1\)</span>, <span class="math notranslate nohighlight">\(x = c_n = c_{k+1}\)</span>, so <span class="math notranslate nohighlight">\(\vert x - c_k\vert  = 1/(q_kq_{k+1})\)</span> exactly</p></td>
+<td><p>(a)</p></td>
 </tr>
 </tbody>
 </table>

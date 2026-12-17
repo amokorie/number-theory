@@ -44,7 +44,9 @@ Two easy observations frame the problem:
 
 ```{admonition} Lemma 7.4.1 (Four decompositions of 169)
 The integer $169 = 13^2$ is a sum of $j$ positive squares for each $j = 1, 2, 3, 4$:
+
 $$169 = 13^2 = 12^2 + 5^2 = 12^2 + 4^2 + 3^2 = 10^2 + 7^2 + 4^2 + 2^2.$$
+
 ```
 
 *Proof.* $169$; $144 + 25 = 169$; $144 + 16 + 9 = 169$; $100 + 49 + 16 + 4 = 169$. $\blacksquare$

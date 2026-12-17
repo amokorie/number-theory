@@ -527,8 +527,8 @@
 <td><p>Exercise 6.2.9</p></td>
 </tr>
 <tr class="row-odd"><td><p>4</p></td>
-<td><p>$</p></td>
-<td><p>c_{k+1} - c_k</p></td>
+<td><p><span class="math notranslate nohighlight">\(\vert c_{k+1} - c_k\vert  = 1/(q_kq_{k+1}) \to 0\)</span></p></td>
+<td><p>Theorem 6.2.5(a)</p></td>
 </tr>
 <tr class="row-even"><td><p>5</p></td>
 <td><p>Hence <span class="math notranslate nohighlight">\(U - L = \lim(c_{2k+1} - c_{2k}) = 0\)</span>, so <span class="math notranslate nohighlight">\(L = U = \alpha\)</span> and the whole sequence converges to <span class="math notranslate nohighlight">\(\alpha\)</span></p></td>
@@ -539,16 +539,16 @@
 <td><p>Steps 1 and 5 (strictness: <span class="math notranslate nohighlight">\(c_{k+2}\)</span> is also strictly beyond <span class="math notranslate nohighlight">\(c_k\)</span> since <span class="math notranslate nohighlight">\(a_{k+2} \ge 1\)</span>)</p></td>
 </tr>
 <tr class="row-even"><td><p>7</p></td>
-<td><p>Suppose <span class="math notranslate nohighlight">\(\alpha = a/b\)</span> with <span class="math notranslate nohighlight">\(b &gt; 0\)</span>. Then $0 &lt;</p></td>
-<td><p>a/b - p_k/q_k</p></td>
+<td><p>Suppose <span class="math notranslate nohighlight">\(\alpha = a/b\)</span> with <span class="math notranslate nohighlight">\(b &gt; 0\)</span>. Then <span class="math notranslate nohighlight">\(0 &lt; \vert a/b - p_k/q_k\vert  &lt; 1/(q_kq_{k+1})\)</span></p></td>
+<td><p>Steps 6 and Theorem 6.2.5(a)</p></td>
 </tr>
 <tr class="row-odd"><td><p>8</p></td>
-<td><p>Multiply by <span class="math notranslate nohighlight">\(bq_k\)</span>: $0 &lt;</p></td>
-<td><p>aq_k - bp_k</p></td>
+<td><p>Multiply by <span class="math notranslate nohighlight">\(bq_k\)</span>: <span class="math notranslate nohighlight">\(0 &lt; \vert aq_k - bp_k\vert  &lt; b/q_{k+1}\)</span></p></td>
+<td><p>Algebra</p></td>
 </tr>
 <tr class="row-even"><td><p>9</p></td>
-<td><p>For large <span class="math notranslate nohighlight">\(k\)</span>, <span class="math notranslate nohighlight">\(b/q_{k+1} &lt; 1\)</span>, so $</p></td>
-<td><p>aq_k - bp_k</p></td>
+<td><p>For large <span class="math notranslate nohighlight">\(k\)</span>, <span class="math notranslate nohighlight">\(b/q_{k+1} &lt; 1\)</span>, so <span class="math notranslate nohighlight">\(\vert aq_k - bp_k\vert \)</span> is a positive integer below 1</p></td>
+<td><p>Step 3</p></td>
 </tr>
 <tr class="row-odd"><td><p>10</p></td>
 <td><p>This is impossible, so <span class="math notranslate nohighlight">\(\alpha\)</span> is irrational</p></td>
@@ -560,14 +560,16 @@
 </section>
 <section id="every-irrational-number-has-an-infinite-expansion">
 <h2>6.3.2 Every irrational number has an infinite expansion<a class="headerlink" href="#every-irrational-number-has-an-infinite-expansion" title="Link to this heading">#</a></h2>
-<p>For an irrational <span class="math notranslate nohighlight">\(\alpha\)</span> define <span class="math notranslate nohighlight">\(\alpha_0 = \alpha\)</span> and, recursively,
-$<span class="math notranslate nohighlight">\(a_k = \lfloor \alpha_k \rfloor, \qquad \alpha_{k+1} = \frac{1}{\alpha_k - a_k}.\)</span><span class="math notranslate nohighlight">\(
-Since \)</span>\alpha_k<span class="math notranslate nohighlight">\( is irrational, \)</span>\alpha_k - a_k \in (0, 1)<span class="math notranslate nohighlight">\( is never zero, so the process never stops, and \)</span>\alpha_{k+1} &gt; 1<span class="math notranslate nohighlight">\( for every \)</span>k<span class="math notranslate nohighlight">\(. This produces an infinite sequence \)</span>a_0, a_1, \dots<span class="math notranslate nohighlight">\( with \)</span>a_k \ge 1<span class="math notranslate nohighlight">\( for \)</span>k \ge 1$.</p>
+<p>For an irrational <span class="math notranslate nohighlight">\(\alpha\)</span> define <span class="math notranslate nohighlight">\(\alpha_0 = \alpha\)</span> and, recursively,</p>
+<div class="math notranslate nohighlight">
+\[a_k = \lfloor \alpha_k \rfloor, \qquad \alpha_{k+1} = \frac{1}{\alpha_k - a_k}.\]</div>
+<p>Since <span class="math notranslate nohighlight">\(\alpha_k\)</span> is irrational, <span class="math notranslate nohighlight">\(\alpha_k - a_k \in (0, 1)\)</span> is never zero, so the process never stops, and <span class="math notranslate nohighlight">\(\alpha_{k+1} &gt; 1\)</span> for every <span class="math notranslate nohighlight">\(k\)</span>. This produces an infinite sequence <span class="math notranslate nohighlight">\(a_0, a_1, \dots\)</span> with <span class="math notranslate nohighlight">\(a_k \ge 1\)</span> for <span class="math notranslate nohighlight">\(k \ge 1\)</span>.</p>
 <div class="admonition-theorem-6-3-2-error-formula-and-expansion admonition">
 <p class="admonition-title">Theorem 6.3.2 (Error formula and expansion)</p>
-<p>Let <span class="math notranslate nohighlight">\(\alpha\)</span> be irrational with <span class="math notranslate nohighlight">\(a_k\)</span>, <span class="math notranslate nohighlight">\(\alpha_k\)</span> as above, and <span class="math notranslate nohighlight">\(p_k/q_k\)</span> the convergents. Then for every <span class="math notranslate nohighlight">\(k \ge 0\)</span>:
-$<span class="math notranslate nohighlight">\(\alpha = \frac{\alpha_{k+1}p_k + p_{k-1}}{\alpha_{k+1}q_k + q_{k-1}}, \qquad \alpha - \frac{p_k}{q_k} = \frac{(-1)^k}{q_k(\alpha_{k+1}q_k + q_{k-1})}.\)</span><span class="math notranslate nohighlight">\(
-Consequently \)</span>\left|\alpha - \tfrac{p_k}{q_k}\right| &lt; \dfrac{1}{q_kq_{k+1}} &lt; \dfrac{1}{q_k^2}<span class="math notranslate nohighlight">\(, so \)</span>\alpha = [a_0; a_1, a_2, \dots]$.</p>
+<p>Let <span class="math notranslate nohighlight">\(\alpha\)</span> be irrational with <span class="math notranslate nohighlight">\(a_k\)</span>, <span class="math notranslate nohighlight">\(\alpha_k\)</span> as above, and <span class="math notranslate nohighlight">\(p_k/q_k\)</span> the convergents. Then for every <span class="math notranslate nohighlight">\(k \ge 0\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\alpha = \frac{\alpha_{k+1}p_k + p_{k-1}}{\alpha_{k+1}q_k + q_{k-1}}, \qquad \alpha - \frac{p_k}{q_k} = \frac{(-1)^k}{q_k(\alpha_{k+1}q_k + q_{k-1})}.\]</div>
+<p>Consequently <span class="math notranslate nohighlight">\(\left|\alpha - \tfrac{p_k}{q_k}\right| &lt; \dfrac{1}{q_kq_{k+1}} &lt; \dfrac{1}{q_k^2}\)</span>, so <span class="math notranslate nohighlight">\(\alpha = [a_0; a_1, a_2, \dots]\)</span>.</p>
 </div>
 <p><em>Two-column proof.</em></p>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -603,8 +605,8 @@ Consequently \)</span>\left|\alpha - \tfrac{p_k}{q_k}\right| &lt; \dfrac{1}{q_kq
 <td><p><span class="math notranslate nohighlight">\(\alpha_{k+1}\)</span> is not an integer and <span class="math notranslate nohighlight">\(\lfloor\alpha_{k+1}\rfloor = a_{k+1}\)</span></p></td>
 </tr>
 <tr class="row-even"><td><p>7</p></td>
-<td><p>Hence $</p></td>
-<td><p>\alpha - p_k/q_k</p></td>
+<td><p>Hence <span class="math notranslate nohighlight">\(\vert \alpha - p_k/q_k\vert  &lt; 1/(q_kq_{k+1})\)</span>, which tends to 0</p></td>
+<td><p>Steps 5 and 6, <span class="math notranslate nohighlight">\(q_k \to \infty\)</span></p></td>
 </tr>
 <tr class="row-odd"><td><p>8</p></td>
 <td><p>So <span class="math notranslate nohighlight">\(c_k \to \alpha\)</span>, i.e., <span class="math notranslate nohighlight">\(\alpha = [a_0; a_1, \dots]\)</span></p></td>
@@ -666,9 +668,10 @@ Consequently \)</span>\left|\alpha - \tfrac{p_k}{q_k}\right| &lt; \dfrac{1}{q_kq
 </section>
 <section id="how-good-are-the-convergents">
 <h2>6.3.4 How good are the convergents?<a class="headerlink" href="#how-good-are-the-convergents" title="Link to this heading">#</a></h2>
-<p>From the error formula, since <span class="math notranslate nohighlight">\(q_{k+1} = a_{k+1}q_k + q_{k-1}\)</span>,
-$<span class="math notranslate nohighlight">\(q_k^2\left|\alpha - \frac{p_k}{q_k}\right| &lt; \frac{q_k}{q_{k+1}} \le \frac{1}{a_{k+1}}.\)</span><span class="math notranslate nohighlight">\(
-**A large partial quotient \)</span>a_{k+1}<span class="math notranslate nohighlight">\( makes the convergent \)</span>p_k/q_k<span class="math notranslate nohighlight">\( unusually accurate.** For \)</span>\pi = [3; 7, 15, 1, 292, \dots]<span class="math notranslate nohighlight">\( the convergent \)</span>\tfrac{355}{113} = c_3<span class="math notranslate nohighlight">\( is the one just *before* the large quotient \)</span>a_4 = 292<span class="math notranslate nohighlight">\(, so \)</span>q_3^2|\pi - c_3| &lt; 1/292 \approx 0.0034<span class="math notranslate nohighlight">\(. That is why \)</span>355/113<span class="math notranslate nohighlight">\( is such a good approximation of \)</span>\pi$.</p>
+<p>From the error formula, since <span class="math notranslate nohighlight">\(q_{k+1} = a_{k+1}q_k + q_{k-1}\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[q_k^2\left|\alpha - \frac{p_k}{q_k}\right| &lt; \frac{q_k}{q_{k+1}} \le \frac{1}{a_{k+1}}.\]</div>
+<p><strong>A large partial quotient <span class="math notranslate nohighlight">\(a_{k+1}\)</span> makes the convergent <span class="math notranslate nohighlight">\(p_k/q_k\)</span> unusually accurate.</strong> For <span class="math notranslate nohighlight">\(\pi = [3; 7, 15, 1, 292, \dots]\)</span> the convergent <span class="math notranslate nohighlight">\(\tfrac{355}{113} = c_3\)</span> is the one just <em>before</em> the large quotient <span class="math notranslate nohighlight">\(a_4 = 292\)</span>, so <span class="math notranslate nohighlight">\(q_3^2|\pi - c_3| &lt; 1/292 \approx 0.0034\)</span>. That is why <span class="math notranslate nohighlight">\(355/113\)</span> is such a good approximation of <span class="math notranslate nohighlight">\(\pi\)</span>.</p>
 <p>Two classical results, cited without proof (Burton, Chapter 15): <strong>(Legendre)</strong> if <span class="math notranslate nohighlight">\(|\alpha - p/q| &lt; 1/(2q^2)\)</span> then <span class="math notranslate nohighlight">\(p/q\)</span> is a convergent of <span class="math notranslate nohighlight">\(\alpha\)</span>; <strong>(Hurwitz)</strong> for every irrational <span class="math notranslate nohighlight">\(\alpha\)</span> there are infinitely many fractions <span class="math notranslate nohighlight">\(p/q\)</span> with <span class="math notranslate nohighlight">\(|\alpha - p/q| &lt; 1/(\sqrt 5\,q^2)\)</span>, and the constant <span class="math notranslate nohighlight">\(\sqrt 5\)</span> cannot be improved, because the golden ratio, whose partial quotients are all 1, is the number that is <em>hardest to approximate</em>.</p>
 <div class="warning admonition">
 <p class="admonition-title">Common Mistakes</p>

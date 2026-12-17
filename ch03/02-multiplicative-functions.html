@@ -503,9 +503,10 @@
 <h2>3.2.1 Definition and examples<a class="headerlink" href="#definition-and-examples" title="Link to this heading">#</a></h2>
 <div class="admonition-definition-3-2-1-multiplicative-function admonition">
 <p class="admonition-title">Definition 3.2.1 (Multiplicative function)</p>
-<p>A numerical function <span class="math notranslate nohighlight">\(f\)</span> is <strong>multiplicative</strong> if <span class="math notranslate nohighlight">\(f(1) = 1\)</span> and
-$<span class="math notranslate nohighlight">\(f(mn) = f(m)\,f(n) \quad \text{whenever } \gcd(m, n) = 1.\)</span><span class="math notranslate nohighlight">\(
-It is **completely multiplicative** if \)</span>f(mn) = f(m) f(n)<span class="math notranslate nohighlight">\( for *all* positive integers \)</span>m, n$.</p>
+<p>A numerical function <span class="math notranslate nohighlight">\(f\)</span> is <strong>multiplicative</strong> if <span class="math notranslate nohighlight">\(f(1) = 1\)</span> and</p>
+<div class="math notranslate nohighlight">
+\[f(mn) = f(m)\,f(n) \quad \text{whenever } \gcd(m, n) = 1.\]</div>
+<p>It is <strong>completely multiplicative</strong> if <span class="math notranslate nohighlight">\(f(mn) = f(m) f(n)\)</span> for <em>all</em> positive integers <span class="math notranslate nohighlight">\(m, n\)</span>.</p>
 </div>
 <p>(Some books only require <span class="math notranslate nohighlight">\(f\)</span> not to be identically zero. For such an <span class="math notranslate nohighlight">\(f\)</span>, choose <span class="math notranslate nohighlight">\(n\)</span> with <span class="math notranslate nohighlight">\(f(n) \ne 0\)</span>; then <span class="math notranslate nohighlight">\(f(n) = f(n\cdot 1) = f(n)f(1)\)</span> forces <span class="math notranslate nohighlight">\(f(1) = 1\)</span>, so the two definitions agree on nonzero functions.)</p>
 <p><strong>Examples.</strong></p>
@@ -525,9 +526,10 @@ It is **completely multiplicative** if \)</span>f(mn) = f(m) f(n)<span class="ma
 <h2>3.2.2 A multiplicative function is determined by prime powers<a class="headerlink" href="#a-multiplicative-function-is-determined-by-prime-powers" title="Link to this heading">#</a></h2>
 <div class="admonition-theorem-3-2-2 admonition">
 <p class="admonition-title">Theorem 3.2.2</p>
-<p>If <span class="math notranslate nohighlight">\(f\)</span> is multiplicative and <span class="math notranslate nohighlight">\(n = p_1^{e_1}\cdots p_r^{e_r}\)</span> is the prime factorization of <span class="math notranslate nohighlight">\(n\)</span>, then
-$<span class="math notranslate nohighlight">\(f(n) = f(p_1^{e_1})\, f(p_2^{e_2}) \cdots f(p_r^{e_r}).\)</span><span class="math notranslate nohighlight">\(
-If \)</span>f<span class="math notranslate nohighlight">\( is completely multiplicative, then moreover \)</span>f(n) = f(p_1)^{e_1}\cdots f(p_r)^{e_r}$.</p>
+<p>If <span class="math notranslate nohighlight">\(f\)</span> is multiplicative and <span class="math notranslate nohighlight">\(n = p_1^{e_1}\cdots p_r^{e_r}\)</span> is the prime factorization of <span class="math notranslate nohighlight">\(n\)</span>, then</p>
+<div class="math notranslate nohighlight">
+\[f(n) = f(p_1^{e_1})\, f(p_2^{e_2}) \cdots f(p_r^{e_r}).\]</div>
+<p>If <span class="math notranslate nohighlight">\(f\)</span> is completely multiplicative, then moreover <span class="math notranslate nohighlight">\(f(n) = f(p_1)^{e_1}\cdots f(p_r)^{e_r}\)</span>.</p>
 </div>
 <p><em>Proof.</em> We use induction on the number <span class="math notranslate nohighlight">\(r\)</span> of distinct primes. For <span class="math notranslate nohighlight">\(r = 1\)</span> there is nothing to prove (and for <span class="math notranslate nohighlight">\(n = 1\)</span>, <span class="math notranslate nohighlight">\(f(1) = 1\)</span> is the empty product). Suppose the claim holds for <span class="math notranslate nohighlight">\(r - 1\)</span> primes, and write <span class="math notranslate nohighlight">\(n = (p_1^{e_1}\cdots p_{r-1}^{e_{r-1}})\cdot p_r^{e_r}\)</span>. The two factors share no prime, so they are coprime, and <span class="math notranslate nohighlight">\(f(n) = f(p_1^{e_1}\cdots p_{r-1}^{e_{r-1}})f(p_r^{e_r})\)</span>. Apply the induction hypothesis to the first factor. If <span class="math notranslate nohighlight">\(f\)</span> is completely multiplicative, <span class="math notranslate nohighlight">\(f(p^e) = f(p)^e\)</span> by repeated use of <span class="math notranslate nohighlight">\(f(ab) = f(a)f(b)\)</span>. <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
 <p>So to <em>define</em> or <em>compute</em> a multiplicative function, it is enough to specify its values at prime powers. For <span class="math notranslate nohighlight">\(\sigma\)</span>, that value is <span class="math notranslate nohighlight">\(\sigma(p^e) = (p^{e+1} - 1)/(p - 1)\)</span> from Theorem 3.1.3.</p>
@@ -591,8 +593,9 @@ If \)</span>f<span class="math notranslate nohighlight">\( is completely multipl
 </div>
 <div class="admonition-theorem-3-2-5-tau-and-sigma-are-multiplicative admonition">
 <p class="admonition-title">Theorem 3.2.5 (<span class="math notranslate nohighlight">\(\tau\)</span> and <span class="math notranslate nohighlight">\(\sigma\)</span> are multiplicative)</p>
-<p>The functions <span class="math notranslate nohighlight">\(\tau(n) = \sum_{d \mid n} 1\)</span> and <span class="math notranslate nohighlight">\(\sigma(n) = \sum_{d \mid n} d\)</span> are multiplicative. Consequently, if <span class="math notranslate nohighlight">\(n = p_1^{e_1}\cdots p_r^{e_r}\)</span>,
-$<span class="math notranslate nohighlight">\(\tau(n) = \prod (e_i + 1), \qquad \sigma(n) = \prod \frac{p_i^{e_i + 1} - 1}{p_i - 1}.\)</span>$</p>
+<p>The functions <span class="math notranslate nohighlight">\(\tau(n) = \sum_{d \mid n} 1\)</span> and <span class="math notranslate nohighlight">\(\sigma(n) = \sum_{d \mid n} d\)</span> are multiplicative. Consequently, if <span class="math notranslate nohighlight">\(n = p_1^{e_1}\cdots p_r^{e_r}\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[\tau(n) = \prod (e_i + 1), \qquad \sigma(n) = \prod \frac{p_i^{e_i + 1} - 1}{p_i - 1}.\]</div>
 </div>
 <p><em>Proof.</em> <span class="math notranslate nohighlight">\(f(n) = 1\)</span> and <span class="math notranslate nohighlight">\(f(n) = n\)</span> are multiplicative, so Theorem 3.2.4 applies. The product formulas follow from Theorem 3.2.2 and the values at prime powers: <span class="math notranslate nohighlight">\(\tau(p^e) = e + 1\)</span> and <span class="math notranslate nohighlight">\(\sigma(p^e) = 1 + p + \cdots + p^e\)</span>. <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
 <p>This gives a second, cleaner proof of the formulas in Lecture 2.2 and Lecture 3.1. The same proof works for <span class="math notranslate nohighlight">\(\sigma_k(n) = \sum_{d \mid n} d^k\)</span>, since <span class="math notranslate nohighlight">\(d \mapsto d^k\)</span> is multiplicative.</p>

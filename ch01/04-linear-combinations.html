@@ -508,9 +508,10 @@
 <h2>1.4.2 The gcd is a combination<a class="headerlink" href="#the-gcd-is-a-combination" title="Link to this heading">#</a></h2>
 <div class="admonition-theorem-1-4-1-bezout-s-identity admonition">
 <p class="admonition-title">Theorem 1.4.1 (Bézout’s Identity)</p>
-<p>Let <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> be integers, not both zero, and let <span class="math notranslate nohighlight">\(d = \gcd(a, b)\)</span>. Then there exist integers <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span> with
-$<span class="math notranslate nohighlight">\(ax + by = d.\)</span><span class="math notranslate nohighlight">\(
-Moreover, \)</span>d<span class="math notranslate nohighlight">\( is the **smallest positive integer** that can be written in the form \)</span>ax + by$.</p>
+<p>Let <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> be integers, not both zero, and let <span class="math notranslate nohighlight">\(d = \gcd(a, b)\)</span>. Then there exist integers <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span> with</p>
+<div class="math notranslate nohighlight">
+\[ax + by = d.\]</div>
+<p>Moreover, <span class="math notranslate nohighlight">\(d\)</span> is the <strong>smallest positive integer</strong> that can be written in the form <span class="math notranslate nohighlight">\(ax + by\)</span>.</p>
 </div>
 <p><em>Two-column proof.</em> Let <span class="math notranslate nohighlight">\(d = \gcd(a, b)\)</span>. Prove there are integers <span class="math notranslate nohighlight">\(x, y\)</span> with <span class="math notranslate nohighlight">\(ax + by = d\)</span>.</p>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -568,15 +569,17 @@ Moreover, \)</span>d<span class="math notranslate nohighlight">\( is the **small
 </tbody>
 </table>
 </div>
-<p>Notice what the proof says about <em>all</em> combinations: since <span class="math notranslate nohighlight">\(d\)</span> divides <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span>, every combination <span class="math notranslate nohighlight">\(au + bv\)</span> is a multiple of <span class="math notranslate nohighlight">\(d\)</span>. And conversely, every multiple <span class="math notranslate nohighlight">\(kd\)</span> is a combination, namely <span class="math notranslate nohighlight">\(a(kx) + b(ky)\)</span>. So:
-$<span class="math notranslate nohighlight">\(\{\,au + bv : u, v \in \mathbb{Z}\,\} = \{\text{all multiples of } \gcd(a,b)\}.\)</span>$</p>
+<p>Notice what the proof says about <em>all</em> combinations: since <span class="math notranslate nohighlight">\(d\)</span> divides <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span>, every combination <span class="math notranslate nohighlight">\(au + bv\)</span> is a multiple of <span class="math notranslate nohighlight">\(d\)</span>. And conversely, every multiple <span class="math notranslate nohighlight">\(kd\)</span> is a combination, namely <span class="math notranslate nohighlight">\(a(kx) + b(ky)\)</span>. So:</p>
+<div class="math notranslate nohighlight">
+\[\{\,au + bv : u, v \in \mathbb{Z}\,\} = \{\text{all multiples of } \gcd(a,b)\}.\]</div>
 </section>
 <section id="do-it-by-hand-running-euclid-backwards">
 <h2>1.4.3 Do it by hand: running Euclid backwards<a class="headerlink" href="#do-it-by-hand-running-euclid-backwards" title="Link to this heading">#</a></h2>
 <p>The proof shows that <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span> exist but does not say how to find them. For that, we run the Euclidean Algorithm from Lecture 1.3 and then substitute backwards, writing each remainder as a combination of the two numbers before it.</p>
 <p><strong>Example 1.4.1.</strong> Write <span class="math notranslate nohighlight">\(\gcd(240, 46)\)</span> as <span class="math notranslate nohighlight">\(240x + 46y\)</span>.</p>
-<p><em>Forward pass</em> (Euclid’s Algorithm):
-$<span class="math notranslate nohighlight">\(
+<p><em>Forward pass</em> (Euclid’s Algorithm):</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
 \begin{aligned}
 240 &amp;= 5\cdot 46 + 10\\
 46 &amp;= 4\cdot 10 + 6\\
@@ -584,18 +587,19 @@ $<span class="math notranslate nohighlight">\(
 6 &amp;= 1\cdot 4 + 2\\
 4 &amp;= 2\cdot 2 + 0
 \end{aligned}
-\)</span><span class="math notranslate nohighlight">\(
-So \)</span>\gcd(240, 46) = 2$.</p>
-<p><em>Backward pass.</em> Solve each equation for its remainder and substitute, always keeping the two <em>original</em> numbers 240 and 46 as the unknown “building blocks”:
-$<span class="math notranslate nohighlight">\(
+\end{split}\]</div>
+<p>So <span class="math notranslate nohighlight">\(\gcd(240, 46) = 2\)</span>.</p>
+<p><em>Backward pass.</em> Solve each equation for its remainder and substitute, always keeping the two <em>original</em> numbers 240 and 46 as the unknown “building blocks”:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
 \begin{aligned}
 2 &amp;= 6 - 1\cdot 4\\
 &amp;= 6 - (10 - 1\cdot 6) = 2\cdot 6 - 10\\
 &amp;= 2(46 - 4\cdot 10) - 10 = 2\cdot 46 - 9\cdot 10\\
 &amp;= 2\cdot 46 - 9(240 - 5\cdot 46) = 47\cdot 46 - 9\cdot 240.
 \end{aligned}
-\)</span><span class="math notranslate nohighlight">\(
-So \)</span>2 = 240\cdot(-9) + 46\cdot 47<span class="math notranslate nohighlight">\(. *Check:* \)</span>-2160 + 2162 = 2$. ✓</p>
+\end{split}\]</div>
+<p>So <span class="math notranslate nohighlight">\(2 = 240\cdot(-9) + 46\cdot 47\)</span>. <em>Check:</em> <span class="math notranslate nohighlight">\(-2160 + 2162 = 2\)</span>. ✓</p>
 <p><strong>Example 1.4.2.</strong> Write <span class="math notranslate nohighlight">\(\gcd(35, 18)\)</span> as <span class="math notranslate nohighlight">\(35x + 18y\)</span>. Euclid: <span class="math notranslate nohighlight">\(35 = 1\cdot 18 + 17\)</span>, <span class="math notranslate nohighlight">\(18 = 1\cdot 17 + 1\)</span>, so the gcd is 1. Back: <span class="math notranslate nohighlight">\(1 = 18 - 17 = 18 - (35 - 18) = 2\cdot 18 - 35\)</span>. So <span class="math notranslate nohighlight">\(1 = 35\cdot(-1) + 18\cdot 2\)</span>.</p>
 <p><strong>The combination is not unique.</strong> If <span class="math notranslate nohighlight">\(ax + by = d\)</span>, then also <span class="math notranslate nohighlight">\(a(x + b) + b(y - a) = d\)</span>, because the added terms <span class="math notranslate nohighlight">\(ab\)</span> and <span class="math notranslate nohighlight">\(-ab\)</span> cancel. Example 1.4.2 also has <span class="math notranslate nohighlight">\(35\cdot 17 + 18\cdot(-33) = 1\)</span>.</p>
 <div class="warning admonition">
@@ -733,14 +737,16 @@ So \)</span>2 = 240\cdot(-9) + 46\cdot 47<span class="math notranslate nohighlig
 <p>Let <span class="math notranslate nohighlight">\(a, b, c\)</span> be integers with <span class="math notranslate nohighlight">\(a, b\)</span> not both zero, and let <span class="math notranslate nohighlight">\(d = \gcd(a, b)\)</span>.</p>
 <ol class="arabic simple">
 <li><p>The equation <span class="math notranslate nohighlight">\(ax + by = c\)</span> has an integer solution if and only if <span class="math notranslate nohighlight">\(d \mid c\)</span>.</p></li>
-<li><p>If <span class="math notranslate nohighlight">\((x_0, y_0)\)</span> is one solution, then <strong>all</strong> integer solutions are
-$<span class="math notranslate nohighlight">\(x = x_0 + \frac{b}{d}\,t, \qquad y = y_0 - \frac{a}{d}\,t, \qquad t \in \mathbb{Z}.\)</span>$</p></li>
+<li><p>If <span class="math notranslate nohighlight">\((x_0, y_0)\)</span> is one solution, then <strong>all</strong> integer solutions are</p></li>
 </ol>
+<div class="math notranslate nohighlight">
+\[x = x_0 + \frac{b}{d}\,t, \qquad y = y_0 - \frac{a}{d}\,t, \qquad t \in \mathbb{Z}.\]</div>
 </div>
 <p><em>Proof of (1).</em> If <span class="math notranslate nohighlight">\(ax + by = c\)</span> has a solution, then <span class="math notranslate nohighlight">\(d\)</span> divides <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span>, so <span class="math notranslate nohighlight">\(d \mid ax + by = c\)</span>. Conversely, if <span class="math notranslate nohighlight">\(c = dk\)</span>, take <span class="math notranslate nohighlight">\(x_1, y_1\)</span> with <span class="math notranslate nohighlight">\(ax_1 + by_1 = d\)</span> (Theorem 1.4.1). Then <span class="math notranslate nohighlight">\(a(kx_1) + b(ky_1) = dk = c\)</span>.</p>
-<p><em>Proof of (2).</em> Each pair in the formula is a solution: <span class="math notranslate nohighlight">\(a(x_0 + \tfrac bd t) + b(y_0 - \tfrac ad t) = ax_0 + by_0 + \tfrac{ab}{d}t - \tfrac{ab}{d}t = c\)</span>. Conversely, let <span class="math notranslate nohighlight">\((x, y)\)</span> be any solution. Subtracting <span class="math notranslate nohighlight">\(ax_0 + by_0 = c\)</span> gives <span class="math notranslate nohighlight">\(a(x - x_0) = -b(y - y_0)\)</span>. Divide by <span class="math notranslate nohighlight">\(d\)</span>:
-$<span class="math notranslate nohighlight">\(\tfrac{a}{d}(x - x_0) = -\tfrac{b}{d}(y - y_0).\)</span><span class="math notranslate nohighlight">\(
-Here \)</span>\gcd(\tfrac ad, \tfrac bd) = 1<span class="math notranslate nohighlight">\( (shown in the proof of Theorem 1.4.5). So \)</span>\tfrac{b}{d}<span class="math notranslate nohighlight">\( divides \)</span>\tfrac{a}{d}(x - x_0)<span class="math notranslate nohighlight">\( and is relatively prime to \)</span>\tfrac ad<span class="math notranslate nohighlight">\(; by Euclid's Lemma, \)</span>\tfrac bd \mid (x - x_0)<span class="math notranslate nohighlight">\(. Write \)</span>x - x_0 = \tfrac bd t<span class="math notranslate nohighlight">\(. Substituting back gives \)</span>y - y_0 = -\tfrac ad t<span class="math notranslate nohighlight">\(. \)</span>\blacksquare$</p>
+<p><em>Proof of (2).</em> Each pair in the formula is a solution: <span class="math notranslate nohighlight">\(a(x_0 + \tfrac bd t) + b(y_0 - \tfrac ad t) = ax_0 + by_0 + \tfrac{ab}{d}t - \tfrac{ab}{d}t = c\)</span>. Conversely, let <span class="math notranslate nohighlight">\((x, y)\)</span> be any solution. Subtracting <span class="math notranslate nohighlight">\(ax_0 + by_0 = c\)</span> gives <span class="math notranslate nohighlight">\(a(x - x_0) = -b(y - y_0)\)</span>. Divide by <span class="math notranslate nohighlight">\(d\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\tfrac{a}{d}(x - x_0) = -\tfrac{b}{d}(y - y_0).\]</div>
+<p>Here <span class="math notranslate nohighlight">\(\gcd(\tfrac ad, \tfrac bd) = 1\)</span> (shown in the proof of Theorem 1.4.5). So <span class="math notranslate nohighlight">\(\tfrac{b}{d}\)</span> divides <span class="math notranslate nohighlight">\(\tfrac{a}{d}(x - x_0)\)</span> and is relatively prime to <span class="math notranslate nohighlight">\(\tfrac ad\)</span>; by Euclid’s Lemma, <span class="math notranslate nohighlight">\(\tfrac bd \mid (x - x_0)\)</span>. Write <span class="math notranslate nohighlight">\(x - x_0 = \tfrac bd t\)</span>. Substituting back gives <span class="math notranslate nohighlight">\(y - y_0 = -\tfrac ad t\)</span>. <span class="math notranslate nohighlight">\(\blacksquare\)</span></p>
 <p><strong>Example 1.4.3.</strong> Solve <span class="math notranslate nohighlight">\(18x + 30y = 96\)</span>.</p>
 <p><em>Step 1.</em> <span class="math notranslate nohighlight">\(\gcd(18, 30) = 6\)</span>, and <span class="math notranslate nohighlight">\(6 \mid 96\)</span> (since <span class="math notranslate nohighlight">\(96 = 6\cdot 16\)</span>), so solutions exist.</p>
 <p><em>Step 2.</em> Find a combination for 6: <span class="math notranslate nohighlight">\(30 = 1\cdot 18 + 12\)</span>, <span class="math notranslate nohighlight">\(18 = 1\cdot 12 + 6\)</span>, so <span class="math notranslate nohighlight">\(6 = 18 - 12 = 18 - (30 - 18) = 2\cdot 18 - 1\cdot 30\)</span>.</p>

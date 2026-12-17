@@ -72,7 +72,9 @@ If $u, v$ are positive integers with $\gcd(u, v) = 1$ and $uv$ is a perfect squa
 
 ```{admonition} Theorem 7.1.4 (Primitive Pythagorean triples)
 Let $a, b, c$ be positive integers with $a^2 + b^2 = c^2$ and $\gcd(a, b) = 1$, with $b$ even. (Exactly one of $a, b$ is even, so this is only a naming convention.) Then there are integers $m > n > 0$ with $\gcd(m, n) = 1$ and $m \not\equiv n \pmod 2$ such that
+
 $$a = m^2 - n^2, \qquad b = 2mn, \qquad c = m^2 + n^2.$$
+
 Conversely, every such pair $(m, n)$ gives a primitive Pythagorean triple, and distinct pairs give distinct triples.
 ```
 
@@ -249,7 +251,9 @@ The formulas agree with a brute-force search; every triple checked has an odd hy
 ## 7.1.7 Data science connection
 
 **Exact rotation of integer coordinates.** Data scientists rotate points all the time: aligning images, augmenting data, changing coordinates. With an arbitrary angle $\theta$ the matrix entries $\cos\theta, \sin\theta$ are irrational, so a computer stores approximations and each rotation introduces a tiny error. But if $(a, b, c)$ is a Pythagorean triple, then $\cos\theta = a/c$ and $\sin\theta = b/c$ are **rational**, and rotation by $\theta$ of the integer point $(x, y)$ is
+
 $$\left(\frac{ax - by}{c},\ \frac{bx + ay}{c}\right),$$
+
 a computation with integers and one exact division. Equivalently, treat the point as the complex number $z = x + iy$ and the rotation as multiplication by $(a + ib)/c$; since $a + ib$ has squared absolute value $c^2$, the rotation $z \mapsto (a + ib)z/c$ preserves lengths exactly. The matrix $\begin{pmatrix} a & -b \\ b & a\end{pmatrix}$ scales every length by exactly $c$, and applying it and then its transpose multiplies the original point by $c^2$: no information is lost.
 
 We use *simulated* data: 5,000 pixel coordinates drawn uniformly from $\{-1000, \dots, 1000\}^2$ (seed 7101). We compare (1) a float rotation by $\theta = \operatorname{atan2}(b, a)$ followed by a float rotation by $-\theta$ against the original, (2) the exact integer version, and (3) what share of integer points land on integer points after one exact rotation. We also repeat the rotation $k$ times and compare the length of the float result with the exactly known length.

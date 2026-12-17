@@ -38,7 +38,9 @@ The formulas for $\tau(n)$ and $\sigma(n)$ in Unit 2 and Lecture 3.1 both have t
 
 ```{admonition} Definition 3.2.1 (Multiplicative function)
 A numerical function $f$ is **multiplicative** if $f(1) = 1$ and
+
 $$f(mn) = f(m)\,f(n) \quad \text{whenever } \gcd(m, n) = 1.$$
+
 It is **completely multiplicative** if $f(mn) = f(m) f(n)$ for *all* positive integers $m, n$.
 ```
 
@@ -60,7 +62,9 @@ It is **completely multiplicative** if $f(mn) = f(m) f(n)$ for *all* positive in
 
 ```{admonition} Theorem 3.2.2
 If $f$ is multiplicative and $n = p_1^{e_1}\cdots p_r^{e_r}$ is the prime factorization of $n$, then
+
 $$f(n) = f(p_1^{e_1})\, f(p_2^{e_2}) \cdots f(p_r^{e_r}).$$
+
 If $f$ is completely multiplicative, then moreover $f(n) = f(p_1)^{e_1}\cdots f(p_r)^{e_r}$.
 ```
 
@@ -102,7 +106,9 @@ If $f$ is multiplicative, then $F(n) = \sum_{d \mid n} f(d)$ is multiplicative.
 
 ```{admonition} Theorem 3.2.5 ($\tau$ and $\sigma$ are multiplicative)
 The functions $\tau(n) = \sum_{d \mid n} 1$ and $\sigma(n) = \sum_{d \mid n} d$ are multiplicative. Consequently, if $n = p_1^{e_1}\cdots p_r^{e_r}$,
+
 $$\tau(n) = \prod (e_i + 1), \qquad \sigma(n) = \prod \frac{p_i^{e_i + 1} - 1}{p_i - 1}.$$
+
 ```
 
 *Proof.* $f(n) = 1$ and $f(n) = n$ are multiplicative, so Theorem 3.2.4 applies. The product formulas follow from Theorem 3.2.2 and the values at prime powers: $\tau(p^e) = e + 1$ and $\sigma(p^e) = 1 + p + \cdots + p^e$. $\blacksquare$

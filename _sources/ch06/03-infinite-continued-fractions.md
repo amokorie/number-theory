@@ -48,23 +48,27 @@ For every such sequence the limit $\alpha = \lim_{k \to \infty} c_k$ exists, and
 | 1 | The even convergents increase and the odd convergents decrease, and every even one is below every odd one | Theorem 6.2.5(a), (b) (the proof there used only the recurrences, not finiteness) |
 | 2 | So $L = \lim c_{2k}$ and $U = \lim c_{2k+1}$ exist, and $L \le U$ | Bounded monotone sequences converge |
 | 3 | $q_k \ge F_{k+1}$ (Fibonacci), so $q_k \to \infty$ | Exercise 6.2.9 |
-| 4 | $|c_{k+1} - c_k| = 1/(q_kq_{k+1}) \to 0$ | Theorem 6.2.5(a) |
+| 4 | $\vert c_{k+1} - c_k\vert  = 1/(q_kq_{k+1}) \to 0$ | Theorem 6.2.5(a) |
 | 5 | Hence $U - L = \lim(c_{2k+1} - c_{2k}) = 0$, so $L = U = \alpha$ and the whole sequence converges to $\alpha$ | Steps 2 and 4 |
 | 6 | $\alpha$ lies strictly between $c_k$ and $c_{k+1}$ for every $k$ | Steps 1 and 5 (strictness: $c_{k+2}$ is also strictly beyond $c_k$ since $a_{k+2} \ge 1$) |
-| 7 | Suppose $\alpha = a/b$ with $b > 0$. Then $0 < |a/b - p_k/q_k| < 1/(q_kq_{k+1})$ | Steps 6 and Theorem 6.2.5(a) |
-| 8 | Multiply by $bq_k$: $0 < |aq_k - bp_k| < b/q_{k+1}$ | Algebra |
-| 9 | For large $k$, $b/q_{k+1} < 1$, so $|aq_k - bp_k|$ is a positive integer below 1 | Step 3 |
+| 7 | Suppose $\alpha = a/b$ with $b > 0$. Then $0 < \vert a/b - p_k/q_k\vert  < 1/(q_kq_{k+1})$ | Steps 6 and Theorem 6.2.5(a) |
+| 8 | Multiply by $bq_k$: $0 < \vert aq_k - bp_k\vert  < b/q_{k+1}$ | Algebra |
+| 9 | For large $k$, $b/q_{k+1} < 1$, so $\vert aq_k - bp_k\vert $ is a positive integer below 1 | Step 3 |
 | 10 | This is impossible, so $\alpha$ is irrational | Steps 8 and 9 |
 
 ## 6.3.2 Every irrational number has an infinite expansion
 
 For an irrational $\alpha$ define $\alpha_0 = \alpha$ and, recursively,
+
 $$a_k = \lfloor \alpha_k \rfloor, \qquad \alpha_{k+1} = \frac{1}{\alpha_k - a_k}.$$
+
 Since $\alpha_k$ is irrational, $\alpha_k - a_k \in (0, 1)$ is never zero, so the process never stops, and $\alpha_{k+1} > 1$ for every $k$. This produces an infinite sequence $a_0, a_1, \dots$ with $a_k \ge 1$ for $k \ge 1$.
 
 ```{admonition} Theorem 6.3.2 (Error formula and expansion)
 Let $\alpha$ be irrational with $a_k$, $\alpha_k$ as above, and $p_k/q_k$ the convergents. Then for every $k \ge 0$:
+
 $$\alpha = \frac{\alpha_{k+1}p_k + p_{k-1}}{\alpha_{k+1}q_k + q_{k-1}}, \qquad \alpha - \frac{p_k}{q_k} = \frac{(-1)^k}{q_k(\alpha_{k+1}q_k + q_{k-1})}.$$
+
 Consequently $\left|\alpha - \tfrac{p_k}{q_k}\right| < \dfrac{1}{q_kq_{k+1}} < \dfrac{1}{q_k^2}$, so $\alpha = [a_0; a_1, a_2, \dots]$.
 ```
 
@@ -78,7 +82,7 @@ Consequently $\left|\alpha - \tfrac{p_k}{q_k}\right| < \dfrac{1}{q_kq_{k+1}} < \
 | 4 | The numerator is $p_{k-1}q_k - p_kq_{k-1} = (-1)^k$ | Theorem 6.2.3 |
 | 5 | This is the error formula | Steps 3 and 4 |
 | 6 | $\alpha_{k+1} > a_{k+1}$, so $\alpha_{k+1}q_k + q_{k-1} > a_{k+1}q_k + q_{k-1} = q_{k+1}$ | $\alpha_{k+1}$ is not an integer and $\lfloor\alpha_{k+1}\rfloor = a_{k+1}$ |
-| 7 | Hence $|\alpha - p_k/q_k| < 1/(q_kq_{k+1})$, which tends to 0 | Steps 5 and 6, $q_k \to \infty$ |
+| 7 | Hence $\vert \alpha - p_k/q_k\vert  < 1/(q_kq_{k+1})$, which tends to 0 | Steps 5 and 6, $q_k \to \infty$ |
 | 8 | So $c_k \to \alpha$, i.e., $\alpha = [a_0; a_1, \dots]$ | Step 7 |
 
 ```{admonition} Corollary 6.3.3 (Rational $\Leftrightarrow$ finite; uniqueness)
@@ -118,7 +122,9 @@ For an eventually periodic expansion $\alpha = [a_0; \dots, a_{r-1}, y]$ with $y
 ## 6.3.4 How good are the convergents?
 
 From the error formula, since $q_{k+1} = a_{k+1}q_k + q_{k-1}$,
+
 $$q_k^2\left|\alpha - \frac{p_k}{q_k}\right| < \frac{q_k}{q_{k+1}} \le \frac{1}{a_{k+1}}.$$
+
 **A large partial quotient $a_{k+1}$ makes the convergent $p_k/q_k$ unusually accurate.** For $\pi = [3; 7, 15, 1, 292, \dots]$ the convergent $\tfrac{355}{113} = c_3$ is the one just *before* the large quotient $a_4 = 292$, so $q_3^2|\pi - c_3| < 1/292 \approx 0.0034$. That is why $355/113$ is such a good approximation of $\pi$.
 
 Two classical results, cited without proof (Burton, Chapter 15): **(Legendre)** if $|\alpha - p/q| < 1/(2q^2)$ then $p/q$ is a convergent of $\alpha$; **(Hurwitz)** for every irrational $\alpha$ there are infinitely many fractions $p/q$ with $|\alpha - p/q| < 1/(\sqrt 5\,q^2)$, and the constant $\sqrt 5$ cannot be improved, because the golden ratio, whose partial quotients are all 1, is the number that is *hardest to approximate*.
