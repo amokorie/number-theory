@@ -1,0 +1,1 @@
+pairs (a, b) checked: 4824

@@ -1,0 +1,2 @@
+multiples of 6 below 200 that cannot be formed: [6, 12, 24, 42]
+days with fewer than 48 events: 10 | of those, multiples of 6: 0

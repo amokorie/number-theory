@@ -18,7 +18,7 @@ Every lecture follows the same cycle:
 
 **Understand → Do by Hand → Prove (with a two-column proof) → Implement in Python → Apply to Data → Practice → Say It Out Loud**
 
-You will always do the mathematics by hand first. Python is used to check your work, to explore many cases quickly, and to apply the idea to a real-looking dataset at the end of the lecture.
+You will always do the mathematics by hand first. Python is used to check your work, to explore many cases quickly, and to apply the idea to a real dataset at the end of the lecture.
 
 ## What you will understand and be able to do by the end of Module 1
 
@@ -58,7 +58,16 @@ import pandas as pd
 import matplotlib.pyplot as plt
 ```
 
-Datasets are Excel files (`.xlsx`) in the module's `data` folder. Wherever a suitable public dataset exists we use real data, and each section names its source, licence and access date. Section 1.1 uses real image sizes from the Art Institute of Chicago (CC0). *(Sections 1.2–1.5 are still being converted from simulated data.)*
+Datasets are Excel files (`.xlsx`) in the module's `data` folder. Wherever a suitable public dataset exists we use real data, and each section names its source, licence and access date. Module 1 uses four real datasets:
+
+| File | Source and licence | Used in |
+|---|---|---|
+| `aic_artwork_images.xlsx` | Art Institute of Chicago public API, image sizes of 300 public-domain artworks (CC0) | 1.1, 1.2, 1.5 |
+| `usgs_earthquakes_2025.xlsx` | U.S. Geological Survey earthquake catalog, all 29,336 events of magnitude 2.5+ in 2025 (public domain) | 1.2, 1.4 |
+| `usgs_brandywine_discharge_2025-10.xlsx` | U.S. Geological Survey stream gauge 01481500, Brandywine Creek at Wilmington, DE, 15-minute flows for October 2025 (public domain) | 1.3 |
+| `openlibrary_number_theory_isbns.xlsx` | Open Library catalog, 805 ISBN-13 codes of books on number theory (public domain) | 1.5 |
+
+Where a lecture adds made-up values to real data (for example, simulated typos or clock errors to test a method), the text says so and the code uses a fixed random seed.
 
 ```{admonition} A note on proof and evidence
 :class: tip

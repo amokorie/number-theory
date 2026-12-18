@@ -1,0 +1,2 @@
+7^100 mod 13 = 9 | last digit of 3^2025 = 3
+6*2 ≡ 6*5 (mod 18): True | but 2 ≡ 5 (mod 18): False

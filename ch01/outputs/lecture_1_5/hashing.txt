@@ -1,0 +1,4 @@
+h(k) = 3k mod 10: gcd = 1, buckets used = 10 of 10, max load = 38
+h(k) = 4k mod 10: gcd = 2, buckets used = 5 of 10, max load = 72
+h(k) = 7k mod 12: gcd = 1, buckets used = 12 of 12, max load = 32
+h(k) = 8k mod 12: gcd = 4, buckets used = 3 of 12, max load = 105

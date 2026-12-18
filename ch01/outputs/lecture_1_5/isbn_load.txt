@@ -1,0 +1,6 @@
+805 ISBN-13 codes from 235 books
+                                        title        isbn13
+Elementary Number Theory and Its Applications 9780201870732
+Elementary Number Theory and Its Applications 9780201578898
+Elementary Number Theory and Its Applications 9780201119589
+all real codes pass the check: True

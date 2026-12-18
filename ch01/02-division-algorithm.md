@@ -1,6 +1,6 @@
 # 1.2 The Division Algorithm
 
-A web server records the moment of every request as a single number: the count of seconds since midnight on January 1, 1970. How do we recover the *hour of the day* from that number? How do we split two thousand rows into five equal folds for cross-validation, or send each user to one of eight servers? All three tasks use one fact about whole numbers: when you divide an integer by a positive integer, you get a quotient and a remainder, and both are uniquely determined. This lecture states that fact precisely, proves it, and puts it to work.
+The U.S. Geological Survey's earthquake catalog stores the moment of every event as a single number: the count of seconds since midnight (UTC) on January 1, 1970. How do we recover the *hour of the day* from that number? How do we split 29,336 rows into five nearly equal folds for cross-validation, or send each record to one of eight servers? All three tasks use one fact about whole numbers: when you divide an integer by a positive integer, you get a quotient and a remainder, and both are uniquely determined. This lecture states that fact precisely, proves it, and puts it to work.
 
 **Contents**
 
@@ -183,6 +183,7 @@ for a, b in [(95, 12), (-95, 12), (100, -7), (-41, -6), (0, 9)]:
 
 Output:
 
+<!-- output: da_examples -->
 ```text
    95 = (7)(12) + 11   valid: True
   -95 = (-8)(12) + 1   valid: True
@@ -199,6 +200,7 @@ These match Examples 1.2.1 to 1.2.4.
 print("divmod(100, -7) =", divmod(100, -7), "  division_algorithm(100, -7) =", division_algorithm(100, -7))
 ```
 
+<!-- output: divmod_trap -->
 ```text
 divmod(100, -7) = (-15, -5)   division_algorithm(100, -7) = (-14, 2)
 ```
@@ -227,6 +229,7 @@ bad = [(a, b) for a in range(1, 50) for b in range(2, 10)
 print("rounding claim fails, e.g.:", bad[:3])
 ```
 
+<!-- output: counterexamples -->
 ```text
 rounding claim fails, e.g.: [(2, 3), (3, 2), (3, 4)]
 ```
@@ -239,61 +242,143 @@ The first pair, $(a, b) = (2, 3)$, is the one we found by hand.
 print("squares mod 3:", sorted({(n*n) % 3 for n in range(-1000, 1001)}))
 ```
 
-The output `squares mod 3: [0, 1]` agrees with the theorem.
+<!-- output: squares_mod3 -->
+```text
+squares mod 3: [0, 1]
+```
+
+The output agrees with the theorem.
 
 ## 1.2.7 Data science connection
 
-Load the simulated server log `server_log.csv` (2,000 requests over 14 days, with columns `request_id`, `user_id`, `timestamp` in Unix seconds, and `bytes_sent`).
-
-**Time features from a single number.** A Unix timestamp counts seconds. There are $86400 = 24 \cdot 3600$ seconds in a day, so dividing by 86400 splits the timestamp into the *day number* (the quotient) and *seconds into the day* (the remainder). Dividing that remainder by 3600 gives the hour. Unix day 0 (1 January 1970) was a Thursday, so with Monday $= 0$ the weekday is $(\text{day} + 3) \bmod 7$.
+The data for this section is **real**: every earthquake of magnitude 2.5 or more recorded anywhere in the world during 2025, from the U.S. Geological Survey's Comprehensive Earthquake Catalog (file `usgs_earthquakes_2025.xlsx`, sheet `events`; the sheet `source` gives the query, the licence and the access date). Each row has an `event_id`, the time in UTC as text (`time_utc`), the same instant as a Unix timestamp in seconds (`unix_seconds`), the location, depth, `magnitude`, and an `event_type` (almost all are earthquakes, but the catalog also lists mining explosions and a few other events).
 
 ```python
 import numpy as np
 import pandas as pd
 
-log = pd.read_csv("../data/server_log.csv")
-days, secs_in_day = np.divmod(log["timestamp"], 86400)
-log["hour"] = secs_in_day // 3600
-log["weekday"] = (days + 3) % 7            # Unix day 0 was a Thursday; Monday = 0
-
-check = pd.to_datetime(log["timestamp"], unit="s")
-print("hour matches pandas:   ", bool((log["hour"] == check.dt.hour).all()))
-print("weekday matches pandas:", bool((log["weekday"] == check.dt.weekday).all()))
+eq = pd.read_excel("../data/usgs_earthquakes_2025.xlsx", sheet_name="events")
+print(len(eq), "events;", eq["time_utc"].iloc[0], "to", eq["time_utc"].iloc[-1], "(UTC)")
+print(eq[["event_id", "time_utc", "unix_seconds", "magnitude", "event_type"]].head(3).to_string(index=False))
 ```
 
-Both lines print `True`. We rebuilt the calendar features from nothing but division with remainder, and `pandas`' calendar agrees on all 2,000 rows.
+<!-- output: eq_load -->
+```text
+29336 events; 2025-01-01 00:13:22 to 2025-12-31 23:57:05 (UTC)
+  event_id            time_utc  unix_seconds  magnitude event_type
+us6000pjr6 2025-01-01 00:13:22    1735690402        4.2 earthquake
+us6000pgrt 2025-01-01 01:00:50    1735693250        4.0 earthquake
+us6000pgru 2025-01-01 01:07:10    1735693630        4.4 earthquake
+```
 
-**Shards and folds.** To spread users across 8 servers, assign user $u$ to shard $u \bmod 8$. To make 5 cross-validation folds, assign row $i$ to fold $i \bmod 5$.
+**Time features from a single number.** A Unix timestamp counts seconds since midnight UTC on 1 January 1970. There are $86400 = 24 \cdot 3600$ seconds in a day, so dividing by 86400 splits the timestamp into the *day number* (the quotient) and *seconds into the day* (the remainder). Dividing that remainder by 3600 gives the hour. Unix day 0 was a Thursday, so with Monday $= 0$ the weekday is $(\text{day} + 3) \bmod 7$.
 
 ```python
-log["shard"] = log["user_id"] % 8
-print("requests per shard:", log["shard"].value_counts().sort_index().tolist())
-log["fold"] = np.arange(len(log)) % 5
-print("rows per fold:", log["fold"].value_counts().sort_index().tolist())
+days, secs_in_day = np.divmod(eq["unix_seconds"], 86400)
+eq["hour"] = secs_in_day // 3600
+eq["weekday"] = (days + 3) % 7            # Unix day 0 was a Thursday; Monday = 0
+
+check = pd.to_datetime(eq["unix_seconds"], unit="s")
+print("hour matches pandas:   ", bool((eq["hour"] == check.dt.hour).all()))
+print("weekday matches pandas:", bool((eq["weekday"] == check.dt.day_of_week).all()))
 ```
 
+<!-- output: time_features -->
 ```text
-requests per shard: [239, 264, 257, 263, 216, 244, 253, 264]
-rows per fold: [400, 400, 400, 400, 400]
+hour matches pandas:    True
+weekday matches pandas: True
 ```
 
-The folds are perfectly balanced: $2000 = 400\cdot 5 + 0$, so each remainder class $0, 1, 2, 3, 4$ gets exactly 400 rows. The shards are only roughly balanced (216 to 264), because the load depends on how many requests each user makes, which the remainder cannot control.
+We rebuilt the calendar features from nothing but division with remainder, and `pandas`' calendar agrees on every one of the 29,336 rows.
 
-![Requests by hour and by shard](figures/fig_1_2_hours_shards.png)
-
-*Figure 1.2. Left: requests by hour of day, computed from timestamps with division and remainder. Right: requests per shard, using the shard rule $u \bmod 8$.*
-
-**When the divisor interacts with the data.** Suppose, for some reason, that only users with *even* ids are present. Then every id is $2m$, and its remainder mod 8 is even, so only shards 0, 2, 4, 6 would ever be used:
+**What the remainders show.** Earthquakes do not keep office hours, so we expect the counts per weekday to be roughly equal:
 
 ```python
-even = log[log["user_id"] % 2 == 0]
-print("even-id requests per shard (mod 8):", np.bincount(even["user_id"] % 8, minlength=8).tolist())
-print("even-id requests per shard (mod 7):", np.bincount(even["user_id"] % 7, minlength=7).tolist())
+names = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+wd = eq["weekday"].value_counts().sort_index()
+print(dict(zip(names, wd.tolist())))
+busiest_day = days.value_counts().idxmax()
+print("busiest single day:", pd.to_datetime(busiest_day * 86400, unit="s").date(),
+      "with", days.value_counts().max(), "events")
 ```
 
+<!-- output: weekday_counts -->
 ```text
-even-id requests per shard (mod 8): [239, 0, 257, 0, 216, 0, 253, 0]
-even-id requests per shard (mod 7): [135, 143, 125, 144, 136, 149, 133]
+{'Mon': 3996, 'Tue': 4149, 'Wed': 4495, 'Thu': 4190, 'Fri': 4218, 'Sat': 4004, 'Sun': 4284}
+busiest single day: 2025-07-30 with 685 events
+```
+
+Wednesday stands out, and the quotient (the day number) tells us why: one Wednesday, 30 July 2025, had far more events than any other day. It followed the magnitude 8.8 Kamchatka earthquake of 29 July 2025 at 23:24 UTC ([USGS event us6000qw60](https://earthquake.usgs.gov/earthquakes/eventpage/us6000qw60)), and the aftershocks filled the catalog. One remainder class can be inflated by a single event in the quotient.
+
+Now compare natural earthquakes with the **mining explosions** in the same catalog:
+
+```python
+mines = eq[eq["event_type"] == "mining explosion"]
+print(len(mines), "mining explosions; events per UTC hour:")
+print(mines["hour"].value_counts().sort_index().to_dict())
+quakes = eq[eq["event_type"] == "earthquake"]
+h = quakes["hour"].value_counts()
+print("earthquakes per UTC hour: min", h.min(), " max", h.max())
+```
+
+<!-- output: mining_hours -->
+```text
+232 mining explosions; events per UTC hour:
+{0: 2, 2: 1, 14: 4, 15: 5, 16: 7, 17: 9, 18: 23, 19: 52, 20: 65, 21: 28, 22: 23, 23: 13}
+earthquakes per UTC hour: min 1133  max 1304
+```
+
+Earthquakes are spread almost evenly over the 24 remainder classes, but the explosions are bunched between 18 and 23 UTC, which is midday to late afternoon in the Mountain time zone. Most of them are in Wyoming, where blasting happens during the working day. A remainder feature (hour of day) separates human activity from natural activity without any other information.
+
+![Earthquakes and mining explosions by hour](figures/fig_1_2_hours_shards.png)
+
+*Figure 1.2. Events per UTC hour in 2025, computed from Unix timestamps with division and remainder. Left: earthquakes of magnitude 2.5 or more (nearly flat). Right: mining explosions (concentrated in working hours).*
+
+**Folds.** To make 5 cross-validation folds, assign row $i$ to fold $i \bmod 5$:
+
+```python
+eq["fold"] = np.arange(len(eq)) % 5
+print(f"{len(eq)} = 5*{len(eq)//5} + {len(eq)%5}")
+print("rows per fold:", eq["fold"].value_counts().sort_index().tolist())
+```
+
+<!-- output: folds -->
+```text
+29336 = 5*5867 + 1
+rows per fold: [5868, 5867, 5867, 5867, 5867]
+```
+
+The Division Algorithm predicts the fold sizes exactly: $29336 = 5 \cdot 5867 + 1$, so remainder class 0 gets one extra row and the others get 5,867 each.
+
+**Shards.** To spread records across 8 servers, a system assigns record id $u$ to shard $u \bmod 8$. The earthquake ids are text, so we use the integer artwork ids from the Art Institute of Chicago data of Lecture 1.1:
+
+```python
+art = pd.read_excel("../data/aic_artwork_images.xlsx", sheet_name="images")
+ids = art["artwork_id"]
+print("artworks per shard (id mod 8):", np.bincount(ids % 8, minlength=8).tolist())
+```
+
+<!-- output: shards -->
+```text
+artworks per shard (id mod 8): [40, 39, 33, 44, 46, 28, 33, 37]
+```
+
+With 300 ids the shards are roughly, not perfectly, balanced. Unlike the folds, the remainder cannot control how the ids happen to be spread.
+
+**When the divisor interacts with the data.** Suppose only the *even* ids were present. Then every id is $2m$, and its remainder mod 8 is even, so only shards 0, 2, 4, 6 could ever be used:
+
+```python
+even = ids[ids % 2 == 0]
+print(len(even), "even ids")
+print("even ids per shard (mod 8):", np.bincount(even % 8, minlength=8).tolist())
+print("even ids per shard (mod 7):", np.bincount(even % 7, minlength=7).tolist())
+```
+
+<!-- output: even_ids -->
+```text
+152 even ids
+even ids per shard (mod 8): [40, 0, 33, 0, 46, 0, 33, 0]
+even ids per shard (mod 7): [19, 15, 23, 17, 28, 22, 28]
 ```
 
 Half the servers sit idle with modulus 8, while modulus 7 spreads the same ids across all seven. The reason is that 8 and the ids share the common divisor 2; in Lecture 1.5 we will see that choosing a divisor *relatively prime* to the structure of the data fixes this.
@@ -332,8 +417,8 @@ Half the servers sit idle with modulus 8, while modulus 7 spreads the same ids a
 ### Python Practice
 
 16. Write `da(a, b)` that returns $(q, r)$ for any nonzero $b$ using only `//` and `%` (and an `if` for the sign of $b$). Test it against `division_algorithm` on 1,000 random pairs.
-17. Using `server_log.csv`, find which weekday had the most requests and which hour had the most. How do you know your weekday numbers are correct? (Compare with `pandas`.)
-18. Using the user ids, compute the number of requests handled by each shard for the moduli $m = 6, 7, 8, 9, 10$. Which modulus gives the smallest ratio of busiest-shard load to quietest-shard load?
+17. Using `usgs_earthquakes_2025.xlsx`, find which weekday had the most events and which UTC hour had the most. Then remove the busiest single day and find the busiest weekday again. How do you know your weekday numbers are correct? (Compare with `pandas`.)
+18. Using the artwork ids in `aic_artwork_images.xlsx`, compute the number of ids handled by each shard for the moduli $m = 6, 7, 8, 9, 10$. Which modulus gives the smallest ratio of busiest-shard load to quietest-shard load?
 
 ### Visualization Practice
 
@@ -389,9 +474,26 @@ Half the servers sit idle with modulus 8, while modulus 7 spreads the same ids a
 :class: dropdown
 **16.** For $b < 0$ use `r = a % (-b)` and `q = (a - r) // b`.
 
-**17.** Count with `log["weekday"].value_counts()` and `log["hour"].value_counts()`; compare with `check.dt.weekday`. (In the simulated data every weekday has roughly the same count; the busiest hour is 15.)
+**17.** Count with `eq["weekday"].value_counts()` and `eq["hour"].value_counts()`, and compare with `check.dt.day_of_week`. Our run gives:
 
-**18.** Use `np.bincount(log["user_id"] % m)` and compute `max/min`.
+<!-- output: ex17 -->
+```text
+busiest weekday: Wed 4495 | busiest UTC hour: 23 1318
+without the busiest day, busiest weekday: Sun 4284
+```
+
+**18.** Use `np.bincount(ids % m, minlength=m)` and compute `max/min`. Our run gives:
+
+<!-- output: ex18 -->
+```text
+m =  6: loads [50, 51, 51, 43, 51, 54]  max/min = 1.26
+m =  7: loads [44, 39, 49, 33, 47, 41, 47]  max/min = 1.48
+m =  8: loads [40, 39, 33, 44, 46, 28, 33, 37]  max/min = 1.64
+m =  9: loads [40, 42, 36, 28, 31, 37, 25, 29, 32]  max/min = 1.68
+m = 10: loads [27, 38, 25, 27, 36, 27, 34, 22, 30, 34]  max/min = 1.73
+```
+
+With only 300 ids the ranking is driven by chance; a different sample of ids could order the moduli differently.
 
 **19.** Python's `%` with a negative divisor gives values in $(-7, 0]$, so the second curve is the first shifted down by 7 wherever it is nonzero.
 
@@ -402,7 +504,7 @@ Half the servers sit idle with modulus 8, while modulus 7 spreads the same ids a
 
 ## 1.2.9 Summary
 
-The **Division Algorithm** says that for integers $a$ and $b \neq 0$ there is exactly one pair $(q, r)$ with $a = qb + r$ and $0 \le r < |b|$. We proved existence with the Well-Ordering Principle, by taking the smallest nonnegative value of $a - xb$, and uniqueness by showing that two representations differ by a multiple of $b$ smaller than $b$ in size. Divisibility is the special case $r = 0$. Splitting the integers into remainder classes gives a method of proof by cases, which we used to show that squares leave remainder 0 or 1 modulo 3. In Python, `//` and `%` implement the algorithm for positive divisors, but `divmod` can return a negative remainder when the divisor is negative. We used remainders to build hour-of-day and weekday columns from raw timestamps and to assign rows to folds and shards, and we saw that a shard rule can leave servers idle when the divisor shares a factor with the data.
+The **Division Algorithm** says that for integers $a$ and $b \neq 0$ there is exactly one pair $(q, r)$ with $a = qb + r$ and $0 \le r < |b|$. We proved existence with the Well-Ordering Principle, by taking the smallest nonnegative value of $a - xb$, and uniqueness by showing that two representations differ by a multiple of $b$ smaller than $b$ in size. Divisibility is the special case $r = 0$. Splitting the integers into remainder classes gives a method of proof by cases, which we used to show that squares leave remainder 0 or 1 modulo 3. In Python, `//` and `%` implement the algorithm for positive divisors, but `divmod` can return a negative remainder when the divisor is negative. We used remainders to build hour-of-day and weekday columns from the raw timestamps of 29,336 real earthquakes, which exposed a burst of aftershocks and the working hours of mining explosions, and to assign rows to folds and shards. We saw that a shard rule can leave servers idle when the divisor shares a factor with the data.
 
 ```{admonition} Say it out loud
 :class: note

@@ -1,9 +1,29 @@
-import math
+"""Lecture 1.3 Euclid's Algorithm: every printed output in the e-text comes from this script.
+
+Run from the ch01/code folder:  python lecture_1_3.py
+Outputs are written to ../outputs/lecture_1_2/<key>.txt and injected into 03-euclidean-algorithm.md.
+Data: ../data/usgs_brandywine_discharge_2025-10.xlsx (USGS, public domain).
+"""
+import io, os, contextlib, math
 import numpy as np
 import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "..", "outputs", "lecture_1_3")
+os.makedirs(OUT, exist_ok=True)
+
+@contextlib.contextmanager
+def capture(key):
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        yield
+    text = buf.getvalue().rstrip("\n")
+    with open(os.path.join(OUT, key + ".txt"), "w") as f:
+        f.write(text + "\n")
+    print(f"[{key}]\n{text}\n")
 
 # ---------- A. Euclid's Algorithm with a trace ----------
 def euclid(a, b, verbose=False):
@@ -40,25 +60,45 @@ for digits in range(1, 19):
     steps = [euclid(int(rng.integers(lo, hi)), int(rng.integers(lo, hi)))[1] for _ in range(300)]
     rows.append((digits, np.mean(steps), max(steps), 5 * digits))
 steps_df = pd.DataFrame(rows, columns=["digits", "mean_steps", "max_steps", "bound_5d"])
-print(steps_df.round(2).to_string(index=False))
-print("bound never exceeded:", bool((steps_df["max_steps"] <= steps_df["bound_5d"]).all()))
+with capture("steps_sample"):
+    print(steps_df[steps_df["digits"].isin([1, 4, 9, 14, 18])].round(2).to_string(index=False))
+    print("bound never exceeded:", bool((steps_df["max_steps"] <= steps_df["bound_5d"]).all()))
 
 fib = [1, 1]
 while len(fib) < 40: fib.append(fib[-1] + fib[-2])
-print("Fibonacci pairs (F_n+1, F_n):",
-      [(fib[n + 1], fib[n], euclid(fib[n + 1], fib[n])[1]) for n in range(2, 9)])
+with capture("fibonacci"):
+    print([(fib[n + 1], fib[n], euclid(fib[n + 1], fib[n])[1]) for n in range(2, 9)])
 
-# ---------- D. Sensor timestamps: the gcd of the gaps is the sampling interval ----------
-s = pd.read_csv("../data/sensor_readings.csv")
-gaps = np.diff(s["timestamp"])
-print("first gaps (s):", gaps[:8].tolist(), "| gcd of all gaps:", int(np.gcd.reduce(gaps)))
-gaps_j = np.diff(s["timestamp_jittered"])
-print("with 1-second jitter, gcd of all gaps:", int(np.gcd.reduce(gaps_j)))
-# robust fix: use only the typical gaps (the median is a multiple of the tick)
-print("median gap:", float(np.median(gaps)), "| gcd of gaps after rounding to nearest 5 s:",
-      int(np.gcd.reduce((np.round(gaps_j / 5) * 5).astype(int))))
-print("readings:", len(s), "| gaps that are multiples of 15 in jittered data:",
-      int((gaps_j % 15 == 0).sum()), "of", len(gaps_j))
+# ---------- D. Real stream-gauge timestamps: the gcd of the gaps is the sampling interval ----------
+b = pd.read_excel("../data/usgs_brandywine_discharge_2025-10.xlsx", sheet_name="readings")
+with capture("gauge_load"):
+    print(len(b), "readings from", b["datetime_local"].iloc[0], "to", b["datetime_local"].iloc[-1], b["tz"].iloc[0])
+    print(b[["datetime_local", "unix_seconds", "discharge_cfs"]].head(3).to_string(index=False))
+
+with capture("change_only"):
+    q = b["discharge_cfs"].to_numpy()
+    changed = np.r_[True, q[1:] != q[:-1]]        # keep a reading only when the value changed
+    kept = b[changed]
+    gaps = np.diff(kept["unix_seconds"])
+    print("readings kept:", len(kept), "of", len(b))
+    print("first gaps (s):", gaps[:8].tolist(), "| gcd of all gaps:", int(np.gcd.reduce(gaps)))
+
+with capture("jitter"):
+    rng = np.random.default_rng(1103)             # SIMULATED clock error on top of the real times
+    t_j = kept["unix_seconds"].to_numpy().copy()
+    off = rng.random(len(t_j)) < 0.05
+    t_j[off] += rng.choice([-1, 1], off.sum())
+    gaps_j = np.diff(t_j)
+    print("clocks shifted by 1 s:", int(off.sum()), "| gcd of all gaps:", int(np.gcd.reduce(gaps_j)))
+    print("gaps still multiples of 900:", int((gaps_j % 900 == 0).sum()), "of", len(gaps_j))
+
+with capture("rounded"):
+    print("gcd of gaps after rounding to nearest 60 s:",
+          int(np.gcd.reduce((np.round(gaps_j / 60) * 60).astype(int))))
+
+with capture("ex17"):
+    keep95 = np.sort(gaps)[:int(0.95 * len(gaps))]
+    print(len(keep95), "gaps kept | gcd:", int(np.gcd.reduce(keep95)))
 
 # ---------- E. Figure ----------
 fig, ax = plt.subplots(1, 2, figsize=(10, 3.6))
@@ -67,6 +107,6 @@ ax[0].plot(steps_df["digits"], steps_df["max_steps"], "s--", label="max seen")
 ax[0].plot(steps_df["digits"], steps_df["bound_5d"], ":", color="gray", label="5 × digits")
 ax[0].set(title="Euclid's Algorithm: divisions needed", xlabel="digits of the numbers", ylabel="divisions")
 ax[0].set_xticks(range(2, 19, 2)); ax[0].legend()
-ax[1].hist(gaps / 15, bins=range(1, 30), color="#4C78A8")
-ax[1].set(title="Gaps between readings, in units of 15 s", xlabel="gap ÷ 15", ylabel="count")
+ax[1].hist(gaps // 900, bins=range(1, 40), color="#4C78A8")
+ax[1].set(title="Brandywine Creek, change-only log: gaps", xlabel="gap ÷ 900 s (15 min)", ylabel="count")
 plt.tight_layout(); plt.savefig("../figures/fig_1_3_euclid_sensor.png", dpi=150)

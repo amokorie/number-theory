@@ -1,0 +1,2 @@
+{'Mon': 3996, 'Tue': 4149, 'Wed': 4495, 'Thu': 4190, 'Fri': 4218, 'Sat': 4004, 'Sun': 4284}
+busiest single day: 2025-07-30 with 685 events

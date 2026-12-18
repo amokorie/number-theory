@@ -1,0 +1,2 @@
+cancellation failures mod 12, e.g.: [(0, 2, 6, 12), (0, 3, 4, 12), (0, 3, 8, 12)]
+cancellation always works when gcd(c, 12) = 1: True

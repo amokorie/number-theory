@@ -1,0 +1,2 @@
+hour matches pandas:    True
+weekday matches pandas: True

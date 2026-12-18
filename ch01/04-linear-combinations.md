@@ -265,6 +265,7 @@ for a, b in [(1071, 462), (12378, 3054), (35, 18), (240, 46)]:
     print(f"gcd({a},{b}) = {g} = ({a})({x}) + ({b})({y})   check: {a*x + b*y == g}")
 ```
 
+<!-- output: ext_gcd -->
 ```text
 gcd(1071,462) = 21 = (1071)(-3) + (462)(7)   check: True
 gcd(12378,3054) = 6 = (12378)(132) + (3054)(-535)   check: True
@@ -282,6 +283,7 @@ combos = sorted({a*x + b*y for x in range(-20, 21) for y in range(-20, 21) if a*
 print("smallest positive values of 6x + 15y:", combos[:6], "| gcd(6,15) =", math.gcd(6, 15))
 ```
 
+<!-- output: combos -->
 ```text
 smallest positive values of 6x + 15y: [3, 6, 9, 12, 15, 18] | gcd(6,15) = 3
 ```
@@ -306,6 +308,7 @@ print("general solutions (t = -2..2):",
       [(x0 + (30 // 6) * t, y0 - (18 // 6) * t) for t in range(-2, 3)])
 ```
 
+<!-- output: diophantine -->
 ```text
 18x + 30y = 96  -> (32, -16)
 18x + 30y = 100 -> None
@@ -326,16 +329,35 @@ The output is `[]`. No violations among about 300,000 cases. This is evidence; T
 
 ## 1.4.8 Data science connection
 
-A data loader can write rows only in batches of 18 or 30. Each of 200 simulated requests (file `batch_targets.csv`, columns `request_id` and `target_rows`, with values between 100 and 2000) asks for an exact total number of rows. For which requests is this possible?
-
-**Step 1: Use the gcd.** Since $\gcd(18, 30) = 6$, a total $c$ can be built with integer batch counts only if $6 \mid c$.
-
-**Step 2: Check nonnegative counts.** Negative batch counts do not make sense, so we search for $x, y \ge 0$ with $18x + 30y = c$, choosing the solution with the fewest total batches.
+An archive stores the earthquake catalog one day at a time, and its storage system writes records only in full blocks of 18 or of 30 (these block sizes are illustrative). Each day's records must fill whole blocks exactly. The daily totals are **real**: we count the events per day in the 2025 USGS catalog from Lecture 1.2 (`usgs_earthquakes_2025.xlsx`), using the Division Algorithm once more, since the day number is the quotient of the Unix timestamp by 86400.
 
 ```python
+import math
 import numpy as np, pandas as pd
 
-req = pd.read_csv("../data/batch_targets.csv")
+eq = pd.read_excel("../data/usgs_earthquakes_2025.xlsx", sheet_name="events")
+req = (eq["unix_seconds"] // 86400).value_counts().sort_index().rename("target_rows").reset_index()
+req["date"] = pd.to_datetime(req["unix_seconds"] * 86400, unit="s").dt.date
+print(req[["date", "target_rows"]].head(3).to_string(index=False))
+print("days:", len(req), "| fewest events:", req["target_rows"].min(), "| most:", req["target_rows"].max())
+```
+
+<!-- output: daily_counts -->
+```text
+      date  target_rows
+2025-01-01          102
+2025-01-02           72
+2025-01-03           79
+days: 365 | fewest events: 35 | most: 685
+```
+
+For which days can the records be packed exactly?
+
+**Step 1: Use the gcd.** Since $\gcd(18, 30) = 6$, a total $c$ can be built with integer block counts only if $6 \mid c$.
+
+**Step 2: Check nonnegative counts.** Negative block counts do not make sense, so we search for $x, y \ge 0$ with $18x + 30y = c$, choosing the solution with the fewest blocks.
+
+```python
 A, B = 18, 30
 g = math.gcd(A, B)
 req["solvable_int"] = req["target_rows"] % g == 0
@@ -354,33 +376,43 @@ def nonneg_solution(c):
 req["nonneg"] = req["target_rows"].apply(nonneg_solution)
 req["feasible"] = req["nonneg"].notna()
 print("gcd(18, 30) =", g)
-print("targets:", len(req), "| divisible by gcd:", int(req["solvable_int"].sum()),
-      "| achievable with non-negative batch counts:", int(req["feasible"].sum()))
+print("days:", len(req), "| divisible by gcd:", int(req["solvable_int"].sum()),
+      "| achievable with non-negative block counts:", int(req["feasible"].sum()))
+print(req.loc[req["feasible"], ["date", "target_rows", "nonneg"]].head(3).to_string(index=False))
 ```
 
+<!-- output: feasible -->
 ```text
 gcd(18, 30) = 6
-targets: 200 | divisible by gcd: 37 | achievable with non-negative batch counts: 37
+days: 365 | divisible by gcd: 58 | achievable with non-negative block counts: 58
+      date  target_rows nonneg
+2025-01-01          102 (4, 1)
+2025-01-02           72 (4, 0)
+2025-01-05           60 (0, 2)
 ```
 
-Reading this result: only 37 of the 200 requests, about 18%, are multiples of 6, and all 37 can actually be delivered. The other 163 can never be delivered *exactly*, no matter how the loader is scheduled. That is close to the $1/6 \approx 17\%$ we expect, since one in six integers is a multiple of 6.
+Reading this result: only 58 of the 365 days, about 16%, have a total that is a multiple of 6, and every one of those 58 can actually be packed. On the other 307 days no schedule of full blocks fits the records *exactly*. That is close to the $1/6 \approx 17\%$ we would expect if the daily totals had no preference for any remainder modulo 6.
 
 Do integer solutions always give nonnegative ones? Not for small totals:
 
 ```python
 unreach = [c for c in range(6, 200, 6) if nonneg_solution(c) is None]
 print("multiples of 6 below 200 that cannot be formed:", unreach)
+print("days with fewer than 48 events:", int((req["target_rows"] < 48).sum()),
+      "| of those, multiples of 6:", int(((req["target_rows"] < 48) & req["solvable_int"]).sum()))
 ```
 
+<!-- output: unreach -->
 ```text
 multiples of 6 below 200 that cannot be formed: [6, 12, 24, 42]
+days with fewer than 48 events: 10 | of those, multiples of 6: 0
 ```
 
-The totals 6, 12, 24, and 42 are multiples of 6 but cannot be built from batches of 18 and 30, because they are too small or fall in a gap. (Divide by 6: batches of $3$ and $5$ cannot make 1, 2, 4, or 7.) Every multiple of 6 from 48 up works. All requests in our data are at least 100, so the nonnegativity condition never bites here, but for small totals it matters.
+The totals 6, 12, 24, and 42 are multiples of 6 but cannot be built from blocks of 18 and 30, because they are too small or fall in a gap. (Divide by 6: blocks of $3$ and $5$ cannot make 1, 2, 4, or 7.) Every multiple of 6 from 48 up works. In 2025 a few quiet days had fewer than 48 events, but none of them had exactly 42, so the nonnegativity condition happened not to bite. On a quieter catalog it could.
 
 ![Integer solutions and remainders](figures/fig_1_4_diophantine.png)
 
-*Figure 1.4. Left: the integer solutions of $18x + 30y = 96$ and $18x + 30y = 90$ lie on straight lines, evenly spaced. Right: the remainder of each target when divided by 6; only remainder 0 is solvable.*
+*Figure 1.4. Left: the integer solutions of $18x + 30y = 96$ and $18x + 30y = 90$ lie on straight lines, evenly spaced. Right: the remainder of each day's event count (2025 USGS catalog) when divided by 6; only remainder 0 is solvable.*
 
 **Looking ahead.** In Lecture 1.5 we use the identity $ax + by = 1$ to define *inverses* in modular arithmetic, which is what makes solving congruences such as $7x \equiv 3 \pmod{11}$ possible.
 
@@ -419,7 +451,7 @@ The totals 6, 12, 24, and 42 are multiples of 6 but cannot be built from batches
 ### Python Practice
 
 16. Test `ext_gcd` on 1,000 random pairs of numbers up to $10^6$. Count the cases where $ax + by = \gcd(a,b)$ fails.
-17. Change the batch sizes to 12 and 20 in the batch-targets problem. What is the gcd, what fraction of the 200 targets is achievable, and what is the largest multiple of the gcd that cannot be formed?
+17. Change the block sizes to 12 and 20 in the daily-count problem. What is the gcd, what fraction of the 365 days is achievable, and what is the largest multiple of the gcd that cannot be formed?
 18. Write `all_nonneg_solutions(a, b, c)` that returns every pair $(x, y)$ with $x, y \ge 0$ and $ax + by = c$. Use it to find how many ways there are to make $c = 300$ from batches of 18 and 30.
 
 ### Visualization Practice
@@ -476,9 +508,20 @@ The totals 6, 12, 24, and 42 are multiples of 6 but cannot be built from batches
 :class: dropdown
 **16.** Use `rng = np.random.default_rng(1)` and loop; the count of failures should be 0.
 
-**17.** The gcd is 4, so only targets divisible by 4 can be formed; divide by 4 to get batches of 3 and 5 again, so the largest multiple of 4 that cannot be formed is $4\cdot 7 = 28$.
+**17.** The gcd is 4, so only totals divisible by 4 can be formed; divide by 4 to get blocks of 3 and 5 again, so the largest multiple of 4 that cannot be formed is $4\cdot 7 = 28$. Our run gives:
 
-**18.** Loop over $x$ from 0 to $c // a$ and keep pairs where $(c - ax)$ is divisible by $b$.
+<!-- output: ex17 -->
+```text
+gcd(12, 20) = 4 | achievable days: 94 of 365
+multiples of 4 that cannot be formed: [4, 8, 16, 28]
+```
+
+**18.** Loop over $x$ from 0 to $c // a$ and keep pairs where $(c - ax)$ is divisible by $b$. For $c = 300$:
+
+<!-- output: ex18 -->
+```text
+4 ways: [(0, 10), (5, 7), (10, 4), (15, 1)]
+```
 
 **19.** Use `plt.scatter` with `c=values`; every value is a multiple of 3 and every multiple of 3 appears.
 

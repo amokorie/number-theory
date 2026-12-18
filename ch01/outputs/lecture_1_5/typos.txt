@@ -1,0 +1,3 @@
+isbn13           passes the check:  805 of 805
+one_digit_error  passes the check:    0 of 805
+swap_error       passes the check:   70 of 805

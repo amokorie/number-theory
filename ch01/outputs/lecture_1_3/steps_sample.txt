@@ -1,0 +1,7 @@
+ digits  mean_steps  max_steps  bound_5d
+      1        2.29          5         5
+      4        8.31         15        20
+      9       17.88         27        45
+     14       27.15         39        70
+     18       35.45         49        90
+bound never exceeded: True

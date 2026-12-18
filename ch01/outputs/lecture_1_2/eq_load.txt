@@ -1,0 +1,5 @@
+29336 events; 2025-01-01 00:13:22 to 2025-12-31 23:57:05 (UTC)
+  event_id            time_utc  unix_seconds  magnitude event_type
+us6000pjr6 2025-01-01 00:13:22    1735690402        4.2 earthquake
+us6000pgrt 2025-01-01 01:00:50    1735693250        4.0 earthquake
+us6000pgru 2025-01-01 01:07:10    1735693630        4.4 earthquake

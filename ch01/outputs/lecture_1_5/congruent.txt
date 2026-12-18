@@ -1,0 +1,2 @@
+17 ≡ 5 (mod 6): True | -3 ≡ 11 (mod 7): True | 20 ≡ 7 (mod 6): False
+same-remainder criterion verified on 91854 cases

@@ -1,0 +1,2 @@
+readings kept: 534 of 2976
+first gaps (s): [21600, 27000, 900, 3600, 900, 8100, 23400, 17100] | gcd of all gaps: 900

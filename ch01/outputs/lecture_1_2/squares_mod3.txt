@@ -1,0 +1,1 @@
+squares mod 3: [0, 1]

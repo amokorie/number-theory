@@ -1,0 +1,2 @@
+busiest weekday: Wed 4495 | busiest UTC hour: 23 1318
+without the busiest day, busiest weekday: Sun 4284

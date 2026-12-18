@@ -1,0 +1,5 @@
+      date  target_rows
+2025-01-01          102
+2025-01-02           72
+2025-01-03           79
+days: 365 | fewest events: 35 | most: 685

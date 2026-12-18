@@ -1,0 +1,1 @@
+506 gaps kept | gcd: 900

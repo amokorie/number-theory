@@ -1,0 +1,2 @@
+clocks shifted by 1 s: 28 | gcd of all gaps: 1
+gaps still multiples of 900: 478 of 533

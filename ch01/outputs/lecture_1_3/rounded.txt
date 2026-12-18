@@ -1,0 +1,1 @@
+gcd of gaps after rounding to nearest 60 s: 900

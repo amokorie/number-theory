@@ -1,0 +1,1 @@
+smallest positive values of 6x + 15y: [3, 6, 9, 12, 15, 18] | gcd(6,15) = 3

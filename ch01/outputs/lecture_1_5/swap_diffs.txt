@@ -1,0 +1,2 @@
+digit differences for undetected swaps: [5]
+undetected: 70 | observed fraction: 0.087 | theory for uniformly random digits: 10/90 = 0.111

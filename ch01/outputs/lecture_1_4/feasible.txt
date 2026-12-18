@@ -1,0 +1,6 @@
+gcd(18, 30) = 6
+days: 365 | divisible by gcd: 58 | achievable with non-negative block counts: 58
+      date  target_rows nonneg
+2025-01-01          102 (4, 1)
+2025-01-02           72 (4, 0)
+2025-01-05           60 (0, 2)
