@@ -1,0 +1,2 @@
+odd timestamps: 14715 | primes (trial division): 1342 | composites: 13373
+primes failing base 2: 0 | composites passing base 2: 0

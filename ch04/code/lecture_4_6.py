@@ -1,11 +1,32 @@
-import matplotlib
-matplotlib.use('Agg')
+"""Lecture 4.6 Public-key cryptosystems: every printed output in the e-text comes from this script.
+
+Run from the code folder:  python lecture_4_6.py
+Outputs are written to ../outputs/lecture_4_6/<key>.txt and injected into 06-public-key-cryptosystems.md.
+Data: ../../ch01/data/aic_artwork_images.xlsx (Art Institute of Chicago, CC0).
+"""
+import io, os, contextlib
 import math
 import random
 import hashlib
 import numpy as np
 import pandas as pd
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "..", "outputs", "lecture_4_6")
+os.makedirs(OUT, exist_ok=True)
+
+@contextlib.contextmanager
+def capture(key):
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        yield
+    text = buf.getvalue().rstrip("\n")
+    with open(os.path.join(OUT, key + ".txt"), "w") as f:
+        f.write(text + "\n")
+    print(f"[{key}]\n{text}\n")
 
 def strong_probable_prime(n, a):
     d, s = n - 1, 0
@@ -83,16 +104,19 @@ print("signature verifies:", pow(sig, e, n) == digest,
       "| verifies after changing the message:",
       pow(sig, e, n) == int.from_bytes(hashlib.sha256((msg + '.').encode()).digest(), "big") % n)
 
-ids = pd.read_csv("../data/customer_ids.csv")
-ids["token"] = pd.Series([pow(int(x), e, n) for x in ids.customer_id], dtype=object)   # tokens exceed 2^63
-print("first rows (id, token):", list(zip(ids.customer_id[:2], ids.token[:2])))
-print("same ID gives same token:", pow(int(ids.customer_id[0]), e, n) == ids.token[0],
-      "| distinct tokens:", ids.token.nunique(), "of", len(ids))
+art = pd.read_excel("../../ch01/data/aic_artwork_images.xlsx", sheet_name="images")
+ids = art[["artwork_id"]].rename(columns={"artwork_id": "record_id"})
+with capture("tokens"):
+    ids["token"] = pd.Series([pow(int(x), e, n) for x in ids.record_id], dtype=object)   # tokens exceed 2^63
+    print("first rows (id, token):", list(zip(ids.record_id[:2], ids.token[:2])))
+    print("same ID gives same token:", pow(int(ids.record_id[0]), e, n) == ids.token[0],
+          "| distinct tokens:", ids.token.nunique(), "of", len(ids))
 
-lookup = {pow(x, e, n): x for x in range(100000, 1000000)}          # attacker's table, public key only
-recovered = ids.token.map(lookup)
-print("IDs recovered by the dictionary attack:", int((recovered == ids.customer_id).sum()), "of", len(ids))
-print("size of the attacker's table:", len(lookup), "entries")
+with capture("attack"):
+    lookup = {pow(x, e, n): x for x in range(1, 250001)}          # attacker's table, public key only
+    recovered = ids.token.map(lookup)
+    print("IDs recovered by the dictionary attack:", int((recovered == ids.record_id).sum()), "of", len(ids))
+    print("size of the attacker's table:", len(lookup), "entries")
 
 def icbrt(x):
     lo, hi = 0, 1 << ((x.bit_length() + 2) // 3 + 1)
@@ -127,7 +151,7 @@ ax[0].semilogy(fac.bits_per_prime, fac.median_trial_divisions, "o-", color="#C44
 ax[0].semilogy(fac.bits_per_prime, 2.0**(fac.bits_per_prime - 2), "--", color="gray", label=r"$2^{b-2}$")
 ax[0].set_xlabel("bits per prime"); ax[0].set_ylabel("trial divisions to factor n = pq"); ax[0].legend()
 ax[0].set_title("Trial division: work doubles per bit")
-ax[1].bar(["IDs recovered", "IDs not recovered"], [int((recovered == ids.customer_id).sum()), int((recovered != ids.customer_id).sum())],
+ax[1].bar(["IDs recovered", "IDs not recovered"], [int((recovered == ids.record_id).sum()), int((recovered != ids.record_id).sum())],
           color=["#C44E52", "#55A868"])
-ax[1].set_ylabel("number of customer IDs"); ax[1].set_title("Dictionary attack on deterministic tokens")
+ax[1].set_ylabel("number of artwork IDs"); ax[1].set_title("Dictionary attack on deterministic tokens")
 plt.tight_layout(); plt.savefig("../figures/fig_4_6_rsa.png", dpi=130)

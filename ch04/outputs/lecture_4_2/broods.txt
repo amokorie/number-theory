@@ -1,0 +1,5 @@
+15 extant broods: {17: 12, 13: 3}
+brood  cycle_years  last_emergence
+    I           17            2012
+   II           17            2013
+  III           17            2014

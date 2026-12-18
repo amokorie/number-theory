@@ -1,0 +1,11 @@
+power-of-2 moduli: 12 | largest order/phi among them: 0.5
+m = 2^3 : largest order of any odd a =     2 | phi = 4
+m = 2^4 : largest order of any odd a =     4 | phi = 8
+m = 2^5 : largest order of any odd a =     8 | phi = 16
+m = 2^6 : largest order of any odd a =    16 | phi = 32
+m = 2^7 : largest order of any odd a =    32 | phi = 64
+m = 2^8 : largest order of any odd a =    64 | phi = 128
+m = 2^9 : largest order of any odd a =   128 | phi = 256
+m = 2^10: largest order of any odd a =   256 | phi = 512
+m = 2^11: largest order of any odd a =   512 | phi = 1024
+m = 2^12: largest order of any odd a =  1024 | phi = 2048

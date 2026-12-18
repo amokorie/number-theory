@@ -238,24 +238,41 @@ A 14-character message splits into two 7-byte blocks, each smaller than the 64-b
 
 ## 4.6.7 Data science connection
 
-**Pseudonymizing identifiers.** A data team wants to share a table with a partner without revealing raw customer IDs, so it replaces each ID by its RSA encryption under a public key whose private key is kept by the data owner. The file `customer_ids.csv` has 300 simulated six-digit customer IDs (100000 to 999999). Because the encryption is deterministic, the same ID always maps to the same token, so tables can still be *joined*. But is it safe?
+**Pseudonymizing identifiers.** A data team wants to share a table with a partner without revealing the raw record IDs, so it replaces each ID by its RSA encryption under a public key whose private key is kept by the data owner. Because the encryption is deterministic, the same ID always maps to the same token, so tables can still be *joined*. But is it safe?
 
-An attacker holding only the public key can encrypt *every possible ID* (there are only 900,000 six-digit numbers), build a lookup table from token to ID, and invert the whole file without ever touching the private key.
+We try it on **real** identifiers: the 300 artwork IDs of the Art Institute of Chicago data from Lecture 1.1 (file `ch01/data/aic_artwork_images.xlsx`). Imagine a museum sharing visitor statistics per artwork while hiding which artwork is which.
 
 ```python
-ids = pd.read_csv("../data/customer_ids.csv")
-ids["token"] = pd.Series([pow(int(x), e, n) for x in ids.customer_id], dtype=object)   # tokens exceed 2^63
-print("first rows (id, token):", list(zip(ids.customer_id[:2], ids.token[:2])))
-print("same ID gives same token:", pow(int(ids.customer_id[0]), e, n) == ids.token[0],
+art = pd.read_excel("../../ch01/data/aic_artwork_images.xlsx", sheet_name="images")
+ids = art[["artwork_id"]].rename(columns={"artwork_id": "record_id"})
+ids["token"] = pd.Series([pow(int(x), e, n) for x in ids.record_id], dtype=object)   # tokens exceed 2^63
+print("first rows (id, token):", list(zip(ids.record_id[:2], ids.token[:2])))
+print("same ID gives same token:", pow(int(ids.record_id[0]), e, n) == ids.token[0],
       "| distinct tokens:", ids.token.nunique(), "of", len(ids))
+```
 
-lookup = {pow(x, e, n): x for x in range(100000, 1000000)}          # attacker's table, public key only
+<!-- output: tokens -->
+```text
+first rows (id, token): [(28560, 4962534153084116254), (21023, 5454261246827989211)]
+same ID gives same token: True | distinct tokens: 300 of 300
+```
+
+An attacker holding only the public key knows that the IDs are positive integers below 250,000 (the museum's IDs are public and all smaller than that). So the attacker can encrypt *every possible ID*, build a lookup table from token to ID, and invert the whole file without ever touching the private key:
+
+```python
+lookup = {pow(x, e, n): x for x in range(1, 250001)}          # attacker's table, public key only
 recovered = ids.token.map(lookup)
-print("IDs recovered by the dictionary attack:", int((recovered == ids.customer_id).sum()), "of", len(ids))
+print("IDs recovered by the dictionary attack:", int((recovered == ids.record_id).sum()), "of", len(ids))
 print("size of the attacker's table:", len(lookup), "entries")
 ```
 
-All 300 IDs are recovered, using only the public key and a table of 900,000 entries that takes seconds to build. The weakness is not in the number theory of RSA (Theorem 4.6.1 is correct) but in its *deterministic* use on a small space of possible messages. Real systems add random padding, so that the same message encrypts to a different ciphertext each time, which would also remove the joinability that the data team wanted. That is a genuine design trade-off, and it shows why "encrypting the ID" is not a substitute for a privacy design.
+<!-- output: attack -->
+```text
+IDs recovered by the dictionary attack: 300 of 300
+size of the attacker's table: 250000 entries
+```
+
+All 300 IDs are recovered, using only the public key and a table of 250,000 entries that takes seconds to build. The weakness is not in the number theory of RSA (Theorem 4.6.1 is correct) but in its *deterministic* use on a small space of possible messages. Real systems add random padding, so that the same message encrypts to a different ciphertext each time, which would also remove the joinability that the data team wanted. That is a genuine design trade-off, and it shows why "encrypting the ID" is not a substitute for a privacy design.
 
 **Small messages and small exponents.** If $m^e < n$, no reduction takes place and the ciphertext is just the integer $m^e$:
 
@@ -299,9 +316,9 @@ ax[0].semilogy(fac.bits_per_prime, fac.median_trial_divisions, "o-", color="#C44
 ax[0].semilogy(fac.bits_per_prime, 2.0**(fac.bits_per_prime - 2), "--", color="gray", label=r"$2^{b-2}$")
 ax[0].set_xlabel("bits per prime"); ax[0].set_ylabel("trial divisions to factor n = pq"); ax[0].legend()
 ax[0].set_title("Trial division: work doubles per bit")
-ax[1].bar(["IDs recovered", "IDs not recovered"], [int((recovered == ids.customer_id).sum()), int((recovered != ids.customer_id).sum())],
+ax[1].bar(["IDs recovered", "IDs not recovered"], [int((recovered == ids.record_id).sum()), int((recovered != ids.record_id).sum())],
           color=["#C44E52", "#55A868"])
-ax[1].set_ylabel("number of customer IDs"); ax[1].set_title("Dictionary attack on deterministic tokens")
+ax[1].set_ylabel("number of artwork IDs"); ax[1].set_title("Dictionary attack on deterministic tokens")
 plt.tight_layout(); plt.savefig("../figures/fig_4_6_rsa.png", dpi=130)
 ```
 
@@ -309,7 +326,7 @@ plt.tight_layout(); plt.savefig("../figures/fig_4_6_rsa.png", dpi=130)
 
 *Figure 4.6. Left: the number of trial divisions needed to factor $n = pq$ grows by a factor of about 2 for each extra bit of the smaller prime (log scale). Right: results of the dictionary attack on the deterministic tokens.*
 
-**Reading the result.** Trial division becomes infeasible quickly, which supports the intuition behind RSA, but note two cautions. First, the best factoring algorithms are far faster than trial division, so key sizes are chosen against those algorithms, not against this one. Second, the dictionary attack needed *no* factoring at all: the real risk is often in how a cipher is used, not in the mathematics of the cipher. (Counts here come from simulated data and a seeded random generator.)
+**Reading the result.** Trial division becomes infeasible quickly, which supports the intuition behind RSA, but note two cautions. First, the best factoring algorithms are far faster than trial division, so key sizes are chosen against those algorithms, not against this one. Second, the dictionary attack needed *no* factoring at all: the real risk is often in how a cipher is used, not in the mathematics of the cipher. (The keys and the primes in the factoring experiment come from a seeded random generator, so the counts are reproducible; the identifiers are real.)
 
 **Looking ahead.** In Module 5 we turn from linear to polynomial congruences, which will lead us to quadratic residues and to the law of quadratic reciprocity.
 
@@ -412,7 +429,7 @@ plt.tight_layout(); plt.savefig("../figures/fig_4_6_rsa.png", dpi=130)
 
 ## 4.6.9 Summary
 
-A public-key cryptosystem lets anyone encrypt with a published key while only the owner can decrypt. In **RSA**, $n = pq$, $e$ is coprime to $\varphi(n)$, and $d$ is the inverse of $e$ modulo $\varphi(n)$; encryption is $c = m^e \bmod n$ and decryption is $m = c^d \bmod n$. The proof that $(m^e)^d \equiv m$ for **every** $m$ uses Fermat's Little Theorem modulo each prime and the CRT, so it also covers messages divisible by $p$ or $q$. Signatures reverse the roles of the keys, and knowing $\varphi(n)$ is equivalent to knowing the factors of $n$. In the simulated example, a deterministic encryption of six-digit IDs was undone completely (300 of 300 recovered) by an attacker who used only the public key, which shows that the mathematical correctness of RSA is not the same as the security of a system built with it.
+A public-key cryptosystem lets anyone encrypt with a published key while only the owner can decrypt. In **RSA**, $n = pq$, $e$ is coprime to $\varphi(n)$, and $d$ is the inverse of $e$ modulo $\varphi(n)$; encryption is $c = m^e \bmod n$ and decryption is $m = c^d \bmod n$. The proof that $(m^e)^d \equiv m$ for **every** $m$ uses Fermat's Little Theorem modulo each prime and the CRT, so it also covers messages divisible by $p$ or $q$. Signatures reverse the roles of the keys, and knowing $\varphi(n)$ is equivalent to knowing the factors of $n$. On 300 real museum artwork IDs, a deterministic encryption was undone completely (300 of 300 recovered) by an attacker who used only the public key, which shows that the mathematical correctness of RSA is not the same as the security of a system built with it.
 
 ```{admonition} Say it out loud
 :class: note

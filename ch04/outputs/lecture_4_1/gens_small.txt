@@ -1,0 +1,1 @@
+power-of-2 generators: 16 | reduced to m = 2^16, brute-force full period in 16 cases

@@ -1,0 +1,3 @@
+OEIS pseudoprimes below 10^7: 750 | any prime? False | all pass base 2: True
+also pass base 3: 187 | pass every base 2..59 coprime to n: 105
+first ten that pass every coprime base: [561, 1105, 1729, 2465, 2821, 6601, 8911, 10585, 15841, 29341]

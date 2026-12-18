@@ -1,0 +1,1 @@
+fast_order equals brute-force order on all 12151 pairs with m < 200: True

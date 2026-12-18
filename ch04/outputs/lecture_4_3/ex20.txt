@@ -1,0 +1,6 @@
+561 = 3 * 11 * 17 | p - 1 divides n - 1 for every p: True
+1105 = 5 * 13 * 17 | p - 1 divides n - 1 for every p: True
+1729 = 7 * 13 * 19 | p - 1 divides n - 1 for every p: True
+2465 = 5 * 17 * 29 | p - 1 divides n - 1 for every p: True
+2821 = 7 * 13 * 31 | p - 1 divides n - 1 for every p: True
+6601 = 7 * 23 * 41 | p - 1 divides n - 1 for every p: True

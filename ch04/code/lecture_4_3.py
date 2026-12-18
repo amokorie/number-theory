@@ -1,9 +1,30 @@
-import matplotlib
-matplotlib.use('Agg')
+"""Lecture 4.3 Fermat's little theorem: every printed output in the e-text comes from this script.
+
+Run from the code folder:  python lecture_4_3.py
+Outputs are written to ../outputs/lecture_4_3/<key>.txt and injected into 03-fermats-little-theorem.md.
+Data: ../../ch01/data/usgs_earthquakes_2025.xlsx (USGS, public domain) and ../data/oeis_A001567_pseudoprimes_base2.xlsx (OEIS A001567, CC BY-SA 4.0).
+"""
+import io, os, contextlib
 import math
 import numpy as np
 import pandas as pd
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "..", "outputs", "lecture_4_3")
+os.makedirs(OUT, exist_ok=True)
+
+@contextlib.contextmanager
+def capture(key):
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        yield
+    text = buf.getvalue().rstrip("\n")
+    with open(os.path.join(OUT, key + ".txt"), "w") as f:
+        f.write(text + "\n")
+    print(f"[{key}]\n{text}\n")
 
 def is_prime(n):
     if n < 2: return False
@@ -65,23 +86,47 @@ for a, e in tests:
     r, m = modpow_count(a, e, n)
     print(f"a={a}, e={e}: result {r}, matches pow: {r == pow(a, e, n)}, multiplications {m} (naive: {e - 1})")
 
-cand = pd.read_csv("../data/candidates.csv")
-cand["prime"] = cand.n.apply(is_prime)
-cand["pass2"] = [pow(2, n - 1, n) == 1 for n in cand.n]
-cand["pass_both"] = [pow(2, n - 1, n) == 1 and pow(3, n - 1, n) == 1 for n in cand.n]
-print("candidates:", len(cand), "| primes:", int(cand.prime.sum()), "| composites:", int((~cand.prime).sum()))
-print("first five candidates (n, prime?, passes base 2):", cand.head(5)[["n", "prime", "pass2"]].values.tolist())
-print("primes failing the test:", int((cand.prime & ~cand.pass2).sum()))
-print("composites passing base 2:", int((~cand.prime & cand.pass2).sum()), "->", sorted(set(cand[~cand.prime & cand.pass2].n)))
-print("composites passing bases 2 and 3:", int((~cand.prime & cand.pass_both).sum()))
-print("composites passing every base 2..59 coprime to n:",
-      int(sum(1 for n in cand[~cand.prime].n if all(pow(a, n - 1, n) == 1 for a in range(2, 60) if math.gcd(a, n) == 1))))
+# ---------- Real data 1: odd Unix timestamps of 2025 earthquakes ----------
+eq = pd.read_excel("../../ch01/data/usgs_earthquakes_2025.xlsx", sheet_name="events")
+cand = pd.DataFrame({"n": sorted(set(int(t) for t in eq.unix_seconds if t % 2 == 1))})
+with capture("ts_fermat"):
+    cand["prime"] = cand.n.apply(is_prime)
+    cand["pass2"] = [pow(2, n - 1, n) == 1 for n in cand.n]
+    print("odd timestamps:", len(cand), "| primes (trial division):", int(cand.prime.sum()), "| composites:", int((~cand.prime).sum()))
+    print("primes failing base 2:", int((cand.prime & ~cand.pass2).sum()),
+          "| composites passing base 2:", int((~cand.prime & cand.pass2).sum()))
+
+# ---------- Real data 2: the OEIS table of base-2 pseudoprimes (the hard cases) ----------
+psp = pd.read_excel("../data/oeis_A001567_pseudoprimes_base2.xlsx", sheet_name="pseudoprimes")
+def carmichael_like(n, top=60):
+    return all(pow(a, n - 1, n) == 1 for a in range(2, top) if math.gcd(a, n) == 1)
+with capture("psp"):
+    psp["prime"] = psp.n.apply(is_prime)
+    psp["pass2"] = [pow(2, n - 1, n) == 1 for n in psp.n]
+    psp["pass3"] = [math.gcd(3, n) == 1 and pow(3, n - 1, n) == 1 for n in psp.n]
+    psp["all_bases"] = psp.n.apply(carmichael_like)
+    print("OEIS pseudoprimes below 10^7:", len(psp), "| any prime?", bool(psp.prime.any()),
+          "| all pass base 2:", bool(psp.pass2.all()))
+    print("also pass base 3:", int(psp.pass3.sum()),
+          "| pass every base 2..59 coprime to n:", int(psp.all_bases.sum()))
+    print("first ten that pass every coprime base:", psp[psp.all_bases].n.head(10).tolist())
+
+with capture("ex20"):
+    def factor(n):
+        f, d = [], 2
+        while d * d <= n:
+            while n % d == 0: f.append(d); n //= d
+            d += 1
+        return f + ([n] if n > 1 else [])
+    for n in psp[psp.all_bases].n.head(6):
+        f = factor(n)
+        print(n, "=", " * ".join(map(str, f)), "| p - 1 divides n - 1 for every p:", all((n - 1) % (p - 1) == 0 for p in f))
 
 fig, ax = plt.subplots(1, 2, figsize=(10, 3.8))
-cats = ["primes pass", "composites fail", "composites pass"]
-vals = [int((cand.prime & cand.pass2).sum()), int((~cand.prime & ~cand.pass2).sum()), int((~cand.prime & cand.pass2).sum())]
-ax[0].bar(cats, vals, color=["#4C72B0", "#55A868", "#C44E52"])
-ax[0].set_ylabel("number of candidates"); ax[0].set_title("Fermat test, base 2")
+cats = ["timestamps:\nprimes pass", "timestamps:\ncomposites fail", "OEIS psp:\npass base 2", "OEIS psp:\nall bases"]
+vals = [int((cand.prime & cand.pass2).sum()), int((~cand.prime & ~cand.pass2).sum()), int(psp.pass2.sum()), int(psp.all_bases.sum())]
+ax[0].bar(cats, vals, color=["#4C72B0", "#55A868", "#C44E52", "#8172B2"])
+ax[0].set_yscale("log"); ax[0].set_ylabel("count (log scale)"); ax[0].set_title("Fermat test, base 2")
 es = np.array([10**k for k in range(1, 19)], dtype=object)
 mults = [modpow_count(3, int(e), n)[1] for e in es]
 ax[1].loglog([int(e) for e in es], [int(e) - 1 for e in es], "--", color="gray", label="naive: e - 1")

@@ -1,10 +1,31 @@
-import matplotlib
-matplotlib.use('Agg')
+"""Lecture 4.5 Primality testing: every printed output in the e-text comes from this script.
+
+Run from the code folder:  python lecture_4_5.py
+Outputs are written to ../outputs/lecture_4_5/<key>.txt and injected into 05-primality.md.
+Data: ../../ch01/data/usgs_earthquakes_2025.xlsx (USGS, public domain) and ../data/oeis_A001567_pseudoprimes_base2.xlsx (OEIS A001567, CC BY-SA 4.0).
+"""
+import io, os, contextlib
 import math
 import random
 import numpy as np
 import pandas as pd
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "..", "outputs", "lecture_4_5")
+os.makedirs(OUT, exist_ok=True)
+
+@contextlib.contextmanager
+def capture(key):
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        yield
+    text = buf.getvalue().rstrip("\n")
+    with open(os.path.join(OUT, key + ".txt"), "w") as f:
+        f.write(text + "\n")
+    print(f"[{key}]\n{text}\n")
 
 def is_prime_trial(n):
     if n < 2: return False
@@ -56,16 +77,26 @@ both = [n for n in range(3, 2_000_000, 2)
         if strong_probable_prime(n, 2) and strong_probable_prime(n, 3) and not is_prime_trial(n)]
 print("composites below 2,000,000 passing both base 2 and base 3:", both)
 
-cand = pd.read_csv("../data/candidates.csv")
-cand["prime"] = cand.n.apply(is_prime_trial)
-cand["fermat2"] = [pow(2, n - 1, n) == 1 for n in cand.n]
-cand["strong2"] = [strong_probable_prime(n, 2) for n in cand.n]
-cand["strong3"] = [strong_probable_prime(n, 3) for n in cand.n]
-comp = cand[~cand.prime]
-print("composites:", len(comp), "| pass Fermat base 2:", int(comp.fermat2.sum()),
-      "| pass strong base 2:", int(comp.strong2.sum()), "| pass strong base 3:", int(comp.strong3.sum()),
-      "| pass both strong bases:", int((comp.strong2 & comp.strong3).sum()))
-print("primes rejected by the strong test (base 2):", int((cand.prime & ~cand.strong2).sum()))
+# ---------- Real data: the timestamps and the OEIS pseudoprimes of Lecture 4.3 ----------
+eq = pd.read_excel("../../ch01/data/usgs_earthquakes_2025.xlsx", sheet_name="events")
+ts = pd.DataFrame({"n": sorted(set(int(t) for t in eq.unix_seconds if t % 2 == 1))})
+psp = pd.read_excel("../data/oeis_A001567_pseudoprimes_base2.xlsx", sheet_name="pseudoprimes")
+def screen(df):
+    df = df.copy()
+    df["prime"] = df.n.apply(is_prime_trial)
+    df["fermat2"] = [pow(2, n - 1, n) == 1 for n in df.n]
+    df["strong2"] = [strong_probable_prime(n, 2) for n in df.n]
+    df["strong3"] = [strong_probable_prime(n, 3) for n in df.n]
+    return df
+with capture("screen"):
+    for name, df in [("odd 2025 timestamps", ts), ("OEIS base-2 pseudoprimes < 10^7", psp)]:
+        d = screen(df); comp = d[~d.prime]
+        print(f"{name}: {len(d)} numbers, {len(comp)} composite")
+        print("   composites passing  Fermat base 2:", int(comp.fermat2.sum()), "| strong base 2:", int(comp.strong2.sum()),
+              "| strong base 3:", int(comp.strong3.sum()), "| strong 2 and 3:", int((comp.strong2 & comp.strong3).sum()))
+        print("   primes rejected by the strong test (base 2):", int((d.prime & ~d.strong2).sum()))
+    d = screen(psp)
+    print("pass strong bases 2 and 3:", d[d.strong2 & d.strong3].n.tolist())
 
 def probably_prime(n, k=20, rng=random):
     if n < 4: return n in (2, 3)

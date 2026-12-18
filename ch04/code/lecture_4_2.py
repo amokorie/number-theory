@@ -1,9 +1,30 @@
-import matplotlib
-matplotlib.use('Agg')
+"""Lecture 4.2 The Chinese Remainder Theorem: every printed output in the e-text comes from this script.
+
+Run from the code folder:  python lecture_4_2.py
+Outputs are written to ../outputs/lecture_4_2/<key>.txt and injected into 02-chinese-remainder-theorem.md.
+Data: ../data/periodical_cicada_broods.xlsx (brood table from Wikipedia; facts, CC BY-SA 4.0 text).
+"""
+import io, os, contextlib
 import math
 import numpy as np
 import pandas as pd
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "..", "outputs", "lecture_4_2")
+os.makedirs(OUT, exist_ok=True)
+
+@contextlib.contextmanager
+def capture(key):
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        yield
+    text = buf.getvalue().rstrip("\n")
+    with open(os.path.join(OUT, key + ".txt"), "w") as f:
+        f.write(text + "\n")
+    print(f"[{key}]\n{text}\n")
 
 def crt2(a, m, b, n):
     """Solve x = a (mod m), x = b (mod n). Return (x, lcm) or None if inconsistent."""
@@ -43,32 +64,55 @@ other = [(m, n) for m in range(2, 31) for n in range(2, 31) if math.gcd(m, n) > 
 print("coprime pairs with m, n <= 30:", len(coprime), "| all bijections:", all(bijection(m, n) for m, n in coprime))
 print("non-coprime pairs:", len(other), "| any bijection:", any(bijection(m, n) for m, n in other))
 
-jobs = pd.read_csv("../data/job_pairs.csv")
-res = [crt2(r.offset_a, r.period_a, r.offset_b, r.period_b) for r in jobs.itertuples()]
-jobs["collide"] = [r is not None for r in res]
-jobs["first_day"] = [r[0] if r else np.nan for r in res]
-jobs["lcm"] = [math.lcm(a, b) for a, b in zip(jobs.period_a, jobs.period_b)]
-jobs["g"] = [math.gcd(a, b) for a, b in zip(jobs.period_a, jobs.period_b)]
+# ---------- Real data: periodical cicada broods ----------
+br = pd.read_excel("../data/periodical_cicada_broods.xlsx", sheet_name="broods")
+br = br[br.status == "extant"].reset_index(drop=True)
+with capture("broods"):
+    print(len(br), "extant broods:", br.cycle_years.value_counts().to_dict())
+    print(br[["brood", "cycle_years", "last_emergence"]].head(3).to_string(index=False))
 
-def brute(r):                              # search one full cycle of length lcm
-    return any(t % r.period_a == r.offset_a and t % r.period_b == r.offset_b for t in range(r.lcm))
-print("theory agrees with brute-force search on all pairs:",
-      all(brute(r) == c for r, c in zip(jobs.itertuples(), jobs.collide)))
-print("pairs that ever collide:", int(jobs.collide.sum()), "of", len(jobs))
-print("first three pairs (collide?, first day):", jobs.head(3)[["collide", "first_day"]].values.tolist())
-print("coprime periods:", int((jobs.g == 1).sum()), "pairs; all collide:", bool(jobs[jobs.g == 1].collide.all()))
-print("non-coprime periods:", int((jobs.g > 1).sum()), "pairs; share that collide:",
-      round(float(jobs[jobs.g > 1].collide.mean()), 3))
-print("median first collision day:", float(jobs.first_day.median()), "| longest wait:", int(jobs.first_day.max()))
-print("first collision is always before the lcm:", bool((jobs.first_day.dropna() < jobs.lcm[jobs.collide]).all()))
+from itertools import combinations
+pairs = []
+for i, j in combinations(range(len(br)), 2):
+    A, B = br.loc[i], br.loc[j]
+    r = crt2(int(A.last_emergence), int(A.cycle_years), int(B.last_emergence), int(B.cycle_years))
+    pairs.append(dict(a=A.brood, b=B.brood, pa=int(A.cycle_years), pb=int(B.cycle_years),
+                      ya=int(A.last_emergence), yb=int(B.last_emergence),
+                      g=math.gcd(int(A.cycle_years), int(B.cycle_years)), together=r is not None,
+                      x=None if r is None else r[0], period=math.lcm(int(A.cycle_years), int(B.cycle_years))))
+pairs = pd.DataFrame(pairs)
+
+def next_year(x, l, after=2026):
+    """Smallest year > after with year = x (mod l)."""
+    return after + 1 + (x - after - 1) % l
+
+with capture("brood_pairs"):
+    pairs["next_joint"] = [next_year(r.x, r.period) if r.together else np.nan for r in pairs.itertuples()]
+    print("pairs of broods:", len(pairs))
+    print(pairs.groupby(["pa", "pb"]).together.agg(["count", "sum"]).rename(columns={"sum": "ever_together"}).to_string())
+
+def brute(r, start=1700, stop=2300):         # search actual years
+    return any((y - r.ya) % r.pa == 0 and (y - r.yb) % r.pb == 0 for y in range(start, stop))
+with capture("brood_check"):
+    print("CRT agrees with a year-by-year search 1700-2299 on all pairs:",
+          all(brute(r) == r.together for r in pairs.itertuples()))
+    xiii_xix = pairs[(pairs.a == "XIII") & (pairs.b == "XIX")].iloc[0]
+    x, l = int(xiii_xix.x), int(xiii_xix.period)
+    print(f"XIII and XIX: years = {x} (mod {l}); in 1700-2300:", [y for y in range(1700, 2301) if y % l == x])
+
+with capture("brood_next"):
+    soon = pairs[pairs.together].sort_values("next_joint").head(5)
+    print(soon[["a", "b", "next_joint"]].astype({"next_joint": int}).to_string(index=False))
+
+with capture("ex19"):
+    far = pairs[pairs.together].sort_values("next_joint").tail(1)
+    print(far[["a", "b", "pa", "pb", "ya", "yb", "next_joint"]].astype({"next_joint": int}).to_string(index=False))
 
 fig, ax = plt.subplots(1, 2, figsize=(10, 3.8))
-share = jobs.groupby("g").collide.mean()
-ax[0].bar([str(g) for g in share.index[:12]], share.values[:12], color="#4C72B0")
-ax[0].set_xlabel("gcd of the two periods (first 12 values)"); ax[0].set_ylabel("share of pairs that collide")
-ax[0].set_title("Collision needs agreement mod the gcd")
-c = jobs[jobs.collide]
-ax[1].scatter(c.lcm, c.first_day, s=8, color="#C44E52")
-ax[1].plot([0, c.lcm.max()], [0, c.lcm.max()], "k--", lw=1)
-ax[1].set_xlabel("lcm of the two periods"); ax[1].set_ylabel("first collision day"); ax[1].set_title("First collision is below the lcm")
+lab = pairs.groupby(["pa", "pb"]).together.mean()
+ax[0].bar([f"{a}-yr & {b}-yr" for a, b in lab.index], lab.values, color="#4C72B0")
+ax[0].set_ylabel("share of brood pairs that ever emerge together"); ax[0].set_title("Agreement mod gcd decides")
+c = pairs[pairs.together]
+ax[1].hist(c.next_joint, bins=range(2027, 2027 + 222, 10), color="#C44E52")
+ax[1].set_xlabel("next joint emergence year"); ax[1].set_ylabel("pairs"); ax[1].set_title("13- and 17-year broods: next meeting")
 plt.tight_layout(); plt.savefig("../figures/fig_4_2_crt.png", dpi=130)

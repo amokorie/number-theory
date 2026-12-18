@@ -1,0 +1,19 @@
+distinct (modulus, multiplier) settings: 17 | all coprime: True | order divides phi in all: True
+                          source modulus_formula          multiplier  order_over_phi
+               ZX81, ZX Spectrum        2^16 + 1                  75        1.000000
+Apple CarbonLib, C++11 minstd_ra        2^31 - 1               16807        1.000000
+               C++11 minstd_rand        2^31 - 1               48271        1.000000
+             glibc (used by GCC)            2^31          1103515245        0.500000
+        Numerical Recipes ranqd1            2^32             1664525        0.500000
+  Borland Delphi, Virtual Pascal            2^32           134775813        0.500000
+    Microsoft Visual/Quick C/C++            2^31              214013        0.500000
+Microsoft Visual Basic (6 and ea            2^24          1140671485        0.500000
+                   Borland C/C++            2^31            22695477        0.500000
+Java java.util.Random, POSIX [ln            2^48         25214903917        0.500000
+    rsixfour.c (MMIX Supplement)            2^64 6364136223846793005        0.500000
+                          Newlib            2^63 6364136223846793005        0.500000
+       VMS MTH$RANDOM, old glibc            2^32               69069        0.500000
+         RANDU (formerly common)            2^31               65539        0.500000
+ RtlUniform (Windows Native API)        2^31 - 1          2147483629        0.333333
+                         random0       2^3 * 7^5                8121        0.041667
+            cc65 rand (original)            2^32            16843009        0.007812

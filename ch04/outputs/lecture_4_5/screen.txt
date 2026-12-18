@@ -1,0 +1,7 @@
+odd 2025 timestamps: 14715 numbers, 13373 composite
+   composites passing  Fermat base 2: 0 | strong base 2: 0 | strong base 3: 0 | strong 2 and 3: 0
+   primes rejected by the strong test (base 2): 0
+OEIS base-2 pseudoprimes < 10^7: 750 numbers, 750 composite
+   composites passing  Fermat base 2: 750 | strong base 2: 162 | strong base 3: 30 | strong 2 and 3: 7
+   primes rejected by the strong test (base 2): 0
+pass strong bases 2 and 3: [1373653, 1530787, 1987021, 2284453, 3116107, 5173601, 6787327]

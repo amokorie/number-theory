@@ -1,0 +1,2 @@
+CRT agrees with a year-by-year search 1700-2299 on all pairs: True
+XIII and XIX: years = 35 (mod 221); in 1700-2300: [1803, 2024, 2245]

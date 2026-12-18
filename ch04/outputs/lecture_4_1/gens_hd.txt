@@ -1,0 +1,4 @@
+22 published generators; 18 have c != 0
+full period by Hull-Dobell: 17 of 18
+                         source modulus_formula                               fails
+RtlUniform (Windows Native API)        2^31 - 1 a - 1 not divisible by [2147483647]

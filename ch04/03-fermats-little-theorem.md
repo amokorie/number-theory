@@ -263,39 +263,60 @@ for a, e in tests:
 
 For $e = 10^{12}$ the square-and-multiply method uses only 53 modular multiplications, where the naive method needs $10^{12} - 1$.
 
-**The Fermat test on candidate keys.** The simulated file `candidates.csv` has 500 odd candidate numbers (columns `candidate_id` and `n`) that a key-generation program wants to screen: 40% are primes, a few percent are Carmichael numbers, and the rest are ordinary composites. A *Fermat test with base $a$* declares $n$ "probably prime" if $a^{n-1} \equiv 1 \pmod n$ and "composite" otherwise.
+**The Fermat test on real numbers.** A *Fermat test with base $a$* declares $n$ "probably prime" if $a^{n-1} \equiv 1 \pmod n$ and "composite" otherwise. We screen two **real** sets of numbers.
+
+The first is a set of ordinary integers: the odd Unix timestamps of the 2025 earthquakes from Module 1 (file `ch01/data/usgs_earthquakes_2025.xlsx`), about $1.75 \times 10^9$ each. Trial division tells us which are really prime.
 
 ```python
-cand = pd.read_csv("../data/candidates.csv")
+eq = pd.read_excel("../../ch01/data/usgs_earthquakes_2025.xlsx", sheet_name="events")
+cand = pd.DataFrame({"n": sorted(set(int(t) for t in eq.unix_seconds if t % 2 == 1))})
 cand["prime"] = cand.n.apply(is_prime)
 cand["pass2"] = [pow(2, n - 1, n) == 1 for n in cand.n]
-cand["pass_both"] = [pow(2, n - 1, n) == 1 and pow(3, n - 1, n) == 1 for n in cand.n]
-print("candidates:", len(cand), "| primes:", int(cand.prime.sum()), "| composites:", int((~cand.prime).sum()))
-print("first five candidates (n, prime?, passes base 2):", cand.head(5)[["n", "prime", "pass2"]].values.tolist())
-print("primes failing the test:", int((cand.prime & ~cand.pass2).sum()))
-print("composites passing base 2:", int((~cand.prime & cand.pass2).sum()), "->", sorted(set(cand[~cand.prime & cand.pass2].n)))
-print("composites passing bases 2 and 3:", int((~cand.prime & cand.pass_both).sum()))
-print("composites passing every base 2..59 coprime to n:",
-      int(sum(1 for n in cand[~cand.prime].n if all(pow(a, n - 1, n) == 1 for a in range(2, 60) if math.gcd(a, n) == 1))))
-
-fig, ax = plt.subplots(1, 2, figsize=(10, 3.8))
-cats = ["primes pass", "composites fail", "composites pass"]
-vals = [int((cand.prime & cand.pass2).sum()), int((~cand.prime & ~cand.pass2).sum()), int((~cand.prime & cand.pass2).sum())]
-ax[0].bar(cats, vals, color=["#4C72B0", "#55A868", "#C44E52"])
-ax[0].set_ylabel("number of candidates"); ax[0].set_title("Fermat test, base 2")
-es = np.array([10**k for k in range(1, 19)], dtype=object)
-mults = [modpow_count(3, int(e), n)[1] for e in es]
-ax[1].loglog([int(e) for e in es], [int(e) - 1 for e in es], "--", color="gray", label="naive: e - 1")
-ax[1].loglog([int(e) for e in es], mults, "o-", color="#4C72B0", label="square-and-multiply")
-ax[1].set_xlabel("exponent e"); ax[1].set_ylabel("multiplications"); ax[1].legend(); ax[1].set_title("Cost of computing $3^e$ mod $n$")
-plt.tight_layout(); plt.savefig("../figures/fig_4_3_fermat.png", dpi=130)
+print("odd timestamps:", len(cand), "| primes (trial division):", int(cand.prime.sum()), "| composites:", int((~cand.prime).sum()))
+print("primes failing base 2:", int((cand.prime & ~cand.pass2).sum()),
+      "| composites passing base 2:", int((~cand.prime & cand.pass2).sum()))
 ```
+
+<!-- output: ts_fermat -->
+```text
+odd timestamps: 14715 | primes (trial division): 1342 | composites: 13373
+primes failing base 2: 0 | composites passing base 2: 0
+```
+
+The test is perfect on these numbers: every prime passes (Fermat's theorem guarantees that), and every one of the composites fails. Composites that fool the test exist, but they are rare, and none happens to be among these timestamps.
+
+The second set is exactly the hard cases. The On-Line Encyclopedia of Integer Sequences (OEIS) keeps a table of every **Fermat pseudoprime to base 2**, a composite $n$ with $2^{n-1} \equiv 1 \pmod n$ (sequence [A001567](https://oeis.org/A001567)). The file `oeis_A001567_pseudoprimes_base2.xlsx` has the terms below $10^7$; the sheet `source` gives the licence (CC BY-SA 4.0) and access date.
+
+```python
+psp = pd.read_excel("../data/oeis_A001567_pseudoprimes_base2.xlsx", sheet_name="pseudoprimes")
+def carmichael_like(n, top=60):
+    return all(pow(a, n - 1, n) == 1 for a in range(2, top) if math.gcd(a, n) == 1)
+psp["prime"] = psp.n.apply(is_prime)
+psp["pass2"] = [pow(2, n - 1, n) == 1 for n in psp.n]
+psp["pass3"] = [math.gcd(3, n) == 1 and pow(3, n - 1, n) == 1 for n in psp.n]
+psp["all_bases"] = psp.n.apply(carmichael_like)
+print("OEIS pseudoprimes below 10^7:", len(psp), "| any prime?", bool(psp.prime.any()),
+      "| all pass base 2:", bool(psp.pass2.all()))
+print("also pass base 3:", int(psp.pass3.sum()),
+      "| pass every base 2..59 coprime to n:", int(psp.all_bases.sum()))
+print("first ten that pass every coprime base:", psp[psp.all_bases].n.head(10).tolist())
+```
+
+<!-- output: psp -->
+```text
+OEIS pseudoprimes below 10^7: 750 | any prime? False | all pass base 2: True
+also pass base 3: 187 | pass every base 2..59 coprime to n: 105
+first ten that pass every coprime base: [561, 1105, 1729, 2465, 2821, 6601, 8911, 10585, 15841, 29341]
+```
+
+Our code confirms the table: none of the entries is prime, and all of them pass base 2. A second base removes most of them, but 105 entries pass *every* base from 2 to 59 that is coprime to them. These are the **Carmichael numbers** below $10^7$ (561, 1105, 1729, ...), for which the Fermat test is blind to every coprime base.
+
 
 ![Figure 4.3](figures/fig_4_3_fermat.png)
 
-*Figure 4.3. Left: results of the base-2 Fermat test on the 500 simulated candidates. Right: modular multiplications needed to compute $3^e \bmod n$ naively versus by repeated squaring (log-log scale).*
+*Figure 4.3. Left: the base-2 Fermat test on real numbers: the odd 2025 earthquake timestamps (primes pass, composites fail) and the OEIS pseudoprimes (all pass base 2; the Carmichael numbers pass every coprime base); log scale. Right: modular multiplications needed to compute $3^e \bmod n$ naively versus by repeated squaring (log-log scale).*
 
-**Reading the result.** Every prime passes (Fermat's theorem guarantees this), and nearly every composite fails, which is why the test is useful. But 21 composites pass, and each of them passes *every* base from 2 to 59 that is coprime to it: they are Carmichael numbers (561, 1105, 1729, 2465, 2821, 6601, 8911), for which the test is blind. (Three of the 21 happen to fail base 3, only because that candidate is 561 and $\gcd(3, 561) = 3$, so the base is not coprime to it.) In practice, programs use stronger randomized tests such as Miller–Rabin (which you can explore in the project work), but the idea is the same: **a failure is proof, a pass is evidence**. (All counts here come from simulated data.)
+**Reading the result.** On ordinary numbers the Fermat test almost never errs, which is why it is useful. But the errors it can make are systematic, not random: a Carmichael number passes every coprime base, so trying more bases does not help. In practice, programs use stronger randomized tests such as Miller–Rabin (Lecture 4.5), but the idea is the same: **a failure is proof, a pass is evidence**.
 
 **Looking ahead.** Lecture 4.4 extends Fermat's theorem to composite moduli with Euler's theorem $a^{\varphi(n)} \equiv 1 \pmod n$, which is the mathematics behind RSA.
 
@@ -334,7 +355,7 @@ plt.tight_layout(); plt.savefig("../figures/fig_4_3_fermat.png", dpi=130)
 17. Implement `fermat_test(n, a)` and count how many odd composites below 1,000 pass for bases $a = 2$, $a = 3$, and for both bases at once. Which survive both?
 18. For primes $p \le 50$, compute the order of 2 modulo $p$ by brute force and check that it divides $p - 1$.
 19. Compute the number of modular multiplications that `modpow_count(3, e, n)` uses for $e = 2^k - 1$ and $e = 2^k$ for $k = 10, 20, 30$. Explain the difference.
-20. In `candidates.csv`, list the composites that pass every base $2, \dots, 59$ coprime to them and factor each one. What do the factorizations have in common?
+20. In `oeis_A001567_pseudoprimes_base2.xlsx`, list the first six entries that pass every base $2, \dots, 59$ coprime to them and factor each one. What do the factorizations have in common? Check whether $p - 1$ divides $n - 1$ for every prime $p \mid n$.
 
 ### Visualization Practice
 
@@ -387,7 +408,19 @@ plt.tight_layout(); plt.savefig("../figures/fig_4_3_fermat.png", dpi=130)
 
 **19.** For $e = 2^k$ the binary expansion has one 1-bit, for $e = 2^k - 1$ it has $k$ one-bits. Square-and-multiply does one squaring per bit plus one multiplication per 1-bit.
 
-**20.** The survivors are the Carmichael numbers 561, 1105, 1729, 2465, 2821, 6601, 8911, and each has three or more distinct odd prime factors, for example $561 = 3\cdot 11\cdot 17$ and $1729 = 7\cdot 13\cdot 19$.
+**20.** Our run gives:
+
+<!-- output: ex20 -->
+```text
+561 = 3 * 11 * 17 | p - 1 divides n - 1 for every p: True
+1105 = 5 * 13 * 17 | p - 1 divides n - 1 for every p: True
+1729 = 7 * 13 * 19 | p - 1 divides n - 1 for every p: True
+2465 = 5 * 17 * 29 | p - 1 divides n - 1 for every p: True
+2821 = 7 * 13 * 31 | p - 1 divides n - 1 for every p: True
+6601 = 7 * 23 * 41 | p - 1 divides n - 1 for every p: True
+```
+
+Each is a product of three distinct odd primes, and $p - 1 \mid n - 1$ for every prime factor $p$. (This is Korselt's criterion, which characterizes Carmichael numbers: $n$ is squarefree and $p - 1 \mid n - 1$ for every prime $p \mid n$.)
 
 **21.** The order of 2 modulo 13 is 12, so the sequence repeats every 12 steps and 2 is a "primitive root" mod 13 (Lecture 6.5).
 

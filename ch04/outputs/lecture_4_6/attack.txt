@@ -1,0 +1,2 @@
+IDs recovered by the dictionary attack: 300 of 300
+size of the attacker's table: 250000 entries

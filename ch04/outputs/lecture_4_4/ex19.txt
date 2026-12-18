@@ -1,0 +1,5 @@
+cc65 rand (original)           m = 2^32      a mod 8 = 1 | order/phi = 0.0078
+random0                        m = 2^3 * 7^5 a mod 8 = 1 | order/phi = 0.0417
+RtlUniform (Windows Native API m = 2^31 - 1  a mod 8 = 5 | order/phi = 0.3333
+Numerical Recipes ranqd1       m = 2^32      a mod 8 = 5 | order/phi = 0.5000
+Microsoft Visual/Quick C/C++   m = 2^31      a mod 8 = 5 | order/phi = 0.5000

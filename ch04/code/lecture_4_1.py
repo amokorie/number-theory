@@ -1,9 +1,30 @@
-import matplotlib
-matplotlib.use('Agg')
+"""Lecture 4.1 Linear congruences and recurrences: every printed output in the e-text comes from this script.
+
+Run from the code folder:  python lecture_4_1.py
+Outputs are written to ../outputs/lecture_4_1/<key>.txt and injected into 01-linear-recurrences.md.
+Data: ../data/lcg_parameters_in_use.xlsx (published generator parameters, from Wikipedia; facts, CC BY-SA 4.0 text).
+"""
+import io, os, contextlib
 import math
 import numpy as np
 import pandas as pd
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "..", "outputs", "lecture_4_1")
+os.makedirs(OUT, exist_ok=True)
+
+@contextlib.contextmanager
+def capture(key):
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        yield
+    text = buf.getvalue().rstrip("\n")
+    with open(os.path.join(OUT, key + ".txt"), "w") as f:
+        f.write(text + "\n")
+    print(f"[{key}]\n{text}\n")
 
 def period(m, a, c, x0=0):
     """Length of the cycle that the sequence x -> (a*x + c) % m falls into."""
@@ -57,16 +78,34 @@ for _ in range(1001):
 print("x_{k+2} = 6 x_{k+1} - 9 x_k (mod 2^31) for k < 1000:",
       all((xs[k + 2] - 6 * xs[k + 1] + 9 * xs[k]) % m == 0 for k in range(1000)))
 
-cfg = pd.read_csv("../data/lcg_configs.csv")
-cfg["period"] = [period(r.modulus, r.multiplier, r.increment) for r in cfg.itertuples()]
-cfg["full"] = cfg.period == cfg.modulus
-cfg["hd"] = [hull_dobell(r.modulus, r.multiplier, r.increment) for r in cfg.itertuples()]
-print("configs with full period:", int(cfg.full.sum()), "of", len(cfg), "| Hull-Dobell agrees on:", int((cfg.full == cfg.hd).sum()))
-print("first four configs (modulus, multiplier, increment, period):",
-      cfg.head(4)[["modulus", "multiplier", "increment", "period"]].values.tolist())
-by_mod = cfg.groupby("modulus").full.agg(["sum", "count"])
-print(by_mod.T.to_string())
-print("median period / modulus:", round(float((cfg.period / cfg.modulus).median()), 3))
+# ---------- Real data: generators used in real software ----------
+gens = pd.read_excel("../data/lcg_parameters_in_use.xlsx", sheet_name="generators", dtype=str)
+for col in ["modulus", "multiplier", "increment"]:
+    gens[col] = gens[col].apply(int)              # exact Python integers (some exceed 2^63)
+mixed = gens[gens.increment != 0].copy()          # c = 0 generators are studied in Lecture 4.4
+
+def hd_report(m, a, c):
+    """Which Hull-Dobell conditions fail (empty string if none)."""
+    why = []
+    if math.gcd(c, m) != 1: why.append(f"gcd(c, m) = {math.gcd(c, m)}")
+    bad = [p for p in sorted(prime_factors(m)) if (a - 1) % p != 0]
+    if bad: why.append(f"a - 1 not divisible by {bad}")
+    if m % 4 == 0 and (a - 1) % 4 != 0: why.append("4 | m but 4 does not divide a - 1")
+    return "; ".join(why)
+
+with capture("gens_hd"):
+    mixed["full_period"] = [hull_dobell(r.modulus, r.multiplier, r.increment) for r in mixed.itertuples()]
+    mixed["fails"] = [hd_report(r.modulus, r.multiplier, r.increment) for r in mixed.itertuples()]
+    print(len(gens), "published generators;", len(mixed), "have c != 0")
+    print("full period by Hull-Dobell:", int(mixed.full_period.sum()), "of", len(mixed))
+    print(mixed.loc[~mixed.full_period, ["source", "modulus_formula", "fails"]].to_string(index=False))
+
+with capture("gens_small"):
+    # For m = 2^k the Hull-Dobell conditions only involve c mod 2 and a mod 4,
+    # so the same a and c reduced mod 2^16 must give full period 2^16: check by brute force.
+    pow2 = mixed[[m & (m - 1) == 0 for m in mixed.modulus]]
+    ok = [period(2**16, r.multiplier % 2**16, r.increment % 2**16) == 2**16 for r in pow2.itertuples()]
+    print("power-of-2 generators:", len(pow2), "| reduced to m = 2^16, brute-force full period in", sum(ok), "cases")
 
 def serial_pairs(m, a, c, n=None, x0=1):
     n = n or m
@@ -76,10 +115,9 @@ def serial_pairs(m, a, c, n=None, x0=1):
     return np.array(out)
 
 fig, ax = plt.subplots(1, 3, figsize=(12, 3.6))
-share = by_mod["sum"] / by_mod["count"]
-ax[0].bar(range(len(share)), share.values, color="#4C72B0")
-ax[0].set_xticks(range(len(share))); ax[0].set_xticklabels(share.index, rotation=60)
-ax[0].set_xlabel("modulus"); ax[0].set_ylabel("share with full period"); ax[0].set_title("Full period by modulus")
+s0 = serial_pairs(2**16, 65539 % 2**16, 0, n=3000)
+ax[0].scatter(s0[:-1], s0[1:], s=3, color="#4C72B0")
+ax[0].set_title("RANDU multiplier, m = 2^16"); ax[0].set_xlabel("$x_k$"); ax[0].set_ylabel("$x_{k+1}$")
 for k, (a_, c_, title) in enumerate([(1, 3, "a = 1, c = 3 (stride)"), (137, 187, "a = 137, c = 187")]):
     s = serial_pairs(256, a_, c_)
     ax[k + 1].scatter(s[:-1], s[1:], s=6, color="#C44E52")
