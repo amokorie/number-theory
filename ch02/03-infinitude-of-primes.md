@@ -24,7 +24,7 @@ Do the primes ever run out? A computer can list primes up to a billion and still
 - that the same idea (build a number, look at its prime factors) proves other results, such as the infinitude of primes of the form $4k+3$ and the existence of arbitrarily long runs of composite numbers;
 - that the primes thin out slowly: the number of primes up to $x$ behaves like $x/\ln x$, and that this is a *theorem* (the Prime Number Theorem) which we state but do not prove;
 - the difference between a *proved* statement (infinitely many primes), a *numerically supported but unproved* one (Goldbach's conjecture, the twin prime conjecture), and a *false* one;
-- that a prime-sized hash table spreads keys evenly even when the keys share a common factor, because of what we learned about gcds in Unit 1.
+- that a prime-sized hash table spreads keys evenly even when the keys share a common factor, because of what we learned about gcds in Module 1.
 
 **You will be able to:**
 
@@ -301,7 +301,7 @@ About 4.88% of the simulated IDs are prime, against a prediction of 4.97% (using
 
 *Figure 2.3. Left: $\pi(x)$ and $x/\ln x$ for $x \le 200{,}000$; the actual count stays above the approximation but the two curves have the same shape. Right: how many times each gap size occurs between consecutive primes below $10^6$. Apart from the first gap (2 to 3), every gap is even, and the most common gap is 6.*
 
-**Looking ahead.** In Unit 3 we study functions defined on divisors, such as $\tau(n)$ here and the sum of divisors $\sigma(n)$. Their formulas come straight from the prime factorization.
+**Looking ahead.** In Module 3 we study functions defined on divisors, such as $\tau(n)$ here and the sum of divisors $\sigma(n)$. Their formulas come straight from the prime factorization.
 
 ## 2.3.10 Exercises
 

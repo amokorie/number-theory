@@ -1,8 +1,8 @@
-# Unit 5: Congruences of Higher Degree
+# Module 5: Congruences of Higher Degree
 
-Unit 4 solved congruences of degree one and built tests and ciphers from Fermat's and Euler's theorems. Unit 5 asks the next question: what about $x^2 \equiv a \pmod m$, or $f(x) \equiv 0 \pmod m$ for a polynomial $f$ of any degree? We prove that over a prime modulus the familiar rule "a polynomial of degree $n$ has at most $n$ roots" survives (Lagrange), we reduce composite moduli to prime powers with the CRT and Hensel's lemma, and we study squares in detail: which numbers are squares modulo $p$, and how the answer for $p$ is tied to the answer for $q$ by the law of quadratic reciprocity.
+Module 4 solved congruences of degree one and built tests and ciphers from Fermat's and Euler's theorems. Module 5 asks the next question: what about $x^2 \equiv a \pmod m$, or $f(x) \equiv 0 \pmod m$ for a polynomial $f$ of any degree? We prove that over a prime modulus the familiar rule "a polynomial of degree $n$ has at most $n$ roots" survives (Lagrange), we reduce composite moduli to prime powers with the CRT and Hensel's lemma, and we study squares in detail: which numbers are squares modulo $p$, and how the answer for $p$ is tied to the answer for $q$ by the law of quadratic reciprocity.
 
-## Lectures in this unit
+## Lectures in this module
 
 | Lecture | Topic | Data science thread |
 |---|---|---|
@@ -15,9 +15,9 @@ Unit 4 solved congruences of degree one and built tests and ciphers from Fermat'
 
 **Understand → Do by Hand → Prove (with a two-column proof) → Implement in Python → Apply to Data → Practice → Say It Out Loud**
 
-As in Unit 4, the central theorems are written as **two-column proofs** (Step | Statement | Reason). The proofs in this unit are chained: Lagrange's theorem (5.1) is used in Euler's criterion (5.3), which is used in Gauss's lemma (5.4), which gives reciprocity. Look at which earlier result each "Reason" cell cites.
+As in Module 4, the central theorems are written as **two-column proofs** (Step | Statement | Reason). The proofs in this module are chained: Lagrange's theorem (5.1) is used in Euler's criterion (5.3), which is used in Gauss's lemma (5.4), which gives reciprocity. Look at which earlier result each "Reason" cell cites.
 
-## What you will understand and be able to do by the end of Unit 5
+## What you will understand and be able to do by the end of Module 5
 
 **You will understand:**
 
@@ -53,9 +53,9 @@ import pandas as pd
 import matplotlib.pyplot as plt
 ```
 
-Data for this unit (all **simulated**): `string_pairs.csv` (5.1). Lectures 5.2 and 5.3 generate their random data inside the code with fixed seeds, and Lecture 5.4 reads `candidates.csv` from the Unit 4 data folder (path `../../ch04/data/candidates.csv` relative to the `code` folder).
+Data for this module (all **simulated**): `string_pairs.csv` (5.1). Lectures 5.2 and 5.3 generate their random data inside the code with fixed seeds, and Lecture 5.4 reads `candidates.csv` from the Module 4 data folder (path `../../ch04/data/candidates.csv` relative to the `code` folder).
 
 ```{admonition} A note on what is proved and what is cited
 :class: tip
-Two facts in this unit are used without proof and are marked where they appear: the properties of the Jacobi symbol (they follow from the prime case by multiplying over prime factors, Exercise 5.4.12) and the theorem that at most half of the bases are Euler liars for an odd composite (see Rosen's section on Euler pseudoprimes).
+Two facts in this module are used without proof and are marked where they appear: the properties of the Jacobi symbol (they follow from the prime case by multiplying over prime factors, Exercise 5.4.12) and the theorem that at most half of the bases are Euler liars for an odd composite (see Rosen's section on Euler pseudoprimes).
 ```

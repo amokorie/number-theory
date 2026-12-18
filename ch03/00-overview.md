@@ -1,8 +1,8 @@
-# Unit 3: Numerical Functions
+# Module 3: Numerical Functions
 
-In Unit 2 every integer became a list of prime exponents. Unit 3 studies functions that read those exponents: the number of divisors $\tau$, the sum of divisors $\sigma$, Euler's $\varphi$, and the Möbius function $\mu$. We show that they all share one structural property (multiplicativity), use it to compute them from factorizations, answer an ancient question about perfect numbers, meet two famous families of numbers ($2^n - 1$ and $2^{2^k} + 1$), and learn how to *invert* a sum over divisors.
+In Module 2 every integer became a list of prime exponents. Module 3 studies functions that read those exponents: the number of divisors $\tau$, the sum of divisors $\sigma$, Euler's $\varphi$, and the Möbius function $\mu$. We show that they all share one structural property (multiplicativity), use it to compute them from factorizations, answer an ancient question about perfect numbers, meet two famous families of numbers ($2^n - 1$ and $2^{2^k} + 1$), and learn how to *invert* a sum over divisors.
 
-## Lectures in this unit
+## Lectures in this module
 
 | Lecture | Topic | Data science thread |
 |---|---|---|
@@ -19,7 +19,7 @@ Every lecture follows the same cycle:
 
 **Understand → Do by Hand → Prove (with a two-column proof) → Implement in Python → Apply to Data → Practice → Say It Out Loud**
 
-## What you will understand and be able to do by the end of Unit 3
+## What you will understand and be able to do by the end of Module 3
 
 **You will understand:**
 
@@ -61,7 +61,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 ```
 
-The datasets for this unit are `batch_sizes.csv` (Lectures 3.1 and 3.3) and `probe_tables.csv` (Lectures 3.5 and 3.6). Both are **simulated**. The other lectures generate their numbers in the code.
+The datasets for this module are `batch_sizes.csv` (Lectures 3.1 and 3.3) and `probe_tables.csv` (Lectures 3.5 and 3.6). Both are **simulated**. The other lectures generate their numbers in the code.
 
 ```{admonition} A note on proof and evidence
 :class: tip

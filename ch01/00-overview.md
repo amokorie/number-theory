@@ -24,7 +24,7 @@ You will always do the mathematics by hand first. Python is used to check your w
 
 **You will understand:**
 
-- that divisibility is about the existence of an integer multiplier, and that every idea in this unit (gcd, lcm, remainders, congruences) is built from that one definition;
+- that divisibility is about the existence of an integer multiplier, and that every idea in this module (gcd, lcm, remainders, congruences) is built from that one definition;
 - that every integer leaves exactly one remainder when divided by a positive integer $b$, and that this is why remainders can be used to sort data into balanced groups and repeating cycles;
 - that Euclid's Algorithm works because common divisors do not change when we replace a pair of numbers by a smaller pair, and that this makes it fast;
 - that the gcd of two numbers can always be written as a combination of them, and what that says about which targets can be reached with two step sizes;

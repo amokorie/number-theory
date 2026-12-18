@@ -1,6 +1,6 @@
 # 6.1 Rational and Irrational Numbers
 
-Units 1 to 5 worked with integers. Unit 6 moves to the real line. The first question is the oldest one in number theory: which real numbers are **fractions** of integers, and which are not? The Greeks proved that the diagonal of a unit square, $\sqrt 2$, is not a fraction, and the proof is a model of how a number theorist argues: assume the opposite, reduce to lowest terms, and find a contradiction in the arithmetic of divisibility. We then prove a general test (the Rational Root Theorem) that decides when a polynomial equation has a fraction as a solution. The data application is immediate and practical: **computers store numbers as fractions with a power of 2 in the denominator**, so a price such as $0.10$ is *not* stored exactly, and the arithmetic of rational numbers explains exactly which decimal numbers are safe.
+Modules 1 to 5 worked with integers. Module 6 moves to the real line. The first question is the oldest one in number theory: which real numbers are **fractions** of integers, and which are not? The Greeks proved that the diagonal of a unit square, $\sqrt 2$, is not a fraction, and the proof is a model of how a number theorist argues: assume the opposite, reduce to lowest terms, and find a contradiction in the arithmetic of divisibility. We then prove a general test (the Rational Root Theorem) that decides when a polynomial equation has a fraction as a solution. The data application is immediate and practical: **computers store numbers as fractions with a power of 2 in the denominator**, so a price such as $0.10$ is *not* stored exactly, and the arithmetic of rational numbers explains exactly which decimal numbers are safe.
 
 **Contents**
 
@@ -39,7 +39,7 @@ Units 1 to 5 worked with integers. Unit 6 moves to the real line. The first ques
 A real number $x$ is **rational** if $x = a/b$ for integers $a$ and $b \ne 0$. A real number that is not rational is **irrational**.
 ```
 
-**Lowest terms.** Every rational number has a representation $a/b$ with $b > 0$ and $\gcd(a, b) = 1$, and this representation is unique. (Existence: divide numerator and denominator by $\gcd(a, b)$. Uniqueness: if $a/b = c/d$ in lowest terms, then $ad = bc$, so $b \mid ad$ and $\gcd(b, a) = 1$ gives $b \mid d$ by Euclid's Lemma for gcd (Unit 2); symmetrically $d \mid b$, hence $b = d$ and $a = c$.)
+**Lowest terms.** Every rational number has a representation $a/b$ with $b > 0$ and $\gcd(a, b) = 1$, and this representation is unique. (Existence: divide numerator and denominator by $\gcd(a, b)$. Uniqueness: if $a/b = c/d$ in lowest terms, then $ad = bc$, so $b \mid ad$ and $\gcd(b, a) = 1$ gives $b \mid d$ by Euclid's Lemma for gcd (Module 2); symmetrically $d \mid b$, hence $b = d$ and $a = c$.)
 
 **Example 6.1.1.** $0.75 = 3/4$, $-2 = -2/1$, $0.\overline{3} = 1/3$ are rational. $\sqrt 2$, $\pi$, $e$ are irrational (we prove the first now; the others need analysis and are quoted).
 

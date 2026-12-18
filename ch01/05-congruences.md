@@ -365,7 +365,7 @@ print("distance 23:00 to 01:00 =", circ_dist(23, 1), "| plain difference =", abs
 
 The output is `distance 23:00 to 01:00 = 2 | plain difference = 22`.
 
-**Looking ahead.** Unit 2 develops the prime numbers and unique factorization, which sharpen several results of this unit. Unit 4 returns to congruences to solve systems of them and to build public-key cryptography.
+**Looking ahead.** Module 2 develops the prime numbers and unique factorization, which sharpen several results of this module. Module 4 returns to congruences to solve systems of them and to build public-key cryptography.
 
 ## 1.5.9 Exercises
 
@@ -450,7 +450,7 @@ The output is `distance 23:00 to 01:00 = 2 | plain difference = 22`.
 :class: dropdown
 **13.** Invalid. $3^2 = 9 \equiv 2 \equiv 16 = 4^2 \pmod 7$ is true, but squares cannot be "uncancelled": $a^2 \equiv b^2$ only gives $n \mid (a - b)(a + b)$. Here $4 \equiv -3 \pmod 7$, so $3^2 \equiv (-3)^2$, and $3 \not\equiv 4$. Cancellation of a factor requires it to be relatively prime to the modulus, and "taking square roots" is not even a cancellation.
 
-**14.** (a) False: $n = m = 2$, $a = 0$, $b = 2$. (b) True: $n \mid (a - b)$, $m \mid (a - b)$, and $\gcd(n, m) = 1$ imply $nm \mid (a - b)$ by Theorem 1.4.4. (c) False: take $a = 4$, $b = 5$, $n = 10$. Then $ab = 20 \equiv 0 \pmod{10}$, but $4 \not\equiv 0$ and $5 \not\equiv 0 \pmod{10}$. (It becomes true when $n$ is prime; Unit 2 proves this.)
+**14.** (a) False: $n = m = 2$, $a = 0$, $b = 2$. (b) True: $n \mid (a - b)$, $m \mid (a - b)$, and $\gcd(n, m) = 1$ imply $nm \mid (a - b)$ by Theorem 1.4.4. (c) False: take $a = 4$, $b = 5$, $n = 10$. Then $ab = 20 \equiv 0 \pmod{10}$, but $4 \not\equiv 0$ and $5 \not\equiv 0 \pmod{10}$. (It becomes true when $n$ is prime; Module 2 proves this.)
 
 **15.** The last digit of $n^2$ depends only on the last digit of $n$, because $n \equiv r \pmod{10}$ implies $n^2 \equiv r^2$ (Theorem 1.5.4). So checking $r = 0, \dots, 9$ covers *all* integers: the squares are $0, 1, 4, 9, 16, 25, 36, 49, 64, 81$, with last digits $0, 1, 4, 9, 6, 5, 6, 9, 4, 1$. So the last digit of a square is one of $0, 1, 4, 5, 6, 9$. This table is a proof because congruence reduces infinitely many cases to ten.
 ```

@@ -1,6 +1,6 @@
 # 3.5 Euler's Phi Function
 
-How many of the numbers $1, 2, \dots, n$ share no factor with $n$? That count, written $\varphi(n)$, is the third great function of this unit, after $\tau$ and $\sigma$. It tells us how many fractions $k/n$ are in lowest terms, how many "units" there are when we compute modulo $n$, and (as we will see in Unit 4) the exponent in Euler's theorem that powers all of public-key cryptography. This lecture defines $\varphi$, proves that it is multiplicative, derives a formula from the prime factorization, proves Gauss's identity $\sum_{d\mid n}\varphi(d) = n$, and applies the function to the problem of choosing a probing stride in a hash table.
+How many of the numbers $1, 2, \dots, n$ share no factor with $n$? That count, written $\varphi(n)$, is the third great function of this module, after $\tau$ and $\sigma$. It tells us how many fractions $k/n$ are in lowest terms, how many "units" there are when we compute modulo $n$, and (as we will see in Module 4) the exponent in Euler's theorem that powers all of public-key cryptography. This lecture defines $\varphi$, proves that it is multiplicative, derives a formula from the prime factorization, proves Gauss's identity $\sum_{d\mid n}\varphi(d) = n$, and applies the function to the problem of choosing a probing stride in a hash table.
 
 **Contents**
 

@@ -1,8 +1,8 @@
-# Unit 2: Prime Numbers
+# Module 2: Prime Numbers
 
-In Unit 1 we studied how integers divide one another. Unit 2 asks which integers cannot be divided at all, the primes, and shows that they are the building blocks of every other integer. We prove that every integer is a product of primes in exactly one way, use that fact to compute gcds, lcms, and divisor counts, and then prove that the supply of primes never runs out. Along the way we meet the idea that evidence from a computer, however large, is different from a proof.
+In Module 1 we studied how integers divide one another. Module 2 asks which integers cannot be divided at all, the primes, and shows that they are the building blocks of every other integer. We prove that every integer is a product of primes in exactly one way, use that fact to compute gcds, lcms, and divisor counts, and then prove that the supply of primes never runs out. Along the way we meet the idea that evidence from a computer, however large, is different from a proof.
 
-## Lectures in this unit
+## Lectures in this module
 
 | Lecture | Topic | Data science thread |
 |---|---|---|
@@ -16,7 +16,7 @@ Every lecture follows the same cycle:
 
 **Understand → Do by Hand → Prove (with a two-column proof) → Implement in Python → Apply to Data → Practice → Say It Out Loud**
 
-## What you will understand and be able to do by the end of Unit 2
+## What you will understand and be able to do by the end of Module 2
 
 **You will understand:**
 
@@ -45,7 +45,7 @@ Every lecture follows the same cycle:
 
 ## Getting set up
 
-The same imports as Unit 1 are enough, plus `collections.Counter`:
+The same imports as Module 1 are enough, plus `collections.Counter`:
 
 ```python
 import math
@@ -55,9 +55,9 @@ import pandas as pd
 import matplotlib.pyplot as plt
 ```
 
-The datasets for this unit are `order_quantities.csv` (Lecture 2.1) and `row_counts.csv` (Lecture 2.2). Both are **simulated**. Lecture 2.3 generates its own data in the code.
+The datasets for this module are `order_quantities.csv` (Lecture 2.1) and `row_counts.csv` (Lecture 2.2). Both are **simulated**. Lecture 2.3 generates its own data in the code.
 
 ```{admonition} A note on proof and evidence
 :class: tip
-The Fundamental Theorem of Arithmetic can be *tested* for any particular number, but it can only be *proved* for all numbers by an argument. Whenever Python confirms something in this unit, ask yourself: is this a proof, or is it evidence?
+The Fundamental Theorem of Arithmetic can be *tested* for any particular number, but it can only be *proved* for all numbers by an argument. Whenever Python confirms something in this module, ask yourself: is this a proof, or is it evidence?
 ```

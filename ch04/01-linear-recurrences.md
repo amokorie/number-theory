@@ -1,6 +1,6 @@
 # 4.1 Congruences and Solving Linear Recurrences
 
-A clock reads 3 now. What does it read 100 hours from now? You do not count around the dial 100 times; you keep only the remainder after division by 12. That habit, keeping remainders and ignoring multiples, is the subject of Unit 4. This lecture introduces congruences and residue classes, solves the linear congruence $ax \equiv b \pmod m$, and then studies *linear recurrences modulo $m$*, such as $x_{k+1} = (a x_k + c) \bmod m$. These recurrences are the engine inside many pseudo-random number generators, and the question "when does the sequence visit every value before repeating?" has a clean answer. This lecture also finally proves the claim from Lecture 3.5 that a probing stride coprime to the table size visits every slot.
+A clock reads 3 now. What does it read 100 hours from now? You do not count around the dial 100 times; you keep only the remainder after division by 12. That habit, keeping remainders and ignoring multiples, is the subject of Module 4. This lecture introduces congruences and residue classes, solves the linear congruence $ax \equiv b \pmod m$, and then studies *linear recurrences modulo $m$*, such as $x_{k+1} = (a x_k + c) \bmod m$. These recurrences are the engine inside many pseudo-random number generators, and the question "when does the sequence visit every value before repeating?" has a clean answer. This lecture also finally proves the claim from Lecture 3.5 that a probing stride coprime to the table size visits every slot.
 
 **Contents**
 

@@ -1,6 +1,6 @@
 # 4.6 Public Key Cryptosystems
 
-Until the 1970s, every secret message system shared one weakness: sender and receiver had to agree on a secret key first, which means meeting, or trusting a courier. A **public-key cryptosystem** removes that requirement. Each person publishes a *public* key that anyone can use to send them a message, and keeps a *private* key that is the only way to read it. The RSA system, published by Rivest, Shamir, and Adleman in 1978, builds this from the number theory of this unit: Euler's theorem makes decryption work, fast exponentiation makes it practical, Miller–Rabin supplies the large primes, and the apparent difficulty of factoring $n = pq$ makes it (believed) secure. This lecture proves that RSA works, shows how recovering $\varphi(n)$ is equivalent to factoring $n$, and then uses a data-science example to show what goes wrong when the textbook version is used carelessly.
+Until the 1970s, every secret message system shared one weakness: sender and receiver had to agree on a secret key first, which means meeting, or trusting a courier. A **public-key cryptosystem** removes that requirement. Each person publishes a *public* key that anyone can use to send them a message, and keeps a *private* key that is the only way to read it. The RSA system, published by Rivest, Shamir, and Adleman in 1978, builds this from the number theory of this module: Euler's theorem makes decryption work, fast exponentiation makes it practical, Miller–Rabin supplies the large primes, and the apparent difficulty of factoring $n = pq$ makes it (believed) secure. This lecture proves that RSA works, shows how recovering $\varphi(n)$ is equivalent to factoring $n$, and then uses a data-science example to show what goes wrong when the textbook version is used carelessly.
 
 **Contents**
 
@@ -311,7 +311,7 @@ plt.tight_layout(); plt.savefig("../figures/fig_4_6_rsa.png", dpi=130)
 
 **Reading the result.** Trial division becomes infeasible quickly, which supports the intuition behind RSA, but note two cautions. First, the best factoring algorithms are far faster than trial division, so key sizes are chosen against those algorithms, not against this one. Second, the dictionary attack needed *no* factoring at all: the real risk is often in how a cipher is used, not in the mathematics of the cipher. (Counts here come from simulated data and a seeded random generator.)
 
-**Looking ahead.** In Unit 5 we turn from linear to polynomial congruences, which will lead us to quadratic residues and to the law of quadratic reciprocity.
+**Looking ahead.** In Module 5 we turn from linear to polynomial congruences, which will lead us to quadratic residues and to the law of quadratic reciprocity.
 
 ## 4.6.8 Exercises
 

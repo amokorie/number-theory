@@ -282,7 +282,7 @@ For $K = 10, 50, 100, 500, 1000$ the shares are 0.6300, 0.6188, 0.6087, 0.6089, 
 
 **Reading the result.** Möbius inversion is a general idea in data work: if you only observe *cumulative* quantities over divisor structure (like the totals $g(n)$), it recovers the per-level quantity $f(n)$ exactly. And the Mertens example is a reminder for data work too: a clean pattern on all the data you can compute is not a theorem.
 
-**Looking ahead.** Unit 3 is complete. In Unit 4 we use $\varphi$ and congruences to prove Euler's theorem, solve systems of congruences, and build the RSA cryptosystem.
+**Looking ahead.** Module 3 is complete. In Module 4 we use $\varphi$ and congruences to prove Euler's theorem, solve systems of congruences, and build the RSA cryptosystem.
 
 ## 3.6.9 Exercises
 

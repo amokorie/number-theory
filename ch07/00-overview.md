@@ -1,8 +1,8 @@
-# Unit 7: Diophantine Equations
+# Module 7: Diophantine Equations
 
-A **Diophantine equation** asks for *integer* solutions of a polynomial equation. Unit 7 studies four classical families: the Pythagorean equation $x^2 + y^2 = z^2$ (7.1), which integers are sums of two squares (7.2), four squares (7.3) and five positive squares (7.4), and Pell's equation $x^2 - dy^2 = 1$ (7.5). The tools come from the whole course: unique factorization and coprimality (Unit 1), primes $\equiv 1$ or $3 \pmod 4$ and the quadratic character of $-1$ (Units 4 and 5), the pigeonhole principle and descent arguments, and continued fractions (Unit 6). Two proof styles appear repeatedly: **parametrization** (describe *all* solutions by a formula) and **descent** (assume a smallest counterexample and build a smaller one).
+A **Diophantine equation** asks for *integer* solutions of a polynomial equation. Module 7 studies four classical families: the Pythagorean equation $x^2 + y^2 = z^2$ (7.1), which integers are sums of two squares (7.2), four squares (7.3) and five positive squares (7.4), and Pell's equation $x^2 - dy^2 = 1$ (7.5). The tools come from the whole course: unique factorization and coprimality (Module 1), primes $\equiv 1$ or $3 \pmod 4$ and the quadratic character of $-1$ (Modules 4 and 5), the pigeonhole principle and descent arguments, and continued fractions (Module 6). Two proof styles appear repeatedly: **parametrization** (describe *all* solutions by a formula) and **descent** (assume a smallest counterexample and build a smaller one).
 
-## Lectures in this unit
+## Lectures in this module
 
 | Lecture | Topic | Data science thread |
 |---|---|---|
@@ -16,9 +16,9 @@ A **Diophantine equation** asks for *integer* solutions of a polynomial equation
 
 **Understand → Do by Hand → Prove (with a two-column proof) → Implement in Python → Apply to Data → Practice → Say It Out Loud**
 
-As in Units 4 to 6, the main theorems are written as **two-column proofs** (Step | Statement | Reason). Watch how earlier results are reused: the parametrization of triples (7.1) is used in the descent for $x^4 + y^4 = z^2$ (7.1) and again in 7.2; the quadratic character of $-1$ (Lecture 5.3) drives 7.2 and the necessary conditions for $x^2 - dy^2 = -1$ in 7.5; Lagrange's four-square theorem (7.3) is the engine of the proof in 7.4; Lagrange's theorem on periodic continued fractions (6.3) is the engine of 7.5.
+As in Modules 4 to 6, the main theorems are written as **two-column proofs** (Step | Statement | Reason). Watch how earlier results are reused: the parametrization of triples (7.1) is used in the descent for $x^4 + y^4 = z^2$ (7.1) and again in 7.2; the quadratic character of $-1$ (Lecture 5.3) drives 7.2 and the necessary conditions for $x^2 - dy^2 = -1$ in 7.5; Lagrange's four-square theorem (7.3) is the engine of the proof in 7.4; Lagrange's theorem on periodic continued fractions (6.3) is the engine of 7.5.
 
-## What you will understand and be able to do by the end of Unit 7
+## What you will understand and be able to do by the end of Module 7
 
 **You will understand:**
 
@@ -56,7 +56,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 ```
 
-Unit 7 uses **no data files**: every lecture simulates its data inside the code with fixed seeds (7101 in 7.1, 7201 in 7.2, 7302 in 7.3) or computes it exactly (7.4, 7.5). Each lecture's code file is `code/lecture_7_N.py`, run from the `code` folder; figures are saved to `../figures`.
+Module 7 uses **no data files**: every lecture simulates its data inside the code with fixed seeds (7101 in 7.1, 7201 in 7.2, 7302 in 7.3) or computes it exactly (7.4, 7.5). Each lecture's code file is `code/lecture_7_N.py`, run from the `code` folder; figures are saved to `../figures`.
 
 ```{admonition} A note on what is proved and what is cited
 :class: tip

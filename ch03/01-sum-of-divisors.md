@@ -1,6 +1,6 @@
 # 3.1 The Sum of Divisors
 
-In Unit 2 we counted the divisors of $n$. Now we add them up. The sum of the divisors of $n$ is a number-theoretic function that is easy to compute from the prime factorization, and it leads to one of the oldest questions in mathematics: which numbers equal the sum of their proper divisors? This lecture defines the function, derives its formula, uses it to sort integers into three classes, and applies it to a list of simulated job batch sizes.
+In Module 2 we counted the divisors of $n$. Now we add them up. The sum of the divisors of $n$ is a number-theoretic function that is easy to compute from the prime factorization, and it leads to one of the oldest questions in mathematics: which numbers equal the sum of their proper divisors? This lecture defines the function, derives its formula, uses it to sort integers into three classes, and applies it to a list of simulated job batch sizes.
 
 **Contents**
 
@@ -40,7 +40,7 @@ In Unit 2 we counted the divisors of $n$. Now we add them up. The sum of the div
 A **numerical function** (or arithmetic function) is a function $f$ whose domain is the positive integers and whose values are real or complex numbers.
 ```
 
-We have already met some: $\tau(n)$ = the number of positive divisors of $n$, and $\gcd(n, 12)$ as a function of $n$. In this unit we meet $\sigma$ (sum of divisors), $\varphi$ (Euler's totient), and $\mu$ (Möbius), and study how they behave on products.
+We have already met some: $\tau(n)$ = the number of positive divisors of $n$, and $\gcd(n, 12)$ as a function of $n$. In this module we meet $\sigma$ (sum of divisors), $\varphi$ (Euler's totient), and $\mu$ (Möbius), and study how they behave on products.
 
 ## 3.1.2 The sum of divisors
 

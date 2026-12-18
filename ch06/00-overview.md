@@ -1,8 +1,8 @@
-# Unit 6: Theory over the Reals
+# Module 6: Theory over the Reals
 
-Units 1 to 5 stayed inside the integers. Unit 6 steps onto the real line and asks which real numbers are fractions, how well fractions can approximate the numbers that are not, and what the decimal (or binary) expansion of a fraction looks like. The answers come back to the integers every time: the Euclidean algorithm becomes the continued fraction, the period of a decimal expansion is a multiplicative order from Unit 4, and the existence of primitive roots (Lagrange's theorem applied to $x^d \equiv 1$) closes the unit and prepares the ground for cryptographic key exchange.
+Modules 1 to 5 stayed inside the integers. Module 6 steps onto the real line and asks which real numbers are fractions, how well fractions can approximate the numbers that are not, and what the decimal (or binary) expansion of a fraction looks like. The answers come back to the integers every time: the Euclidean algorithm becomes the continued fraction, the period of a decimal expansion is a multiplicative order from Module 4, and the existence of primitive roots (Lagrange's theorem applied to $x^d \equiv 1$) closes the module and prepares the ground for cryptographic key exchange.
 
-## Lectures in this unit
+## Lectures in this module
 
 | Lecture | Topic | Data science thread |
 |---|---|---|
@@ -16,9 +16,9 @@ Units 1 to 5 stayed inside the integers. Unit 6 steps onto the real line and ask
 
 **Understand → Do by Hand → Prove (with a two-column proof) → Implement in Python → Apply to Data → Practice → Say It Out Loud**
 
-As in Units 4 and 5, the main theorems are written as **two-column proofs** (Step | Statement | Reason). Watch for the reuse of one idea: *two different fractions with denominators at most $N$ differ by at least $1/N^2$* is the engine behind the uniqueness arguments in 6.2 and 6.4, and the order of 10 modulo $b$ from Unit 4 reappears in 6.4 and 6.5.
+As in Modules 4 and 5, the main theorems are written as **two-column proofs** (Step | Statement | Reason). Watch for the reuse of one idea: *two different fractions with denominators at most $N$ differ by at least $1/N^2$* is the engine behind the uniqueness arguments in 6.2 and 6.4, and the order of 10 modulo $b$ from Module 4 reappears in 6.4 and 6.5.
 
-## What you will understand and be able to do by the end of Unit 6
+## What you will understand and be able to do by the end of Module 6
 
 **You will understand:**
 
@@ -56,7 +56,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 ```
 
-Data for this unit (all **simulated**): `prices.csv` (6.1; columns `txn_id`, `price_cents`) and `reported_rates.csv` (6.2; columns `site_id`, `successes`, `trials`, `reported_rate`). Both are produced by `code/make_datasets_6.py` with a fixed seed. Lectures 6.3, 6.4 and 6.5 generate their data inside the code. Each lecture's code file is `code/lecture_6_N.py`, run from the `code` folder.
+Data for this module (all **simulated**): `prices.csv` (6.1; columns `txn_id`, `price_cents`) and `reported_rates.csv` (6.2; columns `site_id`, `successes`, `trials`, `reported_rate`). Both are produced by `code/make_datasets_6.py` with a fixed seed. Lectures 6.3, 6.4 and 6.5 generate their data inside the code. Each lecture's code file is `code/lecture_6_N.py`, run from the `code` folder.
 
 ```{admonition} A note on what is proved and what is cited
 :class: tip
