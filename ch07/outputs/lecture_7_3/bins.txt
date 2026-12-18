@@ -1,0 +1,7 @@
+dimension 1: bins 1..16129, empty bins: 16002, share empty: 0.9921
+dimension 2: bins 1..16129, empty bins: 11838, share empty: 0.7340
+dimension 3: bins 1..3969, empty bins: 660, share empty: 0.1663
+dimension 4: bins 1..225, empty bins: 0, share empty: 0.0000
+3-D empty bins are exactly the integers 4^a(8b+7): True
+expected share of 4^a(8b+7) among integers (1/8 + 1/32 + ...):  0.1667
+exact squared-radius bins 1..16129 that are empty: 11838 of 16129 | floor(r) bins empty: 0 of 127

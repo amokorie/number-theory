@@ -1,10 +1,31 @@
-import matplotlib
-matplotlib.use('Agg')
+"""Lecture 7.3 Sums of four squares: every printed output in the e-text comes from this script.
+
+Run from the code folder:  python lecture_7_3.py
+Outputs are written to ../outputs/lecture_7_3/<key>.txt and injected into 03-sums-of-four-squares.md.
+Data: ../data/aic_bedroom_grayscale_256.xlsx (Art Institute of Chicago, CC0).
+"""
+import io, os, contextlib
 import math
 import random
 import numpy as np
 import pandas as pd
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "..", "outputs", "lecture_7_3")
+os.makedirs(OUT, exist_ok=True)
+
+@contextlib.contextmanager
+def capture(key):
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        yield
+    text = buf.getvalue().rstrip("\n")
+    with open(os.path.join(OUT, key + ".txt"), "w") as f:
+        f.write(text + "\n")
+    print(f"[{key}]\n{text}\n")
 
 def euler_product(q1, q2):
     """Lemma 7.3.1 with (x, y, z, w) = q2: returns (A, B, C, D)."""
@@ -106,33 +127,31 @@ def occupancy(dim, half):
     cnt = np.bincount(n.ravel(), minlength=half * half + 1)[:half * half + 1]
     return cnt[1:]                                         # bins 1..half^2 (complete)
 
-occ = {d: occupancy(d, h) for d, h in [(1, 127), (2, 127), (3, 63), (4, 15)]}
-for d, c in occ.items():
-    print(f"dimension {d}: bins 1..{len(c)}, empty bins: {int((c == 0).sum())}, share empty: {(c == 0).mean():.4f}")
-leg3 = np.array([legendre_form(n) for n in range(1, len(occ[3]) + 1)])
-print("3-D empty bins are exactly the integers 4^a(8b+7):", bool(np.all((occ[3] == 0) == leg3)))
-print("expected share of 4^a(8b+7) among integers (1/8 + 1/32 + ...): ", round(1 / 6, 4))
+with capture("bins"):
+    occ = {d: occupancy(d, h) for d, h in [(1, 127), (2, 127), (3, 63), (4, 15)]}
+    for d, c in occ.items():
+        print(f"dimension {d}: bins 1..{len(c)}, empty bins: {int((c == 0).sum())}, share empty: {(c == 0).mean():.4f}")
+    leg3 = np.array([legendre_form(n) for n in range(1, len(occ[3]) + 1)])
+    print("3-D empty bins are exactly the integers 4^a(8b+7):", bool(np.all((occ[3] == 0) == leg3)))
+    print("expected share of 4^a(8b+7) among integers (1/8 + 1/32 + ...): ", round(1 / 6, 4))
 
-# radially averaged power spectrum of a simulated 1/f^2 image: exact bins versus floor(r) bins
-rg = np.random.default_rng(7302)
-size = 256
-fx = np.fft.fftfreq(size) * size
-FX, FY = np.meshgrid(fx, fx)
-amp = 1 / np.maximum(np.hypot(FX, FY), 1)
-img = np.fft.ifft2(np.fft.fft2(rg.standard_normal((size, size))) * amp).real
-P = np.abs(np.fft.fftshift(np.fft.fft2(img))) ** 2
-cx = np.arange(size) - size // 2
-X, Y = np.meshgrid(cx, cx)
-n2 = (X ** 2 + Y ** 2).ravel()
-inside = n2 <= 127 ** 2
-sums = np.bincount(n2[inside], weights=P.ravel()[inside], minlength=127 ** 2 + 1)
-cnts = np.bincount(n2[inside], minlength=127 ** 2 + 1)
-exact_n = np.flatnonzero(cnts > 0)
-exact_mean = sums[exact_n] / cnts[exact_n]
-rr = np.floor(np.sqrt(n2[inside])).astype(int)
-flo_mean = np.bincount(rr, weights=P.ravel()[inside]) / np.bincount(rr)
-print("exact squared-radius bins 1..16129 that are empty:", int((cnts[1:] == 0).sum()), "of", 127 ** 2,
-      "| floor(r) bins empty:", int((np.bincount(rr)[1:] == 0).sum()), "of", 127)
+    # radially averaged power spectrum of a real image: exact bins versus floor(r) bins
+    pix = pd.read_excel("../data/aic_bedroom_grayscale_256.xlsx", sheet_name="pixels").to_numpy(dtype=float)
+    size = pix.shape[0]                                   # 256 x 256 grayscale crop of Van Gogh's The Bedroom (AIC, CC0)
+    img = pix - pix.mean()
+    P = np.abs(np.fft.fftshift(np.fft.fft2(img))) ** 2
+    cx = np.arange(size) - size // 2
+    X, Y = np.meshgrid(cx, cx)
+    n2 = (X ** 2 + Y ** 2).ravel()
+    inside = n2 <= 127 ** 2
+    sums = np.bincount(n2[inside], weights=P.ravel()[inside], minlength=127 ** 2 + 1)
+    cnts = np.bincount(n2[inside], minlength=127 ** 2 + 1)
+    exact_n = np.flatnonzero(cnts > 0)
+    exact_mean = sums[exact_n] / cnts[exact_n]
+    rr = np.floor(np.sqrt(n2[inside])).astype(int)
+    flo_mean = np.bincount(rr, weights=P.ravel()[inside]) / np.bincount(rr)
+    print("exact squared-radius bins 1..16129 that are empty:", int((cnts[1:] == 0).sum()), "of", 127 ** 2,
+          "| floor(r) bins empty:", int((np.bincount(rr)[1:] == 0).sum()), "of", 127)
 
 fig, ax = plt.subplots(1, 2, figsize=(10, 3.8))
 ax[0].bar([f"{d}-D" for d in occ], [(c == 0).mean() for c in occ.values()], color=["#8c8c8c", "#C44E52", "#DD8452", "#4C72B0"])
@@ -141,5 +160,5 @@ ax[0].set_title("Empty bins by dimension (dotted: 1/6)")
 sel = exact_n[exact_n <= 300]
 ax[1].loglog(np.sqrt(sel), exact_mean[:len(sel)], ".", ms=5, color="#C44E52", label="exact bins n = x^2 + y^2 (gaps)")
 ax[1].loglog(np.arange(1, 18) + 0.5, flo_mean[1:18], "-", color="#4C72B0", label="bins floor(r) (no gaps)")
-ax[1].set_xlabel("radius r"); ax[1].set_ylabel("mean power"); ax[1].legend(fontsize=8); ax[1].set_title("Radial power spectrum of a 1/f^2 image")
+ax[1].set_xlabel("radius r"); ax[1].set_ylabel("mean power"); ax[1].legend(fontsize=8); ax[1].set_title("Radial power spectrum of a painting")
 plt.tight_layout(); plt.savefig("../figures/fig_7_3_bins.png", dpi=130)

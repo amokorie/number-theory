@@ -300,7 +300,7 @@ The proof-as-algorithm works for every prime below $10^4$; the direct search con
 
 **Radial profiles and empty bins.** A standard way to summarize an image (or a 3-D volume, or a spatio-temporal tensor) is a **radially averaged profile**: group the pixels by their integer squared distance $n = x^2 + y^2$ from the center (for the power spectrum of an image, the center is the zero frequency), and average the values in each group. The group $n$ is nonempty if and only if $n = x^2 + y^2$ has an integer solution. By Theorem 7.2.4 about $77\%$ of the integers $n \le 3\times 10^5$ are **not** sums of two squares, so most of the bins of the exact radial profile of a $2$-D image are empty. In $3$ dimensions the bin $n$ is empty exactly when $n = 4^a(8b + 7)$ (Legendre's theorem), so a fraction close to $\tfrac16$ (the density of these integers is $\tfrac18 + \tfrac1{32} + \cdots = \tfrac16$) is empty. In $4$ dimensions **no** bin is empty, by Lagrange's theorem.
 
-We measure this on integer grids (simulated, with a fixed seed) that are large enough that every bin up to a threshold is complete: a $255 \times 255$ image ($|x|, |y| \le 127$, bins up to $n = 127^2$), a $127^3$ volume ($|x|, |y|, |z| \le 63$, bins up to $63^2$), and a $31^4$ hypervolume ($|x_i| \le 15$, bins up to $15^2$). For the image we also compute the radially averaged power spectrum of simulated noise with a $1/f^2$ spectrum, once with exact bins $n = x^2 + y^2$ and once with bins $\lfloor r\rfloor$ (distance rounded down), which are never empty.
+We measure this on integer grids that are large enough that every bin up to a threshold is complete: a $255 \times 255$ image ($|x|, |y| \le 127$, bins up to $n = 127^2$), a $127^3$ volume ($|x|, |y|, |z| \le 63$, bins up to $63^2$), and a $31^4$ hypervolume ($|x_i| \le 15$, bins up to $15^2$). For a **real** image we also compute the radially averaged power spectrum: a $256 \times 256$ grayscale crop of Vincent van Gogh's *The Bedroom* (1889) from the Art Institute of Chicago (file `aic_bedroom_grayscale_256.xlsx`, sheet `pixels`; public-domain image released under CC0, details in the sheet `source`). We compute it once with exact bins $n = x^2 + y^2$ and once with bins $\lfloor r\rfloor$ (distance rounded down), which are never empty.
 
 ```python
 def occupancy(dim, half):
@@ -319,13 +319,10 @@ leg3 = np.array([legendre_form(n) for n in range(1, len(occ[3]) + 1)])
 print("3-D empty bins are exactly the integers 4^a(8b+7):", bool(np.all((occ[3] == 0) == leg3)))
 print("expected share of 4^a(8b+7) among integers (1/8 + 1/32 + ...): ", round(1 / 6, 4))
 
-# radially averaged power spectrum of a simulated 1/f^2 image: exact bins versus floor(r) bins
-rg = np.random.default_rng(7302)
-size = 256
-fx = np.fft.fftfreq(size) * size
-FX, FY = np.meshgrid(fx, fx)
-amp = 1 / np.maximum(np.hypot(FX, FY), 1)
-img = np.fft.ifft2(np.fft.fft2(rg.standard_normal((size, size))) * amp).real
+# radially averaged power spectrum of a real image: exact bins versus floor(r) bins
+pix = pd.read_excel("../data/aic_bedroom_grayscale_256.xlsx", sheet_name="pixels").to_numpy(dtype=float)
+size = pix.shape[0]                                   # 256 x 256 grayscale crop of Van Gogh's The Bedroom (AIC, CC0)
+img = pix - pix.mean()
 P = np.abs(np.fft.fftshift(np.fft.fft2(img))) ** 2
 cx = np.arange(size) - size // 2
 X, Y = np.meshgrid(cx, cx)
@@ -347,15 +344,26 @@ ax[0].set_title("Empty bins by dimension (dotted: 1/6)")
 sel = exact_n[exact_n <= 300]
 ax[1].loglog(np.sqrt(sel), exact_mean[:len(sel)], ".", ms=5, color="#C44E52", label="exact bins n = x^2 + y^2 (gaps)")
 ax[1].loglog(np.arange(1, 18) + 0.5, flo_mean[1:18], "-", color="#4C72B0", label="bins floor(r) (no gaps)")
-ax[1].set_xlabel("radius r"); ax[1].set_ylabel("mean power"); ax[1].legend(fontsize=8); ax[1].set_title("Radial power spectrum of a 1/f^2 image")
+ax[1].set_xlabel("radius r"); ax[1].set_ylabel("mean power"); ax[1].legend(fontsize=8); ax[1].set_title("Radial power spectrum of a painting")
 plt.tight_layout(); plt.savefig("../figures/fig_7_3_bins.png", dpi=130)
+```
+
+<!-- output: bins -->
+```text
+dimension 1: bins 1..16129, empty bins: 16002, share empty: 0.9921
+dimension 2: bins 1..16129, empty bins: 11838, share empty: 0.7340
+dimension 3: bins 1..3969, empty bins: 660, share empty: 0.1663
+dimension 4: bins 1..225, empty bins: 0, share empty: 0.0000
+3-D empty bins are exactly the integers 4^a(8b+7): True
+expected share of 4^a(8b+7) among integers (1/8 + 1/32 + ...):  0.1667
+exact squared-radius bins 1..16129 that are empty: 11838 of 16129 | floor(r) bins empty: 0 of 127
 ```
 
 ![Figure 7.3](figures/fig_7_3_bins.png)
 
-*Figure 7.3. Left: share of empty integer squared-radius bins in dimensions 1 to 4 (the dotted line is $1/6$). Right: the radially averaged power of a simulated $1/f^2$ image, using exact squared-radius bins (red points; gaps where $n$ is not a sum of two squares) and bins of the form $\lfloor r\rfloor$ (blue line).*
+*Figure 7.3. Left: share of empty integer squared-radius bins in dimensions 1 to 4 (the dotted line is $1/6$). Right: the radially averaged power spectrum of a grayscale crop of Van Gogh's *The Bedroom* (Art Institute of Chicago, CC0), using exact squared-radius bins (red points; gaps where $n$ is not a sum of two squares) and bins of the form $\lfloor r\rfloor$ (blue line).*
 
-**Reading the result.** (All numbers are computed.) The descent algorithm of Section 7.3.6 produced a valid representation for each of the $1{,}229$ primes below $10^4$, using at most $10$ steps counting the start (for $p = 79$ the multipliers go $14, 7, 3, 1$). A direct search confirmed that every $n \le 10^5$ is a sum of four squares, and that the $16{,}664$ integers $n \le 10^5$ that are not sums of three squares ($7, 15, 23, 28, 31, 39, 47, \dots$) are exactly the integers of the form $4^a(8b + 7)$. Jacobi's formula matched the direct count for $n \le 1000$ (for example $r_4(7) = 64$, $r_4(8) = 24$, $r_4(28) = 192$). In the radial-bin experiment, the share of empty integer squared-radius bins was $0.992$ in dimension $1$ (only perfect squares occur), $0.734$ in dimension $2$ ($11{,}838$ of $16{,}129$ bins), $0.1663$ in dimension $3$ ($660$ of $3{,}969$ bins, which are exactly the integers $4^a(8b + 7)$; the density $1/6 = 0.1667$ is the value for the infinite sequence), and $0$ in dimension $4$ ($0$ of $225$ bins). For the simulated $1/f^2$ image, $11{,}838$ of the exact squared-radius bins were empty, while all $127$ bins of the form $\lfloor r\rfloor$ were populated. The exact bins also have very different numbers of pixels (for example $n = 1$ has $4$ and $n = 25$ has $12$), which is part of why the red points scatter around the blue curve in Figure 7.3.
+**Reading the result.** (All numbers are computed.) The descent algorithm of Section 7.3.6 produced a valid representation for each of the $1{,}229$ primes below $10^4$, using at most $10$ steps counting the start (for $p = 79$ the multipliers go $14, 7, 3, 1$). A direct search confirmed that every $n \le 10^5$ is a sum of four squares, and that the $16{,}664$ integers $n \le 10^5$ that are not sums of three squares ($7, 15, 23, 28, 31, 39, 47, \dots$) are exactly the integers of the form $4^a(8b + 7)$. Jacobi's formula matched the direct count for $n \le 1000$ (for example $r_4(7) = 64$, $r_4(8) = 24$, $r_4(28) = 192$). In the radial-bin experiment, the share of empty integer squared-radius bins was $0.992$ in dimension $1$ (only perfect squares occur), $0.734$ in dimension $2$ ($11{,}838$ of $16{,}129$ bins), $0.1663$ in dimension $3$ ($660$ of $3{,}969$ bins, which are exactly the integers $4^a(8b + 7)$; the density $1/6 = 0.1667$ is the value for the infinite sequence), and $0$ in dimension $4$ ($0$ of $225$ bins). For the painting, $11{,}838$ of the exact squared-radius bins were empty (the same count as for the bare grid, since emptiness depends only on the grid, not on the pixel values), while all $127$ bins of the form $\lfloor r\rfloor$ were populated. The exact bins also have very different numbers of pixels (for example $n = 1$ has $4$ and $n = 25$ has $12$), which is part of why the red points scatter around the blue curve in Figure 7.3.
 
 **Looking ahead.** Lecture 7.4 asks how many squares are needed if we require every square to be **positive** (nonzero), which pushes the count from four to five for all integers beyond a small threshold.
 

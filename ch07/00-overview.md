@@ -56,7 +56,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 ```
 
-Module 7 uses **no data files**: every lecture simulates its data inside the code with fixed seeds (7101 in 7.1, 7201 in 7.2, 7302 in 7.3) or computes it exactly (7.4, 7.5). Each lecture's code file is `code/lecture_7_N.py`, run from the `code` folder; figures are saved to `../figures`.
+Module 7 uses one **real** data file: `aic_bedroom_grayscale_256.xlsx` (7.3), the grayscale pixel values of a $256 \times 256$ crop of Vincent van Gogh's *The Bedroom* (1889), from the Art Institute of Chicago's open-access image (CC0; the sheet `source` records the image address, processing and access date). The other lectures check algorithms on **simulated** inputs with fixed seeds (random pixel coordinates in 7.1, seed 7101; a query grid in 7.2, seed 7201) or compute exactly (7.4, 7.5). Each lecture's code file is `code/lecture_7_N.py`, run from the `code` folder.
 
 ```{admonition} A note on what is proved and what is cited
 :class: tip
