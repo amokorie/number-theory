@@ -55,7 +55,13 @@ import pandas as pd
 import matplotlib.pyplot as plt
 ```
 
-The datasets for this module are `order_quantities.csv` (Lecture 2.1) and `row_counts.csv` (Lecture 2.2). Both are **simulated**. Lecture 2.3 generates its own data in the code.
+The datasets for this module are **real**, delivered as Excel files in the `data` folder:
+
+| File | Source and licence | Used in |
+|---|---|---|
+| `census_county_population_2024.xlsx` | U.S. Census Bureau, Vintage 2024 population estimates for all 3,144 counties (public domain) | 2.1 |
+| `openlibrary_math_page_counts.xlsx` | Open Library catalog, page counts of 2,772 mathematics books (public domain) | 2.2 |
+| `ch01/data/usgs_earthquakes_2025.xlsx` | U.S. Geological Survey earthquake catalog, 2025 (public domain), from Module 1 | 2.3 |
 
 ```{admonition} A note on proof and evidence
 :class: tip

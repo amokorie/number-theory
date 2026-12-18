@@ -1,0 +1,5 @@
+3144 counties | smallest: 48 | largest: 9757179
+        county   state  quantity
+Autauga County Alabama     61464
+Baldwin County Alabama    261608
+Barbour County Alabama     24358

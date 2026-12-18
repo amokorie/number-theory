@@ -282,20 +282,36 @@ print("next prime at or above 1000, 5000, 100000:", [next_prime(v) for v in (100
 
 With $m = 1000$ (where $\gcd(12, 1000) = 4$) only $1000/4 = 250$ buckets are used and the largest holds 8 keys; with the prime $m = 1009$ all 1,009 buckets are used and no bucket holds more than 2. The next primes at or above 1,000, 5,000, and 100,000 are 1,009, 5,003, and 100,003.
 
-**How often is a random 9-digit ID prime?** The Prime Number Theorem predicts about $1/\ln x$ for integers near $x$. We test 20,000 simulated random IDs between $10^8$ and $10^9$ by trial division with the primes up to $\sqrt{10^9} \approx 31{,}623$:
+**How often is a real timestamp prime?** The Prime Number Theorem predicts that about $1/\ln x$ of the integers near $x$ are prime. We test it on **real** integers: the Unix timestamps (seconds since 1970) of all 29,336 earthquakes in the 2025 USGS catalog from Module 1 (file `ch01/data/usgs_earthquakes_2025.xlsx`). The timestamps are about $1.75 \times 10^9$, so trial division by the primes up to $\sqrt{1.77 \times 10^9} \approx 42{,}000$ decides each one:
 
 ```python
-rng = np.random.default_rng(23)
-sample = rng.integers(10 ** 8, 10 ** 9, 20000)
-small_primes = np.flatnonzero(sieve(31623))
-composite = np.zeros(len(sample), dtype=bool)
+eq = pd.read_excel("../../ch01/data/usgs_earthquakes_2025.xlsx", sheet_name="events")
+ts = eq["unix_seconds"].to_numpy()
+small_primes = np.flatnonzero(sieve(int(ts.max() ** 0.5) + 1))
+composite = np.zeros(len(ts), dtype=bool)
 for p in small_primes:
-    composite |= (sample % p == 0) & (sample != p)
-print("share of random 9-digit numbers that are prime:", round(float((~composite).mean()), 4))
-print("prediction 1/ln(5.5e8):", round(1 / math.log(5.5e8), 4))
+    composite |= (ts % p == 0) & (ts != p)
+print(len(ts), "timestamps from", ts.min(), "to", ts.max())
+print("share that are prime:", round(float((~composite).mean()), 4),
+      "| prime count:", int((~composite).sum()))
+print("prediction 1/ln(x) averaged over the timestamps:", round(float(np.mean(1 / np.log(ts))), 4))
+print("first three prime timestamps:")
+print(eq.loc[~composite, ["time_utc", "unix_seconds"]].head(3).to_string(index=False))
 ```
 
-About 4.88% of the simulated IDs are prime, against a prediction of 4.97% (using $5.5\times 10^8$ as a typical value). This is simulated data: a different seed gives a different share, usually close to the prediction.
+<!-- output: ts_primes -->
+```text
+29336 timestamps from 1735690402 to 1767225425
+share that are prime: 0.0459 | prime count: 1346
+prediction 1/ln(x) averaged over the timestamps: 0.047
+first three prime timestamps:
+           time_utc  unix_seconds
+2025-01-01 06:47:31    1735714051
+2025-01-01 07:05:53    1735715153
+2025-01-01 07:27:29    1735716449
+```
+
+The observed share (about 4.6%) is close to the prediction (about 4.7%). Earthquakes have no reason to prefer prime seconds, so their timestamps behave like random integers of that size, and the Prime Number Theorem describes them well. (The prediction is an average of $1/\ln x$ over the actual timestamps; since they all lie within a narrow range, it is nearly $1/\ln(1.75\times 10^9)$.)
 
 ![Figure 2.3](figures/fig_2_3_primes.png)
 

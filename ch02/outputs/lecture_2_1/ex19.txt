@@ -1,0 +1,5 @@
+York County, Pennsylvania: 471240 = 2 * 2 * 2 * 3 * 3 * 5 * 7 * 11 * 17
+San Francisco County, California: 827526 = 2 * 3 * 7 * 17 * 19 * 61
+Wayne County, Nebraska: 9870 = 2 * 3 * 5 * 7 * 47
+Candler County, Georgia: 11130 = 2 * 3 * 5 * 7 * 53
+Bamberg County, South Carolina: 12870 = 2 * 3 * 3 * 5 * 11 * 13

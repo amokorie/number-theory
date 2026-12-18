@@ -1,0 +1,1 @@
+divisible by 6 but not by 4: 181 of 2760

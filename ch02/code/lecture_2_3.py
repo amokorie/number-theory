@@ -1,9 +1,30 @@
+"""Lecture 2.3 The infinitude of primes: every printed output in the e-text comes from this script.
+
+Run from the code folder:  python lecture_2_3.py
+Outputs are written to ../outputs/lecture_2_3/<key>.txt and injected into 03-infinitude-of-primes.md.
+Data: ../../ch01/data/usgs_earthquakes_2025.xlsx (USGS, public domain; the Module 1 data folder).
+"""
+import io, os, contextlib
 import math
 import numpy as np
 import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "..", "outputs", "lecture_2_3")
+os.makedirs(OUT, exist_ok=True)
+
+@contextlib.contextmanager
+def capture(key):
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        yield
+    text = buf.getvalue().rstrip("\n")
+    with open(os.path.join(OUT, key + ".txt"), "w") as f:
+        f.write(text + "\n")
+    print(f"[{key}]\n{text}\n")
 
 def sieve(N):
     """Boolean array is_prime[0..N] by the Sieve of Eratosthenes."""
@@ -68,14 +89,19 @@ def has_goldbach(n):
 print("every even number 4..100000 is a sum of two primes:", all(has_goldbach(int(n)) for n in ev))
 
 # ---------- F. Data: how likely is a random 9-digit id to be prime? ----------
-rng = np.random.default_rng(23)
-sample = rng.integers(10 ** 8, 10 ** 9, 20000)
-small_primes = np.flatnonzero(sieve(31623))
-composite = np.zeros(len(sample), dtype=bool)
-for p in small_primes:
-    composite |= (sample % p == 0) & (sample != p)
-print("share of random 9-digit numbers that are prime:", round(float((~composite).mean()), 4),
-      "| prediction 1/ln(5.5e8):", round(1 / math.log(5.5e8), 4))
+eq = pd.read_excel("../../ch01/data/usgs_earthquakes_2025.xlsx", sheet_name="events")
+ts = eq["unix_seconds"].to_numpy()
+with capture("ts_primes"):
+    small_primes = np.flatnonzero(sieve(int(ts.max() ** 0.5) + 1))
+    composite = np.zeros(len(ts), dtype=bool)
+    for p in small_primes:
+        composite |= (ts % p == 0) & (ts != p)
+    print(len(ts), "timestamps from", ts.min(), "to", ts.max())
+    print("share that are prime:", round(float((~composite).mean()), 4),
+          "| prime count:", int((~composite).sum()))
+    print("prediction 1/ln(x) averaged over the timestamps:", round(float(np.mean(1 / np.log(ts))), 4))
+    print("first three prime timestamps:")
+    print(eq.loc[~composite, ["time_utc", "unix_seconds"]].head(3).to_string(index=False))
 
 def next_prime(n):
     while True:

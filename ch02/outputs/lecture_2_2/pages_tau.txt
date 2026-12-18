@@ -1,0 +1,7 @@
+ n_rows  tau
+    840   32
+    840   32
+   1080   32
+    720   30
+books with a prime page count: 284
+median tau: 8.0 | tau(2520) = 48

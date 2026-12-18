@@ -1,6 +1,6 @@
 # 2.1 The Fundamental Theorem of Arithmetic
 
-Every whole number larger than 1 is either a prime or can be built by multiplying primes together. Chemists build every substance from the elements; number theorists build every integer from the primes. This lecture states that claim precisely, proves the half of it that says a factorization *exists*, proves the key property of primes that makes the other half work (Euclid's Lemma for primes), and then uses the idea on order quantities in a simulated sales dataset.
+Every whole number larger than 1 is either a prime or can be built by multiplying primes together. Chemists build every substance from the elements; number theorists build every integer from the primes. This lecture states that claim precisely, proves the half of it that says a factorization *exists*, proves the key property of primes that makes the other half work (Euclid's Lemma for primes), and then uses the idea on a real dataset: the populations of all 3,144 U.S. counties.
 
 **Contents**
 
@@ -31,7 +31,7 @@ Every whole number larger than 1 is either a prime or can be built by multiplyin
 - prove Euclid's Lemma for primes from Euclid's Lemma (Theorem 1.4.3) and extend it to products of several factors;
 - factor integers of moderate size by hand, using the $\sqrt{n}$ bound to know when to stop;
 - decide whether an argument about primes is valid, and give counterexamples to false claims about primes;
-- implement trial division and a smallest-prime-factor sieve in Python, and use them to summarize the factor structure of a column of order quantities.
+- implement trial division and a smallest-prime-factor sieve in Python, and use them to summarize the factor structure of a real column of integers (U.S. county populations).
 ```
 
 ## 2.1.1 Primes and composites
@@ -231,32 +231,75 @@ The two methods agree on every integer from 2 to 10,000, and there are 1,229 pri
 
 ## 2.1.8 Data science connection
 
-Load the simulated file `order_quantities.csv`: 1,000 orders with `order_id` and `quantity` (an integer from 2 to 5,000). The factor structure of a quantity tells us how it can be packed into equal boxes, and which pack sizes divide every order.
+The data for this section is **real**: the July 2024 population estimate for each of the 3,144 U.S. counties, from the U.S. Census Bureau (file `census_county_population_2024.xlsx`, sheet `counties`; the sheet `source` gives the file, the licence and the access date). A population count is an integer, so it has a prime factorization, and the factorization tells us exactly how a county's residents could be split into equal-size groups.
 
 ```python
-q = pd.read_csv("../data/order_quantities.csv")
-big_spf = spf_sieve(5000)
-
-q["spf"] = q["quantity"].apply(lambda v: int(big_spf[v]))
-q["is_prime"] = q["quantity"] == q["spf"]
-q["omega"] = q["quantity"].apply(lambda v: len(set(factorize_trial(v))))   # distinct primes
-q["Omega"] = q["quantity"].apply(lambda v: len(factorize_trial(v)))        # primes with repetition
-
-print("quantities that are prime:", int(q["is_prime"].sum()), "of", len(q))
-print("smallest-prime-factor shares (%):",
-      (100 * q["spf"].value_counts(normalize=True).head(5)).round(1).to_dict())
-print("distinct primes per quantity:", q["omega"].value_counts().sort_index().to_dict())
-smooth = q["quantity"].apply(lambda v: set(factorize_trial(v)) <= {2, 3, 5})
-print("quantities whose only prime factors are 2, 3, 5:", int(smooth.sum()))
+cty = pd.read_excel("../data/census_county_population_2024.xlsx", sheet_name="counties",
+                    dtype={"state_fips": str, "county_fips": str})
+q = cty.rename(columns={"pop_estimate_2024": "quantity"})
+print(len(q), "counties | smallest:", q["quantity"].min(), "| largest:", q["quantity"].max())
+print(q[["county", "state", "quantity"]].head(3).to_string(index=False))
 ```
 
-In this simulated data, 131 of the 1,000 quantities are prime, which means those orders cannot be split into equal boxes of any size other than 1 or the whole order. About 48.8% of quantities have smallest prime factor 2 (they are even), 18.2% have 3, and 7.5% have 5. Most quantities have two or three distinct prime factors (412 and 372 orders), and 35 of the 1,000 quantities are made only of the primes 2, 3, and 5.
+<!-- output: county_load -->
+```text
+3144 counties | smallest: 48 | largest: 9757179
+        county   state  quantity
+Autauga County Alabama     61464
+Baldwin County Alabama    261608
+Barbour County Alabama     24358
+```
+
+The largest population is close to $10^7$, so trial division needs divisors only up to $\sqrt{10^7} \approx 3{,}162$, and `factorize_trial` handles all 3,144 counties in a moment.
+
+```python
+q["factors"] = q["quantity"].apply(factorize_trial)
+q["spf"] = q["factors"].str[0]
+q["is_prime"] = q["factors"].str.len() == 1
+q["omega"] = q["factors"].apply(lambda f: len(set(f)))   # distinct primes
+q["Omega"] = q["factors"].str.len()                       # primes with repetition
+print("populations that are prime:", int(q["is_prime"].sum()), "of", len(q))
+print("smallest-prime-factor shares (%):",
+      (100 * q["spf"].value_counts(normalize=True).head(5)).round(1).to_dict())
+print("distinct primes per population:", q["omega"].value_counts().sort_index().to_dict())
+smooth = q["factors"].apply(lambda f: set(f) <= {2, 3, 5})
+print("populations whose only prime factors are 2, 3, 5:", int(smooth.sum()))
+```
+
+<!-- output: county_factors -->
+```text
+populations that are prime: 326 of 3144
+smallest-prime-factor shares (%): {2: 50.8, 3: 16.3, 5: 6.9, 7: 4.0, 11: 1.7}
+distinct primes per population: {1: 331, 2: 1040, 3: 1245, 4: 476, 5: 50, 6: 2}
+populations whose only prime factors are 2, 3, 5: 16
+```
+
+A county whose population is prime cannot be divided into equal groups of any size other than 1 or everyone. About half of the populations are even, so the smallest prime factor 2 dominates, and most populations have two or three distinct prime factors.
 
 ![Figure 2.1](figures/fig_2_1_factors.png)
 
-*Figure 2.1. Left: the number of distinct primes dividing each simulated order quantity. Right: the share of orders by smallest prime factor. About half of the orders are even, so the smallest prime factor 2 dominates.*
+*Figure 2.1. Left: the number of distinct primes dividing each county's 2024 population. Right: the share of counties by smallest prime factor.*
 
-**Reading the result.** The share of primes among integers up to 5,000 is $\pi(5000)/5000 = 669/5000 \approx 13.4\%$, close to the 13.1% in the data. This is no accident: the quantities were drawn uniformly, so they should look like integers in this range. In Lecture 2.3 we will study how often primes appear.
+**Reading the result.** Is 326 prime populations a lot? In Lecture 2.3 we will meet the Prime Number Theorem, which says that near a large number $x$ about one integer in $\ln x$ is prime. Adding $1/\ln n$ over all 3,144 populations gives the number of primes we would expect if the populations behaved like random integers of the same sizes:
+
+```python
+expected = (1 / np.log(q["quantity"])).sum()
+print("expected number of primes if populations behaved like random integers:", round(float(expected), 1))
+print(q.loc[q["is_prime"], ["county", "state", "quantity"]].head(5).to_string(index=False))
+```
+
+<!-- output: prime_expected -->
+```text
+expected number of primes if populations behaved like random integers: 312.8
+           county   state  quantity
+   Bullock County Alabama      9901
+    Geneva County Alabama     27259
+    Greene County Alabama      7127
+    Mobile County Alabama    412339
+Tallapoosa County Alabama     40699
+```
+
+The observed count is close to the prediction. As far as divisibility goes, population counts behave like random integers: nothing about how people settle prefers one prime over another. Lecture 2.2 shows a real dataset where that is *not* true.
 
 **Looking ahead.** We have shown that factorizations exist but not that they are unique. Lecture 2.2 proves uniqueness and uses it to compute gcds, lcms, and the number of divisors from exponents.
 
@@ -293,8 +336,8 @@ In this simulated data, 131 of the 1,000 quantities are prime, which means those
 ### Python Practice
 
 17. Write `is_prime(n)` using trial division up to $\sqrt{n}$. Test it against `spf_sieve` for all $n \le 10^4$.
-18. Using `order_quantities.csv`, compute the number of quantities divisible by 7, and compare with $1000/7$.
-19. Using `order_quantities.csv`, list the five quantities with the most distinct prime factors, with their factorizations.
+18. Using `census_county_population_2024.xlsx`, compute the number of county populations divisible by 7, and compare with $3144/7$.
+19. Using `census_county_population_2024.xlsx`, list the five counties whose populations have the most distinct prime factors, with their factorizations.
 
 ### Visualization Practice
 
@@ -343,9 +386,25 @@ In this simulated data, 131 of the 1,000 quantities are prime, which means those
 :class: dropdown
 **17.** Return `False` for $n < 2$; loop $d$ from 2 while $d \cdot d \le n$.
 
-**18.** Use `(q['quantity'] % 7 == 0).sum()` and compare with $1000/7 \approx 143$.
+**18.** Use `(q['quantity'] % 7 == 0).sum()` and compare with $3144/7 \approx 449$. Our run gives:
 
-**19.** Sort by `omega` descending and show `factorize_trial`.
+<!-- output: ex18 -->
+```text
+divisible by 7: 476 | len/7 = 449.1
+```
+
+The difference of 27 is within the range expected from chance for 3,144 counts (the standard deviation is about $\sqrt{3144 \cdot \tfrac17 \cdot \tfrac67} \approx 20$).
+
+**19.** Sort by `omega` descending (ties by size) and show `factorize_trial`. Our run gives:
+
+<!-- output: ex19 -->
+```text
+York County, Pennsylvania: 471240 = 2 * 2 * 2 * 3 * 3 * 5 * 7 * 11 * 17
+San Francisco County, California: 827526 = 2 * 3 * 7 * 17 * 19 * 61
+Wayne County, Nebraska: 9870 = 2 * 3 * 5 * 7 * 47
+Candler County, Georgia: 11130 = 2 * 3 * 5 * 7 * 53
+Bamberg County, South Carolina: 12870 = 2 * 3 * 3 * 5 * 11 * 13
+```
 
 **20.** Use `plt.bar(range(2,101), [len(set(factorize_trial(n))) for n in range(2,101)])`. The largest value is 3 (for example 30, 42, 60, 66, 70, 78, 84, 90).
 
@@ -356,7 +415,7 @@ In this simulated data, 131 of the 1,000 quantities are prime, which means those
 
 ## 2.1.10 Summary
 
-A **prime** is an integer $p > 1$ whose only positive divisors are 1 and $p$. Every integer greater than 1 has a prime divisor (Lemma 2.1.2), a composite $n$ has one no larger than $\sqrt{n}$ (Theorem 2.1.3), and every integer greater than 1 is a product of primes (Theorem 2.1.4), all proved by looking at a smallest counterexample. Primes satisfy Euclid's Lemma: $p \mid ab$ implies $p \mid a$ or $p \mid b$, and this is the property that will give *uniqueness* of the factorization in the next lecture. In Python, trial division factors a single number in at most $\sqrt{n}$ steps, and a smallest-prime-factor sieve factors every number up to $N$ quickly. On simulated order quantities, 13.1% of orders were prime and about half had smallest prime factor 2.
+A **prime** is an integer $p > 1$ whose only positive divisors are 1 and $p$. Every integer greater than 1 has a prime divisor (Lemma 2.1.2), a composite $n$ has one no larger than $\sqrt{n}$ (Theorem 2.1.3), and every integer greater than 1 is a product of primes (Theorem 2.1.4), all proved by looking at a smallest counterexample. Primes satisfy Euclid's Lemma: $p \mid ab$ implies $p \mid a$ or $p \mid b$, and this is the property that will give *uniqueness* of the factorization in the next lecture. In Python, trial division factors a single number in at most $\sqrt{n}$ steps, and a smallest-prime-factor sieve factors every number up to $N$ quickly. On the real populations of 3,144 U.S. counties, 326 were prime (close to the 313 that random integers of the same sizes would give) and about half had smallest prime factor 2.
 
 ```{admonition} Say it out loud
 :class: note

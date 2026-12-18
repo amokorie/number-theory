@@ -1,0 +1,4 @@
+populations that are prime: 326 of 3144
+smallest-prime-factor shares (%): {2: 50.8, 3: 16.3, 5: 6.9, 7: 4.0, 11: 1.7}
+distinct primes per population: {1: 331, 2: 1040, 3: 1245, 4: 476, 5: 50, 6: 2}
+populations whose only prime factors are 2, 3, 5: 16

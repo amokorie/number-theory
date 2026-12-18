@@ -1,0 +1,8 @@
+29336 timestamps from 1735690402 to 1767225425
+share that are prime: 0.0459 | prime count: 1346
+prediction 1/ln(x) averaged over the timestamps: 0.047
+first three prime timestamps:
+           time_utc  unix_seconds
+2025-01-01 06:47:31    1735714051
+2025-01-01 07:05:53    1735715153
+2025-01-01 07:27:29    1735716449

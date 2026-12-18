@@ -1,0 +1,7 @@
+expected number of primes if populations behaved like random integers: 312.8
+           county   state  quantity
+   Bullock County Alabama      9901
+    Geneva County Alabama     27259
+    Greene County Alabama      7127
+    Mobile County Alabama    412339
+Tallapoosa County Alabama     40699

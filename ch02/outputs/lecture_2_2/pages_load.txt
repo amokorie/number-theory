@@ -1,0 +1,5 @@
+2772 works with a page count; 2760 between 16 and 2000 pages
+                                 title  n_rows
+    Introductory Mathematical Analysis     849
+Discrete Mathematics with Applications     918
+                  What is mathematics?     521
