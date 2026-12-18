@@ -56,7 +56,14 @@ import pandas as pd
 import matplotlib.pyplot as plt
 ```
 
-Data for this module (all **simulated**): `prices.csv` (6.1; columns `txn_id`, `price_cents`) and `reported_rates.csv` (6.2; columns `site_id`, `successes`, `trials`, `reported_rate`). Both are produced by `code/make_datasets_6.py` with a fixed seed. Lectures 6.3, 6.4 and 6.5 generate their data inside the code. Each lecture's code file is `code/lecture_6_N.py`, run from the `code` folder.
+The data for 6.1 and 6.2 is **real** (each Excel file has a `source` sheet with the licence and access date):
+
+| File | Source and licence | Used in |
+|---|---|---|
+| `open_prices_us_store_prices.xlsx` | 1,491 product prices from stores in the United States, from the Open Prices project of Open Food Facts (ODbL) | 6.1 |
+| `ch01/data/usgs_earthquakes_2025.xlsx` | U.S. Geological Survey earthquake catalog, 2025 (public domain); monthly share of intermediate-depth earthquakes by region | 6.2 |
+
+Lectures 6.3, 6.4 and 6.5 check algorithms on computed or **simulated** inputs (sequential keys, random primes) generated inside the code with fixed seeds; these are labelled where they appear. Each lecture's code file is `code/lecture_6_N.py`, run from the `code` folder.
 
 ```{admonition} A note on what is proved and what is cited
 :class: tip

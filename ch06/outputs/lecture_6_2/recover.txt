@@ -1,0 +1,11 @@
+     region  month  trials  successes  reported_rate
+Afghanistan      1      12         10          0.833
+Afghanistan      2      13         12          0.923
+Afghanistan      3      11         10          0.909
+region-months: 667 | trials <= 31: 586 | trials 32..60: 81
+every true fraction is among the candidates: True
+region-months with a unique candidate (N = 60): 633 | with >= 2 candidates: 34
+trials <= 31: share with unique candidate (N = 31): 1.0
+trials <= 31: the unique candidate equals the true fraction for 586 of 586 region-months
+shortcut 'last convergent with q <= N': correct for trials <= 31: 0.998 | trials 32..60: 0.852
+convergent approximations checked: 1430 | all within the bound: True

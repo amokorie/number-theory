@@ -1,0 +1,6 @@
+prices: 1491 | exact total (cents/100): 8845.24
+naive float sum error: -1.5301338862627746e-10
+math.fsum error:       -2.1827872842550277e-13
+prices exactly representable (cents multiple of 25): 112 (7.5%)
+max |stored price - true price|: 1.9895196601282807e-15
+share of random price pairs where float(a)+float(b) == float(a+b): 0.8084
