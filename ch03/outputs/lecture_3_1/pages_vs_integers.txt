@@ -1,0 +1,3 @@
+share abundant, books (%): 39.5 | all integers 16..2000 (%): 24.8
+share abundant among odd page counts (%): 0.1 | among even page counts (%): 58.1
+mean index, books: 1.865 | integers 16..2000: 1.644

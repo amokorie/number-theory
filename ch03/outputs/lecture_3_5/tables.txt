@@ -1,0 +1,7 @@
+365 daily tables, sizes 35 to 685
+mean share of strides that reach every slot: 0.611 | 6/pi^2: 0.608
+worst three days (m, phi(m), share):
+ table_size  phi_m  good_share
+         90     24       0.267
+         60     16       0.267
+         90     24       0.267

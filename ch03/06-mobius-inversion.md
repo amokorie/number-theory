@@ -250,18 +250,31 @@ print("number of terms in the Mobius sum:", sum(1 for d in divisors(m) if mu(d) 
 
 Both methods give 207,792, and $N\varphi(m)/m = 207{,}792.2$ is close. The Möbius sum has only $2^5 = 32$ nonzero terms (2310 has five distinct primes) against a million integers scanned. The scan is easy with NumPy at this size, but the Möbius count does not depend on $N$ at all; it is what you use when $N$ is $10^{15}$.
 
-**Coprime pairs in data.** In the probe-table dataset of Lecture 3.5 each row is a pair (table size, stride). If sizes and strides were uniformly random, the share of pairs with gcd 1 should be near $6/\pi^2$:
+**Coprime pairs in data.** If two integers were chosen at random, the chance that their gcd is exactly $d$ would be $(6/\pi^2)/d^2$, and in particular they would be coprime with probability $6/\pi^2 \approx 0.608$ (we prove the count behind this below). Real pairs need not behave that way. We test the **real** (width, height) pairs of the 300 Art Institute of Chicago images from Lecture 1.1 (file `ch01/data/aic_artwork_images.xlsx`):
 
 ```python
-t = pd.read_csv("../data/probe_tables.csv")
-g = np.gcd(t.table_size.values, t.stride.values)
-print("share of (size, stride) pairs with gcd 1:", round(float((g == 1).mean()), 4), "| 6/pi^2:", round(6 / math.pi**2, 4))
-gc = pd.Series(g).value_counts(normalize=True).sort_index()
-print("gcd shares for gcd = 1, 2, 3, 4 (%):", (100 * gc.loc[[1, 2, 3, 4]]).round(1).to_dict())
+art = pd.read_excel("../../ch01/data/aic_artwork_images.xlsx", sheet_name="images")
+a, b = art["width"].values, art["height"].values
+g = np.gcd(a, b)
+print(len(art), "image sizes | share of (width, height) pairs with gcd 1:", round(float((g == 1).mean()), 4),
+      "| 6/pi^2:", round(6 / math.pi**2, 4))
+gc = pd.Series(g).value_counts(normalize=True)
+print("gcd shares for gcd = 1, 2, 3, 4 (%):", {d: round(100 * float(gc.get(d, 0)), 1) for d in (1, 2, 3, 4)})
 print("theory 100 * (6/pi^2)/d^2 for d = 1..4:", [round(100 * 6 / math.pi**2 / d**2, 1) for d in (1, 2, 3, 4)])
+print("pairs with gcd >= 10:", int((g >= 10).sum()), "| largest gcds:", [int(x) for x in sorted(g)[-3:]])
+print("images with a 3000-pixel side:", int(((a == 3000) | (b == 3000)).sum()))
 ```
 
-In the data, 62.15% of the pairs are coprime, against 60.79% in theory, and the gcd shares for $d = 1, 2, 3, 4$ are 62.2%, 14.5%, 7.1%, and 3.4% against 60.8%, 15.2%, 6.8%, and 3.8% from the formula $(6/\pi^2)/d^2$. The agreement is close but not exact; our table sizes are restricted to 100 to 1000 and the sample has only 2,000 rows, so some difference is expected from chance and from the restricted range.
+<!-- output: pairs -->
+```text
+300 image sizes | share of (width, height) pairs with gcd 1: 0.4433 | 6/pi^2: 0.6079
+gcd shares for gcd = 1, 2, 3, 4 (%): {1: 44.3, 2: 13.3, 3: 9.0, 4: 4.0}
+theory 100 * (6/pi^2)/d^2 for d = 1..4: [60.8, 15.2, 6.8, 3.8]
+pairs with gcd >= 10: 53 | largest gcds: [4080, 5792, 6578]
+images with a 3000-pixel side: 45
+```
+
+Far fewer image sizes are coprime than random pairs would be, and many pairs share a large common factor. Lecture 1.1 explained why: images are often scanned or resized to standard aspect ratios such as $4:5$ or $3:4$, or to a fixed long side such as 3,000 pixels, and a pair $(4k, 5k)$ has gcd at least $k$. The formula $(6/\pi^2)/d^2$ is a statement about *random* pairs; when data come from a process with structure, the gap between the formula and the data measures that structure. (With only 300 pairs, differences of a few percentage points for $d = 2, 3, 4$ could also be chance.)
 
 **The coprime-pair count converges to $6/\pi^2$.**
 

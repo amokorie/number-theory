@@ -61,7 +61,16 @@ import pandas as pd
 import matplotlib.pyplot as plt
 ```
 
-The datasets for this module are `batch_sizes.csv` (Lectures 3.1 and 3.3) and `probe_tables.csv` (Lectures 3.5 and 3.6). Both are **simulated**. The other lectures generate their numbers in the code.
+This module reuses **real** datasets from Modules 1 and 2 (Excel files, read from those modules' `data` folders):
+
+| File | Source and licence | Used in |
+|---|---|---|
+| `ch02/data/openlibrary_math_page_counts.xlsx` | Open Library catalog, page counts of mathematics books (public domain) | 3.1 |
+| `ch02/data/census_county_population_2024.xlsx` | U.S. Census Bureau, 2024 county population estimates (public domain) | 3.3 |
+| `ch01/data/usgs_earthquakes_2025.xlsx` | U.S. Geological Survey earthquake catalog, 2025 (public domain) | 3.5 |
+| `ch01/data/aic_artwork_images.xlsx` | Art Institute of Chicago API, image sizes (CC0) | 3.6 |
+
+The other lectures generate their numbers in the code.
 
 ```{admonition} A note on proof and evidence
 :class: tip

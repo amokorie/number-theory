@@ -1,0 +1,5 @@
+300 image sizes | share of (width, height) pairs with gcd 1: 0.4433 | 6/pi^2: 0.6079
+gcd shares for gcd = 1, 2, 3, 4 (%): {1: 44.3, 2: 13.3, 3: 9.0, 4: 4.0}
+theory 100 * (6/pi^2)/d^2 for d = 1..4: [60.8, 15.2, 6.8, 3.8]
+pairs with gcd >= 10: 53 | largest gcds: [4080, 5792, 6578]
+images with a 3000-pixel side: 45

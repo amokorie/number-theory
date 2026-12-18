@@ -1,0 +1,7 @@
+2760 books | classes: {'deficient': 1659, 'abundant': 1091, 'perfect': 10}
+perfect page counts: [496]
+ pages  sigma  index
+   840   2880  3.429
+   720   2418  3.358
+  1080   3600  3.333
+   360   1170  3.250

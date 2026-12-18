@@ -214,31 +214,69 @@ All 2,000 random coprime pairs satisfy the identity, and the non-coprime pair $(
 
 A hash table with $m$ slots using **open addressing with a fixed probing stride** looks at slots $h, h + s, h + 2s, \dots$ (all modulo $m$) until it finds an empty one. If $\gcd(s, m) = g > 1$, the probe sequence only ever visits $m/g$ of the $m$ slots, so the table can look full when it is not. When $\gcd(s, m) = 1$, the sequence visits every slot (we will prove this with congruences in Lecture 4.1; Exercise 17 asks you to confirm it for small tables). The number of strides $s \in \{1, \dots, m\}$ that work is therefore $\varphi(m)$.
 
-Load the simulated file `probe_tables.csv`: 2,000 tables with `table_size` $m$ (100 to 1000) and `stride` $s$ (1 to 1000).
+Where do table sizes come from in practice? Often from the data: a pipeline that builds one table per day might size it to that day's number of records. We use **real** daily counts, the number of earthquakes per day in the 2025 USGS catalog (Module 1, file `ch01/data/usgs_earthquakes_2025.xlsx`), as the table sizes $m$, and for each day we ask what share of the strides $s = 1, \dots, m$ reach every slot. That share is exactly $\varphi(m)/m$, so no sampling is needed.
 
 ```python
-t = pd.read_csv("../data/probe_tables.csv")
-t["g"] = [math.gcd(a, b) for a, b in zip(t.table_size, t.stride)]
-t["visited"] = t.table_size // t.g                    # slots a stride can reach
-t["full_cycle"] = t.g == 1
+eq = pd.read_excel("../../ch01/data/usgs_earthquakes_2025.xlsx", sheet_name="events")
+t = (eq["unix_seconds"] // 86400).value_counts().sort_index().rename("table_size").reset_index(drop=True).to_frame()
 t["phi_m"] = t.table_size.apply(phi)
-
-print("tables with a full-cycle stride:", int(t.full_cycle.sum()), "of", len(t),
-      "=", round(100 * t.full_cycle.mean(), 1), "%")
-print("first four rows (m, s, gcd, slots visited):", t.head(4)[["table_size", "stride", "g", "visited"]].values.tolist())
-print("mean phi(m)/m over the tables:", round(float((t.phi_m / t.table_size).mean()), 3))
-print("worst table (m, s, gcd, slots visited):", t.sort_values("visited").head(1)[["table_size", "stride", "g", "visited"]].values.tolist())
-t["prime_size"] = t.table_size.apply(lambda m: len(factor_counts(m)) == 1 and list(factor_counts(m).values())[0] == 1)
-print("prime table sizes:", int(t.prime_size.sum()),
-      "| full-cycle share among prime sizes:", round(100 * t[t.prime_size].full_cycle.mean(), 1), "%",
-      "| among other sizes:", round(100 * t[~t.prime_size].full_cycle.mean(), 1), "%")
+t["good_share"] = t.phi_m / t.table_size           # share of strides 1..m that visit every slot
+print(len(t), "daily tables, sizes", int(t.table_size.min()), "to", int(t.table_size.max()))
+print("mean share of strides that reach every slot:", round(float(t.good_share.mean()), 3), "| 6/pi^2:", round(6 / math.pi**2, 3))
+print("worst three days (m, phi(m), share):")
+print(t.sort_values("good_share").head(3)[["table_size", "phi_m", "good_share"]].round(3).to_string(index=False))
 ```
 
-In this simulated data, 1,243 of the 2,000 tables (62.2%) have a stride that reaches every slot. The mean of $\varphi(m)/m$ over the tables is 0.615, close to that share, which is what we expect: for a random stride the chance of being coprime to $m$ is $\varphi(m)/m$. The first four tables (all with stride 250) show the effect vividly: for $m = 1000$ the gcd is 250 and the probe sequence visits only $1000/250 = 4$ slots; for $m = 1009$ (prime) it visits all 1,009; for $m = 1024$ the gcd is 2 and it visits 512 slots; for $m = 997$ (prime) it visits all 997. The worst table has $m = 217$ and stride 868 $= 4\cdot 217$: the stride is a multiple of the table size, so the probe never leaves its starting slot. There are 340 tables with a prime size; every one of them has a full-cycle stride (a stride fails for a prime $m$ only if $m$ divides it), against 54.4% of the other tables.
+<!-- output: tables -->
+```text
+365 daily tables, sizes 35 to 685
+mean share of strides that reach every slot: 0.611 | 6/pi^2: 0.608
+worst three days (m, phi(m), share):
+ table_size  phi_m  good_share
+         90     24       0.267
+         60     16       0.267
+         90     24       0.267
+```
+
+On average about 61% of strides work, very close to $6/\pi^2 \approx 0.608$, the average of $\varphi(n)/n$ over all integers (we explain this constant in Lecture 3.6). But the worst days are much worse: on a day with 90 events only 24 of the 90 strides reach every slot. We confirm that count by brute force and look at a few strides:
+
+```python
+m = int(t.sort_values("good_share").iloc[0].table_size)
+full = [s_ for s_ in range(1, m + 1) if len({(i * s_) % m for i in range(m)}) == m]
+print(f"m = {m}: strides that visit all slots, counted by brute force: {len(full)} | phi({m}) = {phi(m)}")
+for s_ in (2, 3, 7, 11):
+    g_ = math.gcd(s_, m)
+    print(f"  stride {s_}: gcd = {g_}, slots visited = {m // g_}")
+```
+
+<!-- output: tables_check -->
+```text
+m = 90: strides that visit all slots, counted by brute force: 24 | phi(90) = 24
+  stride 2: gcd = 2, slots visited = 45
+  stride 3: gcd = 3, slots visited = 30
+  stride 7: gcd = 1, slots visited = 90
+  stride 11: gcd = 1, slots visited = 90
+```
+
+A stride of 3 sees only a third of the table. Prime table sizes avoid the problem almost entirely:
+
+```python
+t["prime_size"] = t.table_size.apply(lambda m: len(factor_counts(m)) == 1 and list(factor_counts(m).values())[0] == 1)
+print("days with a prime count:", int(t.prime_size.sum()),
+      "| mean share among them:", round(float(t[t.prime_size].good_share.mean()), 3),
+      "| among the others:", round(float(t[~t.prime_size].good_share.mean()), 3))
+```
+
+<!-- output: tables_prime -->
+```text
+days with a prime count: 79 | mean share among them: 0.986 | among the others: 0.507
+```
+
+For a prime $m$, the only bad stride in $1, \dots, m$ is $s = m$ itself, so the share is $(m-1)/m$, nearly 1. For composite sizes it is about one half. This is why many hash-table implementations round their size up to a prime.
 
 ![Figure 3.5](figures/fig_3_5_phi.png)
 
-*Figure 3.5. Left: $\varphi(n)$ for $n \le 2000$. The points on the dashed line $n - 1$ are the primes; many other points lie far below it. Right: the fraction of slots a stride reaches, across the 2,000 simulated tables. Many tables are at 1 (full cycle), and a few are very small.*
+*Figure 3.5. Left: $\varphi(n)$ for $n \le 2000$. The points on the dashed line $n - 1$ are the primes; many other points lie far below it. Right: for the 365 daily tables sized by real 2025 earthquake counts, the share $\varphi(m)/m$ of strides that reach every slot.*
 
 **How small can $\varphi(n)/n$ get?** The ratio depends only on the distinct primes of $n$, so it is smallest for products of the first few primes:
 
@@ -289,7 +327,7 @@ The smallest value for $n \le 20000$ is $0.2078$, at $n = 2310 = 2\cdot 3\cdot 5
 ### Python Practice
 
 17. For every table size $m \le 60$ and every stride $1 \le s \le m$, verify that the probe sequence $0, s, 2s, \dots \pmod m$ visits all $m$ slots if and only if $\gcd(s, m) = 1$. Count the pairs.
-18. Using `probe_tables.csv`, find the five table sizes with the smallest $\varphi(m)/m$ and report their factorizations.
+18. Using the daily earthquake counts as table sizes, find the five distinct table sizes with the smallest $\varphi(m)/m$ and report their factorizations.
 19. Compute $\varphi(n)/n$ for all $n \le 10^5$. Which $n$ first achieves the minimum? Compare with $\prod_{p \le 13}(1 - 1/p)$.
 
 ### Visualization Practice
@@ -339,7 +377,18 @@ The smallest value for $n \le 20000$ is $0.2078$, at $n = 2310 = 2\cdot 3\cdot 5
 :class: dropdown
 **17.** Use `len({(i * s) % m for i in range(m)}) == m`. The visited set has exactly $m/\gcd(s, m)$ elements, so it equals $m$ exactly when $\gcd(s, m) = 1$.
 
-**18.** Compute `phi_m / table_size`, sort ascending, and factor each size. Smaller ratios belong to sizes divisible by many small primes (for example multiples of 30 or 210).
+**18.** Sort by `good_share`, drop repeated sizes, and factor each size. Our run gives:
+
+<!-- output: ex18 -->
+```text
+90 = 2 * 3^2 * 5 | phi(m)/m = 0.267
+60 = 2^2 * 3 * 5 | phi(m)/m = 0.267
+150 = 2 * 3 * 5^2 | phi(m)/m = 0.267
+84 = 2^2 * 3 * 7 | phi(m)/m = 0.286
+66 = 2 * 3 * 11 | phi(m)/m = 0.303
+```
+
+The smallest ratios belong to sizes divisible by 2, 3 and 5, since $\varphi(m)/m = \prod_{p \mid m}(1 - 1/p)$ depends only on the distinct primes.
 
 **19.** The ratio is $\prod_{p \le 13}(1 - 1/p) \approx 0.1918$ and is first reached at $n = 30030 = 2\cdot 3\cdot 5\cdot 7\cdot 11\cdot 13$.
 
@@ -352,7 +401,7 @@ The smallest value for $n \le 20000$ is $0.2078$, at $n = 2310 = 2\cdot 3\cdot 5
 
 ## 3.5.10 Summary
 
-$\varphi(n)$ counts the integers in $1, \dots, n$ coprime to $n$. It satisfies $\varphi(p^e) = p^{e-1}(p - 1)$ and is **multiplicative** (proved by arranging $1, \dots, mn$ in an array whose columns hit every residue modulo $n$ once), so $\varphi(n) = n\prod_{p \mid n}(1 - 1/p)$. It is even for $n \ge 3$, and Gauss's identity $\sum_{d \mid n}\varphi(d) = n$ holds because the integers up to $n$ can be sorted by their gcd with $n$. A probing stride $s$ visits every slot of an $m$-slot table exactly when $\gcd(s, m) = 1$, so $\varphi(m)$ strides are good; in 2,000 simulated tables 62.2% had a good stride (mean $\varphi(m)/m = 0.615$), and every prime-sized table did. The ratio $\varphi(n)/n$ is smallest for products of small primes, such as 2310.
+$\varphi(n)$ counts the integers in $1, \dots, n$ coprime to $n$. It satisfies $\varphi(p^e) = p^{e-1}(p - 1)$ and is **multiplicative** (proved by arranging $1, \dots, mn$ in an array whose columns hit every residue modulo $n$ once), so $\varphi(n) = n\prod_{p \mid n}(1 - 1/p)$. It is even for $n \ge 3$, and Gauss's identity $\sum_{d \mid n}\varphi(d) = n$ holds because the integers up to $n$ can be sorted by their gcd with $n$. A probing stride $s$ visits every slot of an $m$-slot table exactly when $\gcd(s, m) = 1$, so $\varphi(m)$ strides are good; for 365 tables sized by the real daily earthquake counts of 2025, on average 61% of strides were good (close to $6/\pi^2$), against about 99% for the prime-sized tables. The ratio $\varphi(n)/n$ is smallest for products of small primes, such as 2310.
 
 ```{admonition} Say it out loud
 :class: note

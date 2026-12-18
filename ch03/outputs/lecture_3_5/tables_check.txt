@@ -1,0 +1,5 @@
+m = 90: strides that visit all slots, counted by brute force: 24 | phi(90) = 24
+  stride 2: gcd = 2, slots visited = 45
+  stride 3: gcd = 3, slots visited = 30
+  stride 7: gcd = 1, slots visited = 90
+  stride 11: gcd = 1, slots visited = 90

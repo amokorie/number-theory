@@ -1,0 +1,3 @@
+3144 counties: {'deficient': 2360, 'abundant': 784}
+share abundant (%): 24.9 | even populations that are abundant (%): 48.7
+odd abundant populations: 5 of 1546 odd

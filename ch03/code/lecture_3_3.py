@@ -1,7 +1,28 @@
+"""Lecture 3.3 Perfect numbers: every printed output in the e-text comes from this script.
+
+Run from the code folder:  python lecture_3_3.py
+Outputs are written to ../outputs/lecture_3_3/<key>.txt and injected into 03-perfect-numbers.md.
+Data: ../../ch02/data/census_county_population_2024.xlsx (U.S. Census Bureau, public domain; the Module 2 data folder).
+"""
+import io, os, contextlib
 import math
 import numpy as np, pandas as pd
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "..", "outputs", "lecture_3_3")
+os.makedirs(OUT, exist_ok=True)
+
+@contextlib.contextmanager
+def capture(key):
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        yield
+    text = buf.getvalue().rstrip("\n")
+    with open(os.path.join(OUT, key + ".txt"), "w") as f:
+        f.write(text + "\n")
+    print(f"[{key}]\n{text}\n")
 
 N = 1_000_000
 sig = np.zeros(N + 1, dtype=np.int64)
@@ -34,10 +55,27 @@ print("first 8 abundant:", [k for k in range(2, 100) if s[k] > k][:8], "| abunda
 # amicable pairs
 am = [(a, int(s[a])) for a in range(2, 100000) if int(s[a]) > a and int(s[a]) <= N and int(s[int(s[a])]) == a]
 print("amicable pairs with smaller member < 100000:", am)
-# data
-b = pd.read_csv("../data/batch_sizes.csv")
-b["class"] = b["batch_size"].apply(lambda v: "perfect" if s[v]==v else ("abundant" if s[v]>v else "deficient"))
-print("batch classes:", b["class"].value_counts().to_dict(), "| perfect batch sizes:", sorted(b[b['class']=='perfect']['batch_size'].tolist()))
+# ---------- Real data: U.S. county populations (Module 2 data) ----------
+def sigma_f(m):
+    """sigma(m) from the factorization, for m beyond the sieve range."""
+    total, d = 1, 2
+    while d * d <= m:
+        if m % d == 0:
+            pk, term = 1, 1
+            while m % d == 0:
+                m //= d; pk *= d; term += pk
+            total *= term
+        d += 1
+    return total * (m + 1) if m > 1 else total
+cty = pd.read_excel("../../ch02/data/census_county_population_2024.xlsx", sheet_name="counties")
+with capture("county_classes"):
+    pop = cty["pop_estimate_2024"]
+    sp = pop.apply(sigma_f) - pop                       # sum of proper divisors
+    c = np.where(sp == pop, "perfect", np.where(sp > pop, "abundant", "deficient"))
+    print(len(pop), "counties:", pd.Series(c).value_counts().to_dict())
+    print("share abundant (%):", round(100 * float(np.mean(c == "abundant")), 1),
+          "| even populations that are abundant (%):", round(100 * float(np.mean(c[pop % 2 == 0] == "abundant")), 1))
+    print("odd abundant populations:", int(((pop % 2 == 1) & (c == "abundant")).sum()), "of", int((pop % 2 == 1).sum()), "odd")
 fig, ax = plt.subplots(1, 2, figsize=(10, 3.6))
 xs = [10**k for k in range(2, 7)]
 ax[0].plot(xs, [100*np.mean(cls[2:X+1]==1) for X in xs], "o-"); ax[0].set_xscale("log")

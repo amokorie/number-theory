@@ -1,0 +1,1 @@
+days with a prime count: 79 | mean share among them: 0.986 | among the others: 0.507

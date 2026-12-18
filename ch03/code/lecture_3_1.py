@@ -1,8 +1,29 @@
+"""Lecture 3.1 The sum of divisors: every printed output in the e-text comes from this script.
+
+Run from the code folder:  python lecture_3_1.py
+Outputs are written to ../outputs/lecture_3_1/<key>.txt and injected into 01-sum-of-divisors.md.
+Data: ../../ch02/data/openlibrary_math_page_counts.xlsx (Open Library, public domain; the Module 2 data folder).
+"""
+import io, os, contextlib
 import math
 from collections import Counter
 import numpy as np, pandas as pd
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "..", "outputs", "lecture_3_1")
+os.makedirs(OUT, exist_ok=True)
+
+@contextlib.contextmanager
+def capture(key):
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        yield
+    text = buf.getvalue().rstrip("\n")
+    with open(os.path.join(OUT, key + ".txt"), "w") as f:
+        f.write(text + "\n")
+    print(f"[{key}]\n{text}\n")
 
 def factor_counts(n):
     f, d = Counter(), 2
@@ -30,16 +51,37 @@ N = 10000
 c = Counter(cls(n) for n in range(2, N + 1))
 print("n in 2..10000:", dict(c), "| perfect:", [n for n in range(2, N + 1) if cls(n) == "perfect"])
 print("smallest abundant numbers:", [n for n in range(2, 100) if cls(n) == "abundant"][:10], "| smallest odd abundant <1000:", [n for n in range(1, 1000, 2) if cls(n) == "abundant"][:3])
-b = pd.read_csv("../data/batch_sizes.csv")
-b["sigma"] = b["batch_size"].apply(sigma); b["abund"] = b["sigma"] / b["batch_size"] - 1
-b["class"] = b["batch_size"].apply(cls)
-print("batch classes:", b["class"].value_counts().to_dict())
-print(b.sort_values("abund", ascending=False).head(4)[["batch_size", "sigma", "abund"]].round(3).to_string(index=False))
-print("share abundant among batch sizes (%):", round(float((b['class']=='abundant').mean()*100),1), "| mean abundancy index sigma/n:", round(float((b['sigma']/b['batch_size']).mean()),3))
-print("median sigma/n for prime batch sizes:", round(float((b[b['batch_size'].apply(tau)==2]['sigma']/b[b['batch_size'].apply(tau)==2]['batch_size']).median()),3), "| count primes:", int((b['batch_size'].apply(tau)==2).sum()))
+# ---------- Real data: page counts of mathematics books (Open Library, Module 2 data) ----------
+books = pd.read_excel("../../ch02/data/openlibrary_math_page_counts.xlsx", sheet_name="books")
+b = books[(books["pages"] >= 16) & (books["pages"] <= 2000)].copy()
+with capture("pages_classes"):
+    b["sigma"] = b["pages"].apply(sigma)
+    b["index"] = b["sigma"] / b["pages"]
+    b["class"] = b["pages"].apply(cls)
+    print(len(b), "books | classes:", b["class"].value_counts().to_dict())
+    print("perfect page counts:", sorted(set(b.loc[b["class"] == "perfect", "pages"])))
+    print(b.sort_values("index", ascending=False).drop_duplicates("pages").head(4)[["pages", "sigma", "index"]].round(3).to_string(index=False))
+
+with capture("pages_vs_integers"):
+    rng_cls = Counter(cls(n) for n in range(16, 2001))
+    print("share abundant, books (%):", round(float((b["class"] == "abundant").mean() * 100), 1),
+          "| all integers 16..2000 (%):", round(100 * rng_cls["abundant"] / 1985, 1))
+    odd = b["pages"] % 2 == 1
+    print("share abundant among odd page counts (%):", round(float((b.loc[odd, "class"] == "abundant").mean() * 100), 1),
+          "| among even page counts (%):", round(float((b.loc[~odd, "class"] == "abundant").mean() * 100), 1))
+    print("mean index, books:", round(float(b["index"].mean()), 3),
+          "| integers 16..2000:", round(float(np.mean([sigma(n) / n for n in range(16, 2001)])), 3))
+
+with capture("ex17"):
+    print("perfect page counts:", sorted(b.loc[b["class"] == "perfect", "pages"].tolist()))
+    print("five largest deficient page counts:", sorted(set(b.loc[b["class"] == "deficient", "pages"]))[-5:])
+    top = b.sort_values("index", ascending=False).drop_duplicates("pages").head(10)
+    print("odd page counts among the ten highest indices:", top.loc[top["pages"] % 2 == 1, "pages"].tolist())
+
 fig, ax = plt.subplots(1, 2, figsize=(10, 3.6))
 ns = np.arange(1, 1001); ax[0].scatter(ns, [sigma(int(n)) / n for n in ns], s=4, color="#4C78A8")
 ax[0].axhline(2, color="k", ls="--"); ax[0].set(title="Abundancy index σ(n)/n, n ≤ 1000", xlabel="n", ylabel="σ(n)/n")
-ax[1].hist(b["sigma"] / b["batch_size"], bins=30, color="#F58518")
-ax[1].set(title="σ(n)/n for simulated batch sizes", xlabel="σ(n)/n", ylabel="jobs")
+ax[1].hist(b["index"], bins=30, color="#F58518")
+ax[1].axvline(2, color="k", ls="--")
+ax[1].set(title="σ(n)/n for real book page counts", xlabel="σ(n)/n", ylabel="books")
 plt.tight_layout(); plt.savefig("../figures/fig_3_1_sigma.png", dpi=150)
