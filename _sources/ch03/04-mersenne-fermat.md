@@ -277,7 +277,7 @@ In our run the times were between a millisecond and a few hundredths of a second
 
 **Reading the result.** Exact big-integer arithmetic lets us verify claims about numbers with hundreds of digits in a fraction of a second, but the *theory* (Theorem 3.4.2, Theorem 3.4.7) is what tells us which numbers are worth testing. For instance, we only test prime exponents, which removes most candidates before any computation.
 
-**Looking ahead.** Unit 4 develops congruences systematically. Fermat's Little Theorem (Lecture 4.3) will show that every prime factor of $2^p - 1$ has the form $2kp + 1$, and a similar argument shows that every prime factor of $F_5$ has the form $64k + 1$; this is how Euler narrowed the search to 641 $= 64\cdot 10 + 1$.
+**Looking ahead.** Module 4 develops congruences systematically. Fermat's Little Theorem (Lecture 4.3) will show that every prime factor of $2^p - 1$ has the form $2kp + 1$, and a similar argument shows that every prime factor of $F_5$ has the form $64k + 1$; this is how Euler narrowed the search to 641 $= 64\cdot 10 + 1$.
 
 ## 3.4.8 Exercises
 

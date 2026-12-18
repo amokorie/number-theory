@@ -206,6 +206,7 @@ assert all(congruent(a, b, n) == (a % n == b % n)
 print("same-remainder criterion verified on", 14 * 81 * 81, "cases")
 ```
 
+<!-- output: congruent -->
 ```text
 17 ≡ 5 (mod 6): True | -3 ≡ 11 (mod 7): True | 20 ≡ 7 (mod 6): False
 same-remainder criterion verified on 91854 cases
@@ -220,6 +221,7 @@ print("7^100 mod 13 =", pow(7, 100, 13), "| last digit of 3^2025 =", pow(3, 2025
 print("6*2 ≡ 6*5 (mod 18):", congruent(6*2, 6*5, 18), "| but 2 ≡ 5 (mod 18):", congruent(2, 5, 18))
 ```
 
+<!-- output: powers -->
 ```text
 7^100 mod 13 = 9 | last digit of 3^2025 = 3
 6*2 ≡ 6*5 (mod 18): True | but 2 ≡ 5 (mod 18): False
@@ -266,6 +268,7 @@ print("6x ≡ 4 (mod 10):", solve_linear_congruence(6, 4, 10), "| 6x ≡ 3 (mod 
       solve_linear_congruence(6, 3, 10))
 ```
 
+<!-- output: inverses -->
 ```text
 inverse of 7 mod 26: 15 | built-in: 15
 inverse of 4 mod 10: None
@@ -279,78 +282,122 @@ These are Examples 1.5.6, 1.5.7, and 1.5.8. Notice that the residues modulo 12 w
 
 ### Check digits: catching typos with a congruence
 
-Product codes in stores use the EAN-13 rule: a code has 13 digits $d_1 d_2 \dots d_{13}$, and it is valid exactly when
+Product codes in stores use the EAN-13 rule, and so do book numbers: every ISBN-13 is an EAN-13 barcode beginning with 978 or 979. A code has 13 digits $d_1 d_2 \dots d_{13}$, and it is valid exactly when
 
 $$d_1 + 3d_2 + d_3 + 3d_4 + \cdots + d_{13} \equiv 0 \pmod{10}.$$
 
-The last digit $d_{13}$ is the **check digit**, chosen to make the sum work. The file `product_codes.csv` has 1,000 simulated codes (random numbers; none correspond to real products), together with a copy of each code where one digit has been changed (`code_one_digit_error`) and a copy where two adjacent digits have been swapped (`code_swap_error`).
+The last digit $d_{13}$ is the **check digit**, chosen to make the sum work.
 
-**By hand.** For the 12-digit body $123456789012$, the weighted sum is $1 + 6 + 3 + 12 + 5 + 18 + 7 + 24 + 9 + 0 + 1 + 6 = 92$. We need a check digit $c$ with $92 + c \equiv 0 \pmod{10}$, so $c = 8$ and the full code is $1234567890128$.
-
-**Why one-digit errors are always caught.** If one digit changes by $\delta$ (with $1 \le |\delta| \le 9$) in a position with weight $w \in \{1, 3\}$, the sum changes by $w\delta$. Since $\gcd(w, 10) = 1$, Euclid's Lemma says $10 \mid w\delta$ would force $10 \mid \delta$, which is impossible for $1 \le |\delta| \le 9$. So the new sum is *not* congruent to 0, and the error is detected. This is where relative primality matters: a weight like 2 would let a change of $\delta = 5$ slip through, since $2 \cdot 5 = 10 \equiv 0$.
-
-**Why some swaps are missed.** Swapping adjacent digits $x, y$ in positions with weights $1$ and $3$ changes the sum by $(1 - 3)(y - x) = -2(y - x)$. This is $\equiv 0 \pmod{10}$ exactly when $5 \mid (y - x)$, that is, when the two digits differ by 5 (0 and 5, 1 and 6, and so on). For example, $1234507890126$ is a valid code, and swapping its adjacent digits 5 and 0 gives $1234057890126$, which is *also* valid.
+The data for this section is **real**: 805 ISBN-13 codes of 235 books catalogued under the subject "number theory" in Open Library (file `openlibrary_number_theory_isbns.xlsx`, sheet `isbns`; the sheet `source` gives the query, the licence and the access date). Read the codes as text, never as numbers, so that no digit is lost.
 
 ```python
 import pandas as pd
 
-codes = pd.read_csv("../data/product_codes.csv", dtype=str)   # keep leading zeros!
+books = pd.read_excel("../data/openlibrary_number_theory_isbns.xlsx", sheet_name="isbns", dtype={"isbn13": str})
 
-def is_valid(code):
-    s = sum(int(d) * (1 if i % 2 == 0 else 3) for i, d in enumerate(code))
+def is_valid(code, w=(1, 3)):
+    s = sum(int(d) * w[i % 2] for i, d in enumerate(code))
     return s % 10 == 0          # sum of weighted digits ≡ 0 (mod 10)
 
-for col in ["code", "code_one_digit_error", "code_swap_error"]:
-    valid = codes[col].apply(is_valid)
-    print(f"{col:22s} passes the check: {int(valid.sum()):4d} of {len(codes)}")
+print(len(books), "ISBN-13 codes from", books["work_id"].nunique(), "books")
+print(books[["title", "isbn13"]].head(3).to_string(index=False))
+print("all real codes pass the check:", bool(books["isbn13"].apply(is_valid).all()))
 ```
 
+<!-- output: isbn_load -->
 ```text
-code                   passes the check: 1000 of 1000
-code_one_digit_error   passes the check:    0 of 1000
-code_swap_error        passes the check:  103 of 1000
+805 ISBN-13 codes from 235 books
+                                        title        isbn13
+Elementary Number Theory and Its Applications 9780201870732
+Elementary Number Theory and Its Applications 9780201578898
+Elementary Number Theory and Its Applications 9780201119589
+all real codes pass the check: True
 ```
 
-Reading the result: all 1,000 genuine codes pass, none of the 1,000 one-digit errors pass (as the proof predicts), and 103 of the 1,000 swaps slip through. The theory says a swap of two different digits goes undetected when the digits differ by 5. Among ordered pairs of different digits, 10 of the 90 pairs differ by 5, so we expect about $10/90 \approx 11.1\%$ undetected; we observed $10.3\%$, close to the theory. We can confirm that every undetected swap involves digits differing by exactly 5:
+(The first book is one of the reference texts for this course.)
+
+**By hand.** Take the first code, $9780201870732$. Its 12-digit body is $978020187073$, and the weighted sum is $9 + 21 + 8 + 0 + 2 + 0 + 1 + 24 + 7 + 0 + 7 + 9 = 88$. We need a check digit $c$ with $88 + c \equiv 0 \pmod{10}$, so $c = 2$, which is the last digit of the printed code.
+
+**Why one-digit errors are always caught.** If one digit changes by $\delta$ (with $1 \le |\delta| \le 9$) in a position with weight $w \in \{1, 3\}$, the sum changes by $w\delta$. Since $\gcd(w, 10) = 1$, Euclid's Lemma says $10 \mid w\delta$ would force $10 \mid \delta$, which is impossible for $1 \le |\delta| \le 9$. So the new sum is *not* congruent to 0, and the error is detected. This is where relative primality matters: a weight like 2 would let a change of $\delta = 5$ slip through, since $2 \cdot 5 = 10 \equiv 0$.
+
+**Why some swaps are missed.** Swapping adjacent digits $x, y$ in positions with weights $1$ and $3$ changes the sum by $(1 - 3)(y - x) = -2(y - x)$. This is $\equiv 0 \pmod{10}$ exactly when $5 \mid (y - x)$, that is, when the two digits differ by 5 (0 and 5, 1 and 6, and so on).
+
+**Testing the theory on typos.** The codes are real, but we need typos to test. We *simulate* them from the real codes with a fixed seed: for each code, one copy with a single digit changed, and one copy with two different adjacent digits swapped.
 
 ```python
-undetected = codes[codes["code_swap_error"].apply(is_valid)]
+import numpy as np
+rng = np.random.default_rng(3175)
+def one_digit_error(code):
+    i = int(rng.integers(0, 13)); new = (int(code[i]) + int(rng.integers(1, 10))) % 10
+    return code[:i] + str(new) + code[i + 1:]
+def adjacent_swap(code):
+    while True:
+        j = int(rng.integers(0, 12))
+        if code[j] != code[j + 1]:
+            return code[:j] + code[j + 1] + code[j] + code[j + 2:]
+books["one_digit_error"] = books["isbn13"].apply(one_digit_error)
+books["swap_error"] = books["isbn13"].apply(adjacent_swap)
+
+for col in ["isbn13", "one_digit_error", "swap_error"]:
+    valid = books[col].apply(is_valid)
+    print(f"{col:16s} passes the check: {int(valid.sum()):4d} of {len(books)}")
+```
+
+<!-- output: typos -->
+```text
+isbn13           passes the check:  805 of 805
+one_digit_error  passes the check:    0 of 805
+swap_error       passes the check:   70 of 805
+```
+
+Reading the result: all 805 real codes pass, none of the 805 one-digit errors pass (as the proof predicts), and some swaps slip through. We can confirm that every undetected swap involves digits differing by exactly 5:
+
+```python
+undetected = books[books["swap_error"].apply(is_valid)]
 def swapped_pair_diff(row):
-    a, b = row["code"], row["code_swap_error"]
+    a, b = row["isbn13"], row["swap_error"]
     i = next(k for k in range(13) if a[k] != b[k])
     return abs(int(a[i]) - int(a[i + 1]))
 print("digit differences for undetected swaps:",
       sorted(set(undetected.apply(swapped_pair_diff, axis=1))))
+print("undetected:", len(undetected), "| observed fraction:", round(len(undetected) / len(books), 3),
+      "| theory for uniformly random digits: 10/90 =", round(10 / 90, 3))
 ```
 
-The output is `[5]`: every missed swap had a digit difference of exactly 5.
+<!-- output: swap_diffs -->
+```text
+digit differences for undetected swaps: [5]
+undetected: 70 | observed fraction: 0.087 | theory for uniformly random digits: 10/90 = 0.111
+```
+
+Every missed swap had a digit difference of exactly 5, as the theory says. The *rate* is below the $10/90 \approx 11.1\%$ that we would expect if the digits were random, and the reason is in the data: real ISBNs are not random strings. Every code here begins 978, and the adjacent pairs 9,7 and 7,8 differ by 2 and 1, so a swap that lands in the prefix is always caught. A theorem tells us *which* errors are missed; how *often* that happens depends on the data.
 
 ### Hashing: why the multiplier must be coprime to the number of buckets
 
-A hash function $h(k) = ak \bmod m$ sends each key $k$ to one of $m$ buckets. If $\gcd(a, m) = 1$, this map visits every bucket evenly: if $ak \equiv ak' \pmod m$, then by cancellation (Theorem 1.5.5) $k \equiv k' \pmod m$, so different keys in the same block of $m$ never collide. If $\gcd(a, m) = d > 1$, then $ak \bmod m$ is always a multiple of $d$, so only $m/d$ buckets are ever used. Let us test this on the unique user ids from `server_log.csv`:
+A hash function $h(k) = ak \bmod m$ sends each key $k$ to one of $m$ buckets. If $\gcd(a, m) = 1$, this map visits every bucket evenly: if $ak \equiv ak' \pmod m$, then by cancellation (Theorem 1.5.5) $k \equiv k' \pmod m$, so different keys in the same block of $m$ never collide. If $\gcd(a, m) = d > 1$, then $ak \bmod m$ is always a multiple of $d$, so only $m/d$ buckets are ever used. Let us test this on the 300 real artwork ids from Lecture 1.1:
 
 ```python
-import numpy as np
-log = pd.read_csv("../data/server_log.csv")
-ids = log["user_id"].unique()
+art = pd.read_excel("../data/aic_artwork_images.xlsx", sheet_name="images")
+ids = art["artwork_id"].to_numpy()
 for a, m in [(3, 10), (4, 10), (7, 12), (8, 12)]:
     buckets = (a * ids) % m
     counts = np.bincount(buckets, minlength=m)
     print(f"h(k) = {a}k mod {m}: gcd = {math.gcd(a, m)}, buckets used = {(counts > 0).sum()} of {m}, max load = {counts.max()}")
 ```
 
+<!-- output: hashing -->
 ```text
-h(k) = 3k mod 10: gcd = 1, buckets used = 10 of 10, max load = 40
-h(k) = 4k mod 10: gcd = 2, buckets used = 5 of 10, max load = 80
-h(k) = 7k mod 12: gcd = 1, buckets used = 12 of 12, max load = 34
-h(k) = 8k mod 12: gcd = 4, buckets used = 3 of 12, max load = 134
+h(k) = 3k mod 10: gcd = 1, buckets used = 10 of 10, max load = 38
+h(k) = 4k mod 10: gcd = 2, buckets used = 5 of 10, max load = 72
+h(k) = 7k mod 12: gcd = 1, buckets used = 12 of 12, max load = 32
+h(k) = 8k mod 12: gcd = 4, buckets used = 3 of 12, max load = 105
 ```
 
-With $\gcd(a, m) = 1$ every bucket is used and the busiest bucket holds a fair share (40 and 34 of 400 ids). With $\gcd = 2$ only half the buckets are used and the busiest holds twice as many ids; with $\gcd = 4$ only a quarter of the buckets are used (3 of 12) and the busiest holds 134. The number of buckets used equals $m/\gcd(a, m)$ in every row. This is the same phenomenon we saw in Lecture 1.2 when all user ids were even and we used 8 shards.
+With $\gcd(a, m) = 1$ every bucket is used and the busiest bucket holds close to a fair share ($300/10 = 30$ and $300/12 = 25$). With $\gcd = 2$ only half the buckets are used and the busiest holds about twice as many ids; with $\gcd = 4$ only a quarter of the buckets are used (3 of 12) and the busiest holds about a third of all the ids. The number of buckets used equals $m/\gcd(a, m)$ in every row. This is the same phenomenon we saw in Lecture 1.2 when only the even ids were kept and we used 8 shards.
 
 ![Hash bucket loads and check-digit pass rates](figures/fig_1_5_checkdigits_hash.png)
 
-*Figure 1.5. Left: bucket loads for $3k \bmod 10$ (all 10 buckets used) and $4k \bmod 10$ (only 5 used). Right: share of codes that pass the check digit: all valid codes pass, no one-digit errors pass, about one in ten swaps pass.*
+*Figure 1.5. Left: bucket loads for $3k \bmod 10$ (all 10 buckets used) and $4k \bmod 10$ (only 5 used). Right: share of codes that pass the check digit: all 805 real ISBNs pass, no simulated one-digit errors pass, and fewer than one in ten simulated swaps pass.*
 
 ### Cyclic features: hours on a clock
 
@@ -363,9 +410,12 @@ def circ_dist(h1, h2, n=24):
 print("distance 23:00 to 01:00 =", circ_dist(23, 1), "| plain difference =", abs(23 - 1))
 ```
 
-The output is `distance 23:00 to 01:00 = 2 | plain difference = 22`.
+<!-- output: circ -->
+```text
+distance 23:00 to 01:00 = 2 | plain difference = 22
+```
 
-**Looking ahead.** Unit 2 develops the prime numbers and unique factorization, which sharpen several results of this unit. Unit 4 returns to congruences to solve systems of them and to build public-key cryptography.
+**Looking ahead.** Module 2 develops the prime numbers and unique factorization, which sharpen several results of this module. Module 4 returns to congruences to solve systems of them and to build public-key cryptography.
 
 ## 1.5.9 Exercises
 
@@ -402,8 +452,8 @@ The output is `distance 23:00 to 01:00 = 2 | plain difference = 22`.
 ### Python Practice
 
 16. Write `check_digit(body12)` that returns the check digit for a 12-digit string, and verify that appending it to each of 100 random bodies yields a valid code.
-17. Using `product_codes.csv`, find the fraction of one-digit errors detected if the weights were $(1, 2, 1, 2, \dots)$ instead of $(1, 3, 1, 3, \dots)$. (Generate the new codes yourself by recomputing check digits.) Explain the result.
-18. For $m = 12$ and every $a$ from 1 to 11, count how many buckets $a k \bmod m$ uses on the user ids, and compare with $m/\gcd(a, m)$.
+17. Using the ISBN codes in `openlibrary_number_theory_isbns.xlsx`, find the fraction of one-digit errors detected if the weights were $(1, 2, 1, 2, \dots)$ instead of $(1, 3, 1, 3, \dots)$. (Generate the new codes yourself by recomputing check digits.) Explain the result.
+18. For $m = 12$ and every $a$ from 1 to 11, count how many buckets $a k \bmod m$ uses on the artwork ids, and compare with $m/\gcd(a, m)$.
 
 ### Visualization Practice
 
@@ -412,7 +462,7 @@ The output is `distance 23:00 to 01:00 = 2 | plain difference = 22`.
 ### Challenge
 
 20. Prove that in the EAN-13 check, any error in a single digit is detected. State exactly where $\gcd(w, 10) = 1$ is used.
-21. Prove that the EAN-13 check misses an adjacent swap of digits $x \ne y$ exactly when $|x - y| = 5$. Then compute the exact fraction of ordered pairs $(x, y)$ of different digits for which the swap is missed, and compare it with the 10.3% observed in the data.
+21. Prove that the EAN-13 check misses an adjacent swap of digits $x \ne y$ exactly when $|x - y| = 5$. Then compute the exact fraction of ordered pairs $(x, y)$ of different digits for which the swap is missed, and compare it with the fraction observed in the ISBN data. Why are the two different?
 
 ### Hints and Solutions
 
@@ -450,7 +500,7 @@ The output is `distance 23:00 to 01:00 = 2 | plain difference = 22`.
 :class: dropdown
 **13.** Invalid. $3^2 = 9 \equiv 2 \equiv 16 = 4^2 \pmod 7$ is true, but squares cannot be "uncancelled": $a^2 \equiv b^2$ only gives $n \mid (a - b)(a + b)$. Here $4 \equiv -3 \pmod 7$, so $3^2 \equiv (-3)^2$, and $3 \not\equiv 4$. Cancellation of a factor requires it to be relatively prime to the modulus, and "taking square roots" is not even a cancellation.
 
-**14.** (a) False: $n = m = 2$, $a = 0$, $b = 2$. (b) True: $n \mid (a - b)$, $m \mid (a - b)$, and $\gcd(n, m) = 1$ imply $nm \mid (a - b)$ by Theorem 1.4.4. (c) False: take $a = 4$, $b = 5$, $n = 10$. Then $ab = 20 \equiv 0 \pmod{10}$, but $4 \not\equiv 0$ and $5 \not\equiv 0 \pmod{10}$. (It becomes true when $n$ is prime; Unit 2 proves this.)
+**14.** (a) False: $n = m = 2$, $a = 0$, $b = 2$. (b) True: $n \mid (a - b)$, $m \mid (a - b)$, and $\gcd(n, m) = 1$ imply $nm \mid (a - b)$ by Theorem 1.4.4. (c) False: take $a = 4$, $b = 5$, $n = 10$. Then $ab = 20 \equiv 0 \pmod{10}$, but $4 \not\equiv 0$ and $5 \not\equiv 0 \pmod{10}$. (It becomes true when $n$ is prime; Module 2 proves this.)
 
 **15.** The last digit of $n^2$ depends only on the last digit of $n$, because $n \equiv r \pmod{10}$ implies $n^2 \equiv r^2$ (Theorem 1.5.4). So checking $r = 0, \dots, 9$ covers *all* integers: the squares are $0, 1, 4, 9, 16, 25, 36, 49, 64, 81$, with last digits $0, 1, 4, 9, 6, 5, 6, 9, 4, 1$. So the last digit of a square is one of $0, 1, 4, 5, 6, 9$. This table is a proof because congruence reduces infinitely many cases to ten.
 ```
@@ -459,7 +509,12 @@ The output is `distance 23:00 to 01:00 = 2 | plain difference = 22`.
 :class: dropdown
 **16.** `s = sum(int(d) * (1 if i % 2 == 0 else 3) for i, d in enumerate(body12))`, then `(10 - s % 10) % 10`.
 
-**17.** With weights $1, 2$: changing a digit with weight 2 by 5 changes the sum by $10 \equiv 0$, so that error is not detected. Expect a detection rate below 100%. Roughly 5% of one-digit errors should slip through: 6 of the 13 positions have weight 2, and in each of them exactly one of the 9 possible replacement digits changes the sum by $2\cdot 5 = 10 \equiv 0$.
+**17.** With weights $1, 2$: changing a digit with weight 2 by 5 changes the sum by $10 \equiv 0$, so that error is not detected. Expect a detection rate below 100%. Roughly 5% of one-digit errors should slip through: 6 of the 13 positions have weight 2, and in each of them exactly one of the 9 possible replacement digits changes the sum by $2\cdot 5 = 10 \equiv 0$. Our run (simulated errors with seed 17) gives:
+
+<!-- output: ex17 -->
+```text
+weights (1, 2): one-digit errors detected: 768 of 805 (95.4%)
+```
 
 **18.** `len(set((a * ids) % 12))` versus `12 // math.gcd(a, 12)`.
 
@@ -467,7 +522,7 @@ The output is `distance 23:00 to 01:00 = 2 | plain difference = 22`.
 
 **20.** A change $\delta$ in a position with weight $w \in \{1,3\}$ changes the sum by $w\delta$. If it were $\equiv 0 \pmod{10}$, then $10 \mid w\delta$, and since $\gcd(w, 10) = 1$, Euclid's Lemma gives $10 \mid \delta$, impossible for $0 < |\delta| < 10$.
 
-**21.** Adjacent weights are $1$ and $3$ in either order, so a swap changes the sum by $\pm 2(y - x)$. This is $\equiv 0 \pmod{10}$ iff $5 \mid (y - x)$, iff $|y - x| = 5$ (since $0 < |y - x| \le 9$). The ordered pairs with $|x - y| = 5$ are $(0,5), (5,0), (1,6), (6,1), (2,7), (7,2), (3,8), (8,3), (4,9), (9,4)$: 10 of the 90 ordered pairs of different digits, a fraction $1/9 \approx 11.1\%$.
+**21.** Adjacent weights are $1$ and $3$ in either order, so a swap changes the sum by $\pm 2(y - x)$. This is $\equiv 0 \pmod{10}$ iff $5 \mid (y - x)$, iff $|y - x| = 5$ (since $0 < |y - x| \le 9$). The ordered pairs with $|x - y| = 5$ are $(0,5), (5,0), (1,6), (6,1), (2,7), (7,2), (3,8), (8,3), (4,9), (9,4)$: 10 of the 90 ordered pairs of different digits, a fraction $1/9 \approx 11.1\%$. The ISBN data show a lower rate because the digits are not random: the shared prefix 978 contains no pair of adjacent digits that differ by 5.
 ```
 
 ## 1.5.10 Summary

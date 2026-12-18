@@ -65,7 +65,7 @@ Let $p$ be prime and $d \mid p - 1$. Then exactly $\varphi(d)$ residues $a \in \
 | Step | Statement | Reason |
 |---|---|---|
 | 1 | Every $a \in \{1, \dots, p-1\}$ has an order $d$ dividing $p - 1$, so $\sum_{d \mid p-1}\psi(d) = p - 1$ | Fermat's Little Theorem, every element counted once |
-| 2 | $\sum_{d \mid p-1}\varphi(d) = p - 1$ | The identity $\sum_{d \mid n}\varphi(d) = n$ (Unit 3; Exercise 23 recalls the proof) |
+| 2 | $\sum_{d \mid p-1}\varphi(d) = p - 1$ | The identity $\sum_{d \mid n}\varphi(d) = n$ (Module 3; Exercise 23 recalls the proof) |
 | 3 | **Claim: $\psi(d) \le \varphi(d)$.** If $\psi(d) = 0$ this is clear | $\varphi(d) \ge 1$ |
 | 4 | Suppose $a$ has order $d$. The $d$ numbers $a, a^2, \dots, a^d$ are pairwise distinct modulo $p$ | If $a^i \equiv a^j$, $1 \le i < j \le d$, then $a^{j-i} \equiv 1$ with $0 < j - i < d$ |
 | 5 | Each of them satisfies $x^d \equiv 1 \pmod p$ | $(a^i)^d = (a^d)^i \equiv 1$ |
@@ -142,7 +142,7 @@ The integer $n \ge 1$ has a primitive root if and only if $n = 1, 2, 4, p^k$, or
 |---|---|---|
 | 1 | **Case $n = 2^k$, $k \ge 3$.** For odd $a$: $a^{2^{k-2}} \equiv 1 \pmod{2^k}$ | By induction: $k = 3$: $a^2 \equiv 1 \pmod 8$ for odd $a$; if $a^{2^{k-2}} = 1 + t2^k$ then $a^{2^{k-1}} = 1 + t2^{k+1} + t^22^{2k} \equiv 1 \pmod{2^{k+1}}$ |
 | 2 | So every odd $a$ has order at most $2^{k-2} < 2^{k-1} = \varphi(2^k)$: no primitive root | Step 1 |
-| 3 | **Case $n = ab$ with $\gcd(a, b) = 1$ and $a, b > 2$.** Then $\varphi(a)$ and $\varphi(b)$ are both even | $\varphi(m)$ is even for $m > 2$ (Unit 3) |
+| 3 | **Case $n = ab$ with $\gcd(a, b) = 1$ and $a, b > 2$.** Then $\varphi(a)$ and $\varphi(b)$ are both even | $\varphi(m)$ is even for $m > 2$ (Module 3) |
 | 4 | Let $L = \operatorname{lcm}(\varphi(a), \varphi(b)) = \dfrac{\varphi(a)\varphi(b)}{\gcd(\varphi(a), \varphi(b))} \le \dfrac{\varphi(a)\varphi(b)}{2}$ | Step 3: the gcd is at least 2 |
 | 5 | For $\gcd(x, n) = 1$: $x^{\varphi(a)} \equiv 1 \pmod a$ and $x^{\varphi(b)} \equiv 1 \pmod b$, so $x^L \equiv 1 \pmod a$ and $\pmod b$, hence $\pmod n$ | Euler's theorem, CRT |
 | 6 | $L \le \varphi(n)/2$ because $\varphi(n) = \varphi(a)\varphi(b)$, so no element has order $\varphi(n)$ | Steps 4 and 5 |
@@ -405,7 +405,7 @@ plt.tight_layout(); plt.savefig("../figures/fig_6_5_dh.png", dpi=130)
 
 **Reading the result.** Modulo $1019$ the elements have orders $1, 2, 509, 1018$ in numbers $1, 1, 508, 508$, which equal $\varphi(1), \varphi(2), \varphi(509), \varphi(1018)$ as Theorem 6.5.2 predicts; half of the nonzero residues (508 of 1,018) are primitive roots. For the 24-bit safe prime $p = 11{,}096{,}507$ the shared secrets agree, a primitive root reaches all $11{,}096{,}506$ possible public values, and $g = p - 1$ reaches only $2$. In the cost table, going from 12 to 20 bits (a factor of about $346$ in $p$) raised brute-force steps from $1{,}720$ to $396{,}642$ (about $230\times$) and BSGS steps from $86$ to $1{,}390$ (about $16\times$). Over the whole 12 to 40 bit range BSGS needed $1{,}142{,}537$ steps at 40 bits, against an expected brute-force cost near $p/2 \approx 2.8\times 10^{11}$ (not measured). Theory: brute force grows like $p$ and BSGS like $\sqrt p$, so each added bit of $p$ doubles the first and multiplies the second by about $\sqrt 2$. Both costs are still exponential in the number of bits, which is why real deployments use much larger primes. I have not verified current key-size guidance or the speed of index-calculus attacks here, so consult a current standard before choosing parameters. These toy sizes offer no security.
 
-**Looking ahead.** Unit 7 returns to equations in integers: Pythagorean triples, sums of squares, and Pell's equation, whose solutions we already met as the convergents of $\sqrt 2$ and $\sqrt 3$ in Lecture 6.3.
+**Looking ahead.** Module 7 returns to equations in integers: Pythagorean triples, sums of squares, and Pell's equation, whose solutions we already met as the convergents of $\sqrt 2$ and $\sqrt 3$ in Lecture 6.3.
 
 ## 6.5.10 Exercises
 

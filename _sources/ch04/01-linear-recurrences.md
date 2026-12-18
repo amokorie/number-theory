@@ -1,6 +1,6 @@
 # 4.1 Congruences and Solving Linear Recurrences
 
-A clock reads 3 now. What does it read 100 hours from now? You do not count around the dial 100 times; you keep only the remainder after division by 12. That habit, keeping remainders and ignoring multiples, is the subject of Unit 4. This lecture introduces congruences and residue classes, solves the linear congruence $ax \equiv b \pmod m$, and then studies *linear recurrences modulo $m$*, such as $x_{k+1} = (a x_k + c) \bmod m$. These recurrences are the engine inside many pseudo-random number generators, and the question "when does the sequence visit every value before repeating?" has a clean answer. This lecture also finally proves the claim from Lecture 3.5 that a probing stride coprime to the table size visits every slot.
+A clock reads 3 now. What does it read 100 hours from now? You do not count around the dial 100 times; you keep only the remainder after division by 12. That habit, keeping remainders and ignoring multiples, is the subject of Module 4. This lecture introduces congruences and residue classes, solves the linear congruence $ax \equiv b \pmod m$, and then studies *linear recurrences modulo $m$*, such as $x_{k+1} = (a x_k + c) \bmod m$. These recurrences are the engine inside many pseudo-random number generators, and the question "when does the sequence visit every value before repeating?" has a clean answer. This lecture also finally proves the claim from Lecture 3.5 that a probing stride coprime to the table size visits every slot.
 
 **Contents**
 
@@ -290,22 +290,56 @@ The relation holds on all 1,000 tests, and we just proved it for all $k$. Three 
 
 Simulations, bootstrap resampling, and train/test splits all depend on pseudo-random streams. Reproducibility means that anyone who knows the seed $x_0$ and the three numbers $(m, a, c)$ can regenerate the same stream, which is why the recurrence is valuable and why the choice of $(m, a, c)$ matters.
 
-The simulated file `lcg_configs.csv` lists 300 candidate generator settings (columns `modulus`, `multiplier`, `increment`). Your task as the data analyst: which settings are *safe* in the sense that they have full period?
+The data for this section is **real**: the parameters $(m, a, c)$ of 22 generators that have shipped in real software (C libraries, Java, Pascal and Visual Basic runtimes, Windows, game consoles) or been published in textbooks. The file `lcg_parameters_in_use.xlsx` (sheet `generators`) is transcribed from the table of parameters in common use in the Wikipedia article on linear congruential generators; the sheet `source` gives the revision, the licence and the access date. Some of these numbers have 19 or 20 digits, more than Excel can store exactly, so the file keeps them as text and Python converts them to exact integers.
+
+Your task as the data analyst: which of these generators have *full period*? The moduli are as large as $2^{64}$, so a brute-force period count is out of the question, but the Hull–Dobell theorem needs only the prime factors of $m$. We keep the generators with $c \ne 0$ (those with $c = 0$ can never have full period, since 0 maps to 0; Lecture 4.4 studies them).
 
 ```python
-cfg = pd.read_csv("../data/lcg_configs.csv")
-cfg["period"] = [period(r.modulus, r.multiplier, r.increment) for r in cfg.itertuples()]
-cfg["full"] = cfg.period == cfg.modulus
-cfg["hd"] = [hull_dobell(r.modulus, r.multiplier, r.increment) for r in cfg.itertuples()]
-print("configs with full period:", int(cfg.full.sum()), "of", len(cfg), "| Hull-Dobell agrees on:", int((cfg.full == cfg.hd).sum()))
-print("first four configs (modulus, multiplier, increment, period):",
-      cfg.head(4)[["modulus", "multiplier", "increment", "period"]].values.tolist())
-by_mod = cfg.groupby("modulus").full.agg(["sum", "count"])
-print(by_mod.T.to_string())
-print("median period / modulus:", round(float((cfg.period / cfg.modulus).median()), 3))
+gens = pd.read_excel("../data/lcg_parameters_in_use.xlsx", sheet_name="generators", dtype=str)
+for col in ["modulus", "multiplier", "increment"]:
+    gens[col] = gens[col].apply(int)              # exact Python integers (some exceed 2^63)
+mixed = gens[gens.increment != 0].copy()          # c = 0 generators are studied in Lecture 4.4
+
+def hd_report(m, a, c):
+    """Which Hull-Dobell conditions fail (empty string if none)."""
+    why = []
+    if math.gcd(c, m) != 1: why.append(f"gcd(c, m) = {math.gcd(c, m)}")
+    bad = [p for p in sorted(prime_factors(m)) if (a - 1) % p != 0]
+    if bad: why.append(f"a - 1 not divisible by {bad}")
+    if m % 4 == 0 and (a - 1) % 4 != 0: why.append("4 | m but 4 does not divide a - 1")
+    return "; ".join(why)
+
+mixed["full_period"] = [hull_dobell(r.modulus, r.multiplier, r.increment) for r in mixed.itertuples()]
+mixed["fails"] = [hd_report(r.modulus, r.multiplier, r.increment) for r in mixed.itertuples()]
+print(len(gens), "published generators;", len(mixed), "have c != 0")
+print("full period by Hull-Dobell:", int(mixed.full_period.sum()), "of", len(mixed))
+print(mixed.loc[~mixed.full_period, ["source", "modulus_formula", "fails"]].to_string(index=False))
 ```
 
-Only 27 of the 300 settings (9%) have full period, and Hull–Dobell identifies exactly these 27. No setting with modulus 210, 360, 500, or 1000 is full-period here: those moduli have odd prime factors 3, 5, 7, so the multiplier would have to satisfy $a \equiv 1$ modulo all of them, which a randomly chosen $a$ almost never does. The four hand-picked settings at the top of the file all have full period. Among all 300 settings the median period is only about 6% of the modulus, so a randomly chosen setting typically wastes most of its residues.
+<!-- output: gens_hd -->
+```text
+22 published generators; 18 have c != 0
+full period by Hull-Dobell: 17 of 18
+                         source modulus_formula                               fails
+RtlUniform (Windows Native API)        2^31 - 1 a - 1 not divisible by [2147483647]
+```
+
+Seventeen of the eighteen pass: their designers chose $a$ and $c$ to satisfy Hull–Dobell. The exception is Windows' `RtlUniform`, whose modulus $2^{31} - 1$ is prime; Hull–Dobell would require $a \equiv 1 \pmod{2^{31} - 1}$, which would make the generator a plain stride. So `RtlUniform` cannot visit all $2^{31} - 1$ residues from a single seed. (That does not make it useless; its period is still very long. Exercise 20 asks how long.)
+
+**Checking the theorem by brute force, at a smaller size.** Sixteen of the generators have a power of 2 as modulus. For $m = 2^k$ the Hull–Dobell conditions only ask that $c$ be odd and $a \equiv 1 \pmod 4$, and both depend only on $a$ and $c$ modulo 4. So the same multipliers and increments reduced modulo $2^{16}$ must also give full period $2^{16} = 65536$, which is small enough to count:
+
+```python
+pow2 = mixed[[m & (m - 1) == 0 for m in mixed.modulus]]
+ok = [period(2**16, r.multiplier % 2**16, r.increment % 2**16) == 2**16 for r in pow2.itertuples()]
+print("power-of-2 generators:", len(pow2), "| reduced to m = 2^16, brute-force full period in", sum(ok), "cases")
+```
+
+<!-- output: gens_small -->
+```text
+power-of-2 generators: 16 | reduced to m = 2^16, brute-force full period in 16 cases
+```
+
+Theory and brute force agree on all sixteen.
 
 ```python
 def serial_pairs(m, a, c, n=None, x0=1):
@@ -330,7 +364,7 @@ print("both settings full period:", period(256, 1, 3) == 256, period(256, 137, 1
 
 ![Figure 4.1](figures/fig_4_1_lcg.png)
 
-*Figure 4.1. Left: share of simulated settings with full period, by modulus. Middle and right: plots of $(x_k, x_{k+1})$ for two full-period settings with $m = 256$. The stride $a = 1$ puts every point on one diagonal line (the step is always $+3$). The setting $a = 137$ spreads the points out, but they still form a visibly regular lattice, so even this setting is only a toy.*
+*Figure 4.1. Left: pairs $(x_k, x_{k+1})$ from the RANDU multiplier 65539 reduced modulo $2^{16}$ (with $c = 0$). Middle and right: plots of $(x_k, x_{k+1})$ for two full-period settings with $m = 256$. The stride $a = 1$ puts every point on one diagonal line (the step is always $+3$). The setting $a = 137$ spreads the points out, but they still form a visibly regular lattice, so even this setting is only a toy.*
 
 **Reading the result.** Both generators in the right two panels have the full period 256, and Hull–Dobell tells us that. Yet the middle one is useless as a random source: consecutive values differ by exactly 3. The right one looks better, but its regular lattice shows that pair plots reveal structure that full period alone does not rule out. Full period is a necessary check for a generator, and pair plots are a first, informal test of quality.
 
@@ -371,7 +405,7 @@ print("both settings full period:", period(256, 1, 3) == 256, period(256, 137, 1
 17. Write a function `solve_linear(a, b, m)` that returns all solutions of $ax \equiv b \pmod m$ in $0, \dots, m - 1$ and test it on Examples 4.1.1 to 4.1.3.
 18. For $m = 12$, find every pair $(a, c)$ giving full period. How many are there? Check that each satisfies Hull–Dobell.
 19. Compute the Fibonacci sequence modulo $m$ (each term $F_{k+1} = F_k + F_{k-1} \bmod m$) and find its period for $m = 2, 3, 4, 5, 7, 10, 100$. (The periods are called *Pisano periods*.)
-20. In `lcg_configs.csv`, among settings that are *not* full period, what is the largest period relative to the modulus? Give the setting.
+20. The `RtlUniform` generator in `lcg_parameters_in_use.xlsx` fails Hull–Dobell. Write its recurrence as $x_{k+1} - x^* \equiv a(x_k - x^*) \pmod m$ for a suitable fixed point $x^*$, and explain why its period from a seed $x_0 \ne x^*$ equals the order of $a$ modulo the prime $m$. (You will be able to compute that order in Lecture 4.4.)
 
 ### Visualization Practice
 
@@ -424,7 +458,7 @@ print("both settings full period:", period(256, 1, 3) == 256, period(256, 137, 1
 
 **19.** Track the pair $(F_k, F_{k+1})$ and stop when it returns to $(0, 1)$. The periods for $m = 2, 3, 4, 5, 7, 10, 100$ are $3, 8, 6, 20, 16, 60, 300$.
 
-**20.** Add a column `period / modulus` and sort descending among rows with `full == False`.
+**20.** Since $\gcd(a - 1, m) = 1$ for the prime $m$, the congruence $(a - 1)x^* \equiv -c$ has a solution $x^*$. Subtracting $x^* = ax^* + c$ from $x_{k+1} = ax_k + c$ gives $x_{k+1} - x^* \equiv a(x_k - x^*)$, so $x_k - x^* \equiv a^k(x_0 - x^*)$, and the sequence returns to $x_0$ exactly when $a^k \equiv 1$ (cancellation is allowed since $x_0 - x^*$ is coprime to the prime $m$). The period is the order of $a$.
 
 **21.** The map with $a = 5$, $c = 0$ never reaches even values from $x_0 = 1$, and its period divides 16, since 5 is odd and $64$ is a power of 2.
 
@@ -435,7 +469,7 @@ print("both settings full period:", period(256, 1, 3) == 256, period(256, 137, 1
 
 ## 4.1.10 Summary
 
-$a \equiv b \pmod m$ means $m \mid (a - b)$; congruence splits the integers into $m$ residue classes and can be added and multiplied, but not cancelled freely. The congruence $ax \equiv b \pmod m$ is solvable exactly when $\gcd(a, m) \mid b$, and then has $\gcd(a, m)$ solutions modulo $m$. A recurrence $x_{k+1} \equiv ax_k + c$ has a closed form (proved by induction), must repeat because there are only $m$ residues, and is purely periodic when $\gcd(a, m) = 1$. A stride visits every residue exactly when it is coprime to the modulus, and Hull–Dobell gives the exact conditions for full period (verified here by brute force for $m \le 64$). In the simulated data, only 27 of 300 generator settings had full period, and a full-period generator can still be a poor source of randomness.
+$a \equiv b \pmod m$ means $m \mid (a - b)$; congruence splits the integers into $m$ residue classes and can be added and multiplied, but not cancelled freely. The congruence $ax \equiv b \pmod m$ is solvable exactly when $\gcd(a, m) \mid b$, and then has $\gcd(a, m)$ solutions modulo $m$. A recurrence $x_{k+1} \equiv ax_k + c$ has a closed form (proved by induction), must repeat because there are only $m$ residues, and is purely periodic when $\gcd(a, m) = 1$. A stride visits every residue exactly when it is coprime to the modulus, and Hull–Dobell gives the exact conditions for full period (verified here by brute force for $m \le 64$). Among 18 real published generators with $c \ne 0$, Hull–Dobell certified 17 as full period (the exception, Windows' `RtlUniform`, has a prime modulus), and a full-period generator can still be a poor source of randomness.
 
 ```{admonition} Say it out loud
 :class: note

@@ -243,17 +243,39 @@ print("endings for starting values 2..1000:", dict(res))
 
 The orbit of 12 is $12 \to 16 \to 15 \to 9 \to 4 \to 3 \to 1$, ending at 1. The orbit of 220 is $220 \to 284 \to 220$, a cycle of length 2, and 6 is a fixed point. Among starting values $2 \le k \le 1000$, 945 reach 1, 19 end in a fixed point (a perfect number), 3 end in a 2-cycle, and 32 are not resolved: 30 escape above $10^6$ (the cap we set) and 2 are unresolved after 60 steps. The most famous unresolved starting value is 276 (it appears in this list), whose orbit is not known to end.
 
-We can also check the batch sizes from Lecture 3.1 against the classification:
+We can also classify **real** integers. Lecture 3.1 found that book page counts are abundant far more often than integers in general, because of their powers of 2. Do U.S. county populations (Census Bureau, July 2024 estimates, from Lecture 2.1) behave like ordinary integers? They are too large for our sieve, so we compute $\sigma$ from the factorization:
 
 ```python
-b = pd.read_csv("../data/batch_sizes.csv")
-b["class"] = b["batch_size"].apply(
-    lambda v: "perfect" if s[v] == v else ("abundant" if s[v] > v else "deficient"))
-print("batch classes:", b["class"].value_counts().to_dict())
-print("perfect batch sizes:", sorted(b.loc[b["class"] == "perfect", "batch_size"].tolist()))
+def sigma_f(m):
+    """sigma(m) from the factorization, for m beyond the sieve range."""
+    total, d = 1, 2
+    while d * d <= m:
+        if m % d == 0:
+            pk, term = 1, 1
+            while m % d == 0:
+                m //= d; pk *= d; term += pk
+            total *= term
+        d += 1
+    return total * (m + 1) if m > 1 else total
+
+cty = pd.read_excel("../../ch02/data/census_county_population_2024.xlsx", sheet_name="counties")
+pop = cty["pop_estimate_2024"]
+sp = pop.apply(sigma_f) - pop                       # sum of proper divisors
+c = np.where(sp == pop, "perfect", np.where(sp > pop, "abundant", "deficient"))
+print(len(pop), "counties:", pd.Series(c).value_counts().to_dict())
+print("share abundant (%):", round(100 * float(np.mean(c == "abundant")), 1),
+      "| even populations that are abundant (%):", round(100 * float(np.mean(c[pop % 2 == 0] == "abundant")), 1))
+print("odd abundant populations:", int(((pop % 2 == 1) & (c == "abundant")).sum()), "of", int((pop % 2 == 1).sum()), "odd")
 ```
 
-Among the 400 simulated batch sizes, 290 are deficient, 106 are abundant, and 4 are perfect (the sizes 6, 28, 28, and 496; 28 occurs twice). We planted 6, 28, and 496 in the first rows of the file, and 28 also occurred once more at random, so the count of perfect batch sizes says nothing about how frequent perfect numbers are among the integers.
+<!-- output: county_classes -->
+```text
+3144 counties: {'deficient': 2360, 'abundant': 784}
+share abundant (%): 24.9 | even populations that are abundant (%): 48.7
+odd abundant populations: 5 of 1546 odd
+```
+
+The share of abundant populations is almost exactly the long-run share of about 25% for all integers (left panel of Figure 3.3), so populations behave like random integers here, unlike page counts. No county population is perfect, which is no surprise: perfect numbers are extremely rare. Every county has between 48 and about 9.8 million residents, and the only perfect numbers in that range are 496 and 8,128 (the next one, 33,550,336, is larger than any county). Almost all abundant populations are even; odd abundant numbers exist, but they need several small odd prime factors.
 
 ![Figure 3.3](figures/fig_3_3_perfect.png)
 

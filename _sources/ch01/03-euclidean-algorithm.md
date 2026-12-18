@@ -1,6 +1,6 @@
 # 1.3 Euclid's Algorithm
 
-Listing all the divisors of two numbers works for 12 and 30, but not for two 30-digit numbers. Yet a computer finds the gcd of two 30-digit numbers in well under a millisecond. The method is over 2,000 years old, and it uses nothing more than the Division Algorithm from Lecture 1.2, applied again and again. This lecture proves that the method works, shows why it is fast, and uses it to recover the sampling interval of a sensor from nothing but its timestamps.
+Listing all the divisors of two numbers works for 12 and 30, but not for two 30-digit numbers. Yet a computer finds the gcd of two 30-digit numbers in well under a millisecond. The method is over 2,000 years old, and it uses nothing more than the Division Algorithm from Lecture 1.2, applied again and again. This lecture proves that the method works, shows why it is fast, and uses it to recover the sampling interval of a real stream gauge from nothing but its timestamps.
 
 **Contents**
 
@@ -234,8 +234,9 @@ print(steps_df.round(2).to_string(index=False))
 print("bound never exceeded:", bool((steps_df["max_steps"] <= steps_df["bound_5d"]).all()))
 ```
 
-A sample of the output:
+A sample of the output (the rows for 1, 4, 9, 14 and 18 digits):
 
+<!-- output: steps_sample -->
 ```text
  digits  mean_steps  max_steps  bound_5d
       1        2.29          5         5
@@ -256,6 +257,7 @@ while len(fib) < 40: fib.append(fib[-1] + fib[-2])
 print([(fib[n + 1], fib[n], euclid(fib[n + 1], fib[n])[1]) for n in range(2, 9)])
 ```
 
+<!-- output: fibonacci -->
 ```text
 [(3, 2, 2), (5, 3, 3), (8, 5, 4), (13, 8, 5), (21, 13, 6), (34, 21, 7), (55, 34, 8)]
 ```
@@ -264,49 +266,79 @@ Each time we move up one Fibonacci number, the algorithm needs exactly one more 
 
 ## 1.3.8 Data science connection
 
-A sensor is supposed to record a reading at a regular interval, but some readings are lost. Load the simulated file `sensor_readings.csv`: 600 readings in one day, with columns `reading_id`, `timestamp` (Unix seconds), and `timestamp_jittered` (the same readings, but about 5% of the clocks are off by one second).
-
-**Recover the sampling interval.** Every timestamp is the same starting point plus a multiple of the true interval $T$. So every *gap* between timestamps is a multiple of $T$, and therefore $T$ divides the gcd of all the gaps. If enough different gaps are present, the gcd *equals* $T$. NumPy's `np.gcd.reduce` applies `np.gcd` across a whole array:
+The data for this section is **real**: one month of readings from a U.S. Geological Survey stream gauge, Brandywine Creek at Wilmington, Delaware (site 01481500). The gauge reports the creek's discharge (flow, in cubic feet per second) every 15 minutes. The file `usgs_brandywine_discharge_2025-10.xlsx` (sheet `readings`) covers 1 to 31 October 2025, with columns `datetime_local`, `unix_seconds` and `discharge_cfs`; the sheet `source` gives the query, the licence and the access date.
 
 ```python
-s = pd.read_csv("../data/sensor_readings.csv")
-gaps = np.diff(s["timestamp"])
+b = pd.read_excel("../data/usgs_brandywine_discharge_2025-10.xlsx", sheet_name="readings")
+print(len(b), "readings from", b["datetime_local"].iloc[0], "to", b["datetime_local"].iloc[-1], b["tz"].iloc[0])
+print(b[["datetime_local", "unix_seconds", "discharge_cfs"]].head(3).to_string(index=False))
+```
+
+<!-- output: gauge_load -->
+```text
+2976 readings from 2025-10-01 00:00 to 2025-10-31 23:45 EDT
+  datetime_local  unix_seconds  discharge_cfs
+2025-10-01 00:00    1759291200            132
+2025-10-01 00:15    1759292100            132
+2025-10-01 00:30    1759293000            132
+```
+
+**A log with missing readings.** Many data loggers save space by storing a reading only when the value *changes* ("change-only" or "report-by-exception" logging). We apply that rule to the real readings and then pretend we do not know the gauge's interval. Can we recover it?
+
+Every kept timestamp is the starting time plus a multiple of the true interval $T$, so every *gap* between kept timestamps is a multiple of $T$, and therefore $T$ divides the gcd of all the gaps. If enough different gaps are present, the gcd *equals* $T$. NumPy's `np.gcd.reduce` applies `np.gcd` across a whole array:
+
+```python
+q = b["discharge_cfs"].to_numpy()
+changed = np.r_[True, q[1:] != q[:-1]]        # keep a reading only when the value changed
+kept = b[changed]
+gaps = np.diff(kept["unix_seconds"])
+print("readings kept:", len(kept), "of", len(b))
 print("first gaps (s):", gaps[:8].tolist(), "| gcd of all gaps:", int(np.gcd.reduce(gaps)))
 ```
 
+<!-- output: change_only -->
 ```text
-first gaps (s): [60, 60, 270, 15, 195, 75, 210, 105] | gcd of all gaps: 15
+readings kept: 534 of 2976
+first gaps (s): [21600, 27000, 900, 3600, 900, 8100, 23400, 17100] | gcd of all gaps: 900
 ```
 
-The gaps look irregular (60, 270, 195), but they are all multiples of 15, and the gcd of all 599 gaps is exactly 15 seconds. We have recovered the sampling interval without knowing it in advance. Note that this works even though many readings are missing: a missing reading only turns a gap of 15 into a gap of 30 or 45, still a multiple of 15.
+The gaps look irregular (6 hours, 7.5 hours, 15 minutes, 1 hour), but they are all multiples of 900, and the gcd of all 533 gaps is exactly 900 seconds, which is 15 minutes. We have recovered the sampling interval from a log that is missing more than four fifths of the readings. A missing reading only turns a gap of 900 into a gap of 1800 or 2700, still a multiple of 900.
 
-**One noisy clock ruins it.** With the jittered timestamps:
+**One noisy clock ruins it.** Real loggers sometimes record a time that is off by a second. To see what that does, we *simulate* such errors: shift about 5% of the kept timestamps by one second (the data stay real; only this clock error is made up, with a fixed seed so you get the same result).
 
 ```python
-gaps_j = np.diff(s["timestamp_jittered"])
-print("with 1-second jitter, gcd of all gaps:", int(np.gcd.reduce(gaps_j)))
+rng = np.random.default_rng(1103)             # SIMULATED clock error on top of the real times
+t_j = kept["unix_seconds"].to_numpy().copy()
+off = rng.random(len(t_j)) < 0.05
+t_j[off] += rng.choice([-1, 1], off.sum())
+gaps_j = np.diff(t_j)
+print("clocks shifted by 1 s:", int(off.sum()), "| gcd of all gaps:", int(np.gcd.reduce(gaps_j)))
+print("gaps still multiples of 900:", int((gaps_j % 900 == 0).sum()), "of", len(gaps_j))
 ```
 
+<!-- output: jitter -->
 ```text
-with 1-second jitter, gcd of all gaps: 1
+clocks shifted by 1 s: 28 | gcd of all gaps: 1
+gaps still multiples of 900: 478 of 533
 ```
 
-A single gap that is off by one second makes the gcd collapse to 1. Reading the data: 545 of the 599 gaps are still exact multiples of 15, so the signal is mostly there, but the gcd is fragile. A common repair is to round each gap to a coarse grid before taking the gcd.
+A single gap that is off by one second makes the gcd collapse to 1. Most gaps are still exact multiples of 900, so the signal is there, but the gcd is fragile. A common repair is to round each gap to a coarse grid before taking the gcd:
 
 ```python
-print("gcd of gaps after rounding to nearest 5 s:",
-      int(np.gcd.reduce((np.round(gaps_j / 5) * 5).astype(int))))
+print("gcd of gaps after rounding to nearest 60 s:",
+      int(np.gcd.reduce((np.round(gaps_j / 60) * 60).astype(int))))
 ```
 
+<!-- output: rounded -->
 ```text
-gcd of gaps after rounding to nearest 5 s: 15
+gcd of gaps after rounding to nearest 60 s: 900
 ```
 
-This works because the jitter is at most one second on each of two readings, so a gap is off by at most two seconds, and a gap of $15k \pm 2$ rounds to the nearest multiple of 5 back to $15k$. It would fail if the jitter were larger than 2.5 seconds.
+This works because each timestamp is off by at most one second, so a gap is off by at most two seconds, and a gap of $900k \pm 2$ rounds to the nearest multiple of 60 back to $900k$. It would fail if the clock error could reach 30 seconds.
 
 ![Euclid's Algorithm step counts and sensor gaps](figures/fig_1_3_euclid_sensor.png)
 
-*Figure 1.3. Left: the number of divisions in Euclid's Algorithm grows linearly with the number of digits, well below the bound of 5 times the number of digits. Right: gaps between sensor readings, measured in units of 15 seconds.*
+*Figure 1.3. Left: the number of divisions in Euclid's Algorithm grows linearly with the number of digits, well below the bound of 5 times the number of digits. Right: gaps between the kept readings of the Brandywine Creek change-only log, measured in units of 15 minutes.*
 
 **Looking ahead.** Running Euclid's Algorithm *backwards* writes the gcd as a combination $ax + by$. This is Lecture 1.4, and it lets us solve equations like "which row counts can I build from batches of 18 and 30?"
 
@@ -342,7 +374,7 @@ This works because the jitter is at most one second on each of two readings, so 
 ### Python Practice
 
 16. Modify `euclid` so it also returns the list of quotients. For $(12378, 3054)$, what is the list? Compare with Example 1.3.3.
-17. Using the file `sensor_readings.csv`, compute the gcd of gaps after dropping the 5% largest gaps. Does it still equal 15? Explain.
+17. Using the change-only log of the Brandywine Creek readings (`usgs_brandywine_discharge_2025-10.xlsx`), compute the gcd of the gaps after dropping the 5% largest gaps. Does it still equal 900? Explain.
 18. For every pair $(a, b)$ with $1 \le b \le a \le 200$, find the pair needing the most divisions. What kind of numbers are they?
 
 ### Visualization Practice
@@ -399,7 +431,14 @@ This works because the jitter is at most one second on each of two readings, so 
 :class: dropdown
 **16.** Append `q` to a list inside the loop; for $(12378, 3054)$ it is $[4, 18, 1, 5, 1, 3]$.
 
-**17.** Use `np.sort(gaps)[:int(0.95*len(gaps))]`. The gcd of the remaining 569 gaps is still 15, because plenty of gaps of 15, 30, 45, ... remain and their gcd is 15. It would change only if every remaining gap were a multiple of a larger number such as 30.
+**17.** Use `np.sort(gaps)[:int(0.95*len(gaps))]`. Our run gives:
+
+<!-- output: ex17 -->
+```text
+506 gaps kept | gcd: 900
+```
+
+The gcd is still 900, because plenty of gaps of 900, 1800, 2700, ... seconds remain and their gcd is 900. It would change only if every remaining gap were a multiple of a larger number.
 
 **18.** Loop over all pairs, use `euclid`, and `max`. The most divisions is 10, reached by pairs such as $(144, 89)$ and $(199, 144)$: consecutive Fibonacci numbers, or numbers built from them.
 
@@ -407,12 +446,12 @@ This works because the jitter is at most one second on each of two readings, so 
 
 **20.** If $b \le a/2$ then $r < b \le a/2$. If $b > a/2$ then $a = 1\cdot b + r$ with $r = a - b < a/2$. So $r < a/2$ in both cases. Applying this to consecutive steps $r_k = q\,r_{k+1} + r_{k+2}$ gives $r_{k+2} < r_k/2$. After $2m$ steps the remainder is below $a/2^m$, and a nonzero remainder is at least 1, so $m < \log_2 a$. The number of divisions is therefore at most $2\log_2 a$ plus a small constant.
 
-**21.** Every gap is a multiple of $T$, so $T$ divides every $g_i$ and hence divides their gcd $G$. If the only gaps seen are 30, 60, and 90 (the odd-numbered readings were all lost), then $G = 30$ while $T = 15$.
+**21.** Every gap is a multiple of $T$, so $T$ divides every $g_i$ and hence divides their gcd $G$. If the only gaps seen are 1800, 3600 and 5400 seconds (every other reading was lost), then $G = 1800$ while $T = 900$.
 ```
 
 ## 1.3.10 Summary
 
-**Euclid's Algorithm** computes $\gcd(a, b)$ by repeating the Division Algorithm. The key is Lemma 1.3.1: if $a = qb + r$, then $\gcd(a, b) = \gcd(b, r)$, because the two pairs have exactly the same common divisors. The remainders decrease, so the process stops, and the last nonzero remainder is the gcd. The number of divisions grows in proportion to the number of digits of the inputs, with consecutive Fibonacci numbers as the slowest case. In Python, we implemented the algorithm, compared it with `math.gcd`, and saw that the step count stays well below the bound $5d$ in 5,400 random trials. On a column of timestamps, `np.gcd.reduce` on the gaps recovers a sensor's sampling interval, but a single noisy reading can destroy the answer unless the gaps are cleaned first.
+**Euclid's Algorithm** computes $\gcd(a, b)$ by repeating the Division Algorithm. The key is Lemma 1.3.1: if $a = qb + r$, then $\gcd(a, b) = \gcd(b, r)$, because the two pairs have exactly the same common divisors. The remainders decrease, so the process stops, and the last nonzero remainder is the gcd. The number of divisions grows in proportion to the number of digits of the inputs, with consecutive Fibonacci numbers as the slowest case. In Python, we implemented the algorithm, compared it with `math.gcd`, and saw that the step count stays well below the bound $5d$ in 5,400 random trials. On a column of timestamps, `np.gcd.reduce` on the gaps recovers the 15-minute interval of a real stream gauge from a change-only log, but a single noisy clock can destroy the answer unless the gaps are cleaned first.
 
 ```{admonition} Say it out loud
 :class: note

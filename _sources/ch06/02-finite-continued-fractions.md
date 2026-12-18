@@ -265,14 +265,23 @@ The Euclidean algorithm and the recurrence reproduce the hand work, and in 3,000
 
 ## 6.2.9 Data science connection
 
-**Recovering counts from rounded percentages.** The simulated file `reported_rates.csv` has 300 sites. Each row has a true success count and trial count (`successes`, `trials`, with 5 to 60 trials), and a `reported_rate` equal to $k/n$ **rounded to 3 decimals**. Suppose an analyst has only `reported_rate` and knows that $n \le N$ with $N = 60$. Can the counts $(k, n)$ be recovered? The convergents of the reported value are the natural candidates. Two facts decide the answer.
+**Recovering counts from rounded percentages.** Dashboards and reports often publish a proportion rounded to a few decimals and leave out the counts behind it. We build such a report from **real** data: the 2025 USGS earthquake catalog from Module 1 (`ch01/data/usgs_earthquakes_2025.xlsx`). For every region (the last part of the `place` field, such as `Alaska` or `Japan`) and month with 5 to 60 earthquakes, the number of trials $n$ is the number of earthquakes and the number of successes $k$ is the number at **intermediate depth** (70 km or deeper, the usual seismological boundary between shallow and intermediate earthquakes). The column `reported_rate` is $k/n$ **rounded to 3 decimals**, the way a dashboard would show it. Suppose an analyst has only `reported_rate` and knows that $n \le N$ with $N = 60$. Can the counts $(k, n)$ be recovered? The convergents of the reported value are the natural candidates. Two facts decide the answer.
 
 **Uniqueness lemma.** Two different fractions $a/b \ne c/d$ with $b, d \le N$ differ by at least $1/(bd) \ge 1/N^2$, because $|a/b - c/d| = |ad - bc|/(bd)$ and $|ad - bc|$ is a positive integer. If a value $r$ is within $\varepsilon$ of **two** such fractions, then they differ by at most $2\varepsilon$. So if $1/N^2 > 2\varepsilon$, at most one fraction with denominator $\le N$ lies within $\varepsilon$ of $r$.
 
 With rounding to 3 decimals, $\varepsilon = 0.0005$, and $1/N^2 > 0.001$ means $N \le 31$. So for $n \le 31$ the recovery is **guaranteed unique**, but for $32 \le n \le 60$ ambiguity is possible.
 
 ```python
-rates = pd.read_csv("../data/reported_rates.csv")
+eq = pd.read_excel("../../ch01/data/usgs_earthquakes_2025.xlsx", sheet_name="events")
+eq = eq[eq.event_type == "earthquake"].copy()
+eq["region"] = eq.place.fillna("").astype(str).str.split(", ").str[-1].str.strip()
+eq["month"] = pd.to_datetime(eq.time_utc).dt.month
+rates = (eq.groupby(["region", "month"])
+           .agg(trials=("depth_km", "size"), successes=("depth_km", lambda d: int((d >= 70).sum())))
+           .reset_index())
+rates = rates[(rates.trials >= 5) & (rates.trials <= 60)].reset_index(drop=True)
+rates["reported_rate"] = (rates.successes / rates.trials).round(3)     # what a dashboard would publish
+print(rates.head(3).to_string(index=False))
 EPS = Fraction(5, 10000)
 
 def recover(r, N):
@@ -294,15 +303,15 @@ rates["true"] = [Fraction(int(k), int(n)) for k, n in zip(rates.successes, rates
 rates["n_cands"] = [len(recover(r, 60)) for r in rates.reported_rate]
 rates["cv_ok"] = [best_by_convergents(r, 60) == t for r, t in zip(rates.reported_rate, rates["true"])]
 small = rates.trials <= 31
-print("sites:", len(rates), "| trials <= 31:", int(small.sum()), "| trials 32..60:", int((~small).sum()))
+print("region-months:", len(rates), "| trials <= 31:", int(small.sum()), "| trials 32..60:", int((~small).sum()))
 print("every true fraction is among the candidates:", all(t in recover(r, 60) for r, t in zip(rates.reported_rate, rates["true"])))
-print("sites with a unique candidate (N = 60):", int((rates.n_cands == 1).sum()), "| with >= 2 candidates:", int((rates.n_cands >= 2).sum()))
+print("region-months with a unique candidate (N = 60):", int((rates.n_cands == 1).sum()), "| with >= 2 candidates:", int((rates.n_cands >= 2).sum()))
 print("trials <= 31: share with unique candidate (N = 31):", np.mean([len(recover(r, 31)) == 1 for r in rates.reported_rate[small]]))
 uniq31 = [recover(r, 31) for r in rates.reported_rate[small]]
-print("trials <= 31: the unique candidate equals the true fraction for", sum(c == [t] for c, t in zip(uniq31, rates["true"][small])), "of", int(small.sum()), "sites")
+print("trials <= 31: the unique candidate equals the true fraction for", sum(c == [t] for c, t in zip(uniq31, rates["true"][small])), "of", int(small.sum()), "region-months")
 print("shortcut 'last convergent with q <= N': correct for trials <= 31:", round(float(rates.cv_ok[small].mean()), 3), "| trials 32..60:", round(float(rates.cv_ok[~small].mean()), 3))
 
-# bound |x - c_k| < 1/(q_k q_{k+1}) on the 300 reported rates
+# bound |x - c_k| < 1/(q_k q_{k+1}) on all the reported rates
 pts = []
 for r in rates.reported_rate:
     x = Fraction(r).limit_denominator(1000); cv = convergents(cf_terms(x))
@@ -327,11 +336,26 @@ ax[1].set_xlabel("1/(q_k q_{k+1})"); ax[1].set_ylabel("|x - p_k/q_k|"); ax[1].le
 plt.tight_layout(); plt.savefig("../figures/fig_6_2_recover.png", dpi=130)
 ```
 
+<!-- output: recover -->
+```text
+     region  month  trials  successes  reported_rate
+Afghanistan      1      12         10          0.833
+Afghanistan      2      13         12          0.923
+Afghanistan      3      11         10          0.909
+region-months: 667 | trials <= 31: 586 | trials 32..60: 81
+every true fraction is among the candidates: True
+region-months with a unique candidate (N = 60): 633 | with >= 2 candidates: 34
+trials <= 31: share with unique candidate (N = 31): 1.0
+trials <= 31: the unique candidate equals the true fraction for 586 of 586 region-months
+shortcut 'last convergent with q <= N': correct for trials <= 31: 0.998 | trials 32..60: 0.852
+convergent approximations checked: 1430 | all within the bound: True
+```
+
 ![Figure 6.2](figures/fig_6_2_recover.png)
 
 *Figure 6.2. Left: recovery of the exact counts from rounded rates, by number of trials (the red bars use the loose bound N = 60, so ambiguity already appears below 31; with N = 31 the candidate is always unique). Right: the error of each convergent of each reported rate against the bound of Theorem 6.2.5.*
 
-**Reading the result.** (Simulated data.) Of the 300 sites, 145 have $n \le 31$ and 155 have $n \ge 32$. The true fraction is always among the candidates within the rounding error. For all 145 sites with $n \le 31$ the candidate is unique and equals the truth, as the uniqueness lemma guarantees. With $N = 60$, 216 sites have a unique candidate and 84 have two or more, so for large samples the counts cannot be recovered with certainty. A warning about the shortcut "take the last convergent with denominator at most $N$": it is right for 99.3% of the small samples and only 71.6% of the large ones, because the closest fraction with a bounded denominator can be an intermediate fraction (a *semiconvergent*), not a convergent. Two practical conclusions follow (opinion, supported by these numbers): when a report rounds a proportion to three decimals, the original counts can be reconstructed reliably only for samples of about 30 or fewer, and for larger samples one needs more decimals or the denominators; and the candidate search is safer than the convergent shortcut.
+**Reading the result.** Of the 667 region-months, 586 have $n \le 31$ and 81 have $32 \le n \le 60$. The true fraction $k/n$ (in lowest terms) is always among the candidates within the rounding error. For all 586 region-months with $n \le 31$ the candidate is unique and equals the truth, as the uniqueness lemma guarantees. With the looser bound $N = 60$, 633 region-months have a unique candidate and 34 have two or more, so once larger samples are possible the counts cannot always be recovered. (In 319 of the 667 region-months the earthquakes were all shallow or all deep, so the rate is exactly 0 or 1; such rates are always recovered.) A warning about the shortcut "take the last convergent with denominator at most $N$": it is right for 99.8% of the small samples and only 85.2% of the large ones, because the closest fraction with a bounded denominator can be an intermediate fraction (a *semiconvergent*), not a convergent. Two practical conclusions follow (opinion, supported by these numbers): when a report rounds a proportion to three decimals, the original counts can be reconstructed reliably only for samples of about 30 or fewer, and for larger samples one needs more decimals or the denominators; and the candidate search is safer than the convergent shortcut.
 
 **Looking ahead.** Lecture 6.3 lets the continued fraction continue forever. The irrational numbers are exactly those with an infinite expansion, and convergents of $\sqrt 2$, $\pi$, and the golden ratio will explain gear ratios, calendars, and low-discrepancy sampling.
 
@@ -368,8 +392,8 @@ plt.tight_layout(); plt.savefig("../figures/fig_6_2_recover.png", dpi=130)
 ### Python Practice
 
 17. Write `cf_terms` and `convergents` (or reuse the lecture code) and verify $q_nq_{n-1}$ bounds: for random fractions $a/b$ with $b \le 10^4$ confirm $q_n = b$ and the number of terms is at most $\log_\phi(b) + 2$.
-18. Recover $(k, n)$ from the rounded rates in `reported_rates.csv` with the convergent method and compute the failure rate separately for $n \le 31$ and $n > 31$.
-19. Rerun the recovery experiment with rates rounded to 4 decimals. What is the new guaranteed range of $n$ by the uniqueness lemma (find $N$ with $1/N^2 > 2\cdot 0.00005$)? Check it on simulated data.
+18. Recover $(k, n)$ from the rounded rates of the earthquake region-months with the convergent method and compute the failure rate separately for $n \le 31$ and $n > 31$.
+19. Rerun the recovery experiment with rates rounded to 4 decimals. What is the new guaranteed range of $n$ by the uniqueness lemma (find $N$ with $1/N^2 > 2\cdot 0.00005$)? Check it on the earthquake region-months.
 20. Write a function that converts a decimal string like `"0.142857"` to the simplest fraction with denominator at most 1000 within $5\cdot 10^{-7}$, using convergents.
 
 ### Visualization Practice

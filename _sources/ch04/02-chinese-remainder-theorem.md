@@ -30,7 +30,7 @@ A batch job runs every 12 days and a report runs every 18 days. If the job last 
 - decide whether a system with non-coprime moduli is solvable and find its solution;
 - write a two-column proof of the existence and uniqueness parts of the CRT;
 - find a counterexample to a false claim about systems of congruences;
-- implement a CRT solver in Python and use it to find when two periodic jobs coincide.
+- implement a CRT solver in Python and use it to find when two periodic events (jobs, or cicada broods) coincide.
 ```
 
 ## 4.2.1 Two congruences
@@ -213,45 +213,101 @@ All the coprime pairs give a one-to-one correspondence, and none of the non-copr
 
 ## 4.2.8 Data science connection
 
-Scheduled jobs (nightly refreshes, weekly reports, monthly audits) repeat with fixed periods. When two jobs write to the same resource on the same day, they collide. The simulated file `job_pairs.csv` has 400 pairs of jobs: job A runs on days $t \equiv$ `offset_a` $\pmod{\texttt{period\_a}}$ and job B on days $t \equiv$ `offset_b` $\pmod{\texttt{period\_b}}$. Which pairs ever collide, and how long until the first collision?
+Many real processes repeat with fixed periods: scheduled jobs, maintenance cycles, and some living things. **Periodical cicadas** in the eastern United States spend 13 or 17 years underground and then emerge all at once, in groups called *broods*. Two broods emerge in the same year exactly when two congruences hold at once:
+$$y \equiv y_A \pmod{p_A}, \qquad y \equiv y_B \pmod{p_B},$$
+where $p$ is a brood's cycle and $y$ a year it emerged. That is a CRT question, and by the theory above it has a solution exactly when $y_A \equiv y_B \pmod{\gcd(p_A, p_B)}$.
+
+The data is **real**: the brood table (cycle length and last emergence year for 17 broods, two of them extinct) transcribed from the Wikipedia article on periodical cicadas, file `periodical_cicada_broods.xlsx` (sheet `broods`; the sheet `source` gives the revision, the licence and the access date).
 
 ```python
-jobs = pd.read_csv("../data/job_pairs.csv")
-res = [crt2(r.offset_a, r.period_a, r.offset_b, r.period_b) for r in jobs.itertuples()]
-jobs["collide"] = [r is not None for r in res]
-jobs["first_day"] = [r[0] if r else np.nan for r in res]
-jobs["lcm"] = [math.lcm(a, b) for a, b in zip(jobs.period_a, jobs.period_b)]
-jobs["g"] = [math.gcd(a, b) for a, b in zip(jobs.period_a, jobs.period_b)]
+br = pd.read_excel("../data/periodical_cicada_broods.xlsx", sheet_name="broods")
+br = br[br.status == "extant"].reset_index(drop=True)
+print(len(br), "extant broods:", br.cycle_years.value_counts().to_dict())
+print(br[["brood", "cycle_years", "last_emergence"]].head(3).to_string(index=False))
+```
 
-def brute(r):                              # search one full cycle of length lcm
-    return any(t % r.period_a == r.offset_a and t % r.period_b == r.offset_b for t in range(r.lcm))
-print("theory agrees with brute-force search on all pairs:",
-      all(brute(r) == c for r, c in zip(jobs.itertuples(), jobs.collide)))
-print("pairs that ever collide:", int(jobs.collide.sum()), "of", len(jobs))
-print("first three pairs (collide?, first day):", jobs.head(3)[["collide", "first_day"]].values.tolist())
-print("coprime periods:", int((jobs.g == 1).sum()), "pairs; all collide:", bool(jobs[jobs.g == 1].collide.all()))
-print("non-coprime periods:", int((jobs.g > 1).sum()), "pairs; share that collide:",
-      round(float(jobs[jobs.g > 1].collide.mean()), 3))
-print("median first collision day:", float(jobs.first_day.median()), "| longest wait:", int(jobs.first_day.max()))
-print("first collision is always before the lcm:", bool((jobs.first_day.dropna() < jobs.lcm[jobs.collide]).all()))
+<!-- output: broods -->
+```text
+15 extant broods: {17: 12, 13: 3}
+brood  cycle_years  last_emergence
+    I           17            2012
+   II           17            2013
+  III           17            2014
+```
 
-fig, ax = plt.subplots(1, 2, figsize=(10, 3.8))
-share = jobs.groupby("g").collide.mean()
-ax[0].bar([str(g) for g in share.index[:12]], share.values[:12], color="#4C72B0")
-ax[0].set_xlabel("gcd of the two periods (first 12 values)"); ax[0].set_ylabel("share of pairs that collide")
-ax[0].set_title("Collision needs agreement mod the gcd")
-c = jobs[jobs.collide]
-ax[1].scatter(c.lcm, c.first_day, s=8, color="#C44E52")
-ax[1].plot([0, c.lcm.max()], [0, c.lcm.max()], "k--", lw=1)
-ax[1].set_xlabel("lcm of the two periods"); ax[1].set_ylabel("first collision day"); ax[1].set_title("First collision is below the lcm")
-plt.tight_layout(); plt.savefig("../figures/fig_4_2_crt.png", dpi=130)
+For every pair of extant broods we apply `crt2` and record whether the pair can ever emerge together, and when:
+
+```python
+from itertools import combinations
+pairs = []
+for i, j in combinations(range(len(br)), 2):
+    A, B = br.loc[i], br.loc[j]
+    r = crt2(int(A.last_emergence), int(A.cycle_years), int(B.last_emergence), int(B.cycle_years))
+    pairs.append(dict(a=A.brood, b=B.brood, pa=int(A.cycle_years), pb=int(B.cycle_years),
+                      ya=int(A.last_emergence), yb=int(B.last_emergence),
+                      g=math.gcd(int(A.cycle_years), int(B.cycle_years)), together=r is not None,
+                      x=None if r is None else r[0], period=math.lcm(int(A.cycle_years), int(B.cycle_years))))
+pairs = pd.DataFrame(pairs)
+
+def next_year(x, l, after=2026):
+    """Smallest year > after with year = x (mod l)."""
+    return after + 1 + (x - after - 1) % l
+
+pairs["next_joint"] = [next_year(r.x, r.period) if r.together else np.nan for r in pairs.itertuples()]
+print("pairs of broods:", len(pairs))
+print(pairs.groupby(["pa", "pb"]).together.agg(["count", "sum"]).rename(columns={"sum": "ever_together"}).to_string())
+```
+
+<!-- output: brood_pairs -->
+```text
+pairs of broods: 105
+       count  ever_together
+pa pb                      
+13 13      3              0
+17 13     36             36
+   17     66              0
+```
+
+Two 17-year broods never emerge together: their periods have gcd 17, and different broods have different last-emergence years modulo 17. The same holds for two 13-year broods. But every 13-year brood meets every 17-year brood, because $\gcd(13, 17) = 1$, and the meeting repeats every $\operatorname{lcm}(13, 17) = 221$ years. We check the theory against a year-by-year search, and look at a famous pair:
+
+```python
+def brute(r, start=1700, stop=2300):         # search actual years
+    return any((y - r.ya) % r.pa == 0 and (y - r.yb) % r.pb == 0 for y in range(start, stop))
+print("CRT agrees with a year-by-year search 1700-2299 on all pairs:",
+      all(brute(r) == r.together for r in pairs.itertuples()))
+xiii_xix = pairs[(pairs.a == "XIII") & (pairs.b == "XIX")].iloc[0]
+x, l = int(xiii_xix.x), int(xiii_xix.period)
+print(f"XIII and XIX: years = {x} (mod {l}); in 1700-2300:", [y for y in range(1700, 2301) if y % l == x])
+```
+
+<!-- output: brood_check -->
+```text
+CRT agrees with a year-by-year search 1700-2299 on all pairs: True
+XIII and XIX: years = 35 (mod 221); in 1700-2300: [1803, 2024, 2245]
+```
+
+In 2024 Brood XIII (17-year, northern Illinois) and Brood XIX (13-year, the most widespread brood) emerged together, for the first time since 1803, and the CRT says the next time is 2245. The next joint emergences of any pair after 2026 are:
+
+```python
+soon = pairs[pairs.together].sort_values("next_joint").head(5)
+print(soon[["a", "b", "next_joint"]].astype({"next_joint": int}).to_string(index=False))
+```
+
+<!-- output: brood_next -->
+```text
+   a     b  next_joint
+  IX   XIX        2037
+XIII XXIII        2041
+   V   XIX        2050
+VIII  XXII        2053
+  IX XXIII        2054
 ```
 
 ![Figure 4.2](figures/fig_4_2_crt.png)
 
-*Figure 4.2. Left: the share of job pairs that ever collide, by the gcd of their periods. Pairs with coprime periods (gcd 1) always collide; larger gcds collide less often (few pairs have a gcd above 8, so the bars there are based on very few pairs). Right: the first collision day against the lcm of the periods; every point lies below the dashed diagonal.*
+*Figure 4.2. Left: the share of brood pairs that ever emerge together, by the pair of cycle lengths. Only mixed pairs (13 and 17, coprime) ever meet. Right: the next joint emergence year for each of the 36 mixed pairs; they are spread over one 221-year cycle.*
 
-**Reading the result.** Theory and brute force agree on every pair, so the condition "offsets agree modulo $\gcd$ of the periods" is exactly the test for a collision. All 252 pairs with coprime periods collide, but only 50 of the 148 pairs with a common factor do, so 302 of 400 pairs collide in all. When two jobs *can* collide, the wait is at most the lcm, which for periods up to 60 can be as large as 3,304 days (the longest wait actually observed in this file is 2,589 days). A scheduler that knows this can avoid collisions by shifting an offset, which changes the residue modulo the gcd. (The numbers here come from simulated data.)
+**Reading the result.** The same reasoning applies to scheduled jobs that write to one resource: a job every 13 days and a job every 17 days must collide at some point, while two jobs every 17 days with different offsets never will. If you want two periodic jobs never to collide, give them periods with a common factor and offsets that differ modulo that factor. (Biologists have proposed that prime cycle lengths help cicadas avoid predators with shorter cycles; that hypothesis is debated, and our data cannot test it.)
 
 **Looking ahead.** Lecture 4.3 studies powers modulo a prime. The CRT then lets us extend those results to composite moduli, which is how the RSA cryptosystem of Lecture 4.6 gets its speed.
 
@@ -289,7 +345,7 @@ plt.tight_layout(); plt.savefig("../figures/fig_4_2_crt.png", dpi=130)
 
 17. Use `crt` to solve the system $x \equiv 2 \pmod 3$, $x \equiv 3 \pmod 5$, $x \equiv 2 \pmod 7$, $x \equiv 10 \pmod{11}$ and confirm by direct reduction.
 18. For all pairs $(a, b)$ with $0 \le a < 12$ and $0 \le b < 18$, count the pairs for which $x \equiv a \pmod{12}$, $x \equiv b \pmod{18}$ is solvable. Compare with the formula (the number of pairs with $a \equiv b \pmod 6$).
-19. In `job_pairs.csv`, find the pair with the longest wait until the first collision and report its periods, offsets, and the day. Verify it by brute force.
+19. Using `periodical_cicada_broods.xlsx`, find the pair of extant broods whose next joint emergence after 2026 is the latest. Report the broods, their cycles and last emergence years, and the year. Verify it by a year-by-year search.
 20. Among pairs whose periods are not coprime and that do not collide, how many would collide if job B's offset were increased by 1? (Use `crt2`.)
 
 ### Visualization Practice
@@ -341,7 +397,15 @@ plt.tight_layout(); plt.savefig("../figures/fig_4_2_crt.png", dpi=130)
 
 **18.** For each $(a, b)$ call `crt2(a, 12, b, 18)` and count the non-`None` results; the formula count is $12\cdot 18/6 = 36$.
 
-**19.** Sort `jobs` by `first_day` and take the largest.
+**19.** Sort the pairs by `next_joint` and take the last. Our run gives:
+
+<!-- output: ex19 -->
+```text
+   a   b  pa  pb   ya   yb  next_joint
+XIII XIX  17  13 2024 2024        2245
+```
+
+The pair that has just met (in 2024) has to wait a full 221 years.
 
 **20.** Filter `g > 1` and `~collide`, call `crt2(r.offset_a, r.period_a, (r.offset_b + 1) % r.period_b, r.period_b)`, and count the non-`None` results.
 
@@ -354,7 +418,7 @@ plt.tight_layout(); plt.savefig("../figures/fig_4_2_crt.png", dpi=130)
 
 ## 4.2.10 Summary
 
-The CRT says that congruences to pairwise coprime moduli can be solved simultaneously, with a solution unique modulo the product $M$; the solution is built from $M_i = M/m_i$ and the inverses $y_i$ of $M_i$ modulo $m_i$. For non-coprime moduli, the system is solvable exactly when the congruences agree modulo the gcd, and the solution is unique modulo the lcm. The correspondence $x \bmod mn \leftrightarrow (x \bmod m, x \bmod n)$ lets us count solutions of congruences modulo composite numbers by multiplying the counts for the pieces, and it re-proves that $\varphi$ is multiplicative. In the simulated scheduling data, all 252 pairs with coprime periods collide, while only 50 of the 148 pairs with a common factor do.
+The CRT says that congruences to pairwise coprime moduli can be solved simultaneously, with a solution unique modulo the product $M$; the solution is built from $M_i = M/m_i$ and the inverses $y_i$ of $M_i$ modulo $m_i$. For non-coprime moduli, the system is solvable exactly when the congruences agree modulo the gcd, and the solution is unique modulo the lcm. The correspondence $x \bmod mn \leftrightarrow (x \bmod m, x \bmod n)$ lets us count solutions of congruences modulo composite numbers by multiplying the counts for the pieces, and it re-proves that $\varphi$ is multiplicative. On real data, every 13-year cicada brood meets every 17-year brood once in 221 years (Broods XIII and XIX met in 1803 and 2024 and will meet again in 2245), while broods with the same cycle never meet.
 
 ```{admonition} Say it out loud
 :class: note

@@ -31,7 +31,7 @@ Lecture 2.1 showed that every integer greater than 1 *can* be factored into prim
 - compute $\gcd$, $\operatorname{lcm}$, and the number of divisors $\tau(n)$ from factorizations, and check with $\gcd(a,b)\operatorname{lcm}(a,b) = ab$;
 - prove or disprove statements about divisibility using exponent vectors;
 - explain how the failure of unique factorization in $\mathbb{Z}[\sqrt{-5}]$ is shown by a counterexample;
-- compute $\tau(n)$ for a column of row counts in Python and use it to decide how many ways a dataset can be split into equal parts.
+- compute $\tau(n)$ for a column of real counts in Python, use it to decide how many ways a set of items can be split into equal parts, and read divisibility patterns in data through prime factorization.
 ```
 
 ## 2.2.1 Uniqueness: the proof
@@ -234,29 +234,70 @@ Both products equal $(6, 0)$, the norms are 4, 9, 6, 6, and the search finds no 
 
 ## 2.2.8 Data science connection
 
-Load the simulated file `row_counts.csv`: 300 datasets with `dataset_id` and `n_rows` (between 1,000 and 10,000). A data scientist often wants to split a dataset into $k$ equal parts (folds, shards, batches), and that is possible exactly when $k \mid n_{\text{rows}}$. By Theorem 2.2.4, the number of ways to split into equal parts (including one part and $n$ parts) is $\tau(n_{\text{rows}})$.
+A data scientist often wants to split $n$ items into $k$ equal parts (folds, shards, batches), and that is possible exactly when $k \mid n$. By Theorem 2.2.4, the number of ways to split into equal parts (including one part and $n$ parts) is $\tau(n)$. Printers face the same question. A book is printed on large sheets that are folded into *signatures*, usually of 8, 16 or 32 pages, so a printed book's page count is most economical when it is a multiple of the signature size (see ["Even working"](https://en.wikipedia.org/wiki/Even_working) for the publishing practice).
+
+The data for this section is **real**: the page counts of 2,772 mathematics books in the Open Library catalog (file `openlibrary_math_page_counts.xlsx`, sheet `books`; the sheet `source` gives the query, the licence and the access date). Each count is the median over the book's catalogued editions. Library catalogs contain typing errors, so we keep only counts between 16 and 2000 pages.
 
 ```python
-rc = pd.read_csv("../data/row_counts.csv")
+books = pd.read_excel("../data/openlibrary_math_page_counts.xlsx", sheet_name="books")
+rc = books[(books["pages"] >= 16) & (books["pages"] <= 2000)].copy()   # drop impossible catalog values
+rc = rc.rename(columns={"pages": "n_rows"})
+print(len(books), "works with a page count;", len(rc), "between 16 and 2000 pages")
+print(rc[["title", "n_rows"]].head(3).to_string(index=False))
+```
+
+<!-- output: pages_load -->
+```text
+2772 works with a page count; 2760 between 16 and 2000 pages
+                                 title  n_rows
+    Introductory Mathematical Analysis     849
+Discrete Mathematics with Applications     918
+                  What is mathematics?     521
+```
+
+If page counts behaved like random integers, about $1/k$ of them would be divisible by $k$, as the county populations of Lecture 2.1 were. Let us check:
+
+```python
+ks = [2, 3, 4, 5, 6, 8, 10, 16, 32]
 rc["tau"] = rc["n_rows"].apply(tau)
-ks = [2, 3, 4, 5, 6, 8, 10]
 for k in ks:
     rc[f"div_{k}"] = rc["n_rows"] % k == 0
-print("shares divisible by k (%):", {k: round(float(100 * rc[f"div_{k}"].mean()), 1) for k in ks})
-print(rc.sort_values("tau", ascending=False).head(4)[["n_rows", "tau"]].to_string(index=False))
-print("datasets with a prime row count:", int((rc["tau"] == 2).sum()))
-print("datasets splittable into any of 2..10 equal folds:",
-      int(rc["n_rows"].apply(lambda n: all(n % k == 0 for k in range(2, 11))).sum()))
+print("observed % divisible by k:", {k: round(float(100 * rc[f"div_{k}"].mean()), 1) for k in ks})
+print("random-integer value 100/k:", {k: round(100 / k, 1) for k in ks})
+```
+
+<!-- output: pages_divisible -->
+```text
+observed % divisible by k: {2: 67.9, 3: 33.0, 4: 45.5, 5: 21.5, 6: 22.1, 8: 33.1, 10: 15.3, 16: 22.2, 32: 12.1}
+random-integer value 100/k: {2: 50.0, 3: 33.3, 4: 25.0, 5: 20.0, 6: 16.7, 8: 12.5, 10: 10.0, 16: 6.2, 32: 3.1}
+```
+
+**Reading the result with unique factorization.** For $k = 3$ and $k = 5$ the observed shares match $1/k$: printing has no reason to prefer the primes 3 or 5. For the powers of 2 the shares are far above $1/k$: more than one book in five has a page count divisible by 16, against $1/16 \approx 6\%$ for random integers, and the effect grows with the power of 2. The composite moduli 6 and 10 are raised too, and unique factorization explains why: $6 \mid n$ means $2 \mid n$ and $3 \mid n$, so the extra factor 2 lifts the share, while the factor 3 contributes its usual $1/3$. The *exponent of 2* in a page count carries information about how the book was made; the exponents of the other primes do not.
+
+```python
+print(rc.sort_values(["tau", "n_rows"], ascending=[False, True]).head(4)[["n_rows", "tau"]].to_string(index=False))
+print("books with a prime page count:", int((rc["tau"] == 2).sum()))
 print("median tau:", float(rc["tau"].median()), "| tau(2520) =", tau(2520))
 ```
 
-The shares divisible by $k = 2, 3, 4, 5, 6, 8, 10$ are 50.3%, 32.0%, 27.7%, 19.3%, 16.0%, 14.7%, and 9.3%, close to $1/k$ (50%, 33.3%, 25%, 20%, 16.7%, 12.5%, 10%), as we expect for row counts that behave like random integers. The datasets with the most equal splits are the ones with 5,040 rows ($\tau = 60$), 7,200 rows ($\tau = 54$), 2,520 rows ($\tau = 48$), and 8,208 rows ($\tau = 40$). In contrast, 29 of the 300 datasets have a prime number of rows, so the only equal splits are one big part or $n$ parts of size 1. Only two datasets (2,520 and 5,040 rows) can be split into $k$ equal folds for every $k$ from 2 to 10, because that requires the row count to be a multiple of $\operatorname{lcm}(1, \dots, 10) = 2520$; by Theorem 2.2.3 that lcm is $2^3\cdot 3^2\cdot 5\cdot 7$. The median number of equal splits is 8.
+<!-- output: pages_tau -->
+```text
+ n_rows  tau
+    840   32
+    840   32
+   1080   32
+    720   30
+books with a prime page count: 284
+median tau: 8.0 | tau(2520) = 48
+```
+
+The page counts with the most equal splits are highly composite numbers such as $840 = 2^3\cdot 3\cdot 5\cdot 7$ ($\tau = 32$). A prime page count has only the two trivial splits. By Theorem 2.2.3, a count that can be split into $k$ equal parts for *every* $k$ from 2 to 10 must be a multiple of $\operatorname{lcm}(1, \dots, 10) = 2^3\cdot 3^2\cdot 5\cdot 7 = 2520$, which is longer than any book in this filtered data.
 
 ![Figure 2.2](figures/fig_2_2_divisors.png)
 
-*Figure 2.2. Left: $\tau(n)$ for $n \le 2000$; the points on the lowest line are the primes ($\tau = 2$). Right: the share of simulated row counts divisible by $k$, compared with the value $1/k$ (dots).*
+*Figure 2.2. Left: $\tau(n)$ for $n \le 2000$; the points on the lowest line are the primes ($\tau = 2$). Right: the share of real book page counts divisible by $k$ (bars), compared with $1/k$ (dots); the powers of 2 stand out.*
 
-**Practical consequence.** When a dataset has $n$ rows and you want $k$ equal folds, you can check divisibility in one line. If $k \nmid n$, you must drop or duplicate rows, or use unequal folds; a prime $n$ has no equal split other than the trivial ones. Choosing $n = 2520$ or $5040$ when you control the sample size gives you many options for free.
+**Practical consequence.** When you have $n$ items and want $k$ equal folds, you can check divisibility in one line. If $k \nmid n$, you must drop or duplicate items, or use unequal folds. And when a column of integers shows divisibility shares far from $1/k$, the prime factorization of $k$ points to the process that produced the data.
 
 ## 2.2.9 Exercises
 
@@ -291,7 +332,7 @@ The shares divisible by $k = 2, 3, 4, 5, 6, 8, 10$ are 50.3%, 32.0%, 27.7%, 19.3
 ### Python Practice
 
 17. For all $n \le 10^4$, find those with $\tau(n) = 12$ and report the smallest. Compare with Exercise 7.
-18. Using `row_counts.csv`, find the datasets that can be split into 6 equal folds but not into 4. How many are there?
+18. Using `openlibrary_math_page_counts.xlsx` (filtered to 16 to 2000 pages), find the books whose page count is divisible by 6 but not by 4. How many are there, and how does that compare with what random integers would give?
 19. Write a function `divisors(n)` that generates all divisors from the exponent vector. Check it against brute force for $n \le 500$.
 
 ### Visualization Practice
@@ -341,7 +382,14 @@ The shares divisible by $k = 2, 3, 4, 5, 6, 8, 10$ are 50.3%, 32.0%, 27.7%, 19.3
 :class: dropdown
 **17.** Loop over $n$ and test `tau(n) == 12`. The smallest is 60; the next are 72, 84, 90, 96, 108.
 
-**18.** Use `(rc['n_rows'] % 6 == 0) & (rc['n_rows'] % 4 != 0)`. A multiple of 6 that is not a multiple of 4 is $2 \cdot$ (odd multiple of 3); roughly $1/6 - 1/12 = 1/12$ of the data; with 300 datasets you expect about 25, and this file has 20.
+**18.** Use `(rc['n_rows'] % 6 == 0) & (rc['n_rows'] % 4 != 0)`. A multiple of 6 that is not a multiple of 4 is $2 \cdot$ (odd multiple of 3), so for random integers we expect $1/6 - 1/12 = 1/12$ of the data, about 230 of 2,760. Our run gives:
+
+<!-- output: ex18 -->
+```text
+divisible by 6 but not by 4: 181 of 2760
+```
+
+The count is *below* the random-integer value, because so many page counts are multiples of 4 (signatures again).
 
 **19.** Use `itertools.product(*[range(e + 1) for e in exponents])` and `math.prod(p ** k ...)`.
 
@@ -354,7 +402,7 @@ The shares divisible by $k = 2, 3, 4, 5, 6, 8, 10$ are 50.3%, 32.0%, 27.7%, 19.3
 
 ## 2.2.10 Summary
 
-The **Fundamental Theorem of Arithmetic** says every integer greater than 1 factors into primes in exactly one way, apart from order. Existence was proved in Lecture 2.1; uniqueness (Theorem 2.2.1) follows by induction from Euclid's Lemma for primes. Unique factorization turns each positive integer into a list of exponents. A divisor of $n$ has exponents no larger than those of $n$; the gcd takes the minimum exponent and the lcm the maximum; the number of divisors is $\tau(n) = \prod(e_i + 1)$, which is odd exactly for squares. In the system $\mathbb{Z}[\sqrt{-5}]$, $6 = 2\cdot 3 = (1+\sqrt{-5})(1-\sqrt{-5})$ shows that uniqueness can fail when Euclid's Lemma fails. In Python, `factor_counts` and `tau` computed gcds, lcms, and divisor counts from exponents, and on 300 simulated row counts they showed that 29 datasets can only be split trivially while only two can be split into $k$ equal folds for every $k$ from 2 to 10.
+The **Fundamental Theorem of Arithmetic** says every integer greater than 1 factors into primes in exactly one way, apart from order. Existence was proved in Lecture 2.1; uniqueness (Theorem 2.2.1) follows by induction from Euclid's Lemma for primes. Unique factorization turns each positive integer into a list of exponents. A divisor of $n$ has exponents no larger than those of $n$; the gcd takes the minimum exponent and the lcm the maximum; the number of divisors is $\tau(n) = \prod(e_i + 1)$, which is odd exactly for squares. In the system $\mathbb{Z}[\sqrt{-5}]$, $6 = 2\cdot 3 = (1+\sqrt{-5})(1-\sqrt{-5})$ shows that uniqueness can fail when Euclid's Lemma fails. In Python, `factor_counts` and `tau` computed gcds, lcms, and divisor counts from exponents, and on 2,760 real book page counts they showed that divisibility by 3 or 5 follows the random-integer rate $1/k$ while divisibility by powers of 2 is far more common, a trace of how books are printed.
 
 ```{admonition} Say it out loud
 :class: note

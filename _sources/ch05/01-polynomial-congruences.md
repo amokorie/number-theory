@@ -223,47 +223,76 @@ If the alphabet is small enough that the coefficients $s_i - t_i$ are not divisi
 
 $$\Pr[\text{collision}] \ \le\ \frac{\deg D}{p} \ \le\ \frac{L - 1}{p}.$$
 
-The simulated file `string_pairs.csv` has 200 pairs of distinct lowercase strings (columns `text_a`, `text_b`), each pair differing in 1 to 4 positions. With $p = 1009$ we can check the bound exactly by trying all 1,009 bases.
+**Real typing errors.** Wikipedia's editors keep a machine-readable list of common English misspellings, each paired with its correction. The file `wikipedia_misspellings_equal_length.xlsx` (sheet `pairs`, columns `misspelling`, `correct`) keeps the 1,487 pairs where both words have the same length, such as `teh`/`the` and `recieve`/`receive`; the sheet `source` gives the page revision, the licence (CC BY-SA 4.0) and the access date. A spell-checker or a deduplication job that hashes words must not let a misspelling and its correction collide too often. With $p = 1009$ we can check the bound exactly by trying all 1,009 bases. Evaluating $D(b)$ for every base at once (Horner's rule on a NumPy array) is the same as comparing $H_b$ of the two words.
 
 ```python
-pairs = pd.read_csv("../data/string_pairs.csv")
+pairs = pd.read_excel("../data/wikipedia_misspellings_equal_length.xlsx", sheet_name="pairs")
 P = 1009
+bases = np.arange(P)
+
 def poly_hash(s, b, p=P):
     return sum((ord(c) - 96) * pow(b, i, p) for i, c in enumerate(s)) % p
 
+def colliding_bases(s, t, p=P):
+    """All bases b in 0..p-1 with H_b(s) = H_b(t), found as the roots of D(x) = sum (s_i - t_i) x^i mod p."""
+    d = [ord(x) - ord(y) for x, y in zip(s, t)]
+    v = np.zeros(p, dtype=np.int64)
+    for c in reversed(d):
+        v = (v * bases + c) % p
+    return np.flatnonzero(v == 0), max(i for i, c in enumerate(d) if c != 0)
+
 records = []
 for r in pairs.itertuples():
-    diff = [ord(x) - ord(y) for x, y in zip(r.text_a, r.text_b)]
-    deg = max(i for i, c in enumerate(diff) if c != 0)
-    bad = [b for b in range(P) if poly_hash(r.text_a, b) == poly_hash(r.text_b, b)]
-    records.append((len(r.text_a), deg, len(bad)))
-res = pd.DataFrame(records, columns=["length", "degree", "colliding_bases"])
+    bad, deg = colliding_bases(r.misspelling, r.correct)
+    records.append((r.misspelling, r.correct, len(r.correct), deg, len(bad), 0 in bad, 1 in bad,
+                    sorted(r.misspelling) == sorted(r.correct)))
+res = pd.DataFrame(records, columns=["misspelling", "correct", "length", "degree", "colliding_bases",
+                                     "b0_bad", "b1_bad", "same_letters"])
 res["share"] = res.colliding_bases / P
 res["bound"] = res.degree / P
 print("pairs:", len(res), "| every pair has colliding bases <= degree of D:", bool((res.colliding_bases <= res.degree).all()))
-print("first pair ('bab', 'aaa'): degree", res.degree[0], "colliding bases", res.colliding_bases[0], "->",
-      [b for b in range(P) if poly_hash('bab', b) == poly_hash('aaa', b)])
+print("'teh' vs 'the': degree", res.degree[res.misspelling == "teh"].item(), "| colliding bases",
+      [b for b in range(P) if poly_hash("teh", b) == poly_hash("the", b)])
 print("mean colliding bases:", round(float(res.colliding_bases.mean()), 3), "| max:", int(res.colliding_bases.max()),
       "| pairs with no colliding base:", int((res.colliding_bases == 0).sum()))
 print("mean collision share:", round(100 * float(res.share.mean()), 3), "% | mean Lagrange bound:", round(100 * float(res.bound.mean()), 3), "%")
 print("pairs where the bound is attained:", int((res.colliding_bases == res.degree).sum()))
+print("base 0 collides:", int(res.b0_bad.sum()), "pairs | base 1 collides:", int(res.b1_bad.sum()),
+      "pairs | pairs using the same letters (swaps):", int(res.same_letters.sum()))
+print("worst pairs:")
+print(res.sort_values("colliding_bases", ascending=False).head(3)[["misspelling", "correct", "degree", "colliding_bases"]].to_string(index=False))
 
 fig, ax = plt.subplots(1, 2, figsize=(10, 3.8))
 jit = np.random.default_rng(0).uniform(-0.15, 0.15, len(res))
-ax[0].scatter(res.degree + jit, res.colliding_bases, s=12, color="#4C72B0")
+ax[0].scatter(res.degree + jit, res.colliding_bases + jit[::-1], s=8, alpha=0.4, color="#4C72B0")
 ax[0].plot([0, res.degree.max()], [0, res.degree.max()], "k--", lw=1, label="Lagrange bound")
 ax[0].set_xlabel("degree of the difference polynomial D"); ax[0].set_ylabel("bases b with a collision (out of 1009)")
 ax[0].set_title("No pair exceeds the bound"); ax[0].legend()
 ax[1].bar(*np.unique(res.colliding_bases, return_counts=True), color="#C44E52")
-ax[1].set_xlabel("number of colliding bases"); ax[1].set_ylabel("number of string pairs"); ax[1].set_title("Most pairs collide for very few bases")
+ax[1].set_xlabel("number of colliding bases"); ax[1].set_ylabel("number of word pairs"); ax[1].set_title("Most pairs collide for one or two bases")
 plt.tight_layout(); plt.savefig("../figures/fig_5_1_hash.png", dpi=130)
+```
+
+<!-- output: hash -->
+```text
+pairs: 1487 | every pair has colliding bases <= degree of D: True
+'teh' vs 'the': degree 2 | colliding bases [0, 1]
+mean colliding bases: 1.518 | max: 7 | pairs with no colliding base: 18
+mean collision share: 0.15 % | mean Lagrange bound: 0.43 %
+pairs where the bound is attained: 236
+base 0 collides: 1441 pairs | base 1 collides: 569 pairs | pairs using the same letters (swaps): 567
+worst pairs:
+   misspelling        correct  degree  colliding_bases
+corrispondants correspondents      10                7
+ corrispondant  correspondent      10                7
+  beaurocratic   bureaucratic       5                5
 ```
 
 ![Figure 5.1](figures/fig_5_1_hash.png)
 
-*Figure 5.1. Left: for each pair, the number of bases (out of 1,009) that cause a collision, against the degree of the difference polynomial. Every point lies on or below the dashed line $y = x$, as Lagrange's theorem requires. Right: how many bases cause collisions; most pairs have none or one.*
+*Figure 5.1. Left: for each of the 1,487 misspelling/correction pairs, the number of bases (out of 1,009) that cause a collision, against the degree of the difference polynomial (points are jittered slightly so overlapping pairs show). Every point lies on or below the dashed line $y = x$, as Lagrange's theorem requires. Right: how many bases cause collisions.*
 
-**Reading the result.** The theorem guarantees that for any two *distinct* strings, a randomly chosen base collides with probability at most $(L-1)/p$, however the strings were chosen, and the simulation agrees: every one of the 200 pairs respects the bound. The average pair collides for only about 1.7 of the 1,009 bases (about 0.16%), far below the worst-case bound averaged over the pairs (about 1.4%), because most difference polynomials have few roots. The tightest case is the first pair: $D(x) = x^2 + 1$ has exactly 2 roots. The guarantee relies on choosing $b$ at random *after* the strings are fixed; a fixed, publicly known base can be attacked by building colliding strings. (These counts come from simulated data.)
+**Reading the result.** The theorem guarantees that for any two *distinct* words, a randomly chosen base collides with probability at most $(L-1)/p$, however the words were chosen, and the real data agree: every one of the 1,487 pairs respects the bound. The average pair collides for about 1.5 of the 1,009 bases (about 0.15%), well below the bound averaged over the pairs (about 0.43%). The data also show *which* bases are dangerous. Most real misspellings keep the first letter, so $s_0 - t_0 = 0$, $D(0) = 0$, and the base $b = 0$ (which hashes only the first letter) collides for 1,441 pairs. Swapped letters (`teh`, `recieve`) leave the same letters in a different order, so the coefficients of $D$ sum to zero, $D(1) = 0$, and the base $b = 1$ (which just adds the letter codes) collides for every such pair. That is why practical hash functions draw $b$ at random from $2, \dots, p - 1$. The guarantee relies on choosing $b$ at random *after* the words are fixed; a fixed, publicly known base can be attacked by building colliding strings.
 
 **Looking ahead.** Lecture 5.2 solves $f(x) \equiv 0 \pmod{p^k}$ by lifting a root modulo $p$ to roots modulo $p^2, p^3, \dots$ (Hensel's lemma), completing the recipe for composite moduli.
 
@@ -302,7 +331,7 @@ plt.tight_layout(); plt.savefig("../figures/fig_5_1_hash.png", dpi=130)
 17. Write `count_roots(coeffs, m)` and verify the multiplicativity of the root count for $m = m_1m_2$ ($\gcd(m_1, m_2) = 1$) on 500 random polynomials.
 18. For each prime $p < 50$, find the number of roots of $x^2 + 1$ and $x^2 - 2$. Record those primes with 2 roots and with 0 roots. What pattern do you see for $x^2 + 1$?
 19. For 100 random monic cubic polynomials over $\mathbb{Z}_{13}$, record the distribution of the number of roots (0, 1, 2, 3). Which values occur?
-20. In `string_pairs.csv`, find the pair with the largest number of colliding bases, report its strings, the degree of $D$, and compute the probability bound for a prime $p = 100003$ instead of $1009$.
+20. In `wikipedia_misspellings_equal_length.xlsx`, find the pair with the largest number of colliding bases, report its words, the degree of $D$ and the colliding bases, and compute the probability bound for a prime $p = 100003$ instead of $1009$. How many pairs still collide when $b$ is restricted to $2, \dots, p - 1$?
 
 ### Visualization Practice
 
@@ -366,7 +395,7 @@ plt.tight_layout(); plt.savefig("../figures/fig_5_1_hash.png", dpi=130)
 
 ## 5.1.10 Summary
 
-A root of $f(x) \equiv 0 \pmod m$ is a residue class with $m \mid f(r)$. **Lagrange's theorem**: modulo a prime $p$, a polynomial of degree $n$ (with $p \nmid a_n$) has at most $n$ roots, proved by induction from the factorization $f(x) \equiv (x - r_0)g(x)$ and Euclid's Lemma. Corollary: $x^{p-1} - 1 \equiv \prod_{a=1}^{p-1}(x - a)$ and therefore Wilson's theorem. Modulo a composite the bound fails, but the CRT reduces a congruence modulo $m_1\cdots m_k$ to congruences modulo the $m_i$, multiplying the root counts. In polynomial string hashing, Lagrange's theorem bounds the probability that two distinct strings collide under a random base by $(L-1)/p$; in the simulated data every one of the 200 pairs obeyed the bound.
+A root of $f(x) \equiv 0 \pmod m$ is a residue class with $m \mid f(r)$. **Lagrange's theorem**: modulo a prime $p$, a polynomial of degree $n$ (with $p \nmid a_n$) has at most $n$ roots, proved by induction from the factorization $f(x) \equiv (x - r_0)g(x)$ and Euclid's Lemma. Corollary: $x^{p-1} - 1 \equiv \prod_{a=1}^{p-1}(x - a)$ and therefore Wilson's theorem. Modulo a composite the bound fails, but the CRT reduces a congruence modulo $m_1\cdots m_k$ to congruences modulo the $m_i$, multiplying the root counts. In polynomial string hashing, Lagrange's theorem bounds the probability that two distinct strings collide under a random base by $(L-1)/p$; for 1,487 real misspelling/correction pairs from Wikipedia every pair obeyed the bound, and the data showed why the bases 0 and 1 must be avoided.
 
 ```{admonition} Say it out loud
 :class: note

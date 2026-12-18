@@ -1,6 +1,6 @@
 # 3.2 Multiplicative Functions
 
-The formulas for $\tau(n)$ and $\sigma(n)$ in Unit 2 and Lecture 3.1 both have the same shape: a product over the prime powers of $n$. That is not an accident. Both functions have a property called *multiplicativity*, which says that a function can be computed on pieces that share no prime factor and then multiplied together. This lecture defines the property, proves that it is preserved when we sum a function over divisors, and shows how to use it both to compute and to test code.
+The formulas for $\tau(n)$ and $\sigma(n)$ in Module 2 and Lecture 3.1 both have the same shape: a product over the prime powers of $n$. That is not an accident. Both functions have a property called *multiplicativity*, which says that a function can be computed on pieces that share no prime factor and then multiplied together. This lecture defines the property, proves that it is preserved when we sum a function over divisors, and shows how to use it both to compute and to test code.
 
 **Contents**
 

@@ -239,7 +239,7 @@ All the identities check out: Legendre reciprocity for all 1,980 ordered pairs o
 
 **Beyond Fermat: the Solovay–Strassen test.** In Lecture 4.5 we tested whether a candidate $n$ is prime by Fermat's test ($a^{n-1} \equiv 1$) and the stronger Miller–Rabin test. The Jacobi symbol gives a third test. For an odd prime $n$, Euler's criterion says $a^{(n-1)/2} \equiv \left(\tfrac{a}{n}\right) \pmod n$. For composite $n$ this usually fails. An odd composite $n$ with $a^{(n-1)/2} \equiv \left(\tfrac{a}{n}\right) \pmod n$ (and $\gcd(a, n) = 1$) is an **Euler pseudoprime to base $a$**, and $a$ is called an **Euler liar**. The Solovay–Strassen test with $k$ random bases accepts a composite with probability at most $2^{-k}$, because (a known theorem, not proved here; see Rosen's section on Euler pseudoprimes) for every odd composite $n$ at most half of the bases $a$ are Euler liars. This is a **guaranteed** error bound for every composite, unlike the Fermat test, for which Carmichael numbers fool all coprime bases.
 
-We compare three tests on all odd composites below $10^3$, $10^4$, $10^5$ with the single base $a = 2$, and also test the guarantee of "at most half liars" on every odd composite below 3,000, and run the tests on the 500 candidates from Lecture 4.5 (file `candidates.csv` from the Unit 4 data folder, simulated data containing 202 primes and 21 Carmichael composites).
+We compare three tests on all odd composites below $10^3$, $10^4$, $10^5$ with the single base $a = 2$, and also test the guarantee of "at most half liars" on every odd composite below 3,000, and then run the tests on two **real** sets of numbers from earlier modules: the 1,342 prime odd timestamps of the 2025 earthquakes (Lecture 4.3, file `ch01/data/usgs_earthquakes_2025.xlsx`), which every correct test must accept, and the 750 Fermat pseudoprimes to base 2 below $10^7$ listed by the OEIS (sequence A001567, file `ch04/data/oeis_A001567_pseudoprimes_base2.xlsx`), the composites that already fool the Fermat test.
 
 ```python
 def fermat_ok(n, a): return pow(a, n - 1, n) == 1
@@ -278,17 +278,18 @@ for n in range(9, 3000, 2):
 ls = pd.DataFrame(liar_share, columns=["n", "share"])
 print("odd composites n < 3000:", len(ls), "| maximum share of Euler liars:", round(float(ls.share.max()), 3), "| at n =", int(ls.n[ls.share.idxmax()]), "| never above 1/2:", bool((ls.share <= 0.5).all()))
 
-cand = pd.read_csv("../../ch04/data/candidates.csv")
-primes_c = [n for n in cand.n if is_prime(n)]
-comp_c = [n for n in cand.n if not is_prime(n)]
-print("candidates:", len(cand), "| primes:", len(primes_c), "| composites:", len(comp_c))
-print("composites passing Fermat base 2:", sum(fermat_ok(n, 2) for n in comp_c),
+eq = pd.read_excel("../../ch01/data/usgs_earthquakes_2025.xlsx", sheet_name="events")
+primes_c = [n for n in sorted(set(int(t) for t in eq.unix_seconds if t % 2 == 1)) if is_prime(n)]
+psp = pd.read_excel("../../ch04/data/oeis_A001567_pseudoprimes_base2.xlsx", sheet_name="pseudoprimes")
+comp_c = [int(n) for n in psp.n]
+print("prime timestamps:", len(primes_c), "| OEIS base-2 pseudoprimes:", len(comp_c), "| any of them prime?", any(is_prime(n) for n in comp_c))
+print("pseudoprimes passing Fermat base 2:", sum(fermat_ok(n, 2) for n in comp_c),
       "| Euler base 2:", sum(euler_ok(n, 2) for n in comp_c),
       "| strong base 2:", sum(strong_ok(n, 2) for n in comp_c))
-print("primes failing Euler base 2 (should be 0):", sum(not euler_ok(n, 2) for n in primes_c if n > 2))
+print("prime timestamps failing Euler base 2 (should be 0):", sum(not euler_ok(n, 2) for n in primes_c))
 rg = random.Random(5404)
 fooled = sum(all(euler_ok(n, rg.randrange(2, n - 1)) for _ in range(10)) for n in comp_c)
-print("composites accepted by 10 random Euler bases:", fooled)
+print("pseudoprimes accepted by 10 random Euler bases:", fooled)
 
 fig, ax = plt.subplots(1, 2, figsize=(10, 3.8))
 x = np.arange(3); w = 0.26
@@ -303,11 +304,26 @@ ax[1].set_title("Euler liars never exceed half")
 plt.tight_layout(); plt.savefig("../figures/fig_5_4_euler.png", dpi=130)
 ```
 
+<!-- output: euler -->
+```text
+test    Euler  Fermat  strong (Miller-Rabin)
+bound                                       
+1000        1       3                      0
+10000      12      22                      5
+100000     36      78                     16
+strong pseudoprimes subset of Euler pseudoprimes subset of Fermat pseudoprimes (n < 10^5, base 2): True
+odd composites n < 3000: 1070 | maximum share of Euler liars: 0.375 | at n = 1729 | never above 1/2: True
+prime timestamps: 1342 | OEIS base-2 pseudoprimes: 750 | any of them prime? False
+pseudoprimes passing Fermat base 2: 750 | Euler base 2: 375 | strong base 2: 162
+prime timestamps failing Euler base 2 (should be 0): 0
+pseudoprimes accepted by 10 random Euler bases: 0
+```
+
 ![Figure 5.4](figures/fig_5_4_euler.png)
 
 *Figure 5.4. Left: number of odd composites that pass each base 2 test below $10^3$, $10^4$, $10^5$. Every strong pseudoprime is an Euler pseudoprime, and every Euler pseudoprime is a Fermat pseudoprime, in this range. Right: for every odd composite below 3,000, the share of bases that are Euler liars.*
 
-**Reading the result.** (Computed numbers; the candidate file is simulated.) The three tests are nested in this range, and the order of strictness matches the theory: Fermat accepts the most composites, Miller–Rabin the fewest. The guarantee "at most half of the bases lie" holds for all 1,070 odd composites below 3,000 that we checked; the largest share of liars is 0.375, at $n = 1729$ (a Carmichael number). On the candidate list, 21 of the 298 composites pass the Fermat test with base 2, 15 pass the Euler test with base 2, and none passes the strong test; no prime fails the Euler test, and no composite survives 10 random Euler bases. The practical conclusion, as an opinion based on these numbers: the Euler test is a clear improvement over Fermat, but the Miller–Rabin test is stronger still (its liar share is at most $1/4$ for composites, Lecture 4.5), which is why it is the one used in practice. The Jacobi symbol is nonetheless the right tool when we need a *fast quadratic residuosity* check without a modular exponentiation, and it appears in cryptographic protocols.
+**Reading the result.** The three tests are nested in this range, and the order of strictness matches the theory: Fermat accepts the most composites, Miller–Rabin the fewest. The guarantee "at most half of the bases lie" holds for all 1,070 odd composites below 3,000 that we checked; the largest share of liars is 0.375, at $n = 1729$ (a Carmichael number). On the real numbers, no prime timestamp fails the Euler test, as Euler's criterion guarantees. All 750 OEIS pseudoprimes fool the Fermat test with base 2 by definition, but only 375 of them (exactly half) also pass the Euler test with base 2, and 162 pass the strong test (the same 162 found in Lecture 4.5). None of the 750 survives 10 random Euler bases. The practical conclusion, as an opinion based on these numbers: the Euler test is a clear improvement over Fermat, but the Miller–Rabin test is stronger still (its liar share is at most $1/4$ for composites, Lecture 4.5), which is why it is the one used in practice. The Jacobi symbol is nonetheless the right tool when we need a *fast quadratic residuosity* check without a modular exponentiation, and it appears in cryptographic protocols.
 
 ## 5.4.9 Exercises
 

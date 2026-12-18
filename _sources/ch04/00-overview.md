@@ -1,8 +1,8 @@
-# Unit 4: Congruence Classes
+# Module 4: Congruence Classes
 
-Unit 3 studied what the prime factorization of $n$ tells us about $n$. Unit 4 studies what remainders tell us. Working modulo $n$ means keeping only the remainder after division by $n$, and this simple habit turns out to solve equations, reveal cycles, and, remarkably, protect secrets. We learn the arithmetic of congruences, solve linear congruences and systems of them, prove Fermat's and Euler's theorems, build primality tests from them, and finish with the RSA public-key cryptosystem.
+Module 3 studied what the prime factorization of $n$ tells us about $n$. Module 4 studies what remainders tell us. Working modulo $n$ means keeping only the remainder after division by $n$, and this simple habit turns out to solve equations, reveal cycles, and, remarkably, protect secrets. We learn the arithmetic of congruences, solve linear congruences and systems of them, prove Fermat's and Euler's theorems, build primality tests from them, and finish with the RSA public-key cryptosystem.
 
-## Lectures in this unit
+## Lectures in this module
 
 | Lecture | Topic | Data science thread |
 |---|---|---|
@@ -17,9 +17,9 @@ Unit 3 studied what the prime factorization of $n$ tells us about $n$. Unit 4 st
 
 **Understand → Do by Hand → Prove (with a two-column proof) → Implement in Python → Apply to Data → Practice → Say It Out Loud**
 
-In Unit 4 the central theorems are also written as **two-column proofs** (a numbered list of statements, each with its reason), so you can practise writing proofs in exactly the form you will use on assessments.
+In Module 4 the central theorems are also written as **two-column proofs** (a numbered list of statements, each with its reason), so you can practise writing proofs in exactly the form you will use on assessments.
 
-## What you will understand and be able to do by the end of Unit 4
+## What you will understand and be able to do by the end of Module 4
 
 **You will understand:**
 
@@ -57,9 +57,17 @@ import pandas as pd
 import matplotlib.pyplot as plt
 ```
 
-Datasets for this unit (all **simulated**): `lcg_configs.csv` (4.1), `job_pairs.csv` (4.2), `candidates.csv` (4.3 and 4.5), `mult_generators.csv` (4.4), and `customer_ids.csv` (4.6).
+The data for this module is **real** (Excel files in the `data` folder, plus two files from Module 1):
+
+| File | Source and licence | Used in |
+|---|---|---|
+| `lcg_parameters_in_use.xlsx` | Parameters of 22 random number generators used in real software, transcribed from Wikipedia's table (facts; Wikipedia text CC BY-SA 4.0) | 4.1, 4.4 |
+| `periodical_cicada_broods.xlsx` | Cycle lengths and emergence years of the periodical cicada broods, transcribed from Wikipedia (facts; CC BY-SA 4.0) | 4.2 |
+| `oeis_A001567_pseudoprimes_base2.xlsx` | OEIS sequence A001567, the base-2 Fermat pseudoprimes below $10^7$ (CC BY-SA 4.0) | 4.3, 4.5 |
+| `ch01/data/usgs_earthquakes_2025.xlsx` | U.S. Geological Survey earthquake catalog, 2025 (public domain) | 4.3, 4.5 |
+| `ch01/data/aic_artwork_images.xlsx` | Art Institute of Chicago API, artwork IDs (CC0) | 4.6 |
 
 ```{admonition} A note on security
 :class: tip
-The cryptography code in this unit is for learning only. Never use these toy implementations (small keys, no padding, deterministic encryption) to protect real data.
+The cryptography code in this module is for learning only. Never use these toy implementations (small keys, no padding, deterministic encryption) to protect real data.
 ```

@@ -220,22 +220,41 @@ The smallest composite passing both bases 2 and 3 is 1,373,653, and below two mi
 
 ## 4.5.7 Data science connection
 
-**Screening candidates.** The file `candidates.csv` from Lecture 4.3 has 500 candidate numbers of which 21 are Carmichael numbers. Compare the two tests.
+**Screening real numbers.** We rerun the two real sets from Lecture 4.3 through both tests: the odd 2025 earthquake timestamps (ordinary integers near $1.75\times 10^9$) and the OEIS table of base-2 Fermat pseudoprimes below $10^7$ (the hard cases).
 
 ```python
-cand = pd.read_csv("../data/candidates.csv")
-cand["prime"] = cand.n.apply(is_prime_trial)
-cand["fermat2"] = [pow(2, n - 1, n) == 1 for n in cand.n]
-cand["strong2"] = [strong_probable_prime(n, 2) for n in cand.n]
-cand["strong3"] = [strong_probable_prime(n, 3) for n in cand.n]
-comp = cand[~cand.prime]
-print("composites:", len(comp), "| pass Fermat base 2:", int(comp.fermat2.sum()),
-      "| pass strong base 2:", int(comp.strong2.sum()), "| pass strong base 3:", int(comp.strong3.sum()),
-      "| pass both strong bases:", int((comp.strong2 & comp.strong3).sum()))
-print("primes rejected by the strong test (base 2):", int((cand.prime & ~cand.strong2).sum()))
+eq = pd.read_excel("../../ch01/data/usgs_earthquakes_2025.xlsx", sheet_name="events")
+ts = pd.DataFrame({"n": sorted(set(int(t) for t in eq.unix_seconds if t % 2 == 1))})
+psp = pd.read_excel("../data/oeis_A001567_pseudoprimes_base2.xlsx", sheet_name="pseudoprimes")
+def screen(df):
+    df = df.copy()
+    df["prime"] = df.n.apply(is_prime_trial)
+    df["fermat2"] = [pow(2, n - 1, n) == 1 for n in df.n]
+    df["strong2"] = [strong_probable_prime(n, 2) for n in df.n]
+    df["strong3"] = [strong_probable_prime(n, 3) for n in df.n]
+    return df
+for name, df in [("odd 2025 timestamps", ts), ("OEIS base-2 pseudoprimes < 10^7", psp)]:
+    d = screen(df); comp = d[~d.prime]
+    print(f"{name}: {len(d)} numbers, {len(comp)} composite")
+    print("   composites passing  Fermat base 2:", int(comp.fermat2.sum()), "| strong base 2:", int(comp.strong2.sum()),
+          "| strong base 3:", int(comp.strong3.sum()), "| strong 2 and 3:", int((comp.strong2 & comp.strong3).sum()))
+    print("   primes rejected by the strong test (base 2):", int((d.prime & ~d.strong2).sum()))
+d = screen(psp)
+print("pass strong bases 2 and 3:", d[d.strong2 & d.strong3].n.tolist())
 ```
 
-The Fermat test with base 2 passes all 21 Carmichael composites; the strong test with base 2 passes none of the 298 composites in this file. Base 3 lets 5 of the composites through, and none passes both bases. No prime is rejected (Theorem 4.5.3). These counts come from simulated data.
+<!-- output: screen -->
+```text
+odd 2025 timestamps: 14715 numbers, 13373 composite
+   composites passing  Fermat base 2: 0 | strong base 2: 0 | strong base 3: 0 | strong 2 and 3: 0
+   primes rejected by the strong test (base 2): 0
+OEIS base-2 pseudoprimes < 10^7: 750 numbers, 750 composite
+   composites passing  Fermat base 2: 750 | strong base 2: 162 | strong base 3: 30 | strong 2 and 3: 7
+   primes rejected by the strong test (base 2): 0
+pass strong bases 2 and 3: [1373653, 1530787, 1987021, 2284453, 3116107, 5173601, 6787327]
+```
+
+On the ordinary numbers both tests are perfect. On the 750 numbers that fool the Fermat test, the strong test with base 2 rejects all but 162, base 3 rejects all but 30, and only seven composites below $10^7$ pass both strong tests. The first three are the numbers we found above by direct search, so the OEIS table and our code agree. No prime is ever rejected (Theorem 4.5.3). A few bases of the strong test already make errors extremely rare, which is why Miller–Rabin with random bases is the standard screening method.
 
 **Generating a random prime.** To make an RSA key we need random primes with hundreds of digits. The method: pick a random odd number with the top bit set, test it with Miller–Rabin using $k = 20$ random bases, and repeat until one passes. By the prime number theorem the density of primes near $x$ is about $1/\ln x$, so among odd numbers we expect to test about $\tfrac12\ln x$ candidates, where $\ln x \approx b\ln 2$ for a $b$-bit number. We check this heuristic by simulation.
 
@@ -386,7 +405,7 @@ plt.tight_layout(); plt.savefig("../figures/fig_4_5_primality.png", dpi=130)
 
 ## 4.5.9 Summary
 
-A primality test can prove compositeness but, for large numbers, can only give probabilistic evidence of primality. The Fermat test is fooled by pseudoprimes and Carmichael numbers; the **strong (Miller–Rabin) test** examines the chain $a^d, a^{2d}, \dots, a^{n-1}$ and uses the fact that a prime has only $\pm 1$ as square roots of 1. Every odd prime passes; a composite passes for at most a quarter of the bases (Monier and Rabin, stated without proof), so $k$ random bases give an error bound of $4^{-k}$. In the simulated candidates, the Fermat test let all 21 Carmichael numbers through, while the strong test with base 2 let none through. Random primes of hundreds of digits can be found after a few hundred candidates, which is what makes RSA key generation practical.
+A primality test can prove compositeness but, for large numbers, can only give probabilistic evidence of primality. The Fermat test is fooled by pseudoprimes and Carmichael numbers; the **strong (Miller–Rabin) test** examines the chain $a^d, a^{2d}, \dots, a^{n-1}$ and uses the fact that a prime has only $\pm 1$ as square roots of 1. Every odd prime passes; a composite passes for at most a quarter of the bases (Monier and Rabin, stated without proof), so $k$ random bases give an error bound of $4^{-k}$. On real data, the Fermat test let all 750 base-2 pseudoprimes below $10^7$ from the OEIS table through, the strong test with base 2 let 162 through, and only seven passed the strong test with both bases 2 and 3. Random primes of hundreds of digits can be found after a few hundred candidates, which is what makes RSA key generation practical.
 
 ```{admonition} Say it out loud
 :class: note

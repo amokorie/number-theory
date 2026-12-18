@@ -1,6 +1,6 @@
 # 3.1 The Sum of Divisors
 
-In Unit 2 we counted the divisors of $n$. Now we add them up. The sum of the divisors of $n$ is a number-theoretic function that is easy to compute from the prime factorization, and it leads to one of the oldest questions in mathematics: which numbers equal the sum of their proper divisors? This lecture defines the function, derives its formula, uses it to sort integers into three classes, and applies it to a list of simulated job batch sizes.
+In Module 2 we counted the divisors of $n$. Now we add them up. The sum of the divisors of $n$ is a number-theoretic function that is easy to compute from the prime factorization, and it leads to one of the oldest questions in mathematics: which numbers equal the sum of their proper divisors? This lecture defines the function, derives its formula, uses it to sort integers into three classes, and applies it to the real page counts of mathematics books.
 
 **Contents**
 
@@ -40,7 +40,7 @@ In Unit 2 we counted the divisors of $n$. Now we add them up. The sum of the div
 A **numerical function** (or arithmetic function) is a function $f$ whose domain is the positive integers and whose values are real or complex numbers.
 ```
 
-We have already met some: $\tau(n)$ = the number of positive divisors of $n$, and $\gcd(n, 12)$ as a function of $n$. In this unit we meet $\sigma$ (sum of divisors), $\varphi$ (Euler's totient), and $\mu$ (Möbius), and study how they behave on products.
+We have already met some: $\tau(n)$ = the number of positive divisors of $n$, and $\gcd(n, 12)$ as a function of $n$. In this module we meet $\sigma$ (sum of divisors), $\varphi$ (Euler's totient), and $\mu$ (Möbius), and study how they behave on products.
 
 ## 3.1.2 The sum of divisors
 
@@ -204,28 +204,59 @@ Among $2 \le n \le 10000$ there are 7,507 deficient numbers, 2,488 abundant numb
 
 ## 3.1.8 Data science connection
 
-Load the simulated file `batch_sizes.csv`: 400 jobs with `job_id` and `batch_size` (an integer from 2 to 3,000). A scheduler can cut a batch of size $n$ into equal pieces of any size that divides $n$. The abundancy index $\sigma(n)/n = \sum_{d\mid n} 1/d$ is large when $n$ has many small divisors, so we use it as a rough *flexibility score* for how easily a batch can be re-split. (This interpretation is a modeling choice for this lecture; it is not a standard scheduling metric.)
+An instructor who assigns a book in equal daily readings can use any reading length that divides the page count $n$. The abundancy index $\sigma(n)/n = \sum_{d\mid n} 1/d$ is large when $n$ has many small divisors, so we use it as a rough *flexibility score* for how many ways $n$ can be split evenly. (This interpretation is a modeling choice for this lecture, not a standard metric.)
+
+The data is **real**: the page counts of mathematics books from the Open Library catalog that we used in Lecture 2.2 (file `ch02/data/openlibrary_math_page_counts.xlsx`), filtered to 16 to 2000 pages.
 
 ```python
-b = pd.read_csv("../data/batch_sizes.csv")
-b["sigma"] = b["batch_size"].apply(sigma)
-b["index"] = b["sigma"] / b["batch_size"]
-b["class"] = b["batch_size"].apply(cls)
-print("batch classes:", b["class"].value_counts().to_dict())
-print(b.sort_values("index", ascending=False).head(4)[["batch_size", "sigma", "index"]].round(3).to_string(index=False))
-print("share abundant (%):", round(float((b["class"] == "abundant").mean() * 100), 1),
-      "| mean abundancy index:", round(float(b["index"].mean()), 3))
-is_prime = b["batch_size"].apply(tau) == 2
-print("prime batch sizes:", int(is_prime.sum()), "| median index among them:", round(float(b.loc[is_prime, "index"].median()), 3))
+books = pd.read_excel("../../ch02/data/openlibrary_math_page_counts.xlsx", sheet_name="books")
+b = books[(books["pages"] >= 16) & (books["pages"] <= 2000)].copy()
+b["sigma"] = b["pages"].apply(sigma)
+b["index"] = b["sigma"] / b["pages"]
+b["class"] = b["pages"].apply(cls)
+print(len(b), "books | classes:", b["class"].value_counts().to_dict())
+print("perfect page counts:", sorted(set(b.loc[b["class"] == "perfect", "pages"])))
+print(b.sort_values("index", ascending=False).drop_duplicates("pages").head(4)[["pages", "sigma", "index"]].round(3).to_string(index=False))
 ```
 
-Of the 400 batch sizes, 290 are deficient, 106 are abundant (26.5%), and 4 are perfect. The most flexible batch sizes are 2,520 ($\sigma = 9360$, index 3.714), 2,160 (index 3.444), 720 (index 3.358), and 1,080 (index 3.333); 2,520 is the number from Lecture 2.2 with 48 divisors. The mean index is 1.682. There are 50 prime batch sizes, whose median index is 1.001: a prime batch has no equal split other than the trivial ones, so its index is barely above 1.
+<!-- output: pages_classes -->
+```text
+2760 books | classes: {'deficient': 1659, 'abundant': 1091, 'perfect': 10}
+perfect page counts: [496]
+ pages  sigma  index
+   840   2880  3.429
+   720   2418  3.358
+  1080   3600  3.333
+   360   1170  3.250
+```
+
+Ten books have exactly 496 pages, a perfect number. The most flexible page counts are products of small primes such as $840 = 2^3\cdot 3\cdot 5\cdot 7$ and $720 = 2^4\cdot 3^2\cdot 5$, as the product formula predicts.
+
+**Are books more abundant than integers?** Compare with all integers in the same range:
+
+```python
+rng_cls = Counter(cls(n) for n in range(16, 2001))
+print("share abundant, books (%):", round(float((b["class"] == "abundant").mean() * 100), 1),
+      "| all integers 16..2000 (%):", round(100 * rng_cls["abundant"] / 1985, 1))
+odd = b["pages"] % 2 == 1
+print("share abundant among odd page counts (%):", round(float((b.loc[odd, "class"] == "abundant").mean() * 100), 1),
+      "| among even page counts (%):", round(float((b.loc[~odd, "class"] == "abundant").mean() * 100), 1))
+print("mean index, books:", round(float(b["index"].mean()), 3),
+      "| integers 16..2000:", round(float(np.mean([sigma(n) / n for n in range(16, 2001)])), 3))
+```
+
+<!-- output: pages_vs_integers -->
+```text
+share abundant, books (%): 39.5 | all integers 16..2000 (%): 24.8
+share abundant among odd page counts (%): 0.1 | among even page counts (%): 58.1
+mean index, books: 1.865 | integers 16..2000: 1.644
+```
 
 ![Figure 3.1](figures/fig_3_1_sigma.png)
 
-*Figure 3.1. Left: the abundancy index $\sigma(n)/n$ for $n \le 1000$; points above the dashed line at 2 are abundant. Right: the same index for the simulated batch sizes.*
+*Figure 3.1. Left: the abundancy index $\sigma(n)/n$ for $n \le 1000$; points above the dashed line at 2 are abundant. Right: the same index for real book page counts.*
 
-**Reading the result.** About a quarter of integers are abundant (we will see in Lecture 3.3 how this share behaves for larger ranges), and the numbers with the highest index are products of small primes, as the formula predicts. If you control batch sizes, choosing multiples of 12 or 60 gives you high flexibility for free (Theorem 3.1.6 (b): multiples of an abundant number are abundant).
+**Reading the result.** About a quarter of all integers in this range are abundant, but well over a third of the book page counts are. The reason is the one we found in Lecture 2.2: printed books favor multiples of 8, 16 and 32, and a large power of 2 pushes $\sigma(n)/n$ up, since $\sigma(2^k)/2^k = (2^{k+1}-1)/2^k$ is almost 2 already. Odd page counts are almost never abundant (the smallest odd abundant number is 945). By Theorem 3.1.6 (b), multiples of an abundant number are abundant, so any page count that is a multiple of 12 is abundant.
 
 **Looking ahead.** Lecture 3.2 proves that $\sigma$ and $\tau$ are *multiplicative*: $f(ab) = f(a)f(b)$ when $\gcd(a, b) = 1$. That one property explains why the product formula works.
 
@@ -261,7 +292,7 @@ Of the 400 batch sizes, 290 are deficient, 106 are abundant (26.5%), and 4 are p
 
 ### Python Practice
 
-17. Using `batch_sizes.csv`, list the batch sizes that are perfect, and the five largest deficient batch sizes. Are any of the top-index batches odd?
+17. Using the page counts (16 to 2000 pages) in `openlibrary_math_page_counts.xlsx`, list the page counts that are perfect, and the five largest deficient page counts. Are any of the ten highest-index page counts odd?
 18. Count how many integers up to $10^5$ are abundant, and compare with the share up to $10^4$.
 19. For $n \le 5000$, find all odd abundant numbers. What do you notice about their factorizations?
 
@@ -310,7 +341,16 @@ Of the 400 batch sizes, 290 are deficient, 106 are abundant (26.5%), and 4 are p
 
 ```{admonition} Hints for Python, Visualization, and Challenge problems
 :class: dropdown
-**17.** Filter `b[b["class"] == "perfect"]`; the perfect batch sizes are 6, 28, 28, and 496 (28 appears twice). The highest-index batches (2,520, 2,160, 720, 1,080) are all even.
+**17.** Filter `b[b["class"] == "perfect"]`. Our run gives:
+
+<!-- output: ex17 -->
+```text
+perfect page counts: [496, 496, 496, 496, 496, 496, 496, 496, 496, 496]
+five largest deficient page counts: [1324, 1437, 1592, 1714, 1883]
+odd page counts among the ten highest indices: []
+```
+
+The highest indices all belong to even page counts, because an odd number has no factor 2 to push $\sigma(n)/n$ up.
 
 **18.** Use a divisor-sum sieve or `sigma`. The share is about 24.9% up to $10^4$ and about 24.8% up to $10^5$.
 
@@ -325,7 +365,7 @@ Of the 400 batch sizes, 290 are deficient, 106 are abundant (26.5%), and 4 are p
 
 ## 3.1.10 Summary
 
-A **numerical function** assigns a number to every positive integer. The function $\sigma(n)$ is the sum of the divisors of $n$, and for $n = p_1^{e_1}\cdots p_r^{e_r}$ it equals $\prod (p_i^{e_i+1} - 1)/(p_i - 1)$, because expanding the product lists every divisor exactly once. The ratio $\sigma(n)/n$ equals $\sum_{d \mid n} 1/d$. An integer is **deficient**, **perfect**, or **abundant** according to whether $\sigma(n)$ is below, equal to, or above $2n$; prime powers are deficient, and every multiple (other than itself) of a perfect or abundant number is abundant. The formula fails for non-coprime products, so $\sigma(ab) = \sigma(a)\sigma(b)$ needs $\gcd(a, b) = 1$. In Python, `sigma` agreed with brute force up to 2,000 and found 4 perfect numbers (6, 28, 496, 8128) up to 10,000; among 400 simulated batch sizes, 26.5% were abundant, and the highest-index batch size was 2,520.
+A **numerical function** assigns a number to every positive integer. The function $\sigma(n)$ is the sum of the divisors of $n$, and for $n = p_1^{e_1}\cdots p_r^{e_r}$ it equals $\prod (p_i^{e_i+1} - 1)/(p_i - 1)$, because expanding the product lists every divisor exactly once. The ratio $\sigma(n)/n$ equals $\sum_{d \mid n} 1/d$. An integer is **deficient**, **perfect**, or **abundant** according to whether $\sigma(n)$ is below, equal to, or above $2n$; prime powers are deficient, and every multiple (other than itself) of a perfect or abundant number is abundant. The formula fails for non-coprime products, so $\sigma(ab) = \sigma(a)\sigma(b)$ needs $\gcd(a, b) = 1$. In Python, `sigma` agreed with brute force up to 2,000 and found 4 perfect numbers (6, 28, 496, 8128) up to 10,000; among 2,760 real book page counts, 39.5% were abundant (against 24.8% of all integers in the same range, because printers favor multiples of powers of 2), ten books had exactly 496 pages, and the highest-index page count was 840.
 
 ```{admonition} Say it out loud
 :class: note

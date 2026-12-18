@@ -5,11 +5,11 @@ These are the lecture notes (course e-text) for **MTSC 317 Number Theory**. Each
 ## How to use these notes
 
 - Work through each lecture in order: the motivating problem, definitions and theorems, hand computations, then the Python and data science sections.
-- Every Python block was run to produce the output shown. The code for each lecture is in that unit's `code/` folder on [GitHub](https://github.com/amokorie/number-theory), and the datasets are in `data/`.
+- Every Python block was run to produce the output shown. The code for each lecture is in that module's `code/` folder on [GitHub](https://github.com/amokorie/number-theory), and the datasets are in `data/`.
 - Datasets are simulated with a fixed seed unless a lecture says otherwise.
 - Textbook references: D. M. Burton, *Elementary Number Theory*, and K. H. Rosen, *Elementary Number Theory and Its Applications*. The notes are original and use these books as references.
 
-## Units
+## Modules
 
 1. Divisibility
 2. Prime Numbers

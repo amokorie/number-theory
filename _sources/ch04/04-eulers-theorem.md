@@ -194,40 +194,115 @@ Every one of the seven tests passes, so by Theorem 4.4.4 the multiplier 16807 ha
 
 ## 4.4.7 Data science connection
 
-A multiplicative generator $x \mapsto ax \bmod m$ is the simplest source of reproducible pseudo-random streams. The simulated file `mult_generators.csv` lists 400 settings (columns `modulus`, `multiplier`) where each multiplier is coprime to its modulus. For each we ask: what is the period (the order of the multiplier), and how close is it to the maximum $\varphi(m)$?
+A multiplicative generator $x \mapsto ax \bmod m$ is the simplest source of reproducible pseudo-random streams, and its period from a seed coprime to $m$ is exactly the order of $a$ modulo $m$. By Euler's theorem that order divides $\varphi(m)$, so $\varphi(m)$ is the best a multiplier can do. How close do real multipliers come?
+
+The data is **real**: the multipliers of the published generators from Lecture 4.1 (file `lcg_parameters_in_use.xlsx`). The moduli reach $2^{64}$, far too large for the brute-force `order` function, so we use the order test of Theorem 4.4.4 in reverse: start from $k = \varphi(m)$ and divide out each prime $q$ of $k$ as long as $a^{k/q} \equiv 1 \pmod m$. First we check the fast method against brute force:
 
 ```python
-gen = pd.read_csv("../data/mult_generators.csv")
-gen["order"] = [order(a, m) for m, a in zip(gen.modulus, gen.multiplier)]
-gen["phi"] = gen.modulus.apply(phi)
-gen["prime_mod"] = gen.modulus.apply(lambda m: all(m % d for d in range(2, int(m**0.5) + 1)))
-gen["maximal"] = gen.order == gen.phi
-gen["ratio"] = gen.order / gen.phi
+def factorize(n):
+    f, d = {}, 2
+    while d * d <= n:
+        while n % d == 0:
+            f[d] = f.get(d, 0) + 1; n //= d
+        d += 1
+    if n > 1: f[n] = f.get(n, 0) + 1
+    return f
 
-print("settings:", len(gen), "| order divides phi in all:", bool((gen.phi % gen.order == 0).all()))
-print("first three (modulus, multiplier, order, phi):", gen.head(3)[["modulus", "multiplier", "order", "phi"]].values.tolist())
-print("maximal-period settings (order = phi):", int(gen.maximal.sum()), "=", round(100 * gen.maximal.mean(), 1), "%")
-print("  prime moduli:", int(gen.prime_mod.sum()), "settings,", int(gen[gen.prime_mod].maximal.sum()), "maximal =",
-      round(100 * gen[gen.prime_mod].maximal.mean(), 1), "%")
-print("  composite moduli:", int((~gen.prime_mod).sum()), "settings,", int(gen[~gen.prime_mod].maximal.sum()), "maximal =",
-      round(100 * gen[~gen.prime_mod].maximal.mean(), 1), "%")
-print("moduli (composite) with a maximal setting:", sorted(set(gen[~gen.prime_mod & gen.maximal].modulus)))
-print("median order/phi:", float(gen.ratio.median()), "| smallest:", round(float(gen.ratio.min()), 4))
+def phi_f(n):
+    out = 1
+    for p, e in factorize(n).items():
+        out *= p ** (e - 1) * (p - 1)
+    return out
 
-fig, ax = plt.subplots(1, 2, figsize=(10, 3.8))
-ax[0].hist(gen.ratio, bins=np.linspace(0, 1, 21), color="#4C72B0", edgecolor="white")
-ax[0].set_xlabel("order of multiplier / phi(modulus)"); ax[0].set_ylabel("number of settings"); ax[0].set_title("How much of the maximum period is used?")
-share = [gen[gen.prime_mod].maximal.mean(), gen[~gen.prime_mod].maximal.mean()]
-ax[1].bar(["prime modulus", "composite modulus"], share, color=["#55A868", "#C44E52"])
-ax[1].set_ylabel("share with order = phi"); ax[1].set_title("Maximal-period settings")
-plt.tight_layout(); plt.savefig("../figures/fig_4_4_orders.png", dpi=130)
+def fast_order(a, m):
+    """Order of a mod m: start from phi(m) and remove prime factors while a^(k/q) = 1."""
+    k = phi_f(m)
+    for q in factorize(k):
+        while k % q == 0 and pow(a, k // q, m) == 1:
+            k //= q
+    return k
+
+small = [(a_, m_) for m_ in range(2, 200) for a_ in range(1, m_) if math.gcd(a_, m_) == 1]
+print("fast_order equals brute-force order on all", len(small), "pairs with m < 200:",
+      all(fast_order(a_, m_) == order(a_, m_) for a_, m_ in small))
 ```
+
+<!-- output: gen_check -->
+```text
+fast_order equals brute-force order on all 12151 pairs with m < 200: True
+```
+
+Now the published multipliers (one row per distinct pair $(m, a)$):
+
+```python
+gens = pd.read_excel("../data/lcg_parameters_in_use.xlsx", sheet_name="generators", dtype=str)
+for col in ["modulus", "multiplier", "increment"]:
+    gens[col] = gens[col].apply(int)
+gen = gens.drop_duplicates(["modulus", "multiplier"]).copy()
+gen["coprime"] = [math.gcd(a_, m_) == 1 for a_, m_ in zip(gen.multiplier, gen.modulus)]
+gen["phi"] = gen.modulus.apply(phi_f)
+gen["order"] = [fast_order(a_, m_) for a_, m_ in zip(gen.multiplier, gen.modulus)]
+gen["order_over_phi"] = gen.order / gen.phi
+print("distinct (modulus, multiplier) settings:", len(gen), "| all coprime:", bool(gen.coprime.all()),
+      "| order divides phi in all:", bool((gen.phi % gen.order == 0).all()))
+show = gen[["source", "modulus_formula", "multiplier", "order_over_phi"]].copy()
+show["source"] = show.source.str.slice(0, 32)
+print(show.sort_values("order_over_phi", ascending=False).to_string(index=False))
+```
+
+<!-- output: gen_orders -->
+```text
+distinct (modulus, multiplier) settings: 17 | all coprime: True | order divides phi in all: True
+                          source modulus_formula          multiplier  order_over_phi
+               ZX81, ZX Spectrum        2^16 + 1                  75        1.000000
+Apple CarbonLib, C++11 minstd_ra        2^31 - 1               16807        1.000000
+               C++11 minstd_rand        2^31 - 1               48271        1.000000
+             glibc (used by GCC)            2^31          1103515245        0.500000
+        Numerical Recipes ranqd1            2^32             1664525        0.500000
+  Borland Delphi, Virtual Pascal            2^32           134775813        0.500000
+    Microsoft Visual/Quick C/C++            2^31              214013        0.500000
+Microsoft Visual Basic (6 and ea            2^24          1140671485        0.500000
+                   Borland C/C++            2^31            22695477        0.500000
+Java java.util.Random, POSIX [ln            2^48         25214903917        0.500000
+    rsixfour.c (MMIX Supplement)            2^64 6364136223846793005        0.500000
+                          Newlib            2^63 6364136223846793005        0.500000
+       VMS MTH$RANDOM, old glibc            2^32               69069        0.500000
+         RANDU (formerly common)            2^31               65539        0.500000
+ RtlUniform (Windows Native API)        2^31 - 1          2147483629        0.333333
+                         random0       2^3 * 7^5                8121        0.041667
+            cc65 rand (original)            2^32            16843009        0.007812
+```
+
+**Reading the result.** The order divides $\varphi(m)$ in every case, as Euler's theorem requires. Only the three generators with a *prime* modulus ($2^{16} + 1 = 65537$ and $2^{31} - 1$) reach the full $\varphi(m)$, and those are exactly the multiplicative ($c = 0$) designs: the ZX81 and the two MINSTD generators. Every power-of-2 modulus stops at exactly half. That is not bad design; it is a theorem, which the data suggests and a quick computation supports:
+
+```python
+p2 = gen[[m_ & (m_ - 1) == 0 for m_ in gen.modulus]]
+print("power-of-2 moduli:", len(p2), "| largest order/phi among them:", float(p2.order_over_phi.max()))
+for k in range(3, 13):
+    m_ = 2 ** k
+    print(f"m = 2^{k:<2}: largest order of any odd a = {max(order(a_, m_) for a_ in range(1, m_, 2)):5d} | phi = {m_ // 2}")
+```
+
+<!-- output: pow2_rule -->
+```text
+power-of-2 moduli: 12 | largest order/phi among them: 0.5
+m = 2^3 : largest order of any odd a =     2 | phi = 4
+m = 2^4 : largest order of any odd a =     4 | phi = 8
+m = 2^5 : largest order of any odd a =     8 | phi = 16
+m = 2^6 : largest order of any odd a =    16 | phi = 32
+m = 2^7 : largest order of any odd a =    32 | phi = 64
+m = 2^8 : largest order of any odd a =    64 | phi = 128
+m = 2^9 : largest order of any odd a =   128 | phi = 256
+m = 2^10: largest order of any odd a =   256 | phi = 512
+m = 2^11: largest order of any odd a =   512 | phi = 1024
+m = 2^12: largest order of any odd a =  1024 | phi = 2048
+```
+
+For $m = 2^k$ with $k \ge 3$, no odd number has order $\varphi(2^k) = 2^{k-1}$; the best possible is $2^{k-2}$, and the designers of glibc, Java and RANDU all reached it. Lecture 6.5 proves exactly which moduli have an element of order $\varphi(m)$. (For the generators with $c \neq 0$, Lecture 4.1 showed that the increment lifts the period to the full $m$; the order of $a$ alone is not their period.) Two settings stand out at the bottom: `RtlUniform`'s multiplier has order $\varphi(m)/3$, which is the period asked about in Exercise 20 of Lecture 4.1, and two others reach only a small fraction of $\varphi(m)$ (Exercise 19).
 
 ![Figure 4.4](figures/fig_4_4_orders.png)
 
-*Figure 4.4. Left: the period of each simulated multiplicative generator as a fraction of its maximum $\varphi(m)$ (the ratio is always $1/k$ for some integer $k$, since the order divides $\varphi(m)$). Right: share of settings that reach the maximum, for prime and composite moduli.*
-
-**Reading the result.** The order divides $\varphi(m)$ in all 400 settings, as Lemma 4.3.4 and Euler's theorem require. Only 67 of the 400 settings (about 16.8%) achieve the maximum period: 53 of the 126 settings with a prime modulus (42.1%) but only 14 of the 274 settings with a composite modulus (5.1%). Every composite modulus that has a maximal setting here is a prime power or twice a prime power (25, 50, 81, 142, 194, 214, 242, 326, 343, 358, 454, 466). We state this as an observation from the data. Lecture 6.5 proves exactly which moduli have an element of order $\varphi(m)$. (These counts come from simulated data.)
+*Figure 4.4. Left: the order of each published multiplier as a fraction of $\varphi(m)$ (it is always $1/k$ for some integer $k$, since the order divides $\varphi(m)$). Right: for $m = 2^k$, the largest order of any odd number is $2^{k-2}$, half of $\varphi(2^k)$.*
 
 **Looking ahead.** Lecture 4.5 turns Fermat and Euler into primality tests, and Lecture 4.6 uses Euler's theorem to build RSA.
 
@@ -265,7 +340,7 @@ plt.tight_layout(); plt.savefig("../figures/fig_4_4_orders.png", dpi=130)
 
 17. Write `last_two_digits(a, e)` and verify it against `pow(a, e, 100)` for 50 random pairs with $\gcd(a, 10) = 1$ by also computing via $e \bmod 40$.
 18. For every prime $p < 100$ find the smallest primitive root, using the order test of Theorem 4.4.4, and compare with brute-force `order(a, p) == p - 1`.
-19. Using `mult_generators.csv`, list the five settings with the smallest ratio $\operatorname{ord}/\varphi$ and explain each (factor the modulus).
+19. Using `lcg_parameters_in_use.xlsx`, list the five published multipliers with the smallest ratio $\operatorname{ord}/\varphi$ and explain the two smallest. (Hint: write the cc65 multiplier in hexadecimal, and factor the random0 modulus $134456$.)
 20. For each odd $n \le 2000$ compute $\gcd(n - 1, \varphi(n))$ and count how many composites $n$ pass $2^{\gcd(n-1,\varphi(n))} \equiv 1 \pmod n$ (and are odd).
 
 ### Visualization Practice
@@ -317,7 +392,18 @@ plt.tight_layout(); plt.savefig("../figures/fig_4_4_orders.png", dpi=130)
 
 **18.** For each prime $p$, loop $a = 2, 3, \dots$ and apply the test `all(pow(a, (p-1)//q, p) != 1 for q in prime_factors(p-1))`. Compare with `order(a, p) == p - 1`.
 
-**19.** Sort by `ratio` ascending; look at the factorization of `modulus` and at the largest prime power. The smallest ratios arise for moduli with many small prime factors.
+**19.** Sort by `order_over_phi`. Our run gives:
+
+<!-- output: ex19 -->
+```text
+cc65 rand (original)           m = 2^32      a mod 8 = 1 | order/phi = 0.0078
+random0                        m = 2^3 * 7^5 a mod 8 = 1 | order/phi = 0.0417
+RtlUniform (Windows Native API m = 2^31 - 1  a mod 8 = 5 | order/phi = 0.3333
+Numerical Recipes ranqd1       m = 2^32      a mod 8 = 5 | order/phi = 0.5000
+Microsoft Visual/Quick C/C++   m = 2^31      a mod 8 = 5 | order/phi = 0.5000
+```
+
+The cc65 multiplier is $16843009 = \texttt{0x01010101} = 1 + 2^8 + 2^{16} + 2^{24}$, so $a \equiv 1 \pmod{2^8}$, and powers of a number that is $1$ modulo $2^8$ reach 1 modulo $2^{32}$ very quickly: the order is only $2^{24}$, which is $1/128$ of $\varphi(2^{32}) = 2^{31}$. For random0, $m = 2^3\cdot 7^5$ is not a prime power, and the order modulo $m$ is the lcm of the orders modulo $2^3$ and $7^5$ (by the CRT), which is far below $\varphi(m)$.
 
 **20.** Use `pow(2, math.gcd(n - 1, phi(n)), n) == 1` for odd composite $n$. This test is at least as strong as the base-2 Fermat test. For odd composites up to 2000, the same seven pass both tests (341, 561, 645, 1105, 1387, 1729, 1905), and none below 100 passes either. So for base 2 the gcd version gives no extra power in this range.
 
@@ -330,7 +416,7 @@ plt.tight_layout(); plt.savefig("../figures/fig_4_4_orders.png", dpi=130)
 
 ## 4.4.9 Summary
 
-The residues coprime to $n$ are closed under multiplication, and multiplying them all by a unit $a$ only rearranges them. Cancelling their product gives **Euler's theorem**, $a^{\varphi(n)} \equiv 1 \pmod n$ for $\gcd(a, n) = 1$, which lets us reduce exponents modulo $\varphi(n)$ and find inverses as $a^{\varphi(n)-1}$. The order of $a$ divides $\varphi(n)$; for a prime modulus $p$ it equals $p - 1$ exactly when $a^{(p-1)/q} \not\equiv 1$ for every prime $q \mid p - 1$ (the order test). This explains why the Park–Miller multiplier 16807 cycles through all $2^{31} - 2$ nonzero residues, while in the simulated data only 67 of 400 multiplicative generators reached the maximum period for their modulus.
+The residues coprime to $n$ are closed under multiplication, and multiplying them all by a unit $a$ only rearranges them. Cancelling their product gives **Euler's theorem**, $a^{\varphi(n)} \equiv 1 \pmod n$ for $\gcd(a, n) = 1$, which lets us reduce exponents modulo $\varphi(n)$ and find inverses as $a^{\varphi(n)-1}$. The order of $a$ divides $\varphi(n)$; for a prime modulus $p$ it equals $p - 1$ exactly when $a^{(p-1)/q} \not\equiv 1$ for every prime $q \mid p - 1$ (the order test). This explains why the Park–Miller multiplier 16807 cycles through all $2^{31} - 2$ nonzero residues, while among 17 real published multipliers only the three with a prime modulus reach $\varphi(m)$, and every power-of-2 modulus stops at exactly $\varphi(m)/2$, the best possible there.
 
 ```{admonition} Say it out loud
 :class: note

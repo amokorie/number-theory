@@ -1,6 +1,6 @@
 # 6.1 Rational and Irrational Numbers
 
-Units 1 to 5 worked with integers. Unit 6 moves to the real line. The first question is the oldest one in number theory: which real numbers are **fractions** of integers, and which are not? The Greeks proved that the diagonal of a unit square, $\sqrt 2$, is not a fraction, and the proof is a model of how a number theorist argues: assume the opposite, reduce to lowest terms, and find a contradiction in the arithmetic of divisibility. We then prove a general test (the Rational Root Theorem) that decides when a polynomial equation has a fraction as a solution. The data application is immediate and practical: **computers store numbers as fractions with a power of 2 in the denominator**, so a price such as $0.10$ is *not* stored exactly, and the arithmetic of rational numbers explains exactly which decimal numbers are safe.
+Modules 1 to 5 worked with integers. Module 6 moves to the real line. The first question is the oldest one in number theory: which real numbers are **fractions** of integers, and which are not? The Greeks proved that the diagonal of a unit square, $\sqrt 2$, is not a fraction, and the proof is a model of how a number theorist argues: assume the opposite, reduce to lowest terms, and find a contradiction in the arithmetic of divisibility. We then prove a general test (the Rational Root Theorem) that decides when a polynomial equation has a fraction as a solution. The data application is immediate and practical: **computers store numbers as fractions with a power of 2 in the denominator**, so a price such as $0.10$ is *not* stored exactly, and the arithmetic of rational numbers explains exactly which decimal numbers are safe.
 
 **Contents**
 
@@ -39,7 +39,7 @@ Units 1 to 5 worked with integers. Unit 6 moves to the real line. The first ques
 A real number $x$ is **rational** if $x = a/b$ for integers $a$ and $b \ne 0$. A real number that is not rational is **irrational**.
 ```
 
-**Lowest terms.** Every rational number has a representation $a/b$ with $b > 0$ and $\gcd(a, b) = 1$, and this representation is unique. (Existence: divide numerator and denominator by $\gcd(a, b)$. Uniqueness: if $a/b = c/d$ in lowest terms, then $ad = bc$, so $b \mid ad$ and $\gcd(b, a) = 1$ gives $b \mid d$ by Euclid's Lemma for gcd (Unit 2); symmetrically $d \mid b$, hence $b = d$ and $a = c$.)
+**Lowest terms.** Every rational number has a representation $a/b$ with $b > 0$ and $\gcd(a, b) = 1$, and this representation is unique. (Existence: divide numerator and denominator by $\gcd(a, b)$. Uniqueness: if $a/b = c/d$ in lowest terms, then $ad = bc$, so $b \mid ad$ and $\gcd(b, a) = 1$ gives $b \mid d$ by Euclid's Lemma for gcd (Module 2); symmetrically $d \mid b$, hence $b = d$ and $a = c$.)
 
 **Example 6.1.1.** $0.75 = 3/4$, $-2 = -2/1$, $0.\overline{3} = 1/3$ are rational. $\sqrt 2$, $\pi$, $e$ are irrational (we prove the first now; the others need analysis and are quoted).
 
@@ -226,15 +226,15 @@ The output confirms: `0.1` is stored with denominator $2^{55}$; `0.1 + 0.2 != 0.
 
 ## 6.1.8 Data science connection
 
-**Money in floating point.** A table has 5,000 simulated transaction prices, stored as integer cents (`prices.csv`, column `price_cents`). An analyst who converts to dollars with `cents / 100` and sums the floats is adding **fractions with denominator $2^k$** that only approximate the true prices. Rational arithmetic tells us exactly which prices are safe (those with cents in $\{0, 25, 50, 75\}$) and lets us measure the damage for the rest, using the exact total from integer cents.
+**Money in floating point.** The file `open_prices_us_store_prices.xlsx` (sheet `prices`) holds 1,491 **real** shelf and receipt prices from stores in the United States, contributed to the Open Prices project of Open Food Facts (licence ODbL; the sheet `source` gives the query and access date). We store each price as integer cents (column `price_cents`). An analyst who converts to dollars with `cents / 100` and sums the floats is adding **fractions with denominator $2^k$** that only approximate the true prices. Rational arithmetic tells us exactly which prices are safe (those with cents in $\{0, 25, 50, 75\}$) and lets us measure the damage for the rest, using the exact total from integer cents.
 
 ```python
-prices = pd.read_csv("../data/prices.csv")
+prices = pd.read_excel("../data/open_prices_us_store_prices.xlsx", sheet_name="prices")
 cents = prices.price_cents.to_numpy()
 exact_total = Fraction(int(cents.sum()), 100)
 float_total = sum(c / 100 for c in cents)             # naive left-to-right float sum
 fsum_total = math.fsum(c / 100 for c in cents)        # correctly rounded sum of the stored floats
-print("transactions:", len(cents), "| exact total (cents/100):", float(exact_total))
+print("prices:", len(cents), "| exact total (cents/100):", float(exact_total))
 print("naive float sum error:", float(Fraction(float_total) - exact_total))
 print("math.fsum error:      ", float(Fraction(fsum_total) - exact_total))
 safe = (cents % 25 == 0)
@@ -256,21 +256,31 @@ print("share of random price pairs where float(a)+float(b) == float(a+b):", roun
 fig, ax = plt.subplots(1, 2, figsize=(10, 3.8))
 ax[0].plot(np.arange(1, len(errs) + 1), errs, color="#C44E52", lw=0.8)
 ax[0].axhline(0, color="k", lw=0.8)
-ax[0].set_xlabel("number of transactions summed"); ax[0].set_ylabel("naive float sum minus exact total (dollars)")
+ax[0].set_xlabel("number of prices summed"); ax[0].set_ylabel("naive float sum minus exact total (dollars)")
 ax[0].set_title("Error of a running float sum")
 endings = pd.Series(cents % 100).value_counts().sort_index()
 colors = ["#4C72B0" if e in (0, 25, 50, 75) else "#999999" for e in endings.index]
-ax[1].bar(endings.index.astype(str), endings.values, color=colors)
-ax[1].set_xlabel("cents part of the price"); ax[1].set_ylabel("number of transactions")
+ax[1].bar(endings.index, endings.values, color=colors, width=0.9); ax[1].set_xticks(range(0, 100, 10))
+ax[1].set_xlabel("cents part of the price"); ax[1].set_ylabel("number of prices")
 ax[1].set_title("Blue: stored exactly; grey: stored approximately")
 plt.tight_layout(); plt.savefig("../figures/fig_6_1_float.png", dpi=130)
 ```
 
+<!-- output: money -->
+```text
+prices: 1491 | exact total (cents/100): 8845.24
+naive float sum error: -1.5301338862627746e-10
+math.fsum error:       -2.1827872842550277e-13
+prices exactly representable (cents multiple of 25): 112 (7.5%)
+max |stored price - true price|: 1.9895196601282807e-15
+share of random price pairs where float(a)+float(b) == float(a+b): 0.8084
+```
+
 ![Figure 6.1](figures/fig_6_1_float.png)
 
-*Figure 6.1. Left: the error of the running float sum compared with the exact total in cents. Right: the cents endings in the simulated data; only the blue ones are exactly representable in binary.*
+*Figure 6.1. Left: the error of the running float sum compared with the exact total in cents. Right: the cents endings of the real store prices; only the blue ones are exactly representable in binary.*
 
-**Reading the result.** (Simulated data.) Only 1,818 of the 5,000 prices (36.4%) are stored exactly, yet the naive float sum of the 5,000 prices differs from the exact total of \$509,483.67 by only about $4.6\times 10^{-9}$ dollars, far below one cent, and `math.fsum` reduces the error to about $1.6\times 10^{-11}$. So for reporting totals the float sum is harmless here. The important point is different: for about 12% of random price pairs (the share of pairs where `float(a) + float(b) == float(a + b)` is 0.8796) the equality test fails, and a program that groups or compares dollar amounts by float equality can silently split or merge records. The safe practice (a recommendation, not a theorem): store money as integers (cents) or `Decimal`, and compare integers.
+**Reading the result.** Real store prices cluster on a few endings: 533 of the 1,491 prices (35.7%) end in 99 cents and 361 end in 49 cents, and only 112 (7.5%) have cents in $\{0, 25, 50, 75\}$, so 92.5% of the prices are stored only approximately as floats. Even so, the naive float sum of the 1,491 prices differs from the exact total of \$8,845.24 by only about $1.5\times 10^{-10}$ dollars, far below one cent, and `math.fsum` reduces the error to about $2.2\times 10^{-13}$. So for reporting totals the float sum is harmless here. The important point is different: for about 19% of random price pairs (the share of pairs where `float(a) + float(b) == float(a + b)` is 0.8084) the equality test fails, and a program that groups or compares dollar amounts by float equality can silently split or merge records. The safe practice (a recommendation, not a theorem): store money as integers (cents) or `Decimal`, and compare integers.
 
 **Looking ahead.** Lecture 6.2 shows how the Euclidean algorithm, applied to a fraction, produces its *continued fraction*, and how to go in the other direction: from a decimal value to the simplest fraction nearby.
 
@@ -308,7 +318,7 @@ plt.tight_layout(); plt.savefig("../figures/fig_6_1_float.png", dpi=130)
 
 17. Add $0.1$ ten times in a `for` loop and show the result is not $1.0$ in floats, but that ten copies of `Fraction(1, 10)` add to exactly 1. Compute the error of the stored value $0.1$ exactly with `Fraction(0.1) - Fraction(1, 10)`. (Python 3.12 and later use compensated summation in the built-in `sum`, so use a loop.)
 18. For $n = 1, \dots, 100$, test with `math.isqrt` which $\sqrt n$ are rational, and confirm that this agrees with Theorem 6.1.3.
-19. For the data in `prices.csv`, find the share of prices whose float value differs from the exact value, and verify that it equals one minus the share with cents in $\{0, 25, 50, 75\}$ (the lecture found 36.4% exact).
+19. For the store prices in `open_prices_us_store_prices.xlsx`, find the share of prices whose float value differs from the exact value, and verify that it equals one minus the share with cents in $\{0, 25, 50, 75\}$ (the lecture found 7.5% exact).
 20. Write a function `is_exact(x_str)` that decides whether a decimal string such as `"0.375"` is exactly representable in binary (use `Fraction` and the power-of-2 criterion).
 
 ### Visualization Practice

@@ -1,8 +1,8 @@
-# Unit 1: Divisibility
+# Module 1: Divisibility
 
-Almost every idea in number theory comes back to one question: *when does one integer divide another?* This unit builds that idea from the ground up, proves everything we use, and then shows where it shows up in data science: scheduling pipelines, splitting datasets, hashing records, and cleaning timestamps.
+Almost every idea in number theory comes back to one question: *when does one integer divide another?* This module builds that idea from the ground up, proves everything we use, and then shows where it shows up in data science: scheduling pipelines, splitting datasets, hashing records, and cleaning timestamps.
 
-## Lectures in this unit
+## Sections in this module
 
 | Lecture | Topic | Data science thread |
 |---|---|---|
@@ -18,13 +18,13 @@ Every lecture follows the same cycle:
 
 **Understand → Do by Hand → Prove (with a two-column proof) → Implement in Python → Apply to Data → Practice → Say It Out Loud**
 
-You will always do the mathematics by hand first. Python is used to check your work, to explore many cases quickly, and to apply the idea to a real-looking dataset at the end of the lecture.
+You will always do the mathematics by hand first. Python is used to check your work, to explore many cases quickly, and to apply the idea to a real dataset at the end of the lecture.
 
-## What you will understand and be able to do by the end of Unit 1
+## What you will understand and be able to do by the end of Module 1
 
 **You will understand:**
 
-- that divisibility is about the existence of an integer multiplier, and that every idea in this unit (gcd, lcm, remainders, congruences) is built from that one definition;
+- that divisibility is about the existence of an integer multiplier, and that every idea in this module (gcd, lcm, remainders, congruences) is built from that one definition;
 - that every integer leaves exactly one remainder when divided by a positive integer $b$, and that this is why remainders can be used to sort data into balanced groups and repeating cycles;
 - that Euclid's Algorithm works because common divisors do not change when we replace a pair of numbers by a smaller pair, and that this makes it fast;
 - that the gcd of two numbers can always be written as a combination of them, and what that says about which targets can be reached with two step sizes;
@@ -58,7 +58,16 @@ import pandas as pd
 import matplotlib.pyplot as plt
 ```
 
-The datasets for Unit 1 are small CSV files. Every dataset in this course is **simulated** so that everyone gets the same numbers. Each lecture tells you the file name to load.
+Datasets are Excel files (`.xlsx`) in the module's `data` folder. Wherever a suitable public dataset exists we use real data, and each section names its source, licence and access date. Module 1 uses four real datasets:
+
+| File | Source and licence | Used in |
+|---|---|---|
+| `aic_artwork_images.xlsx` | Art Institute of Chicago public API, image sizes of 300 public-domain artworks (CC0) | 1.1, 1.2, 1.5 |
+| `usgs_earthquakes_2025.xlsx` | U.S. Geological Survey earthquake catalog, all 29,336 events of magnitude 2.5+ in 2025 (public domain) | 1.2, 1.4 |
+| `usgs_brandywine_discharge_2025-10.xlsx` | U.S. Geological Survey stream gauge 01481500, Brandywine Creek at Wilmington, DE, 15-minute flows for October 2025 (public domain) | 1.3 |
+| `openlibrary_number_theory_isbns.xlsx` | Open Library catalog, 805 ISBN-13 codes of books on number theory (public domain) | 1.5 |
+
+Where a lecture adds made-up values to real data (for example, simulated typos or clock errors to test a method), the text says so and the code uses a fixed random seed.
 
 ```{admonition} A note on proof and evidence
 :class: tip
