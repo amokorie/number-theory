@@ -1,10 +1,31 @@
-import matplotlib
-matplotlib.use('Agg')
+"""Lecture 5.4 Quadratic reciprocity: every printed output in the e-text comes from this script.
+
+Run from the code folder:  python lecture_5_4.py
+Outputs are written to ../outputs/lecture_5_4/<key>.txt and injected into 04-quadratic-reciprocity.md.
+Data: ../../ch01/data/usgs_earthquakes_2025.xlsx (USGS, public domain) and ../../ch04/data/oeis_A001567_pseudoprimes_base2.xlsx (OEIS A001567, CC BY-SA 4.0).
+"""
+import io, os, contextlib
 import math
 import random
 import numpy as np
 import pandas as pd
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "..", "outputs", "lecture_5_4")
+os.makedirs(OUT, exist_ok=True)
+
+@contextlib.contextmanager
+def capture(key):
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        yield
+    text = buf.getvalue().rstrip("\n")
+    with open(os.path.join(OUT, key + ".txt"), "w") as f:
+        f.write(text + "\n")
+    print(f"[{key}]\n{text}\n")
 
 def is_prime(n):
     return n > 1 and all(n % q for q in range(2, int(n**0.5) + 1))
@@ -57,39 +78,41 @@ def strong_ok(n, a):
         if x == n - 1: return True
     return False
 
-rows = []
-nested = True
-for N in [10**3, 10**4, 10**5]:
-    comp = [n for n in range(3, N, 2) if not is_prime(n)]
-    F = {n for n in comp if fermat_ok(n, 2)}
-    E = {n for n in comp if euler_ok(n, 2)}
-    S = {n for n in comp if strong_ok(n, 2)}
-    nested &= (S <= E <= F)
-    rows += [(N, "Fermat", len(F)), (N, "Euler", len(E)), (N, "strong (Miller-Rabin)", len(S))]
-cnt = pd.DataFrame(rows, columns=["bound", "test", "composites_passing_base_2"])
-print(cnt.pivot(index="bound", columns="test", values="composites_passing_base_2"))
-print("strong pseudoprimes subset of Euler pseudoprimes subset of Fermat pseudoprimes (n < 10^5, base 2):", nested)
+with capture("euler"):
+    rows = []
+    nested = True
+    for N in [10**3, 10**4, 10**5]:
+        comp = [n for n in range(3, N, 2) if not is_prime(n)]
+        F = {n for n in comp if fermat_ok(n, 2)}
+        E = {n for n in comp if euler_ok(n, 2)}
+        S = {n for n in comp if strong_ok(n, 2)}
+        nested &= (S <= E <= F)
+        rows += [(N, "Fermat", len(F)), (N, "Euler", len(E)), (N, "strong (Miller-Rabin)", len(S))]
+    cnt = pd.DataFrame(rows, columns=["bound", "test", "composites_passing_base_2"])
+    print(cnt.pivot(index="bound", columns="test", values="composites_passing_base_2"))
+    print("strong pseudoprimes subset of Euler pseudoprimes subset of Fermat pseudoprimes (n < 10^5, base 2):", nested)
 
-# share of Euler liars among a = 1..n-1 for every odd composite n < 3000
-liar_share = []
-for n in range(9, 3000, 2):
-    if is_prime(n): continue
-    liars = sum(euler_ok(n, a) for a in range(1, n))
-    liar_share.append((n, liars / (n - 1)))
-ls = pd.DataFrame(liar_share, columns=["n", "share"])
-print("odd composites n < 3000:", len(ls), "| maximum share of Euler liars:", round(float(ls.share.max()), 3), "| at n =", int(ls.n[ls.share.idxmax()]), "| never above 1/2:", bool((ls.share <= 0.5).all()))
+    # share of Euler liars among a = 1..n-1 for every odd composite n < 3000
+    liar_share = []
+    for n in range(9, 3000, 2):
+        if is_prime(n): continue
+        liars = sum(euler_ok(n, a) for a in range(1, n))
+        liar_share.append((n, liars / (n - 1)))
+    ls = pd.DataFrame(liar_share, columns=["n", "share"])
+    print("odd composites n < 3000:", len(ls), "| maximum share of Euler liars:", round(float(ls.share.max()), 3), "| at n =", int(ls.n[ls.share.idxmax()]), "| never above 1/2:", bool((ls.share <= 0.5).all()))
 
-cand = pd.read_csv("../../ch04/data/candidates.csv")
-primes_c = [n for n in cand.n if is_prime(n)]
-comp_c = [n for n in cand.n if not is_prime(n)]
-print("candidates:", len(cand), "| primes:", len(primes_c), "| composites:", len(comp_c))
-print("composites passing Fermat base 2:", sum(fermat_ok(n, 2) for n in comp_c),
-      "| Euler base 2:", sum(euler_ok(n, 2) for n in comp_c),
-      "| strong base 2:", sum(strong_ok(n, 2) for n in comp_c))
-print("primes failing Euler base 2 (should be 0):", sum(not euler_ok(n, 2) for n in primes_c if n > 2))
-rg = random.Random(5404)
-fooled = sum(all(euler_ok(n, rg.randrange(2, n - 1)) for _ in range(10)) for n in comp_c)
-print("composites accepted by 10 random Euler bases:", fooled)
+    eq = pd.read_excel("../../ch01/data/usgs_earthquakes_2025.xlsx", sheet_name="events")
+    primes_c = [n for n in sorted(set(int(t) for t in eq.unix_seconds if t % 2 == 1)) if is_prime(n)]
+    psp = pd.read_excel("../../ch04/data/oeis_A001567_pseudoprimes_base2.xlsx", sheet_name="pseudoprimes")
+    comp_c = [int(n) for n in psp.n]
+    print("prime timestamps:", len(primes_c), "| OEIS base-2 pseudoprimes:", len(comp_c), "| any of them prime?", any(is_prime(n) for n in comp_c))
+    print("pseudoprimes passing Fermat base 2:", sum(fermat_ok(n, 2) for n in comp_c),
+          "| Euler base 2:", sum(euler_ok(n, 2) for n in comp_c),
+          "| strong base 2:", sum(strong_ok(n, 2) for n in comp_c))
+    print("prime timestamps failing Euler base 2 (should be 0):", sum(not euler_ok(n, 2) for n in primes_c))
+    rg = random.Random(5404)
+    fooled = sum(all(euler_ok(n, rg.randrange(2, n - 1)) for _ in range(10)) for n in comp_c)
+    print("pseudoprimes accepted by 10 random Euler bases:", fooled)
 
 fig, ax = plt.subplots(1, 2, figsize=(10, 3.8))
 x = np.arange(3); w = 0.26

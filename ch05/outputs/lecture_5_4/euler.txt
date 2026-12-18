@@ -1,0 +1,11 @@
+test    Euler  Fermat  strong (Miller-Rabin)
+bound                                       
+1000        1       3                      0
+10000      12      22                      5
+100000     36      78                     16
+strong pseudoprimes subset of Euler pseudoprimes subset of Fermat pseudoprimes (n < 10^5, base 2): True
+odd composites n < 3000: 1070 | maximum share of Euler liars: 0.375 | at n = 1729 | never above 1/2: True
+prime timestamps: 1342 | OEIS base-2 pseudoprimes: 750 | any of them prime? False
+pseudoprimes passing Fermat base 2: 750 | Euler base 2: 375 | strong base 2: 162
+prime timestamps failing Euler base 2 (should be 0): 0
+pseudoprimes accepted by 10 random Euler bases: 0

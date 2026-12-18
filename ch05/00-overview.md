@@ -53,7 +53,15 @@ import pandas as pd
 import matplotlib.pyplot as plt
 ```
 
-Data for this module (all **simulated**): `string_pairs.csv` (5.1). Lectures 5.2 and 5.3 generate their random data inside the code with fixed seeds, and Lecture 5.4 reads `candidates.csv` from the Module 4 data folder (path `../../ch04/data/candidates.csv` relative to the `code` folder).
+The data for 5.1 and 5.4 is **real** (Excel files; each has a `source` sheet with the licence and access date):
+
+| File | Source and licence | Used in |
+|---|---|---|
+| `wikipedia_misspellings_equal_length.xlsx` | 1,487 common English misspellings and their corrections of the same length, from Wikipedia's "Lists of common misspellings/For machines" (CC BY-SA 4.0) | 5.1 |
+| `ch01/data/usgs_earthquakes_2025.xlsx` | U.S. Geological Survey earthquake catalog, 2025 (public domain); the prime odd timestamps | 5.4 |
+| `ch04/data/oeis_A001567_pseudoprimes_base2.xlsx` | OEIS sequence A001567, the base-2 Fermat pseudoprimes below $10^7$ (CC BY-SA 4.0) | 5.4 |
+
+Lectures 5.2 and 5.3 check algorithms on **simulated** inputs (random odd multipliers and random hash-table fills) generated inside the code with fixed seeds; these are labelled as simulations where they appear.
 
 ```{admonition} A note on what is proved and what is cited
 :class: tip

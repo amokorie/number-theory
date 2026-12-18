@@ -1,0 +1,11 @@
+pairs: 1487 | every pair has colliding bases <= degree of D: True
+'teh' vs 'the': degree 2 | colliding bases [0, 1]
+mean colliding bases: 1.518 | max: 7 | pairs with no colliding base: 18
+mean collision share: 0.15 % | mean Lagrange bound: 0.43 %
+pairs where the bound is attained: 236
+base 0 collides: 1441 pairs | base 1 collides: 569 pairs | pairs using the same letters (swaps): 567
+worst pairs:
+   misspelling        correct  degree  colliding_bases
+corrispondants correspondents      10                7
+ corrispondant  correspondent      10                7
+  beaurocratic   bureaucratic       5                5
