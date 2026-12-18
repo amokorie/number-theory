@@ -1,0 +1,6 @@
+gcd(12,30) = 6   built-in agrees: True
+gcd(-8,36) = 4   built-in agrees: True
+gcd(0,5) = 5   built-in agrees: True
+gcd(48,180) = 12   built-in agrees: True
+gcd(35,18) = 1   built-in agrees: True
+lcm(12,30) = 60   lcm(48,180) = 720

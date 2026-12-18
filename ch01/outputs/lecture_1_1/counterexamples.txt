@@ -1,0 +1,1 @@
+first counterexamples (a, b, c): [(4, 2, 2), (4, 2, 6), (4, 2, 10), (4, 6, 2)]

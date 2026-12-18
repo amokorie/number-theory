@@ -167,7 +167,7 @@ is true for all nonzero integers, and we will prove it in Lecture 1.4. For now, 
 
 ## 1.1.5 Do it by hand
 
-When the numbers are too big to list divisors comfortably, we can use **prime factorization**. (We assume for now that every integer greater than 1 factors into primes; Unit 2 proves this carefully, along with the fact that the factorization is unique.)
+When the numbers are too big to list divisors comfortably, we can use **prime factorization**. (We assume for now that every integer greater than 1 factors into primes; Module 2 proves this carefully, along with the fact that the factorization is unique.)
 
 **Recipe.** Write each number as a product of prime powers. Then
 
@@ -211,7 +211,7 @@ A good mathematician learns to ask: *is this statement actually true?* There are
 
 **Example 1.1.8.** *Claim: if $a \mid bc$, then $a \mid b$ or $a \mid c$.*
 
-This sounds reasonable, and it is true when $a$ is prime (Unit 2 proves this). But in general it is **false**. Take $a = 6$, $b = 4$, $c = 3$. Then $bc = 12$ and $6 \mid 12$, but $6 \nmid 4$ and $6 \nmid 3$. The claim is disproved.
+This sounds reasonable, and it is true when $a$ is prime (Module 2 proves this). But in general it is **false**. Take $a = 6$, $b = 4$, $c = 3$. Then $bc = 12$ and $6 \mid 12$, but $6 \nmid 4$ and $6 \nmid 3$. The claim is disproved.
 
 **Example 1.1.9.** *Claim: if $a \mid c$ and $b \mid c$, then $ab \mid c$.*
 
@@ -262,6 +262,7 @@ print("lcm(12,30) =", lcm_by_definition(12, 30), "  lcm(48,180) =", lcm_by_defin
 
 Running this prints
 
+<!-- output: definitions -->
 ```text
 gcd(12,30) = 6   built-in agrees: True
 gcd(-8,36) = 4   built-in agrees: True
@@ -281,7 +282,14 @@ bad = [(a, b) for a in range(1, 200) for b in range(1, 200)
 print("counterexamples to gcd*lcm = ab among 1..199:", bad)
 ```
 
-The output is `[]`: no counterexamples among 39,601 pairs. This is strong *evidence*, but it is not a proof.
+The output is
+
+<!-- output: gcd_lcm_identity -->
+```text
+counterexamples to gcd*lcm = ab among 1..199: []
+```
+
+That is, no counterexamples among 39,601 pairs. This is strong *evidence*, but it is not a proof.
 
 **Hunting for counterexamples.** The same technique finds counterexamples to false claims:
 
@@ -291,63 +299,108 @@ found = [(a, b, c) for a in range(2, 13) for b in range(1, 13) for c in range(1,
 print("first counterexamples (a, b, c):", found[:4])
 ```
 
-This prints `[(4, 2, 2), (4, 2, 6), (4, 2, 10), (4, 6, 2)]`. The first triple is a counterexample to Example 1.1.8's claim: $4 \mid 2\cdot 2$, yet $4 \nmid 2$. Code found a counterexample faster than we did, but to *explain* why such counterexamples exist you still need mathematics.
+This prints
+
+<!-- output: counterexamples -->
+```text
+first counterexamples (a, b, c): [(4, 2, 2), (4, 2, 6), (4, 2, 10), (4, 6, 2)]
+```
+
+The first triple is a counterexample to Example 1.1.8's claim: $4 \mid 2\cdot 2$, yet $4 \nmid 2$. Code found a counterexample faster than we did, but to *explain* why such counterexamples exist you still need mathematics.
 
 ## 1.1.8 Data science connection
 
-Both of the opening data questions are now answerable. Load the two datasets (both simulated):
+Both of the opening data questions are now answerable.
 
-- `image_metadata.csv`: 498 images, with columns `image_id`, `width`, `height`.
-- `job_schedule.csv`: four pipeline jobs, with columns `job`, `period_min`.
+**Aspect ratios in real image data.** The file `aic_artwork_images.xlsx` holds the pixel sizes of 300 digital images of public-domain artworks, taken from the Art Institute of Chicago's public API (data licensed CC0; accessed December 17, 2026; the `source` sheet gives the exact query). Columns: `artwork_id`, `year` (negative means BCE), `width`, `height`. This is real data, not simulated.
 
-**Aspect ratios.** An image's shape is the ratio $w : h$ reduced to lowest terms, which means dividing both by $\gcd(w, h)$. NumPy's `np.gcd` works on whole columns at once.
+An image's shape is the ratio $w : h$ reduced to lowest terms, which means dividing both by $\gcd(w, h)$. NumPy's `np.gcd` works on whole columns at once.
 
 ```python
 import numpy as np
 import pandas as pd
 
-img = pd.read_csv("../data/image_metadata.csv")
+img = pd.read_excel("../data/aic_artwork_images.xlsx", sheet_name="images")
 g = np.gcd(img["width"], img["height"])
+img["gcd"] = g
 img["ar_w"] = img["width"] // g
 img["ar_h"] = img["height"] // g
 img["aspect"] = img["ar_w"].astype(str) + ":" + img["ar_h"].astype(str)
-print(img["aspect"].value_counts().head(8))
-print("distinct aspect ratios:", img["aspect"].nunique())
+
+print("images:", len(img))
+print(img["aspect"].value_counts().head(6).to_string())
+print("distinct reduced ratios:", img["aspect"].nunique())
+print("images whose sides are relatively prime (gcd = 1):", int((g == 1).sum()))
 ```
 
 Output:
 
+<!-- output: aspect_exact -->
 ```text
+images: 300
 aspect
-16:9         252
-4:3          145
-3:2           36
-1:1           32
-4:5           24
-1111:625       3
-683:384        3
-1919:1080      3
-Name: count, dtype: int64
-distinct aspect ratios: 8
+3:4          6
+4:5          4
+1:1          3
+1783:2250    2
+1489:2250    2
+4:3          2
+distinct reduced ratios: 283
+images whose sides are relatively prime (gcd = 1): 133
 ```
 
-Reading this: five standard shapes cover 489 of the 498 images. The last three rows, such as $1919 : 1080$, are images whose sides share almost no common factor. They are "nearly" 16:9 but not exactly, and a data scientist would flag them as images that were cropped or resized inconsistently before feeding them to a model that expects one fixed shape. Notice that the *number-theoretic* fact (a large reduced numerator means the sides have few common factors) is what makes them stand out.
+This is what real data looks like. The 300 images reduce to 283 *different* exact ratios, and in 133 of them the width and height are relatively prime, so the "reduced" ratio is the image size itself (for example $1783 : 2250$). Scans of paintings are cropped to the object, not to a camera's standard frame, so exact reduction rarely lands on a tidy ratio.
 
-**Job schedules.** Jobs with periods $p_1, \dots, p_k$ all start in the same minute again after $\operatorname{lcm}(p_1, \dots, p_k)$ minutes, called the **hyperperiod**.
+The images with the largest gcd are the ones that *do* reduce cleanly:
+
+<!-- output: gcd_summary -->
+```text
+ artwork_id  width  height  gcd aspect
+     109819   6578    6578 6578    1:1
+     181145   5792    5792 5792    1:1
+     185963   4080    4080 4080    1:1
+      64339   3933   11799 3933    1:3
+     102611   5792    8688 2896    2:3
+```
+
+Notice artwork 64339: $11799 = 3 \cdot 3933$, so $3933 \mid 11799$ and the gcd is the width itself. Whenever $a \mid b$ we get $\gcd(a, b) = |a|$, (try proving this: it follows from Theorem 1.1.4).
+
+**Exact versus approximate.** A data scientist who needs shape labels (for example, to batch images for a model that expects one shape) uses a tolerance rather than exact reduction. The script compares each $w/h$ with eight standard shapes and keeps those within 1%:
+
+<!-- output: aspect_nearest -->
+```text
+within 1% of a standard shape: 84 of 300
+nearest
+4:5     21
+5:4     17
+4:3     13
+3:4     13
+2:3      7
+1:1      6
+3:2      5
+16:9     2
+exactly a standard shape (rel_err = 0): 18
+```
+
+Only 18 images are *exactly* a standard shape, but 84 are within 1% of one. The gcd answers an exact question ("what is this ratio in lowest terms?"); the tolerance answers an approximate one ("which standard shape is this closest to?"). Knowing which question you are asking is part of the data work.
+
+**Job schedules (illustrative).** The next example uses four made-up job periods to show the idea; it is not a dataset. Jobs with periods $p_1, \dots, p_k$ all start in the same minute again after $\operatorname{lcm}(p_1, \dots, p_k)$ minutes, called the **hyperperiod**.
 
 ```python
-jobs = pd.read_csv("../data/job_schedule.csv")
-hyper = math.lcm(*jobs["period_min"])
+import math
+periods = {"ingest": 6, "clean": 8, "features": 9, "report": 10}   # minutes
+hyper = math.lcm(*periods.values())
 print("hyperperiod (minutes):", hyper, "=", hyper // 60, "hours")
 
 minutes = np.arange(1440)                      # one day, in minutes
-runs = np.array([(minutes % p == 0) for p in jobs["period_min"]])
+runs = np.array([(minutes % p == 0) for p in periods.values()])
 print("minutes when ALL four jobs start:", minutes[runs.all(axis=0)].tolist())
 print("minutes when at least two jobs start together:", int((runs.sum(axis=0) >= 2).sum()))
 ```
 
 Output:
 
+<!-- output: hyperperiod -->
 ```text
 hyperperiod (minutes): 360 = 6 hours
 minutes when ALL four jobs start: [0, 360, 720, 1080]
@@ -356,9 +409,9 @@ minutes when at least two jobs start together: 168
 
 This matches Example 1.1.7: all four jobs collide every 360 minutes, which is four times in a day. Smaller collisions happen too: any two jobs start together at every multiple of their own lcm, for example jobs with periods 6 and 8 at every multiple of 24 minutes. An engineer who wants to spread the load can look for periods whose lcm is large; two periods that are relatively prime have the largest possible lcm, their product.
 
-![Aspect ratio counts and job start times](figures/fig_1_1_aspect_jobs.png)
+![gcd of image sides, and job start times](figures/fig_1_1_aspect_jobs.png)
 
-*Figure 1.1. Left: the most common reduced aspect ratios in the simulated image dataset. Right: start times of the four jobs over six hours; the dashed line marks the hyperperiod.*
+*Figure 1.1. Left: distribution of $\gcd(\text{width}, \text{height})$ for the 300 Art Institute of Chicago images (log scale); most gcds are tiny. Right: start times of the four illustrative jobs over six hours; the dashed line marks the hyperperiod.*
 
 **Looking ahead.** Computing $\gcd(a, b)$ by listing all divisors is far too slow for large numbers. In Lecture 1.2 we prove the Division Algorithm, and in Lecture 1.3 we use it to build **Euclid's Algorithm**, which finds gcds for numbers with hundreds of digits in a fraction of a second.
 
@@ -396,13 +449,13 @@ This matches Example 1.1.7: all four jobs collide every 360 minutes, which is fo
 
 ### Python Practice
 
-16. Use `np.gcd` and `np.lcm` on the `width` and `height` columns of `image_metadata.csv` to find the image with the largest lcm of its two sides. What does that number mean?
-17. Add a fifth job with period 7 minutes to `job_schedule.csv` (in your copy). What is the new hyperperiod, and how many times per day do all five jobs start together? Explain why the answer changed by exactly a factor of 7.
+16. Use `np.lcm` on the `width` and `height` columns of `aic_artwork_images.xlsx` to find the image with the largest lcm of its two sides. Check your answer with $\gcd\cdot\operatorname{lcm} = wh$. What does that lcm mean for tiling copies of the image into a square?
+17. Add a fifth job with period 7 minutes to the `periods` dictionary. What is the new hyperperiod, and how many times per day do all five jobs start together? Explain why the answer changed by exactly a factor of 7.
 18. Write `gcd_list(nums)` that returns the gcd of a list of integers using only `math.gcd` and a loop. Test it on `[84, 126, 210]` and compare with `math.gcd(*nums)`.
 
 ### Visualization Practice
 
-19. Make a bar chart of the number of images for each reduced aspect ratio, sorted from most to least common, with the "ugly" ratios (numerator above 40) colored differently. Write one sentence interpreting it.
+19. Using `aic_artwork_images.xlsx`, make a bar chart of how many images fall within 1% of each standard shape, plus one bar for "no standard shape". Then make a second chart with a 3% tolerance. Write two sentences on how the choice of tolerance changes the story.
 
 ### Challenge
 
@@ -451,13 +504,29 @@ This matches Example 1.1.7: all four jobs collide every 360 minutes, which is fo
 
 ```{admonition} Hints for Python and Challenge problems
 :class: dropdown
-**16.** `np.lcm(img["width"], img["height"])` returns a column; use `.idxmax()` to find the row.
+**16.** `np.lcm(img["width"], img["height"])` returns a column; use `.idxmax()` to find the row. The script gives:
+
+<!-- output: ex16 -->
+```text
+artwork 14655: 19848 x 24629, gcd = 1, lcm = 488836392
+gcd*lcm == w*h for every image: True
+```
+
+Because the sides are relatively prime, the lcm is the full product $wh$: you would need 24,629 copies across and 19,848 copies down before a grid of copies first forms a square.
 
 **17.** The new hyperperiod is $\operatorname{lcm}(6,8,9,10,7)=2520$; the factor of 7 appears because 7 is relatively prime to 360.
 
 **18.** Start with `g = 0`, then for each `x` set `g = math.gcd(g, x)` (since $\gcd(0, x) = |x|$).
 
-**19.** Use `value_counts().sort_values(ascending=False)` and pass a list of colors to `plot.bar`.
+**19.** Label each image with its nearest shape when the relative error is at most the tolerance, and with "none" otherwise; then use `value_counts()` and `plot.bar`. The counts are:
+
+<!-- output: ex19 -->
+```text
+tolerance 1%: {'none': 216, '4:5': 21, '5:4': 17, '4:3': 13, '3:4': 13, '2:3': 7, '1:1': 6, '3:2': 5, '16:9': 2}
+tolerance 3%: {'none': 124, '4:5': 47, '3:4': 28, '4:3': 27, '5:4': 24, '2:3': 22, '3:2': 15, '1:1': 8, '16:9': 5}
+```
+
+Tripling the tolerance more than doubles the number of labelled images (84 to 176), so the "shape mix" of a dataset depends on a choice the analyst makes, not only on the data.
 
 **20.** If $d \mid a$ and $d \mid b$, then $d \mid (b - a)$ by Theorem 1.1.3. Conversely, if $d \mid a$ and $d \mid (b - a)$, then $d \mid a + (b - a) = b$. So both pairs have the same common divisors, hence the same greatest one. Then $\gcd(1071, 462) = \gcd(462, 609) = \dots = 21$.
 

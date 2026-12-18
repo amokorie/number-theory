@@ -1,0 +1,3 @@
+hyperperiod (minutes): 360 = 6 hours
+minutes when ALL four jobs start: [0, 360, 720, 1080]
+minutes when at least two jobs start together: 168

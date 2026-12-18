@@ -1,0 +1,2 @@
+artwork 14655: 19848 x 24629, gcd = 1, lcm = 488836392
+gcd*lcm == w*h for every image: True

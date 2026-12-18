@@ -1,8 +1,8 @@
-# Unit 1: Divisibility
+# Module 1: Divisibility
 
-Almost every idea in number theory comes back to one question: *when does one integer divide another?* This unit builds that idea from the ground up, proves everything we use, and then shows where it shows up in data science: scheduling pipelines, splitting datasets, hashing records, and cleaning timestamps.
+Almost every idea in number theory comes back to one question: *when does one integer divide another?* This module builds that idea from the ground up, proves everything we use, and then shows where it shows up in data science: scheduling pipelines, splitting datasets, hashing records, and cleaning timestamps.
 
-## Lectures in this unit
+## Sections in this module
 
 | Lecture | Topic | Data science thread |
 |---|---|---|
@@ -20,7 +20,7 @@ Every lecture follows the same cycle:
 
 You will always do the mathematics by hand first. Python is used to check your work, to explore many cases quickly, and to apply the idea to a real-looking dataset at the end of the lecture.
 
-## What you will understand and be able to do by the end of Unit 1
+## What you will understand and be able to do by the end of Module 1
 
 **You will understand:**
 
@@ -58,7 +58,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 ```
 
-The datasets for Unit 1 are small CSV files. Every dataset in this course is **simulated** so that everyone gets the same numbers. Each lecture tells you the file name to load.
+Datasets are Excel files (`.xlsx`) in the module's `data` folder. Wherever a suitable public dataset exists we use real data, and each section names its source, licence and access date. Section 1.1 uses real image sizes from the Art Institute of Chicago (CC0). *(Sections 1.2–1.5 are still being converted from simulated data.)*
 
 ```{admonition} A note on proof and evidence
 :class: tip
